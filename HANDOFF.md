@@ -175,6 +175,8 @@ here, each with the version it blocks.
 Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
 - Only Bloomtide crops exist. In the other seasons the seed stall says seeds arrive with the next update.
+- Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a
+  long toast hid the Hull meter. Fix with the paper toasts in 0.6.1 (placed clear of the meters).
 - On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests
   turning the phone sideways; landscape has no overlap.
 - Debris and raft taps are small on phones in portrait. Taps snap to the nearest spot within 24 units,

@@ -343,6 +343,28 @@ Palette: sky deep #3a3bb3, sky haze #8f8aec, cloud pink #f5c6e7, cloud shadow #c
 lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull stripe #c0563f, lamp gold
 #ffd76a, darkest violet #1b1840.
 
+**The look of the interface: the Kettle and Wren's logbook (decided 8 December 2026).** Today the UI is
+clean and readable but could belong to any web app; only Wren's cream notes and the chart feel like this
+game. Ease comes first: contrast stays high, buttons stay at least 44 px, and decoration lives only on
+frames, never inside lists or text.
+
+1. **A porthole clock** at the top left, the game's signature like Stardew's clock: moon phase, weather,
+   time, day and season in one round window; coins in a small purse under it.
+2. **The big action button as a life ring**, pink and white like the Kettle's hull stripe; same size,
+   label in the middle.
+3. **Energy, fuel and hull** stay bars, on a small brass-rimmed instrument plate, each with an icon.
+4. **Two families of panels:** *logbook paper* (cream, softly textured) for everything that is a record:
+   the Log, letters, the chart, Memories, Legends, the day summary; *night glass* (today's violet, with a
+   thin rope border) for shops and menus. The player knows at a glance "a record" or "a trade".
+5. **Tabs like small luggage tags**; the ★ goal like a pin on the chart.
+6. **Portraits in dialogue**, three or four expressions per person, drawn in code (0.7.3).
+7. **Toasts as a slip of paper** sliding in, a gull icon for mail, placed clear of the meters.
+8. **Stamps in the day summary**, like a passport: one for each beacon, festival and legend (0.7.5).
+9. **Sounds and motion:** a soft wooden tap, a page turning; panels unfold like paper, with Reduce
+   motion respected. No new font files (Fredoka and Nunito stay).
+
+The first five and the toasts come in the 0.6.1 art pass, after the owner sees a phone mock-up.
+
 ## Build plan
 
 | Version | Theme | Status |
@@ -354,12 +376,12 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026) | Next |
+| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026); the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts), after a phone mock-up | Next |
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop and "Buy what's missing" | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map | Planned |
-| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing | Planned |
+| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue | Planned |
-| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
+| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
@@ -630,3 +652,10 @@ keeper and night cook; Hush Atoll's radio operator; Fernwick's tailor and miller
 Saltmarrow's mechanic and salvage captain; a Tidefolk song teacher; a storm fisher), 25 people and Vale
 by 1.0. Shops and convenience: no supermarket villain; Marisol as the one stop, "Buy what's missing",
 Penny's catalogue by mail, open or closed on the map.
+
+**8 December 2026, by the owner:** Legends of the Lantern Routes (about ten myths that turn out true, in
+four steps, wonders of creation and never magic, never pushed on the player) and richer surprises (about
+40 by 0.15) that never get in the way: at most one daily event and one morning surprise, no pop-ups
+during play, small rewards. The interface gets its own look, "the Kettle and Wren's logbook", with ease
+first: a porthole clock, a life-ring action button, logbook paper and night glass panels, portraits,
+stamps.

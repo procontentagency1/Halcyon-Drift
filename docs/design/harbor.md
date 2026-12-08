@@ -86,6 +86,16 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
   and friendship), a fish swirl (a super spot for one game hour), rare fish in morning fog, an evening
   rainbow. The Log gives the time and waters to watch, and Wren’s chart marks the location while it
   is active. Missing one costs nothing. An accepted tow can be finished on a later day.
+- **Richer surprises (decided 8 December 2026),** from about 8 events today to about 15 by 0.7.5 and
+  40 by 0.15: **morning surprises** after sleeping (a falling star lands on the raft with a rare
+  material, sea glass washed up after a storm, a turtle lays eggs on the deck, a small gift from the
+  Wayfin calf), **events of each route and season** (3 or 4 per new route), and **rare once-a-game
+  events** that each open a logbook page. A **Seen** page in the logbook lists every event met. The
+  radio operator sometimes gives a hint ("fishers saw a light on the Flats tonight").
+  **Never in the way:** at most one daily event and one morning surprise a day (a rare event replaces
+  the daily one, never adds to it); no pop-up during fishing, sailing or talking, only a mark on the
+  chart and a line in the Log; the same event does not come back soon; small, pleasant rewards, so
+  no one feels they must chase them.
 - **Penny the gull postie** leaves a letter in the Kettle's mailbox each morning: lost letters from
   Grandpa Wren (collected in the Log; they also carry the story thread toward Beacon Two), requests,
   invitations, Tobi's funny bills. Unread letters stay in the mailbox and can be read in delivery

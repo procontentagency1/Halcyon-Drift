@@ -135,6 +135,37 @@ three kinds, each placed on purpose:
 **When:** 0.7.4 secret notes on the first routes and the journal moved to fixed places; 0.7.5 the
 logbook pages with their source hints.
 
+### Legends of the Lantern Routes (decided 8 December 2026)
+
+Like Stardew's Junimos or the monster in the lake, the best lore is a tale everyone calls a myth that
+turns out to be true. About ten legends, each in four steps, kept on a **Legends** page of the logbook:
+
+1. **Rumour:** a person tells it (one of their roles, Every person has a purpose).
+2. **Clue:** a letter, a secret note or the radio.
+3. **Sighting:** a rare event.
+4. **Proof:** the player catches, finds or meets it.
+
+| Legend | Told by | Turns out to be |
+|---|---|---|
+| The Wayfins, the great guiding fish | Wren | The calf and her family (the main story) |
+| Ama's Daughter, the full-moon fish | Pell | The legendary fish |
+| Singers under the sea | Wren's journal | The Tidefolk (chapter 6) |
+| The drowned bell that rings in fog | The salvage captain | An old sunken town, reached with the dive bell |
+| The glass whale | A Coralcourt children's tale | A clear whale that passes the Flats once a year in Winter |
+| The lantern crabs' parade | Pip and Mira | Pip's kin march on the longest night; after the ending they help in the garden (the crab helpers' hut) |
+| The floating garden | Nell | A drifting islet that shows in fog, with rare seeds |
+| The giant tooth | Sailors | The Megalodon deep in the caves |
+| Wren's first boat | The salvage captain | Its wreck, found in the Autumn act |
+| The Moonwell | Everyone calls it a fairy tale | Where the story ends |
+
+- **Wonders of creation, never magic:** every legend is a living creature or a natural wonder of
+  Lumora; no ghosts, spirits, spells or anything worshipped. The quiet message is awe at creation (Faith
+  and kindness).
+- **Never pushed:** a legend moves on only when the player happens to hear or see something; it never
+  becomes the ★ goal, and nothing is lost by ignoring it. Rewards are small and delightful (a page, a
+  memory, a Collection entry, a rare seed), never bigger than the main game's.
+- **When:** the Legends page and the first three legends in 0.7.5; each later chapter adds its own.
+
 ## Story steps in later versions
 
 **Decided** 8 Dec 2026: every version from 0.7 on moves the main story one step, so the goal never

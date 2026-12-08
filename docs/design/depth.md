@@ -65,6 +65,7 @@ restored. **Rules:**
 | Ranch animals | 0 | about 10 | 7 | 0.10 |
 | Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.10, 0.12 |
 | Cave creatures, weapons, rings | 0, 0, 0 | 40+, 50+, 30 | 24, 15, 16 | 0.8 on |
+| Random events and legends | 8 daily events | many nightly and rare events; Junimos, the mermaid, the lake monster | about 40 events and 10 legends | 0.7.5 on |
 | Festivals a year | 0 (weekly moon events) | about 10 | 8 (2 a season) and the weekly moon events | 0.7 on |
 | Logbook pages (like bundles) | Beacon One's 3 sets | 30 bundles | 30 pages | 0.7 on |
 | Collections | fish log | museum of 95, shipping, fish, recipes | fish, cave creatures, minerals, wreck relics, shells, recipes, letters | 0.7 on |
