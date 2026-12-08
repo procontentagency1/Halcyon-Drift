@@ -938,6 +938,40 @@ Tiller splits into Preserver (+30% processed goods) or Green Hand (crops grow 10
 Coop Keeper (animals warm up faster) or Sea Shepherd (chance of double goods). **Decided:** a choice can
 be changed at Beacon One with Old Pell for about 1,500 TM.
 
+### Making farming and ranching feel like Stardew (decided 8 December 2026)
+
+Today the garden is played through a panel (4 roof pots, 24 raft spots, 5 Bloomtide crops, watering,
+rain, withering, the drip coil); there is no quality, compost, giant crop or pest yet, and no ranch.
+What makes Stardew's farm fun, and how ours gets it:
+
+**Farming**
+
+1. **Physical from 0.9:** walk the raft, tap a plot, hold the watering can to charge a wider area. The
+   big-button panel stays as a choice on phones.
+2. **A layout puzzle:** drip coils water 3×3, then 5×5; gull scarecrows cover a radius; trellis nets
+   block the path.
+3. **Three kinds of compost:** quality compost (better with shell lime), tide feed (faster growth), moss
+   mulch (keeps the water).
+4. **Gulls as a light threat:** without a scarecrow, now and then a gull pecks one crop; never more than
+   one a day.
+5. **Star quality** (normal, silver, gold, pearl) raises the price; Farming level and compost raise the
+   odds.
+6. **Surprises:** giant crops for three kinds, mixed seeds from forage, and crops that ripen under a full
+   moon are sometimes "moonlit", a rare shimmering kind.
+7. **A satisfying harvest:** crops hop into the bag with a soft pop, and the morning summary says what is
+   ready ("Garden: 12 ready").
+
+**Ranching**
+
+8. **Mira sells ranch animals** from 0.10 (she already looks after the harbor's animals), as Marnie does.
+9. **A physical routine:** walk into the coop, pet each animal, fill the feeder, pick up eggs and milk
+   by hand.
+10. **Small events:** a birth in the night (the player names the young), animals swimming out on fair
+    days, the Snoutseal digging up sea truffles.
+11. **Automation in steps:** the auto-feeder in deluxe buildings, a collecting net (like the
+    auto-grabber), then the crab helpers' hut; the daily work starts full and grows lighter, as in
+    Stardew.
+
 ### Year-one pacing targets
 
 | Our day | What happens | Stardew equivalent |
@@ -1533,3 +1567,8 @@ one table, starting numbers about 0.6× Stardew's); every Kettle stage opens a f
 loft, a pantry cellar for ageing without alcohol, roof glasshouse); room effects; Marisol's daily
 furniture stock and town styles; homestead buildings move free and can be painted; utilities (kelp
 feeder, rain barrel, storage barge, fish pen tiers, crab helpers' hut).
+
+**8 December 2026, by the owner:** farming and ranching made to feel like Stardew (Homestead): physical
+farming from 0.9 with the panel kept for phones, a layout puzzle, three composts, gulls as a light
+threat, star quality, giant and moonlit crops, a satisfying harvest; Mira sells ranch animals, a physical
+routine, births and small events, and automation in steps.

@@ -33,6 +33,7 @@ Where the Deep Caves are, what opens when, what to do after the ending, and walk
 for every town from chapter 3 added to the design.
 The item web: every item gets at least three uses, checked by a test; cooking with crops in 0.7.1.
 A Build catalogue with every building, tier, cost and version; room effects and furniture sources.
+Farming and ranching made to feel like Stardew: physical farming, layout, compost, quality, events.
 
 ## 0.6.0 Friends and Pets (December 2026)
 
