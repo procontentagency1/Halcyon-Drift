@@ -73,3 +73,124 @@ const PIP_FINDS = [
 const PIP_FIND_CHANCE = 0.4;
 // what Pip eats, in order of what he likes best: one of these from the Bag, or else the cheapest fish
 const PIP_FOOD = ['kelp'];
+
+/* Lantern Harbor's new residents use the existing friendship and routine systems. */
+Object.assign(NPCS, {
+  mira: {
+    name: 'Mira',
+    role: 'Looks after the animals at the end of the pier.',
+    loves: ['lettuce', 'tea'],
+    likes: ['shell', 'radish'],
+    hates: [],
+    perks: { 3: 'Shares advice on settling in', 6: 'Shares a story about the harbor animals' },
+    look: { ph: 3.25, hair: '#4d3652', shirt: '#9977b9', shirtS: '#765d9c', bun: 1 },
+    lines: [
+      ['Give them time. They will tell you when they are ready.'],
+      ['A familiar voice is worth more than a fancy bed.'],
+      ['The harbor cat used to sleep in an empty seed sack.'],
+      ['I am glad the Kettle has some company again.']
+    ]
+  },
+  kiki: {
+    name: 'Kiki',
+    role: 'Sets the course for buoy races.',
+    loves: ['glassfin', 'shell'],
+    likes: ['radish'],
+    hates: [],
+    perks: { 3: 'Shares a sailing tip', 6: 'Keeps your best race time on the pier' },
+    look: { ph: 1.8, hair: '#744240', shirt: '#e6977b', shirtS: '#b26669', cap: '#ffcc85' },
+    lines: [
+      ['I can see the race buoy from here. Can you?'],
+      ['If the bow points east when you start, that counts as clever.'],
+      ['Bas keeps the prizes. I keep the time.'],
+      ['You make that old boat look quick.']
+    ]
+  },
+  bas: {
+    name: 'Bas',
+    role: 'Collects fish stories and hides little surprises.',
+    loves: ['glassfin', 'kelp'],
+    likes: ['shell'],
+    hates: [],
+    perks: { 3: 'Shares a clue about his hiding places', 6: 'Remembers your blue fish' },
+    look: { ph: 4.8, hair: '#573a43', shirt: '#6fabb6', shirtS: '#508594', cap: '#8cc6aa' },
+    lines: [
+      ['Blue fish are the best kind of fish. I have a very good reason. They are blue.'],
+      ['I hide things where people go to sit down.'],
+      ['You can keep that fish. I just wanted to see the scales.'],
+      ['Your cabin looks like a good place to hear a story.']
+    ]
+  },
+  ondo: {
+    name: 'Auntie Ondo',
+    role: 'A wandering trader who follows the moon.',
+    loves: ['moonbean', 'glass'],
+    likes: ['tea', 'shell'],
+    hates: [],
+    perks: { 3: 'Takes one fewer shell for her seed trade', 6: 'Shares her sailing route' },
+    look: { ph: 1.9, skin: '#bc865d', hair: '#64546e', shirt: '#d4a96b', shirtS: '#a66d70', scarf: '#a4cfbd', bun: 1 },
+    lines: [
+      ['A good trade leaves us both with something we wanted.'],
+      ['Follow the moon for a little while. Then come home.'],
+      ['I keep seed packets dry inside a biscuit tin.'],
+      ['When the water goes quiet, turn down the engine and listen.']
+    ]
+  }
+});
+Object.assign(ROUTINE, {
+  mira: [{ h: [8, 20], x: HARBOR_X + 166, pose: 'stand', dir: -1 }],
+  kiki: [
+    { h: [9, 15], x: HARBOR_X + 97, pose: 'stand' },
+    { h: [15, 18], x: HARBOR_X + 61, pose: 'stand' }
+  ],
+  bas: [
+    { h: [9, 15], x: HARBOR_X + 70, pose: 'stand' },
+    { h: [15, 18], x: HARBOR_X + 29, pose: 'stand' }
+  ]
+});
+Object.assign(CHATTER, {
+  mira: [{ t: 'Easy now. Let them come to you.' }],
+  kiki: [{ t: 'East to the orange buoy!' }],
+  bas: [{ t: 'Have you seen a blue fish today?' }]
+});
+
+Object.assign(NPCS.marisol.events, {
+  6: [
+    ['Marisol', "That moon painting was on Wren's wall for years."],
+    ['Marisol', 'When the routes went dark, he said we ought to keep one light on at the harbor.'],
+    ['You', 'Is that why your shop window is always lit?'],
+    ['Marisol', 'It is now.']
+  ],
+  8: [
+    ['Marisol', 'I put a second mug beside the till without thinking.'],
+    ['You', 'We could use it now.'],
+    ['Marisol', 'Yes. Tell me where you sailed today.']
+  ]
+});
+Object.assign(NPCS.tobi.events, {
+  6: [
+    ['Tobi', 'Rusty has a pup. He keeps nosing the ramp when the Kettle comes in.'],
+    ['Tobi', 'If you have the room, I think he would go with you. Come by the slipway whenever you are ready.'],
+    ['You', 'Does he have a name?'],
+    ['Tobi', 'That part is yours.']
+  ],
+  8: [
+    ['Tobi', 'I finally found the squeak. It was the hinge on your cabin door.'],
+    ['You', 'I think I would miss it if you fixed it.'],
+    ['Tobi', "Good. I didn't bring the oil."]
+  ]
+});
+Object.assign(NPCS.pell.events, {
+  6: [
+    ['Old Pell', 'Those lights beyond the Flats used to mark boats on their way home.'],
+    ['Old Pell', 'Wren said the sea feels smaller when someone knows when to expect you.'],
+    ['You', 'I can drop by again tomorrow.'],
+    ['Old Pell', 'If the wind lets you. I will be here either way.']
+  ],
+  8: [
+    ['Old Pell', 'I used to keep a list of every boat I could name by sound.'],
+    ['Old Pell', 'The Kettle was the first. I have had to put her back on the list.'],
+    ['You', 'I thought Tobi fixed the rattle.'],
+    ['Old Pell', 'He did. I listen for the part after.']
+  ]
+});

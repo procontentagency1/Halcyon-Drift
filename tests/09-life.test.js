@@ -59,8 +59,8 @@ module.exports = async (t, H) => {
   await ev(() => { HD.PIP.proud = true; }); await H.wait(p, 300);
   t.ok((await toast()).includes('Pip dances'), 'after a great catch Pip dances on the roof');
 
-  // 4. indoors Pip follows you
-  await ev(() => { HD.S.pip.fed = HD.S.day; HD.enterCabin(); HD.CH.x = -60; }); await H.wait(p, 1200);
+  // 4. indoors Pip follows when asked
+  await ev(() => { HD.S.pip.fed = HD.S.day; HD.S.pip.follow = true; HD.enterCabin(); HD.CH.x = -60; }); await H.wait(p, 1200);
   await ev(() => { HD.I.r = 1; }); await H.wait(p, 1800); await ev(() => { HD.I.r = 0; }); await H.wait(p, 1500);
   const f = await ev(() => [HD.CH.x, HD.PIP.x, HD.PIP.f]);
   t.ok(f[2] === 0 && Math.abs(f[0] - f[1]) < 24, `Pip follows you along the deck (you ${Math.round(f[0])}, Pip ${Math.round(f[1])})`);
@@ -70,6 +70,6 @@ module.exports = async (t, H) => {
   // 5. the harbor cat
   await atHarbor(11 * 60);
   await H.tapLocal(p, HX - 129 - (HX + 40), -55); await H.wait(p, 300);
-  t.ok((await toast()).includes('harbor cat'), 'tapping the napping cat gets a reaction');
-  t.ok(!(await H.panelOpen(p)), 'and opens nothing');
+  t.eq(await p.locator('#pT').textContent(), 'Harbor cat', 'tapping the napping cat opens the introduction');
+  t.ok((await p.locator('#pB').textContent()).includes('opens one eye'), 'the cat still has its napping reaction');
 };

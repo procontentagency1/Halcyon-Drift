@@ -149,6 +149,10 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 .seedbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.seedbar button{font:inherit;font-size:13px;padding:7px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:inherit;cursor:pointer;min-height:36px}
 .seedbar button[aria-pressed=true]{background:#ffd76a;color:#3a2c40;border-color:#ffd76a}
 .plot-progress{color:var(--mute)}
+.plot .plot-progress{white-space:normal;overflow:visible}
+.garden-actions{justify-content:flex-start}.garden-actions:empty{display:none}
+.garden-extras{margin-top:10px}.garden-extras summary{cursor:pointer;padding:6px 0}
+.pet-name{display:block;min-height:44px;width:min(100%,20em);margin:4px 0 12px;padding:8px;font:inherit;color:#fff;background:#383064;border:1px solid #a394cb;border-radius:8px}
 @media (max-width:520px){.plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
 </style>
 </head>
@@ -197,29 +201,31 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
-<script src="js/01-utils.js?v=0.5.3"></script>
-<script src="js/02-data.js?v=0.5.3"></script>
-<script src="js/03-legacy-data.js?v=0.5.3"></script>
-<script src="js/03b-life-data.js?v=0.5.3"></script>
-<script src="js/03c-surprises-data.js?v=0.5.3"></script>
-<script src="js/04-state.js?v=0.5.3"></script>
-<script src="js/05-canvas.js?v=0.5.3"></script>
-<script src="js/06-world.js?v=0.5.3"></script>
-<script src="js/07-draw-world.js?v=0.5.3"></script>
-<script src="js/08-draw-boat.js?v=0.5.3"></script>
-<script src="js/09-draw-sea.js?v=0.5.3"></script>
-<script src="js/10-dive.js?v=0.5.3"></script>
-<script src="js/11-cabin.js?v=0.5.3"></script>
-<script src="js/12-legacy.js?v=0.5.3"></script>
-<script src="js/12b-life.js?v=0.5.3"></script>
-<script src="js/12c-surprises.js?v=0.5.3"></script>
-<script src="js/13-loop.js?v=0.5.3"></script>
-<script src="js/14-hud.js?v=0.5.3"></script>
-<script src="js/15-panels.js?v=0.5.3"></script>
-<script src="js/16-friends-days.js?v=0.5.3"></script>
-<script src="js/17-guide.js?v=0.5.3"></script>
-<script src="js/18-sound.js?v=0.5.3"></script>
-<script src="js/19-input.js?v=0.5.3"></script>
-<script src="js/20-boot.js?v=0.5.3"></script>
+<script src="js/01-utils.js?v=0.6.0"></script>
+<script src="js/02-data.js?v=0.6.0"></script>
+<script src="js/03-legacy-data.js?v=0.6.0"></script>
+<script src="js/03b-life-data.js?v=0.6.0"></script>
+<script src="js/03c-surprises-data.js?v=0.6.0"></script>
+<script src="js/04-state.js?v=0.6.0"></script>
+<script src="js/05-canvas.js?v=0.6.0"></script>
+<script src="js/06-world.js?v=0.6.0"></script>
+<script src="js/07-draw-world.js?v=0.6.0"></script>
+<script src="js/08-draw-boat.js?v=0.6.0"></script>
+<script src="js/09-draw-sea.js?v=0.6.0"></script>
+<script src="js/10-dive.js?v=0.6.0"></script>
+<script src="js/11-cabin.js?v=0.6.0"></script>
+<script src="js/12-legacy.js?v=0.6.0"></script>
+<script src="js/12b-life.js?v=0.6.0"></script>
+<script src="js/12c-surprises.js?v=0.6.0"></script>
+<script src="js/12d-pets.js?v=0.6.0"></script>
+<script src="js/12e-harbor-life.js?v=0.6.0"></script>
+<script src="js/13-loop.js?v=0.6.0"></script>
+<script src="js/14-hud.js?v=0.6.0"></script>
+<script src="js/15-panels.js?v=0.6.0"></script>
+<script src="js/16-friends-days.js?v=0.6.0"></script>
+<script src="js/17-guide.js?v=0.6.0"></script>
+<script src="js/18-sound.js?v=0.6.0"></script>
+<script src="js/19-input.js?v=0.6.0"></script>
+<script src="js/20-boot.js?v=0.6.0"></script>
 </body>
 </html>

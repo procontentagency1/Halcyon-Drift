@@ -99,6 +99,7 @@ function updateSea(dt) {
     S.tips.route = 1;
     toast('The Lantern Route carries the Kettle. Faster, and no fuel needed here.');
   }
+  harborVoyageTick();
   const z = zoneAt(S.boatX);
   if (z !== lastZone) {
     if (lastZone !== -1) showZone(z);
@@ -161,6 +162,8 @@ function actions() {
     if (o.f === CH.f && d < 12) l.push({ label: o.label, d, run: () => interact(o.id) });
   }
   // Pip follows you, so he is only an action when he has a find or wants breakfast
+  if (!S.twins.searched && S.twins.shownFish && CH.f === 0 && Math.abs(CH.x + 66) <= 15)
+    l.push({ label: 'Look by bench', d: 8, run: findBasSticker });
   const pd = Math.abs(PIP.x - CH.x);
   if (PIP.f === CH.f && pd < 24 && (S.pip.find || pipHungry()))
     l.push({ label: S.pip.find ? "Pip's find" : 'Feed Pip', d: pd + 6, run: pipTap });
@@ -201,6 +204,7 @@ function newDay(pass) {
   S.stamina = pass ? Math.round(maxSta() * 0.6) : maxSta();
   friendDrift();
   pipNight();
+  petNight();
   const gd = gardenDay(),
     sp = S.leg.tarp ? upkeepNight() : 0,
     fin = S.leg.pend;
@@ -213,7 +217,8 @@ function newDay(pass) {
   rollSurprise();
   deliverMail();
   const rainWatered = S.wx === 'rain' && rainWaterGarden();
-  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin, rainWatered };
+  const coilWatered = waterRoofCoil();
+  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin, rainWatered, coilWatered };
   if (phase() === 4) toast('Tonight is a full moon. Strange fish rise out on the Flats.');
   if (daysLeft(S.day) === 3)
     toast(`${SEASONS[seasonOf(S.day)]} ends in 3 days. Harvest what you can; crops still growing then will wither.`);

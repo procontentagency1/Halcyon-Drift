@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 8 December 2026** (0.5.3 Cabin and Garden release). Update this date and
+**Last updated: 8 December 2026** (0.6.0 Friends and Pets release). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -82,7 +82,7 @@ the game (`intro` in `js/17-guide.js`).
 
 ## Current version
 
-**0.5.3 Cabin and Garden**, live on Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.0 Friends and Pets**, live on Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`).
 
@@ -92,9 +92,8 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
 
 | Version | Theme | Main contents |
 |---|---|---|
-| **0.6 (next)** | Friends and pets | Auntie Ondo, Kiki and Bas, Mira's adoption house, story pets (cat, Rusty's puppy, turtle), heart scenes at 6 and 8, Tobi's pet corner for a 3rd pet |
-| 0.7 | Festivals and Beacon Two | Moon Market on full moons, fishing contest on new moons, Flower Festival on day 14, calendar, birthdays, 10-heart scenes and keepsakes, Beacon Two, the first Lantern Festival at the end of Stillwater |
-| 0.8 | Garden and Fernwick | Crops for every season (Nell's seeds), raft growth, drip coil, Farming skill and specializations, processing; the economy simulator |
+| **0.7 (next)** | Festivals and Beacon Two | Moon Market on full moons, fishing contest on new moons, Flower Festival on day 14, calendar, birthdays, 10-heart scenes and keepsakes, Beacon Two, the first Lantern Festival at the end of Stillwater |
+| 0.8 | Garden and Fernwick | Crops for every season (Nell's seeds), raft growth, expanded irrigation, Farming skill and specializations, processing; the economy simulator |
 | 0.9 | Ranch and Beacon Three | Puffhens, Milk snails, Fluffrays, coops and barns on the raft |
 | 1.0 | Floating homestead and Coralcourt | The Kettle's third floor, free raft layout, Glasshouse, exterior customising |
 
@@ -109,15 +108,23 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
   performance budget (about 2,313 of 2,400 canvas calls per frame); fog at sea about 1,615 of 2,200;
   the cabin interior about 58. Save transfer was also checked by hand with the Clipboard API between
   two separate HTTP origins, using a simulated save (not the owner's real one).
-- **Next build: 0.6 Friends and pets.** The owner decided that Pip follows only when asked. Add a
-  **Follow me** command and a way to ask him to stay, with tap and keyboard access. His breakfast
-  and finds still work while he stays. The 0.8 farming work builds on the 0.5.3 garden loop.
-- **First playable pet part:** build the shared pet state and capacity, Mira's adoption and boarding
-  panel, and the harbor cat story together. Test story-first and adoption-first saves, a full boat,
-  and boarding and retrieval on a phone. Reserve the puppy, turtle and Pet Corner for a later part.
-  Mira's proposed porch is at the quieter end of Lantern Harbor, with a small dock extension.
-  The underwater wreck prototype and possible submersible are long-term proposals in
-  `docs/DESIGN.md`.
+
+**0.6.0 release:** this release includes companions, the Garden interface and the early income loop. Mira's adoption and boarding share the
+same capacity with the harbor cat, Rusty's puppy, and the rescued turtle. Two places are available
+at first, with one more from Tobi's Pet Corner. Pip has his own place and follows only on request.
+Ondo's ship trades in the Shallows on moon-cycle days 3 and 6. Kiki and Bas have a buoy run,
+a blue-fish challenge and a hidden sticker. Marisol, Tobi and Pell have six- and eight-heart scenes.
+
+**Economy tuning to watch on a phone:** Bubble radish seed is 15 TM, produce sells for 32 TM, and one crop
+takes four watering days without fertilizer. After a sale Tobi can fit the roof coil for 320 TM and
+two driftwood before the friendship discount. The basic adoption donation is 250 TM after the
+galley repair. Confirm how these goals fit around reinvestment, hull repairs and fuel on a phone.
+
+The final full run passed 340 checks across 17 suites. The dedicated performance run passed all
+11 checks. Rain at the harbor measured 2,311 of 2,400
+canvas calls per frame, and Ondo at sea with three pets measured 2,073 of 2,200. The mobile portrait
+and landscape garden shots and the cabin with three pets were reviewed. Physical-phone feedback
+on controls and the pace of saving and adoption is still welcome.
 
 **Exploration plan.** In 0.6, Auntie Ondo is a changing stop within the existing waters. For 0.7,
 plan a short crossing toward Beacon Two with one optional tidal cave and a Tidal engine

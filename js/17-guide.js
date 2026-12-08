@@ -14,7 +14,7 @@ const TUT = [
   { t: 'Rest', txt: 'Tap the bed to sleep. Sleeping saves and restores energy.', done: () => S.day > 1 },
   {
     t: 'Garden',
-    txt: 'Tap the roof pots to clear them, plant your seeds and water them. The raft beside the dock has more room.',
+    txt: 'Clear the roof pots, plant and water Marisol’s free seeds. There are six open plots on the raft beside the dock. Sell your first harvest to buy more seeds.',
     done: () => !!S.leg.watered
   },
   {
@@ -29,8 +29,8 @@ const TUT = [
   },
   {
     t: 'Sell',
-    txt: "Sail back west to the harbor and tap Dock. Sell fish at Marisol's and refill your fuel there.",
-    done: () => S.soldTotal > 0
+    txt: "Sail back west to the harbor and tap Dock. Sell your fish or garden harvest at Marisol's. Use some of the TM for seeds, then save for a roof drip coil at Tobi's.",
+    done: () => S.soldTotal > 0 || !!S.leg.farmSold
   },
   {
     t: 'Your voyage',

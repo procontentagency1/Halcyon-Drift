@@ -11,6 +11,7 @@ const WEATHER = {
 const FOG_END = 10 * 60;
 const RAIN_BITE = 1.5;
 const SURPRISES = {
+  turtle: { name: 'Turtle in a drift net', from: 7 * 60, to: 20 * 60, weights: [2, 3, 2] },
   dolphins: { name: 'Passing dolphins', from: 8 * 60, to: 17 * 60, weights: [3, 5, 3] },
   bottle: { name: 'Message in a bottle', from: 6 * 60, to: 22 * 60, weights: [5, 3, 4] },
   shower: { name: 'Passing shower', from: 12 * 60, to: 13 * 60, weights: [3, 4, 2] },

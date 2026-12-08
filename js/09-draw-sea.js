@@ -154,6 +154,7 @@ function paintNear(x, cvs, s, P) {
   drawRaft(x, P);
   drawBeacon(x, P);
   drawBuoys(x, P);
+  drawOndo(x);
   drawPickups(x, P);
   drawBoat(x, P);
   drawGulls(x);

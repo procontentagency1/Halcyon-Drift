@@ -50,6 +50,10 @@ const FURN = {
   chart: { name: 'Star chart', type: 'wall', comfort: 3, price: 200 },
   trophy: { name: 'Fish trophy', type: 'wall', comfort: 6, craft: { rare: 1, driftwood: 3 } },
   kelprug: { name: 'Kelp rug', type: 'rug', comfort: 3, craft: { kelp: 5 } },
+  ondolantern: { name: 'Stormglass lantern', type: 'wall', comfort: 4 },
+  bluesticker: { name: 'Blue Fish sticker', type: 'wall', comfort: 1 },
+  starsticker: { name: 'Hidden Star sticker', type: 'wall', comfort: 1 },
+  buoyprint: { name: 'Regatta print', type: 'wall', comfort: 3 },
   coralrug: { name: 'Coral rug', type: 'rug', comfort: 5, price: 300 }};
 const WALLS = {
   pine: { name: 'Pine boards', comfort: 0, a: '#c48e5e', b: '#ad774a', kind: 'boards' },
@@ -78,7 +82,8 @@ const UPG = {
   hold: { name: 'Fish hold', lv: [{ name: 'Small hold', cap: 10 }, { name: 'Wide hold', cap: 16, cost: 900, mat: { driftwood: 6 } }, { name: 'Grand hold', cap: 24, cost: 2000, mat: { scrap: 4 } }] },
   engine: { name: 'Engine', lv: [{ name: 'Sputter engine', spd: 1, eff: 1 }, { name: 'Tidal engine', spd: 1.35, eff: .7, cost: 1500, mat: { scrap: 4 } }] }};
 const RECIPES_CRAFT = ['lamp', 'kelprug', 'glowplant', 'tank', 'trophy'];
-const RECIPES_COOK = [{ id: 'grilled', need: { fillet: 1 } }, { id: 'soup', need: { fillet: 1, kelp: 2 } }, { id: 'tea', need: { kelp: 1 } }];
+ITEMS.broth = { name: 'Shallows broth', food: 34, sell: 14 };
+const RECIPES_COOK = [{ id: 'grilled', need: { fillet: 1 } }, { id: 'soup', need: { fillet: 1, kelp: 2 } }, { id: 'tea', need: { kelp: 1 } }, { id: 'broth', need: { kelp: 2 } }];
 const GOALS = [
   { id: 'cast', text: 'Cast a line from the Kettle', coins: 20 },
   { id: 'firstfish', text: 'Catch your first fish', coins: 50 },

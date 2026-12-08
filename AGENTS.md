@@ -87,6 +87,8 @@ js/                   the game, split by topic; loaded in file-name order
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
   12c-surprises.js    0.5.2 weather, events, mailbox, Penny, Rusty and playtest tools
+  12d-pets.js         0.6 pet capacity, Mira's boarding and adoption, story pets
+  12e-harbor-life.js  0.6 Ondo's trading boat and the twins' activities
   13-loop.js          update loop (sailing, new day, docking), render loop, adaptive quality
   14-hud.js           HUD and item icons
   15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, menu)
@@ -110,8 +112,11 @@ tests/                browser tests (Playwright); run with `npm test`
   09-life             routines, chatter, Pip, the harbor cat
   10-save-transfer    copy and paste, invalid codes, confirmation, cross-browser progress, old saves
   11-weather          weather at daybreak, rain, fog, hidden playtest controls
-  12-daily-surprises  the seven daily events, controls, rewards and reload
+  12-daily-surprises  the original daily events, controls, rewards and reload
   13-penny-and-rusty  mail, the small-phone tap targets and the Slipway
+  14-pets             Pip's commands, adoption order, boarding, capacity and reload
+  15-farm-economy     crop income from a low balance, roof drip coil, phone garden layout
+  16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
 docs/DESIGN.md        the design: world, people, systems, numbers, build plan, decision log

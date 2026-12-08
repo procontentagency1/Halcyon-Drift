@@ -117,6 +117,10 @@ module.exports = async (t, H) => {
   t.eq(await q.evaluate(() => document.querySelector('#pB .tabs [aria-pressed=true]')?.textContent || ''), 'Slipway', 'on a phone, tapping Tobi opens his slipway');
   await H.shot(q, 'controls-phone-tobi');
   await H.closePanels(q);
+  const cat = await q.evaluate(() => HD.toScreen(CAT.x - HD.S.boatX, CAT.y - boatPos.y));
+  await q.touchscreen.tap(cat.x, cat.y);
+  t.eq(await q.locator('#pT').textContent(), 'Harbor cat', 'the crate beside Tobi opens the cat panel');
+  await H.closePanels(q);
   await q.evaluate(() => { HD.S.boatX = HARBOR_X + 80; HD.B.v = 0; });
   await q.locator('#bAct').tap();
   t.eq(await q.locator('#pT').textContent(), 'Dock at Lantern Harbor?', 'a single phone tap opens the dock confirmation');
@@ -135,7 +139,7 @@ module.exports = async (t, H) => {
     HD.S.gd.pots[3] = { ...crop, age: 4 };
     HD.openGarden();
   });
-  const dryPot = q.getByRole('button', { name: 'Bubble radish · Water · 1/4 days', exact: true });
+  const dryPot = q.getByRole('button', { name: 'Bubble radish · Water · 3 watering days left', exact: true });
   t.ok((await dryPot.boundingBox()).width >= 44, 'garden action and crop age fit on a phone tile');
   await H.shot(q, 'garden-clear-actions-phone');
   await q.locator('[data-g=waterall]').tap();

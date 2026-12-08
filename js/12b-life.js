@@ -7,7 +7,7 @@
 /* ================= friends' routines ================= */
 // runtime only (not saved): where each friend is right now. x is world x.
 const npcAt = {};
-const FACE = { marisol: -1, tobi: 1, pell: 1 }; // which way each one faces when standing
+const FACE = { marisol: -1, tobi: 1, pell: 1, mira: -1, kiki: 1, bas: -1 }; // which way each one faces when standing
 const hourNow = () => S.time / 60;
 const routineSlot = id => ROUTINE[id].find(r => hourNow() >= r.h[0] && hourNow() < r.h[1]) || null;
 // a friend's current world x (their spot in the routine table until they have moved)
@@ -172,7 +172,7 @@ function speech(c, x, y, text) {
 }
 
 /* ================= Pip the lantern crab ================= */
-// Pip lives on the roof by the pots. Indoors he follows you around (and climbs the ladder after you).
+// Pip lives near the roof pots and follows the player indoors when asked.
 // Every morning he'd like breakfast: kelp, or else your cheapest fish. The morning after a breakfast he
 // sometimes has found something for you. He sleeps from 10 PM, by the bed indoors.
 // Runtime only: f floor, x boat-local x (indoors), rx x on the roof, cheer: seconds of happy hopping.
@@ -191,9 +191,10 @@ function updatePip(dt) {
   let tx;
   if (scene === 'cabin') {
     if (pipAsleep()) tx = PIP.f === 0 ? 20 : -16;
+    else if (!S.pip.follow) tx = PIP.x;
     else if (PIP.f !== CH.f) tx = -16;
     else tx = Math.abs(CH.x - PIP.x) > 18 ? CH.x - Math.sign(CH.x - PIP.x) * 14 : PIP.x;
-    const want = pipAsleep() ? 0 : CH.f;
+    const want = pipAsleep() ? 0 : S.pip.follow ? CH.f : PIP.f;
     if (PIP.f !== want && Math.abs(PIP.x + 16) < 1) {
       PIP.wait += dt;
       if (PIP.wait > 0.5) {
@@ -229,7 +230,7 @@ function updatePip(dt) {
 }
 function pipIndoors() {
   PIP.f = CH.f;
-  PIP.x = clamp(CH.x + 18, FLOORS[CH.f].x0 + 4, FLOORS[CH.f].x1 - 4);
+  PIP.x = S.pip.follow ? clamp(CH.x + 18, FLOORS[CH.f].x0 + 4, FLOORS[CH.f].x1 - 4) : 47;
 }
 // drawn in boat-local units, inside drawBoat's transform
 function drawPip(c, P, cut) {
@@ -367,17 +368,7 @@ function pipTap() {
     toast(`Pip munches the ${what} happily.`);
     return;
   }
-  PIP.cheer = 0.8;
-  floats.push({ x: wx, y: wy, txt: '♥', t: 0 });
-  const pats = pipAsleep()
-    ? ['Pip is asleep. His lantern glows softly.']
-    : [
-        'Pip clicks his claws at you.',
-        "Pip's lantern flickers happily.",
-        'Pip waves a claw.',
-        'Pip scuttles in a little circle.'
-      ];
-  toast(pats[Math.floor(Math.random() * pats.length)]);
+  openLog('pets');
 }
 // is a tap (boat-local p) on Pip?
 function pipHit(p) {
@@ -471,7 +462,7 @@ function drawGulls(c) {
 }
 // The harbor cat naps on the crates by the lamp from 9 AM to 6 PM. It does not want to be friends. Yet.
 const CAT = { x: HARBOR_X - 129, y: WL - 51 };
-const catAround = () => hourNow() >= 9 && hourNow() < 18;
+const catAround = () => !ownsPet('harbor') && hourNow() >= 9 && hourNow() < 18;
 function drawCat(c) {
   if (!catAround()) return;
   const x = CAT.x - camX,
@@ -522,15 +513,10 @@ function drawCat(c) {
   c.stroke();
   c.restore();
 }
-const CAT_LINES = [
-  'The harbor cat opens one eye. Then closes it again.',
-  'The harbor cat stretches, yawns and goes back to sleep.',
-  'The harbor cat flicks its tail at you. Not today.',
-  'The harbor cat sniffs the air. It smells like fish. You smell like fish.'
-];
 function catTap(wx, wy) {
-  if (!catAround() || Math.abs(wx - CAT.x) > 10 || wy < CAT.y - 10 || wy > CAT.y + 3) return false;
-  toast(CAT_LINES[Math.floor(Math.random() * CAT_LINES.length)]);
+  if (!catAround() || Math.abs(wx - CAT.x) > 13 || wy < CAT.y - 13 || wy > CAT.y + 5) return false;
+  if (canVisitMira()) openHarborCat();
+  else toast('Sail closer and slow down to visit the harbor cat.');
   return true;
 }
 

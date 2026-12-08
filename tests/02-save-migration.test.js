@@ -8,8 +8,9 @@ module.exports = async (t, H) => {
   // Make a pre-0.4 save: the 0.4 state minus every field 0.4 added, with some progress in it.
   await ev(() => {
     const o = JSON.parse(JSON.stringify(HD.S));
-    for (const k of ['leg', 'gd', 'seeds', 'deb', 'news']) delete o[k];
+    for (const k of ['leg', 'gd', 'seeds', 'deb', 'news', 'pets']) delete o[k];
     delete o.upg.scraper;
+    delete o.pip.follow;
     Object.assign(o, { intro: 1, day: 9, coins: 900, hull: 95, items: { driftwood: 12, kelp: 5 }, met: { pell: 1 } });
     localStorage.setItem('halcyon-drift-alpha-1', JSON.stringify(o));
     // the game saves when the page hides (on reload too); stop this page from overwriting the old save
@@ -24,6 +25,7 @@ module.exports = async (t, H) => {
   t.eq(s.leg.tarp, 1, 'tarp is already off');
   t.eq(s.leg.clutter, [], 'cabin is already clear');
   t.eq(s.leg.rest, { upper: 1, engine: 1, hull: 1, mast: 1 }, 'every restoration job counts as done');
+  t.eq(await ev(() => [HD.S.pets.companions, HD.S.pip.follow]), [[], false], 'older saves start with empty pet spaces and Pip stays by default');
   t.eq(s.hull, 95, 'hull is not clamped to 70, because the hull is restored');
   t.eq(s.seeds, { radish: 10 }, 'gift: 10 radish seeds');
   t.eq(s.pots, ['empty', 'empty', 'empty', 'empty'], 'gift: 4 clean roof pots');

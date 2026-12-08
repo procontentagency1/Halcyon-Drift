@@ -83,6 +83,7 @@ function rollSurprise() {
   const moon = phase();
   const choices = Object.entries(SURPRISES)
     .filter(([id]) => {
+      if (id === 'turtle') return S.day >= 9 && !S.pets.turtleRescued;
       if (id === 'fogfish') return S.wx === 'fog';
       if (id === 'rainbow') return S.wx === 'rain' || S.wx === 'cloudy';
       if (id === 'shower') return S.wx !== 'rain';
@@ -133,6 +134,11 @@ function actOnSurprise() {
   if (scene !== 'sea' || !surpriseOpen() || !surpriseNear()) return false;
   const event = S.ev;
   switch (event.id) {
+    case 'turtle':
+      S.pets.turtleRescued = true;
+      event.stage = 'done';
+      toast('The turtle is free. Mira will look after it at Lantern Harbor.');
+      break;
     case 'dolphins':
       if (event.stage === 'following') {
         toast('Steer alongside the dolphins to ride their current.');
@@ -179,6 +185,7 @@ function actOnSurprise() {
   return true;
 }
 function surpriseLabel() {
+  if (S.ev.id === 'turtle') return 'Cut the drift net';
   if (S.ev.id === 'bottle' && S.ev.stage === 'clue') return 'Open the cache';
   if (S.ev.id === 'fisher' && S.ev.stage === 'ready') return 'Offer a tow';
   if (S.ev.id === 'dolphins' && S.ev.stage === 'ready') return 'Follow the dolphins';
@@ -320,6 +327,25 @@ function drawSurpriseSprite(c, id, x, y) {
       ell(c, 0, -15, 9, 2.7);
       c.fill();
       c.stroke();
+    } else if (id === 'turtle') {
+      c.fillStyle = '#63a991';
+      ell(c, 0, 9, 22, 10);
+      c.fill();
+      c.stroke();
+      circ(c, 23, 4, 6);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = '#d3b99a';
+      for (const i of [-12, 0, 12]) {
+        c.beginPath();
+        c.moveTo(i - 12, 0);
+        c.lineTo(i + 5, 19);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(i + 6, 0);
+        c.lineTo(i - 6, 19);
+        c.stroke();
+      }
     } else if (id === 'bottle' || id === 'cache') {
       c.fillStyle = id === 'bottle' ? '#9be0c3' : '#c59871';
       rr(c, -12, -3, 24, 16, 4);

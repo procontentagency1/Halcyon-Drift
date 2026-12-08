@@ -72,7 +72,7 @@ function upkeepNight() {
   }
   // now and then moss creeps over a roof pot: that pot skips growing until it's cleared
   if (r() < 0.2) {
-    const ps = S.gd.pots.filter(q => q.st !== 'dead' && !q.moss);
+    const ps = petAboard('rescued') ? [] : S.gd.pots.filter(q => q.st !== 'dead' && !q.moss);
     if (ps.length) {
       ps[Math.floor(r() * ps.length)].moss = 1;
       made++;
@@ -181,6 +181,30 @@ function plotTap(g, i) {
   gv();
   return msg;
 }
+function jobUnlock(id) {
+  if (id === 'coil' && !S.leg.farmSold) return 'Sell a garden harvest to Marisol first.';
+  if (id === 'petCorner' && (!S.leg.rest.upper || hrt('tobi') < 4))
+    return 'Requires a repaired galley and four hearts with Tobi.';
+  return '';
+}
+function recordHarvestSale(value) {
+  if (value > 0) {
+    const first = !S.leg.farmSold;
+    S.leg.farmSold = true;
+    return first;
+  }
+}
+const produceValue = () => Object.keys(CROPS).reduce((sum, id) => sum + (S.items[id] || 0) * CROPS[id].sell, 0);
+function waterRoofCoil() {
+  if (!S.leg.rest.coil) return 0;
+  const dry = S.gd.pots.filter(needsWater);
+  for (const cell of dry) cell.wat = 1;
+  if (dry.length) {
+    S.leg.watered = 1;
+    gv();
+  }
+  return dry.length;
+}
 const gardenGroups = () => ['pots'].concat(atHarbor() && still() ? ['raft'] : []);
 function cellInfo(cl) {
   if (cl.moss) return ['Clear moss', 'cov'];
@@ -190,9 +214,10 @@ function cellInfo(cl) {
     return [S.seeds[S.gd.sel] > 0 ? 'Plant' : 'Empty', 'emp'];
   }
   const days = cropDays(cl);
-  const progress = `${cl.age}/${days} days`;
-  if (readyToHarvest(cl)) return ['Harvest', 'ripe', progress];
-  return [cl.wat ? 'Watered' : 'Water', cl.wat ? '' : 'dry', progress];
+  const left = days - cl.age;
+  const progress = `${left} watering day${left === 1 ? '' : 's'} left`;
+  if (readyToHarvest(cl)) return ['Harvest', 'ripe', `${CROPS[cl.crop].sell} TM each`];
+  return [cl.wat ? 'Watered today' : 'Water', cl.wat ? '' : 'dry', progress];
 }
 const plotKey = cl =>
   [cl.st, cl.cov || '', cl.crop || '', plotStage(cl), cl.st === 'crop' && cl.wat ? 1 : 0, cl.moss ? 1 : 0].join('|');
@@ -200,57 +225,107 @@ function cellHTML(g, i, cl) {
   const [label, style, progress] = cellInfo(cl);
   const name = cl.crop ? CROPS[cl.crop].name : label === 'Plant' ? CROPS[S.gd.sel].name : '';
   const description = [name, label, progress].filter(Boolean).join(' · ');
-  return `<button class="plot ${style}" data-g="${g}" data-i="${i}" aria-label="${esc(description)}"><img src="${icon('plot', plotKey(cl))}" alt=""><span>${esc(label)}</span>${progress ? `<span class="plot-progress">${esc(progress)}</span>` : ''}</button>`;
+  return `<button class="plot ${style}" data-g="${g}" data-i="${i}" aria-label="${esc(description)}"><img src="${icon('plot', plotKey(cl))}" alt="">${cl.crop ? `<span class="plot-crop">${esc(name)}</span>` : ''}<span>${esc(label)}</span>${progress ? `<span class="plot-progress">${esc(progress)}</span>` : ''}</button>`;
 }
 let gmsg = '';
-function openGarden(keep) {
+let gardenBed = 'pots';
+let gardenExtras = false;
+let showCovered = false;
+function openGarden(keep, bed) {
   if (!S.leg.tarp) {
     toast('Pull the tarp off the Kettle first.');
     return;
   }
+  const previous = keep && pB.contains(document.activeElement) ? document.activeElement.dataset : null;
   const sh = $('.sheet'),
     st = keep && sh ? sh.scrollTop : 0,
     grp = gardenGroups(),
     cells = grp.flatMap(g => S.gd[g]);
   const own = Object.keys(CROPS).filter(id => S.seeds[id] > 0);
   if (own.length && !own.includes(S.gd.sel)) S.gd.sel = own[0];
-  const guide =
-    '<p class="note">Clear a spot, choose a seed and plant it. Water dry soil, then harvest when the crop is ready.</p>';
-  let h =
-    guide +
-    (own.length
+  if (bed) gardenBed = bed;
+  if (!grp.includes(gardenBed)) gardenBed = 'pots';
+  const dry = cells.filter(needsWater).length;
+  const rp = cells.filter(readyToHarvest).length;
+  const value = produceValue();
+  const plots = S.gd[gardenBed];
+  const coil = S.leg.rest.coil ? '<p class="note">The drip coil waters all four roof pots at dawn.</p>' : '';
+  const covered = plots.filter(cell => cell.st === 'cov').length;
+  const panelStatus =
+    gmsg ||
+    (seasonOf(S.day) === 0
+      ? 'Clear a spot, plant a seed, then water. Sell your harvest to Marisol.'
+      : 'These seeds grow in Bloomtide. You can still sell produce or fish at the harbor.');
+  let h = `<div class="tabs" aria-label="Garden beds">
+    <button data-bed="pots" aria-pressed="${gardenBed === 'pots'}">Roof pots</button>
+    <button data-bed="raft" aria-pressed="${gardenBed === 'raft'}" ${grp.includes('raft') ? '' : 'disabled'}>Grandpa's raft</button>
+    </div><p class="note garden-status" role="status" tabindex="-1">${dry} to water · ${rp} ready · ${Math.floor(S.stamina)} energy</p>
+    <div class="acts garden-actions">
+    ${dry ? `<button class="btn" data-g="waterall">Water all · ${dry} energy</button>` : ''}
+    ${rp ? `<button class="btn" data-g="harvall">Harvest all · ${rp}</button>` : ''}
+    </div>`;
+  if (!gmsg && gardenBed === 'pots' && !grp.includes('raft')) {
+    h += '<p class="note">Stop beside Lantern Harbor to tend the raft.</p>';
+  }
+  h += `<div class="plots ${gardenBed === 'pots' ? 'pots' : ''}">${plots
+    .map((cell, i) => (!showCovered && cell.st === 'cov' ? '' : cellHTML(gardenBed, i, cell)))
+    .join('')}</div>`;
+  if (gardenBed === 'pots' && coil) h += coil;
+  if (covered)
+    h += `<button class="btn alt" data-covered aria-expanded="${showCovered}">${showCovered ? 'Hide' : 'Show'} ${covered} covered plots</button>`;
+  if (value) {
+    h += `<p class="note">Produce in your Bag · ${fmt(value)} TM at Marisol's</p>
+      ${grp.includes('raft') ? '<button class="btn big" data-g="sell">Sell at Marisol’s</button>' : '<p class="note">Dock at Lantern Harbor and choose Sell.</p>'}`;
+  }
+  h += `<p class="note" aria-live="polite">${esc(panelStatus)}</p>`;
+  if (seasonOf(S.day) === 0) {
+    h += own.length
       ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
-      : `<p class="note">No seeds in your Bag. Marisol sells them in her shop.</p>`);
-  const fz = [
-    ['g', 'guano', 'Guano: grows a day faster'],
-    ['m', 'moss', 'Sea moss: 50% chance of a bonus crop']
-  ].filter(([, it]) => S.items[it] > 0);
-  if (fz.length)
-    h += `<div class="seedbar">${fz.map(([k, it, t]) => `<button data-fert="${k}" aria-pressed="${!!S.gd['use' + k.toUpperCase()]}">${t} · ×${S.items[it]}</button>`).join('')}</div>`;
-  const dry = cells.filter(needsWater).length,
-    rp = cells.filter(readyToHarvest).length;
-  h += `<div class="acts" style="justify-content:flex-start"><button class="btn" data-g="waterall" ${dry ? '' : 'disabled'}>Water all · ${dry} energy</button><button class="btn" data-g="harvall" ${rp ? '' : 'disabled'}>Harvest all · ${rp}</button></div>`;
-  h += `<h3>Roof pots</h3><div class="plots pots">${S.gd.pots.map((cl, i) => cellHTML('pots', i, cl)).join('')}</div>`;
-  h += `<h3>Grandpa's raft</h3>`;
-  h += grp.includes('raft')
-    ? `<div class="plots">${[2, 1, 0]
-        .map(r =>
-          S.gd.raft
-            .slice(r * 8, r * 8 + 8)
-            .map((cl, c) => cellHTML('raft', r * 8 + c, cl))
-            .join('')
+      : `<p class="note">No seeds in your Bag. Marisol sells Bubble radish seeds for ${CROPS.radish.seed} TM.</p>`;
+    if (!own.length && grp.includes('raft')) h += '<button class="btn alt" data-g="seeds">Shop for seeds</button>';
+  }
+  const fertilizer = [
+    ['g', 'guano', 'Guano: one fewer watering day'],
+    ['m', 'moss', 'Sea moss: a chance of an extra crop']
+  ].filter(([, item]) => S.items[item] > 0);
+  if (fertilizer.length) {
+    h += `<details class="garden-extras" ${gardenExtras ? 'open' : ''}><summary>Fertilizer</summary>
+      <div class="seedbar">${fertilizer
+        .map(
+          ([key, item, label]) =>
+            `<button data-fert="${key}" aria-pressed="${!!S.gd['use' + key.toUpperCase()]}">${label} · ×${S.items[item]}</button>`
         )
-        .join('')}</div>`
-    : `<p class="note">The raft is moored at Lantern Harbor, right beside where the Kettle docks. Stop the Kettle there to tend it.</p>`;
+        .join('')}</div></details>`;
+  }
   const dl = daysLeft(S.day);
-  h += `<p class="note">Energy ${Math.round(S.stamina)}/${maxSta()}. A crop grows one day for every day it's watered. Clearing a spot costs 2 energy, watering 1. ${seasonOf(S.day) === 0 ? (dl <= 3 ? `<b>Bloomtide ends in ${dl} day${dl > 1 ? 's' : ''}. Crops still in the ground then will wither into moss.</b>` : `Bloomtide has ${dl} days left.`) : 'Bloomtide seeds rest until next spring.'}</p>`;
-  panel(gmsg ? `Garden · ${gmsg}` : 'Garden', h);
+  if (seasonOf(S.day) === 0 && dl <= 4)
+    h += `<p class="note">Bloomtide ends in ${dl} day${dl === 1 ? '' : 's'}. Harvest before the season turns.</p>`;
+  panel('Garden', h);
   gmsg = '';
+  const extras = pB.querySelector('.garden-extras');
+  if (extras)
+    extras.addEventListener('toggle', () => {
+      gardenExtras = extras.open;
+    });
   if (keep) {
     const sh2 = $('.sheet');
     if (sh2) sh2.scrollTop = st;
+    if (previous) {
+      const target = [...pB.querySelectorAll('button')].find(
+        button =>
+          Object.keys(previous).length &&
+          Object.entries(previous).every(([key, value]) => button.dataset[key] === value)
+      );
+      (target || pB.querySelector('.garden-status')).focus({ preventScroll: true });
+    }
   }
   pB.onclick = e => {
+    const bedButton = e.target.closest('[data-bed]');
+    if (bedButton && !bedButton.disabled) return openGarden(false, bedButton.dataset.bed);
+    if (e.target.closest('[data-covered]')) {
+      showCovered = !showCovered;
+      return openGarden(true);
+    }
     const sd = e.target.closest('[data-seed]');
     if (sd) {
       S.gd.sel = sd.dataset.seed;
@@ -267,6 +342,8 @@ function openGarden(keep) {
     const b = e.target.closest('[data-g]');
     if (!b || b.disabled) return;
     const g = b.dataset.g;
+    if (g === 'sell' && grp.includes('raft')) return openHarbor('sell', '#harvest-sales');
+    if (g === 'seeds' && grp.includes('raft')) return openHarbor('buy', '#seed-shop');
     if (g === 'waterall') {
       let n = 0;
       for (const cl of gardenGroups().flatMap(x => S.gd[x]))
@@ -856,7 +933,7 @@ function seaTap(px, py) {
   }
   if (friendTap(px, py)) return; // after the Kettle's own spots, so a friend behind her doesn't steal the tap
   if (p.x > -92 && p.x < -30 && p.y > -170 && p.y < -134) {
-    openGarden();
+    openGarden(false, 'pots');
     return;
   }
   if (surpriseTap(wx, wy)) return;
@@ -864,7 +941,7 @@ function seaTap(px, py) {
     openLog('kettle');
     return;
   }
-  if (wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8) openGarden();
+  if (wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8) openGarden(false, 'raft');
 }
 function kettleHTML() {
   const L = S.leg,
@@ -890,5 +967,6 @@ function legacyObj() {
   if (S.gd.pots.some(q => q.st === 'dead')) return { t: "★ Clear Grandpa's roof pots", x: null };
   if (!L.planted) return { t: '★ Plant seeds in the pots and on the raft', x: home };
   if (!L.watered) return { t: '★ Water your seedlings', x: null };
+  if (!L.farmSold && produceValue()) return { t: '★ Sell your first harvest to Marisol', x: home };
   return null;
 }

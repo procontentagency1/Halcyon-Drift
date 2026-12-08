@@ -82,6 +82,18 @@ function cabinTap(px, py) {
     ck = f === 0 && inBoat ? nearClutter(p.x) : null,
     target = inBoat ? INTER.find(o => o.f === f && Math.abs(o.x - p.x) < 12 && o.id !== 'ladder') : null;
   // Clutter and furniture go first because Pip wanders in front of them.
+  if (
+    ck === null &&
+    !target &&
+    inBoat &&
+    f === 0 &&
+    Math.abs(p.x + 66) <= 15 &&
+    S.twins.shownFish &&
+    !S.twins.searched
+  ) {
+    walkTo(0, -66, findBasSticker);
+    return;
+  }
   if (ck === null && !target && inBoat && pipHit(p)) {
     walkTo(PIP.f, clamp(PIP.x, FLOORS[PIP.f].x0, FLOORS[PIP.f].x1), pipTap);
     return;
@@ -192,4 +204,4 @@ function tier() {
   const c = comfort();
   return c >= 35 ? ['Lovely', 30] : c >= 20 ? ['Homey', 20] : c >= 10 ? ['Snug', 10] : ['Bare', 0];
 }
-const maxSta = () => 100 + tier()[1];
+const maxSta = () => 100 + tier()[1] + petEnergy();

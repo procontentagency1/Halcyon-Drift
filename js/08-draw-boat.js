@@ -60,6 +60,7 @@ function drawBoat(c, P) {
     drawMailbox(c);
   }
   drawPip(c, P, false);
+  drawPets(c, false);
   const fw = Math.sin(T * 4) * 2;
   c.fillStyle = R.mast ? '#f5c6e7' : '#a9a2b4';
   c.beginPath();
@@ -871,6 +872,7 @@ function renderCabin(P) {
     cabinBake = false;
   });
   cabinLive(c, P);
+  drawPets(c, true);
   drawPip(c, P, true);
   drawPerson2(c, CH.x, FLOORS[CH.f].y, CH.dir, CH.walk, false, CH.amt);
   c.restore();
@@ -1307,6 +1309,40 @@ function drawFurn(c, id, x, y, P) {
       c.fill();
       c.fillStyle = '#3fb8d0';
       c.fillRect(-8, 2, 16, 3);
+      break;
+    case 'ondolantern':
+      c.fillStyle = '#a6d3ba';
+      rr(c, -6, -8, 12, 15, 3);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#e9cc81';
+      c.fillRect(-2, -4, 4, 7);
+      break;
+    case 'bluesticker':
+      drawFish(c, FM.glassfin, 0, 0, 13, 1, 0);
+      break;
+    case 'starsticker':
+      c.fillStyle = '#ffe187';
+      c.beginPath();
+      c.moveTo(0, -8);
+      c.lineTo(2, -2);
+      c.lineTo(8, 0);
+      c.lineTo(2, 2);
+      c.lineTo(0, 8);
+      c.lineTo(-2, 2);
+      c.lineTo(-8, 0);
+      c.lineTo(-2, -2);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      break;
+    case 'buoyprint':
+      c.fillStyle = '#bae0dd';
+      rr(c, -9, -8, 18, 16, 1);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#e49057';
+      c.fillRect(-3, -4, 6, 9);
       break;
     case 'chart':
       c.fillStyle = '#f6e6be';

@@ -6,7 +6,9 @@ const BUDGET = { harbor: 2400, sea: 2200, mesas: 2500, flats: 2500, cabin: 3800,
 const SCENES = [['harbor', { t: 20 * 60, x: 470 }], ['sea', { t: 21 * 60, x: 1500 }], ['mesas', { t: 18.5 * 60, x: 3000 }],
   ['flats', { t: 23 * 60, x: 5200 }], ['cabin', { t: 20 * 60, x: 470, cabin: 1 }], ['dive', { t: 12 * 60, x: 1500, dive: 1 }],
   ['rain at harbor', { t: 9 * 60, x: 470, weather: 'rain', budget: BUDGET.harbor }],
-  ['fog at sea', { t: 8.5 * 60, x: 1500, weather: 'fog', budget: BUDGET.sea, surprise: 'fogfish' }]];
+  ['fog at sea', { t: 8.5 * 60, x: 1500, weather: 'fog', budget: BUDGET.sea, surprise: 'fogfish' }],
+  ['Ondo in the Shallows with three pets', { t: 11 * 60, x: 900, day: 3, pets: true, budget: BUDGET.sea }],
+  ['cabin with the third berth', { t: 11 * 60, x: 470, day: 4, pets: true, cabin: 1, budget: BUDGET.cabin }]];
 // counts every CanvasRenderingContext2D method call on the page
 const COUNT = `(() => { window.CC = { n: 0 }; const P = CanvasRenderingContext2D.prototype;
   for (const k of Object.getOwnPropertyNames(P)) { const d = Object.getOwnPropertyDescriptor(P, k);
@@ -22,6 +24,13 @@ module.exports = async (t, H) => {
   await p.evaluate(() => { const S = HD.S; S.tutDone = 1; S.leg.tarp = 1; S.leg.clutter = []; HD.upkeepNight(); HD.upkeepNight(); });
   for (const [name, sc] of SCENES) {
     await p.evaluate(o => { const S = HD.S; S.time = o.t; S.boatX = o.x; HD.B.v = 0;
+      if (o.day) S.day = o.day;
+      if (o.pets) {
+        // A benchmark starts at the scene, so skip incidental pickups under the freshly placed hull.
+        S.picked = W.pick.filter(pick => Math.abs(pick.x - o.x) < 180).map(pick => pick.i);
+        S.leg.rest.coil = S.leg.rest.petCorner = 1;
+        S.pets.companions = ['harbor', 'puppy', 'rescued'].map(type => ({ type, name: type, aboard: true }));
+      }
       S.wx = o.weather || 'clear';
       S.ev = o.surprise ? { id: o.surprise, day: S.day, x: o.x + 160, stage: 'ready', passenger: false } : null;
       if (HD.scene === 'dive') HD.setScene('sea'); if (o.cabin && HD.scene !== 'cabin') HD.enterCabin(); if (!o.cabin && HD.scene === 'cabin') HD.leaveCabin(); if (o.dive) HD.startDive(); }, sc);
@@ -32,7 +41,10 @@ module.exports = async (t, H) => {
       const target = cabin ? HD.S.boatX + CABIN_CENTER - VW / 2 : clamp(HD.S.boatX - VW * 0.4, 0, WORLD - VW);
       return HD.scene === expected && !fadeTo && Math.abs(zoomT - (cabin ? 1 : 0)) < 0.01 &&
         Math.abs(camX - target) < 2;
-    }, sc);
+    }, sc).catch(async error => {
+      const state = await p.evaluate(() => ({ scene: HD.scene, paused, camX, x: HD.S.boatX }));
+      throw new Error(`${name} did not settle (${JSON.stringify(state)}): ${p.errs.join(' | ') || error.message}`);
+    });
     await H.wait(p, 2500);
     const n = await p.evaluate(() => new Promise(res => { let i = 0, c0; const f = () => { if (i === 0) c0 = CC.n; if (++i < 61) requestAnimationFrame(f); else res((CC.n - c0) / 60); }; requestAnimationFrame(f); }));
     const budget = sc.budget || BUDGET[name];

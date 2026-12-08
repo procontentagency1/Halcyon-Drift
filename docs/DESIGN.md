@@ -199,8 +199,8 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
 story together. Both acquisition paths use the same capacity and boarding rules. A story pet
 does not block adoption if a slot is available. When both slots are full, show capacity before
 confirming and let the player board a pet with Mira or defer bringing the new one home. Test both
-acquisition orders, a full boat, boarding and return, and reloads. Add the puppy, turtle and Tobi's
-Pet Corner after the first part has been playtested.
+acquisition orders, a full boat, boarding and return, and reloads. The owner chose a single complete
+0.6 playtest build that also includes the puppy, turtle, Pet Corner and the early garden changes.
 
 **Pacing and appearance.** Give the harbor cat distinct encounters across several visits. Try an
 invitation to come aboard after about one in-game week, with progress kept between visits. Start
@@ -219,14 +219,16 @@ and shared spaces as the harbor grows into a floating village.
   Interacting with him offers **Follow me**. While he is following, the player can ask him to stay
   again. His breakfast and finds still work when he is staying.
 - Auntie Ondo, Kiki and Bas, Mira (see People). All use the same hearts, gifts, cards and routines.
-  Ondo turns up somewhere different at sea each time. Kiki and Bas set challenges such as "Show us a blue
-  fish!" or "Race you to the buoy!", and now and then hide something on the Kettle for you to find.
+  Ondo stops at alternating Shallows anchorages on moon-cycle days 3 and 6, 8 AM to 7 PM.
+  Her stock includes a shell barter for seeds, Shallows broth, a Stormglass lantern and a rare sea
+  parrot on some visits. Kiki runs a timed trip to the buoy with no deadline. Bas shows interest
+  in blue fish, then leaves a sticker by the Kettle's cabin bench.
 - Heart scenes at 6 and 8 hearts for Marisol, Tobi and Pell.
 - **Pets, two ways.** **Decided.**
   - Story pets, free and one of a kind, each with a special trait: the harbor cat (feed it for a few
     days and it moves aboard; small morning gifts; sleeps on the bed), one of Rusty's puppies (offered by
-    Tobi at a good friendship; rides on the deck, barks at floating finds and rare fish nearby), a sea
-    turtle rescued from a net in a daily event (lazes in the roof garden, keeps pests off, finds shells).
+    Tobi after his six-heart scene; rides on the deck, barks at floating finds and fishing hotspots), a sea
+    turtle rescued from a net in a daily event from day 9 onward (lazes in the roof garden, keeps roof moss off, finds shells).
   - Mira's adoption house at Lantern Harbor: "adopt", not "buy", with a small donation in TM. Pick kind
     and colour: cats (orange, tabby, black, calico), dogs (small, fluffy, spotted), turtles (green,
     brown); later rabbits, a parrot, harbor chickens. Residents change each moon cycle. Small general
@@ -235,9 +237,24 @@ and shared spaces as the harbor grows into a floating village.
   - Pets never die and never run away; a hungry pet only sulks. You name them, pet, feed and play.
     Pet beds, kennels and a small pond are furniture.
   - **Space, decided 8 Dec 2026:** 2 pets aboard at first; Tobi can build a **pet corner** (a
-    restoration-style job: TM and materials, done overnight) for a 3rd. More space only when the Kettle
+    restoration-style job: 450 TM before friendship discounts, 8 driftwood and 3 kelp, after a galley
+    repair and four hearts, done overnight) for a 3rd. More space only when the Kettle
     grows (1.0). Extra pets stay with Mira and come back any time. Pip does not count.
   - Pets are separate from the ranch animals (0.9), which stay original sea creatures.
+
+**Early income and garden.** Garden sales are the dependable first income loop. Marisol gives ten
+Bubble radish seeds, the cleared roof offers four pots, and the raft starts with six open plots.
+A baseline ten-radish harvest sells for 320 TM after four watering days. Another ten seeds cost
+150 TM, leaving 170 TM from the sale. Fishing and harbor requests can earn money the same day.
+Show seed cost, watering days and crop sale price at the shop, and link from the Garden to the
+produce sale. Each bed has a tab, available actions appear ahead of the plots, covered raft
+sections can expand, and fertilizer goes in a collapsed section. New games opt in to fertilizer.
+
+After the first produce sale, Tobi offers a roof drip coil for 320 TM before friendship discounts
+and two driftwood. It is an overnight job and waters four roof pots at dawn, with no raft effect.
+Price, savings after early expenses, and a 20 TM recovery path are first-build playtest cases.
+Larger irrigation, farming skills, processing and seasonal crops remain planned for 0.8. Ranching
+remains in 0.9.
 
 ### 0.7 Festivals and Beacon Two
 
@@ -361,7 +378,7 @@ hens costs about 4,200 TM and pays back in about 20 days when the eggs become cu
 
 ### Farming skill (crops and animals together)
 
-XP per harvest is about 1 + sell price ÷ 25. Level 1 kelp compost; 2 drip coil (waters 4 plots) and
+XP per harvest is about 1 + sell price ÷ 25. Level 1 kelp compost; 2 expanded irrigation and
 custard churn; 3 tide feed; 4 pickle jar; **5 choose Tiller (+10% crop prices) or Rancher (+20% animal
 goods)**; 6 large drip coil (a whole shelf) and cheese press; 8 ferment cask; **10 a second choice**:
 Tiller splits into Preserver (+30% processed goods) or Green Hand (crops grow 10% faster), Rancher into
@@ -375,7 +392,7 @@ be changed at Beacon One with Old Pell for about 1,500 TM.
 | Bloomtide 1 | Arrive, clear the cabin, sleep | Spring 1 |
 | Bloomtide 2 | Roof pots and the first raft plots, 10 radish seeds | Spring 1, 15 parsnips |
 | Bloomtide 5–7 | First harvest; engine patched | Spring 5 |
-| Bloomtide 6–10 | Clearing the raft; Farming 2, first drip coil | Spring 8–13 |
+| Bloomtide 6–10 | Clearing the raft; Save for the first roof drip coil | Spring 8–13 |
 | Bloomtide 10–15 | Beacon One usually lit | |
 | Bloomtide 14 | Flower Festival, pearlberry seeds | Egg Festival |
 | Bloomtide 14–18 | Shell Coop; Farming 4, pickle jar | Late Spring |
@@ -613,7 +630,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.1 | Lively Harbor part 1: pacing, cards, life | Done |
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
-| 0.6 | Friends and pets | Planned |
+| 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.7 | Festivals and Beacon Two, with a proposed route and sea-cave prototype | Planned |
 | 0.8 | Garden and Fernwick | Planned |
 | 0.9 | Ranch and Beacon Three | Planned |
@@ -681,3 +698,8 @@ aboard and add a follow command for 0.6.
 the harbor cat in the first playable part. Record the proposed dock layout, pet pacing and distinct
 story-pet appearances for playtesting. Keep the dive bell and submersible exploration ideas for
 later versions.
+
+
+**8 December 2026, by the owner:** finish the remaining 0.6 content and the early garden and income
+improvements in one playtest build. Lead with growing and selling crops, keep fishing as same-day
+income, and bring a basic four-pot drip coil forward to give the first harvests a savings goal.

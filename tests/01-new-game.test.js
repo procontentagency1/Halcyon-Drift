@@ -67,6 +67,11 @@ module.exports = async (t, H) => {
     if (hb) await hb.click(); await H.wait(p, 200);
     t.ok(await ev(() => (HD.S.items.radish || 0) >= 4), 'Harvest all puts the radishes in the Bag');
     await H.shot(p, `new-${dev}-6-harvest`);
+    const money = await ev(() => HD.S.coins);
+    const radishes = await ev(() => HD.S.items.radish);
+    await p.getByRole('button', { name: 'Sell at Marisol’s' }).click();
+    await p.locator('[data-act=sellc][data-id=radish]').click();
+    t.eq(await ev(() => HD.S.coins), money + radishes * 32, 'the opening crop becomes TM at Marisol’s');
     await H.closePanels(p);
   }
 };

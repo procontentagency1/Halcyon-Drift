@@ -11,13 +11,43 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-No change to the game. Documentation and tests:
+## 0.6.0 Friends and Pets (December 2026)
+
+### Added
+
+- Pip can follow or stay on request. His commands are in the Log's Pets tab.
+- Mira's adoption house opens at Lantern Harbor. Players can name a pet, bring it aboard, and
+  board or retrieve pets with Mira. A boat starts with two pet places, plus Pip.
+- The harbor cat warms up across several visits. Its free story adoption shares the same boat
+  space as Mira's adoptions, and it sometimes leaves a shell aboard.
+- Rusty's puppy can join after Tobi's six-heart scene. A drifting net may bring a turtle rescue
+  and an adoption offer at Mira's house. Tobi can build a permanent third berth overnight.
+- Auntie Ondo visits twice a moon cycle for seed barter, a recipe and a cabin lantern. Kiki and
+  Bas offer a buoy run, a blue-fish challenge and a hidden sticker. Marisol, Tobi and Pell each
+  have six- and eight-heart scenes.
+- Selling a garden harvest unlocks the roof drip coil at Tobi's. It waters the four roof pots
+  each morning.
+
+### Changed
+
+- Garden beds have separate tabs with ready and dry counts, a clear watering status, and
+  covered raft plots grouped out of the way. The fertility controls are optional and folded away.
+- The Garden shows what your harvest is worth and links to Marisol's Sell and seed counters in
+  harbor. The shop shows seed cost, growing time and sale value together.
+
+### Documentation and tests
+
 - Cheaper to pick up: agents read `AGENTS.md` and `HANDOFF.md` always and the rest only as needed
   (DESIGN by section, code by `grep` and line ranges); `HANDOFF.md` no longer repeats the world and the
   version history; no full test run at the start of a conversation.
 - Tests: `tests/run.js` prints one line per file and every failure (`-v` for every check, about 2k
   tokens fewer per run); `H.until` waits for walks and panels instead of fixed sleeps (about 8 s faster).
 - The Claude artifacts are retired; GitHub is the only home (Decision log in `docs/DESIGN.md`).
+
+### Fixed
+
+- Tapping Tobi could select the harbor cat where their tap areas overlap. The closer character
+  now gets the tap, so both the slipway and the cat's story are accessible on small screens.
 
 ## 0.5.3 Cabin and Garden (December 2026)
 

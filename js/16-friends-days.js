@@ -68,27 +68,36 @@ function nearDock() {
   return DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) || null;
 }
 const inRoute = () => !!S.lit.b1 && S.boatX > ROUTE1[0] && S.boatX < ROUTE1[1];
-const npcAwake = id => {
-  const h = S.time / 60;
-  return id === 'marisol' ? h >= 7 && h < 21 : id === 'tobi' ? h >= 8 && h < 19.5 : h >= 6 && h < 23.5;
-};
+const npcAwake = id => (id === 'ondo' ? !!ondoVoyage() : !!routineSlot(id));
 // ---- tapping a friend in the picture ----
 // x is where each friend stands, in world units; tapping them opens their place.
 const FRIEND_SPOTS = [
   { id: 'marisol', x: HARBOR_X - 178, open: f => openHarbor('friends', f || '#npc-marisol') },
   { id: 'tobi', x: HARBOR_X - 120, open: f => openHarbor('tobi', f) },
-  { id: 'pell', x: BEACON_X + 200, open: () => openBeacon('pell') }
+  { id: 'pell', x: BEACON_X + 200, open: () => openBeacon('pell') },
+  { id: 'kiki', x: HARBOR_X + 97, open: () => openTwins('kiki') },
+  { id: 'bas', x: HARBOR_X + 70, open: () => openTwins('bas') }
 ];
 const TOBI_SHED = { x0: HARBOR_X - 110, x1: HARBOR_X - 50, y0: WL - 86, y1: WL - 26 };
 // close enough to step ashore: the friend is in view beside the Kettle
-const friendNear = id => Math.abs(S.boatX - FRIEND_SPOTS.find(f => f.id === id).x) < 320;
+const friendNear = id =>
+  id === 'ondo'
+    ? canVisitOndo()
+    : Math.abs(S.boatX - (id === 'mira' ? MIRA_HOUSE.x : FRIEND_SPOTS.find(f => f.id === id).x)) < 320;
 // focus: what to highlight in their panel (see focusIn)
 function visitFriend(id, focus) {
   const sp = FRIEND_SPOTS.find(f => f.id === id),
     n = NPCS[id];
+  if ((id === 'kiki' || id === 'bas') && !canVisitMira()) return toast('Sail closer and slow down to visit the twins.');
   if (!friendNear(id)) return toast(`Sail closer to ${n.name} to say hello.`);
   if (!npcAwake(id)) {
-    const hrs = { marisol: '7 AM to 9 PM', tobi: '8 AM to 7:30 PM', pell: '6 AM to 11:30 PM' }[id];
+    const hrs = {
+      marisol: '7 AM to 9 PM',
+      tobi: '8 AM to 7:30 PM',
+      pell: '6 AM to 11:30 PM',
+      kiki: '9 AM to 6 PM',
+      bas: '9 AM to 6 PM'
+    }[id];
     return toast(`${n.name} has gone in for the night. Around from ${hrs}.`);
   }
   if (scene === 'sea') B.v = 0;
@@ -106,14 +115,23 @@ function friendTap(px, py) {
     wx = S.boatX + p.x,
     wy = boatPos.y + p.y,
     onBoat = p.x > -124 && p.x < 144 && p.y > -172 && p.y < 12;
-  if (catTap(wx, wy)) return true;
+  if (ondoTap(wx, wy)) return true;
+  if (Math.abs(wx - MIRA_HOUSE.x) <= 32 && wy >= MIRA_HOUSE.y - 80 && wy <= MIRA_HOUSE.y - 22) {
+    if (canVisitMira()) openMira();
+    else toast('Sail closer and slow down to visit Mira.');
+    return true;
+  }
   for (const sp of FRIEND_SPOTS) {
     const fy = sp.id === 'pell' ? WL - 23 : WL - 27; // where their feet are
-    if (Math.abs(wx - npcX(sp.id)) < 15 && wy > fy - 40 && wy < fy + 6) {
+    const distance = Math.abs(wx - npcX(sp.id));
+    if (distance < 15 && wy > fy - 40 && wy < fy + 6) {
+      // Tobi stands beside the cat's crate. Prefer the closer sprite when the tap hits both.
+      if (Math.abs(wx - CAT.x) < distance && catTap(wx, wy)) return true;
       visitFriend(sp.id);
       return true;
     }
   }
+  if (catTap(wx, wy)) return true;
   if (!onBoat && rustyTap(wx, wy)) return true;
   const t = TOBI_SHED;
   if (!onBoat && wx > t.x0 && wx < t.x1 && wy > t.y0 && wy < t.y1) {
@@ -122,23 +140,37 @@ function friendTap(px, py) {
   }
   return false;
 }
-// a little speech bubble over friends who'd like a chat today
+// All friends share two stamps; only the bubble's offset changes between frames.
+const CHAT_CUE_SPRITES = new Map();
 function chatCue(c, id, x, y) {
   const f = S.fr[id];
   if (!f || !friendNear(id) || scene === 'dive') return;
-  const ev = [2, 4].some(at => hrt(id) >= at && !f.ev.includes(at));
+  const ev = nextHeartScene(id);
   if (f.t === S.day && !ev) return;
   const b = y - 44 + Math.sin(T * 2.4) * MO(1.5, 0);
-  c.fillStyle = 'rgba(255,255,255,.92)';
-  rr(c, x - 9, b, 18, 11, 5);
-  c.fill();
-  c.beginPath();
-  c.moveTo(x - 2, b + 10);
-  c.lineTo(x, b + 14);
-  c.lineTo(x + 3, b + 10);
-  c.fill();
-  c.fillStyle = ev ? '#e0a020' : '#6a5a9a';
-  for (let i = -1; i <= 1; i++) c.fillRect(x + i * 4 - 1, b + 4.5, 2, 2);
+  cached(
+    c,
+    ev ? 'chat-cue-event' : 'chat-cue',
+    0,
+    x - 10,
+    b,
+    20,
+    15,
+    c => {
+      c.fillStyle = 'rgba(255,255,255,.92)';
+      rr(c, x - 9, b, 18, 11, 5);
+      c.fill();
+      c.beginPath();
+      c.moveTo(x - 2, b + 10);
+      c.lineTo(x, b + 14);
+      c.lineTo(x + 3, b + 10);
+      c.fill();
+      c.fillStyle = ev ? '#e0a020' : '#6a5a9a';
+      for (let i = -1; i <= 1; i++) c.fillRect(x + i * 4 - 1, b + 4.5, 2, 2);
+    },
+    CHAT_CUE_SPRITES,
+    8
+  );
 }
 // ---- beacon offerings ----
 const bKey = (set, nd) => `${set.id}.${nd.id || nd.k}`;
@@ -202,7 +234,7 @@ function objective() {
       t: `☆ ${NPCS[q.npc].name}: ${q.n} ${FM[q.fish].name}`,
       x: q.npc === 'pell' ? BEACON_X + 40 : HARBOR_X + 40
     };
-  const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id);
+  const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id && !jobUnlock(r.id));
   if (nr) return { t: `★ Restore the Kettle: ${nr.name.toLowerCase()} at Tobi's`, x: HARBOR_X + 40 };
   return { t: '★ Beacon Two waits past the Flats (next update)', x: null };
 }
@@ -249,12 +281,17 @@ function playScene(title, lines, done) {
 // the beacon): name, hearts, Chat and Gift in one row, then their latest line, then today's request if any.
 // npcHTML(id) is the full card for the Friends tab: the same, plus their role and perks.
 // Every friend uses these two, so a new friend needs no new card code.
+function nextHeartScene(id) {
+  return Object.keys(NPCS[id].events || {})
+    .map(Number)
+    .find(at => hrt(id) >= at && !S.fr[id].ev.includes(at));
+}
 function npcCard(id, full = false) {
   const n = NPCS[id],
     f = S.fr[id],
     h = hrt(id),
     line = f.line || n.lines[Math.min(3, Math.floor(h / 2.5))][0],
-    ev = [2, 4].find(at => h >= at && !f.ev.includes(at)),
+    ev = nextHeartScene(id),
     gw = giftWhy(id);
   const chat = ev
     ? `<button class="btn" data-act="talk" data-npc="${id}">Chat ✦</button>`
@@ -318,7 +355,7 @@ function npcAct(b, reopen, gift) {
   const n = NPCS[id],
     f = id ? S.fr[id] : null;
   if (a === 'talk') {
-    const ev = [2, 4].find(at => hrt(id) >= at && !f.ev.includes(at));
+    const ev = nextHeartScene(id);
     if (ev) {
       f.ev.push(ev);
       if (id === 'tobi' && ev === 4) S.furn.chart = (S.furn.chart || 0) + 1;
@@ -516,11 +553,17 @@ function openMap() {
     svg += `<text x="${cx(ob.x)}" y="${wy(ob.x) - (ob.x > HARBOR_X + 400 ? 92 : 78)}" text-anchor="middle" class="star">★</text>`;
   if (surpriseMarker())
     svg += `<circle cx="${cx(S.ev.x)}" cy="${wy(S.ev.x) + 42}" r="9" fill="#f4bf83" stroke="#665074" stroke-width="2"><title>${esc(surpriseLabel())}</title></circle>`;
+  const trader = ondoVoyage();
+  if (trader && trader.x <= ch)
+    svg += `<circle cx="${cx(trader.x)}" cy="${wy(trader.x) + 64}" r="9" fill="#79b9aa" stroke="#665074" stroke-width="2"><title>Auntie Ondo</title></circle>`;
+  if (buoyRace?.day === S.day)
+    svg += `<circle cx="${cx(RACE_BUOY)}" cy="${wy(RACE_BUOY) + 35}" r="8" fill="#e89950"><title>Race buoy</title></circle>`;
   const bxx = cx(S.boatX);
   svg += `<g transform="translate(${bxx} ${wy(S.boatX)})"><circle r="13" fill="#f5c6e7" stroke="#3b3458" stroke-width="2.5"><animate attributeName="r" values="11;15;11" dur="1.6s" repeatCount="indefinite"/></circle><path d="M-6 2 L6 2 L4 6 L-4 6 Z M-1 -7 L-1 2 L5 0 Z" fill="#3b3458"/></g>`;
   svg += `</svg>`;
   const pct = Math.round(Math.min(1, ch / WORLD) * 100);
   let h = `<div class="chart">${svg}</div><p class="note">You · ★ next goal · charted ${pct}% of the home waters. Blue bubbles are today's hotspots, where rarer fish bite.</p>`;
+  if (trader) h += '<p>Ondo’s green marker is on today’s trading route. Check the Log for her whereabouts.</p>';
   if (surpriseMarker()) h += '<p>The amber mark shows today’s surprise. Check the Log for details.</p>';
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
   h += `<p>Each beacon you light brings a sea town back within reach, and makes the Lantern Festival at the end of the year a little brighter.</p>`;
@@ -548,6 +591,7 @@ function daySummary(td, day) {
     );
   if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
   if (nw.rainWatered) gl.push('Rain watered the roof pots and raft.');
+  if (nw.coilWatered) gl.push('The roof drip coil watered the pots.');
   if (S.leg.tarp && S.ev) gl.push(`Today’s surprise: ${SURPRISES[S.ev.id].name}. Check the Log for details.`);
   if (S.mail.inbox.at(-1)?.day === S.day) gl.push('Penny left a letter in the Kettle’s mailbox.');
   if (nw.ripe) gl.push(`${nw.ripe} crop${nw.ripe > 1 ? 's are' : ' is'} ready to harvest.`);

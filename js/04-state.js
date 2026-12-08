@@ -5,6 +5,19 @@
 
 /* ================= state ================= */
 const KEY = 'halcyon-drift-alpha-1';
+function newPets() {
+  return {
+    companions: [],
+    catVisits: 0,
+    firstVisit: 0,
+    lastVisit: 0,
+    catGift: false,
+    nextGift: 0,
+    turtleRescued: false,
+    turtleGift: false,
+    nextTurtleGift: 0
+  };
+}
 function newState() {
   return {
     v: 1,
@@ -38,13 +51,11 @@ function newState() {
     picked: [],
     notes: [],
     intro: 0,
-    fr: {
-      marisol: { p: 0, t: 0, g: 0, ev: [], known: [] },
-      tobi: { p: 0, t: 0, g: 0, ev: [], known: [] },
-      pell: { p: 0, t: 0, g: 0, ev: [], known: [] }
-    },
+    fr: Object.fromEntries(Object.keys(NPCS).map(id => [id, { p: 0, t: 0, g: 0, ev: [], known: [] }])),
+    twins: { shownFish: false, raceBest: null, searched: false },
     sk: { fishing: 0, sailing: 0 },
-    pip: { fed: 0, find: null }, // Pip's breakfast day and what he found (12b-life.js)
+    pip: { fed: 0, find: null, follow: false },
+    pets: newPets(),
     met: {},
     bc: {},
     lit: {},
@@ -92,12 +103,12 @@ function load(d) {
   }
   if (o && o.v === 1) {
     const fresh = newState();
+    const friends = fresh.fr;
     S = Object.assign(fresh, o);
+    S.fr = { ...friends, ...S.fr };
     if (!o.fr) {
-      S.fr = fresh.fr;
       S.fr.marisol.p = Math.min(200, (o.hearts || 0) * 10);
     }
-    for (const id in fresh.fr) if (!S.fr[id]) S.fr[id] = newState().fr[id];
     S.chart = Math.max(S.chart, S.boatX + 300, BEACON_X + 400);
     // saves from before alpha 0.4 already have a restored Kettle; they get the roof pots and the raft as a gift
     if (!o.leg) {
@@ -128,6 +139,10 @@ function load(d) {
     if (!Object.hasOwn(WEATHER, S.wx)) S.wx = 'clear';
     if (!validSurpriseSave(S.ev)) S.ev = null;
     if (!validMailSave(S.mail)) S.mail = { inbox: [] };
+    const pets = { ...newPets(), ...S.pets };
+    S.pets = validPets(pets, S.day) ? pets : newPets();
+    if (!validTwins(S.twins)) S.twins = newState().twins;
+    if (typeof S.pip?.follow !== 'boolean') S.pip = { fed: 0, find: null, ...S.pip, follow: false };
     S.hull = Math.min(S.hull, hullMax());
   }
   stateReady = true;
@@ -271,6 +286,13 @@ function validImportedSave(data) {
   if (data.wx !== undefined && !inTable(WEATHER, data.wx)) return false;
   if (data.ev !== undefined && !validSurpriseSave(data.ev)) return false;
   if (data.mail !== undefined && !validMailSave(data.mail)) return false;
+  if (data.pip?.follow !== undefined && typeof data.pip.follow !== 'boolean') return false;
+  if (
+    data.pets !== undefined &&
+    (!record(data.pets) || !validPets({ ...newPets(), ...data.pets }, data.day, data.leg?.rest?.petCorner ? 3 : 2))
+  )
+    return false;
+  if (data.twins !== undefined && !validTwins(data.twins)) return false;
   if (data.news?.fin && !REST.some(job => job.id === data.news.fin)) return false;
   return true;
 }
