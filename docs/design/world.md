@@ -139,7 +139,7 @@ chapter's character sheet; names of new people come later):
 | The storm fisher | Spireback Atolls | Adult, medium, broad | Knitted cap, thick jumper | Deep red | Heavy rod · casts |
 | Director Vale | The Beacon Guild | Elder, tall, slim, very upright | Long Guild coat with silver trim | Midnight blue | Pocket watch · checks it |
 
-Spread: 2 children and a teenager, 8 elders, 2 Tidefolk, 2 hijabs, 3 beards, every height and build.
+Spread: 2 children and a teenager, 7 elders, 2 Tidefolk (one elder), 2 hijabs, 3 beards, every height and build.
 
 ### Every place worth returning to (decided 8 December 2026)
 
