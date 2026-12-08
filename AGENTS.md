@@ -12,7 +12,7 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
    versions only when you hunt a bug that may have happened before.
-4. `docs/DESIGN.md` (about 9k tokens): the index of the design, **Vision to 1.0** (the big picture),
+4. `docs/DESIGN.md` (about 10k tokens): the index of the design, **Vision to 1.0** (the big picture),
    the **Build plan** and the **Decision log**. Its table "Where the details are" names the topic file
    for every system in `docs/design/` (world, harbor, homestead, building, sea, depth; 2k to 4k tokens
    each). Read only the topic files the task needs, and only the sections in them you work on.
