@@ -195,6 +195,29 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
 
 ### 0.6 Friends and pets
 
+**First playable part.** Build the shared pet system, Mira's adoption house and the harbor cat's
+story together. Both acquisition paths use the same capacity and boarding rules. A story pet
+does not block adoption if a slot is available. When both slots are full, show capacity before
+confirming and let the player board a pet with Mira or defer bringing the new one home. Test both
+acquisition orders, a full boat, boarding and return, and reloads. Add the puppy, turtle and Tobi's
+Pet Corner after the first part has been playtested.
+
+**Pacing and appearance.** Give the harbor cat distinct encounters across several visits. Try an
+invitation to come aboard after about one in-game week, with progress kept between visits. Start
+Mira with a small rotating selection and tune the unlock and donation by playtesting. Six hearts
+with Tobi is a candidate for his puppy offer. Story pets can have recognisable shapes or markings
+and habits tied to their stories. Keep the practical benefits modest across both paths.
+
+**Lantern Harbor layout proposal.** Put Mira's house on a quieter end of the pier, with a small
+porch visible from the Kettle. Extend the dock enough to give her house an easy tap target.
+Spread residents around their activities: Marisol at the shop, Tobi at the slipway, Mira by her
+animals, and Kiki and Bas near the end of the pier or the buoy. Leave room for routines to cross.
+Use the existing dock and panel interaction in 0.6. Over later versions, add homes, small bridges
+and shared spaces as the harbor grows into a floating village.
+
+- **Pip follows on request (decided 8 Dec 2026).** Pip stays in his usual spots aboard by default.
+  Interacting with him offers **Follow me**. While he is following, the player can ask him to stay
+  again. His breakfast and finds still work when he is staying.
 - Auntie Ondo, Kiki and Bas, Mira (see People). All use the same hearts, gifts, cards and routines.
   Ondo turns up somewhere different at sea each time. Kiki and Bas set challenges such as "Show us a blue
   fish!" or "Race you to the buoy!", and now and then hide something on the Kettle for you to find.
@@ -525,6 +548,15 @@ high tide? Test a reload near the cave, a tide change during a visit, and Beacon
 without entering the cave. The exact location, tide window, finds, and presentation are playtest
 choices. Other between-town stops can grow from the same pattern after the first crossing works.
 
+### Underwater exploration (long-term proposal)
+
+Start with a dive bell at one wreck, then consider a small submersible launched from the Kettle
+for deeper routes. Prototype one wreck with a few connected rooms, salvage and one optional
+encounter. Try creatures with readable patterns that the player can avoid, ward off with light,
+or engage in a light encounter. If the player runs low on energy or gets overwhelmed, return
+them to the Kettle with the materials they already gathered. Saltmarrow Wrecks and Kelp Cathedral
+are possible settings. The submersible has no assigned release.
+
 ## Fishing
 
 Cast, and the camera drops into an underwater cross-section: lower the line through depth bands, watch
@@ -641,3 +673,11 @@ confirmations use taps or clicks. Sustained input remains useful for steering an
 **8 December 2026, by the owner:** the Claude artifacts (the game mirror and the illustrated
 design) are retired, frozen at 0.5.1. GitHub is the only home; the owner starts a fresh save on Pages.
 This replaces decision 13's "the artifact is a mirror".
+
+**8 December 2026, by the owner:** Pip follows only when the player asks. Keep his usual places
+aboard and add a follow command for 0.6.
+
+**8 December 2026, planning update:** build both pet acquisition paths together, with Mira and
+the harbor cat in the first playable part. Record the proposed dock layout, pet pacing and distinct
+story-pet appearances for playtesting. Keep the dive bell and submersible exploration ideas for
+later versions.

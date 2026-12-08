@@ -109,7 +109,15 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
   performance budget (about 2,313 of 2,400 canvas calls per frame); fog at sea about 1,615 of 2,200;
   the cabin interior about 58. Save transfer was also checked by hand with the Clipboard API between
   two separate HTTP origins, using a simulated save (not the owner's real one).
-- **Next build: 0.6 Friends and pets.** The 0.8 farming work builds on the 0.5.3 garden loop.
+- **Next build: 0.6 Friends and pets.** The owner decided that Pip follows only when asked. Add a
+  **Follow me** command and a way to ask him to stay, with tap and keyboard access. His breakfast
+  and finds still work while he stays. The 0.8 farming work builds on the 0.5.3 garden loop.
+- **First playable pet part:** build the shared pet state and capacity, Mira's adoption and boarding
+  panel, and the harbor cat story together. Test story-first and adoption-first saves, a full boat,
+  and boarding and retrieval on a phone. Reserve the puppy, turtle and Pet Corner for a later part.
+  Mira's proposed porch is at the quieter end of Lantern Harbor, with a small dock extension.
+  The underwater wreck prototype and possible submersible are long-term proposals in
+  `docs/DESIGN.md`.
 
 **Exploration plan.** In 0.6, Auntie Ondo is a changing stop within the existing waters. For 0.7,
 plan a short crossing toward Beacon Two with one optional tidal cave and a Tidal engine
