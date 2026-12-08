@@ -1,7 +1,7 @@
 # Halcyon Drift: design document
 
 **This file is the source of truth for design decisions.** It replaces the illustrated design document
-artifact as the place where decisions live; the artifact is a picture book of the same ideas and may lag.
+artifact, which is retired and no longer updated.
 Change a decision here only with the owner's agreement, and note the date. Status of what is built is in
 `HANDOFF.md`, every shipped change in `CHANGELOG.md`, how the code works in `AGENTS.md`.
 
@@ -481,9 +481,9 @@ fish is Ama's Daughter (abyss, full moon, once a year).
 ### Where the game lives (decided 8 Dec 2026)
 
 **GitHub Pages is the main home** (https://procontentagency1.github.io/Halcyon-Drift/): a normal link
-that works anywhere and updates on every push to `main`. The Claude artifact stays as a mirror, updated
-at each release. Saves are per site, so **save export and import** (0.5.2) let the owner move a save
-between the artifact, Pages, the phone and the PC. The repository stays public, which free GitHub Pages
+that works anywhere and updates on every push to `main`. The Claude artifacts are retired (decision 16).
+Saves are per site and per device, so **save export and import** (0.5.2) let the owner move a save
+between the phone and the PC. The repository stays public, which free GitHub Pages
 needs.
 
 ## Online co-op (after the game is at least half finished)
@@ -555,6 +555,12 @@ owner can overturn any of them:
 10. The Lantern Festival closes each year (end of Stillwater), first held in 0.7 with Beacon Two.
 11. One story step per version from 0.7 on (table above).
 12. A day stays 12 minutes.
-13. GitHub Pages is the main home; save export and import in 0.5.2; the artifact is a mirror.
+13. GitHub Pages is the main home; save export and import in 0.5.2; the artifact is a mirror
+    (replaced by 16).
 14. Only energy, fuel and hull as pressures; pantry, water, hold grid and freshness are dropped.
 15. The economy simulator comes with 0.8 at the latest; hidden playtest tools in 0.5.2.
+
+**8 December 2026**, by the owner:
+
+16. The Claude artifacts (the game mirror and the illustrated design) are retired, frozen at 0.5.1.
+    GitHub is the only home; the owner starts a fresh save on Pages.

@@ -7,7 +7,6 @@ friends, and relight the beacons of the Lantern Routes. Nothing can kill you and
 A personal side project by Ardy. Current version: **alpha 0.5.1 "Lively Harbor, part 1"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
-  The same version is also a Claude artifact (link in `HANDOFF.md`).
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
 - **Status, next step and open questions:** `HANDOFF.md`
 - **How the code works and the rules for changing it:** `AGENTS.md`
@@ -25,8 +24,8 @@ generated with Web Audio, so there are no image or audio files.
   `/ (root)`; `.nojekyll` makes Pages serve the files as they are. Cloudflare Pages and Netlify work the
   same way with no build command.
 
-Progress is saved in the browser (`localStorage`), per device and per site: a save on GitHub Pages is
-separate from a save in the Claude artifact.
+Progress is saved in the browser (`localStorage`), per device and per site: a save on the phone is
+separate from a save on the PC (save export and import are planned for 0.5.2).
 
 ## Controls
 

@@ -17,6 +17,12 @@ No change to the game yet. Documentation for the long run:
 - `AGENTS.md` is the entry point for any AI agent, with a reading order, "Which file owns what", the
   bug workflow, lessons from past bugs, and versions, branches and releasing.
 - `HANDOFF.md` rewritten for new conversations; GitHub Pages is the game's main home (`.nojekyll`).
+- Cheaper to pick up: agents read `AGENTS.md` and `HANDOFF.md` always and the rest only as needed
+  (DESIGN by section, code by `grep` and line ranges); `HANDOFF.md` no longer repeats the world and the
+  version history; no full test run at the start of a conversation.
+- Tests: `tests/run.js` prints one line per file and every failure (`-v` for every check, about 2k
+  tokens fewer per run); `H.until` waits for walks and panels instead of fixed sleeps (about 8 s faster).
+- The Claude artifacts are retired; GitHub is the only home (decision 16 in `docs/DESIGN.md`).
 
 ## 0.5.1 Lively Harbor, part 1 (December 2026)
 

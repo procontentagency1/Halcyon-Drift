@@ -11,32 +11,25 @@ the sections below at the end of every working session. Read `AGENTS.md` first.
 | Code, docs, tests | https://github.com/procontentagency1/Halcyon-Drift (public), branch `main` |
 | Design and every decision | `docs/DESIGN.md` |
 | Every shipped change and fixed bug | `CHANGELOG.md` |
-| Mirror of the game (Claude artifact) | https://claude.ai/artifact/GtonJRd9FL6bnGZU2v4EBf |
-| Illustrated design (Claude artifact, private, may lag) | https://claude.ai/artifact/JbY2DbQLrEmzZaLXaLQcgE |
 
 The repository is **public** (free GitHub Pages needs that), and the owner chose to keep the design
 public in it. Never put saves, personal details or secrets in it.
 
-### Claude artifacts (only for Claude sessions in the owner's claude.ai account)
-
-Other agents cannot open or change these; skip this part and tell the owner if a task needs it.
-
-- Game mirror: slug `80b4d78e-0b39-400c-8771-cef963c35f66`, title "Halcyon Drift Alpha", shared
-  **public**. Every republish passes `shared_live: "public"` and `artifact_title: "Halcyon Drift Alpha"`,
-  calls `list_files` before `publish_files`, and sends only `index.html` and the files in `js/`.
-- Illustrated design: slug `8e7dc344-4e00-48ab-9fc7-b7b862cc4837`, private to the owner. Refresh it only
-  when the owner asks; `docs/DESIGN.md` is what counts.
-- Saves are per site: the owner's progress so far lives in the artifact's browser storage. Save export
-  and import (planned for 0.5.2) lets them move it to Pages.
+The game used to be published as a Claude artifact too. Since 8 December 2026 the artifacts are retired
+(frozen at 0.5.1, not updated any more); GitHub is the only home. Older saves in the artifact stay
+there; the owner starts fresh on Pages.
 
 ## Starting a new conversation
 
-1. Read the files in the order `AGENTS.md` gives: `AGENTS.md`, this file, the top of `CHANGELOG.md`,
-   `docs/DESIGN.md`.
+1. Read `AGENTS.md` and this file. Read the rest (`CHANGELOG.md`, `docs/DESIGN.md`, code) only as the
+   task needs it, the way `AGENTS.md` says at the top.
 2. Check the repository is clean and current: `git status`, `git log --oneline -5`, and whether any
    `work/…` branch holds unfinished work (`git branch -a`).
-3. Run the tests once before changing anything (`npm test`, about 4 minutes; setup in `AGENTS.md`,
-   Testing). They should all pass. If not, tell the owner before building on top.
+3. Do not run the full tests yet: `main` only gets work whose tests passed. Exception: if `git log`
+   shows code commits (`js/`, `index.html`, `tests/`) newer than this file's last update, someone
+   changed the game without this process, so run `npm test` once before building on it. Otherwise run
+   the tests for what you change while you build, and the full suite before a merge or release
+   (`AGENTS.md`, Testing).
 4. Ask nothing the documents already answer. If the owner's request touches an open question below,
    ask that question first.
 5. Before larger work, say the plan in a few lines (in Indonesian) and wait for a yes. Then build it in
@@ -46,10 +39,10 @@ Other agents cannot open or change these; skip this part and tell the owner if a
 
 A prompt the owner can paste into any AI to start a new conversation:
 
-> Lanjutkan pengerjaan game Halcyon Drift dari repo GitHub procontentagency1/Halcyon-Drift. Mulai dari
-> AGENTS.md dan baca semua file yang diminta di sana (HANDOFF.md, bagian atas CHANGELOG.md,
-> docs/DESIGN.md) sampai habis. Jalankan tesnya, lalu ringkas status, langkah berikutnya, dan rencanamu
-> dalam bahasa Indonesia sebelum mengubah apa pun.
+> Lanjutkan pengerjaan game Halcyon Drift dari repo GitHub procontentagency1/Halcyon-Drift. Baca
+> AGENTS.md dan HANDOFF.md dulu, lalu bagian lain hanya sesuai kebutuhan seperti yang dijelaskan di
+> AGENTS.md (jangan baca semua kode). Ringkas status, langkah berikutnya, dan rencanamu dalam bahasa
+> Indonesia sebelum mengubah apa pun.
 
 ## How the owner works
 
@@ -82,43 +75,17 @@ A prompt the owner can paste into any AI to start a new conversation:
 
 ## The world in brief
 
-Useful for writing letters, lines and events that fit the story. The full version is in `docs/DESIGN.md`.
+Lumora, an ocean planet; Lantern Harbor; Grandpa Wren's Kettle; seven dark beacons to relight; no
+deadline and no way to fail. Before writing letters, lines or events, read "World and story" and
+"People" in `docs/DESIGN.md` (story, secret, every character, seasons), and Wren's opening letter in
+the game (`intro` in `js/17-guide.js`).
 
-- **Lumora** is an ocean planet with a giant pale moon, **Ama**. Floating towns were joined by the
-  **Lantern Routes**, glowing currents kept bright by seven beacons. Forty years ago the beacons went dark
-  (**the Quiet**); towns drifted apart. The coin is the Tidemark (**TM**).
-- **Grandpa Wren** was a beacon keeper who never stopped trying. He left the player the Kettle, the garden
-  raft, his logbook with blank pages and a chart with seven circles. The goal is to relight the beacons
-  with the keepers, one at a time. No deadline, no way to fail. The yearly Lantern Festival grows brighter
-  with each beacon.
-- **The secret** (late story): the beacons stand on the song-stones of the shy **Tidefolk** and drowned out
-  the call of the **Wayfins**, huge whales whose migration keeps the currents alive. The ending is no
-  fight: the beacons are retuned, the Wayfins come home. Pell already hints at it in his 2-heart scene.
-- **People now in the game:** Marisol (general store, Wren's old friend), Tobi (gruff shipwright; Wren once
-  towed him home after the Quiet), Old Pell (keeper of Beacon One, tows you home), Pip the lantern crab,
-  the harbor cat. **Planned for later:** Nell (botanist, Fernwick Floats), Sora and Ilo
-  (glassmaker twins, Coralcourt), Juno (salvage diver, Saltmarrow), Dr. Anwen Ka (marine biologist, Hush
-  Atoll), Hum (a Tidefolk singer). **Planned in the roadmap:** Penny the gull postie and Rusty, Tobi's
-  dog (0.5.2), Auntie Ondo, Kiki and Bas, Mira (0.6).
-- **Seasons** of 21 days: Bloomtide (patch the Kettle, Beacon One), Glimmertide (beacons 2–4, trade),
-  Driftfall (the Ark wrecks, why the Quiet happened), Stillwater (beacons 5–7, the festival).
-- **Sea zones in the game:** Lantern Shallows, Coral Mesas, Moonglass Flats. More zones and towns later.
+## Current version
 
-## Version history
-
-Full details, including every fixed bug, are in `CHANGELOG.md`. In short:
-
-- **0.1–0.3** Sailing, fishing, the harbor, the cabin with cooking, crafting and decorating; the textured
-  art style, music, Reduce motion and the first-voyage guide; the beacon goal, friends, skills, map,
-  logbook, hotspots, requests and the morning summary.
-- **0.3.1** About 10× fewer canvas calls per frame with the same look.
-- **0.4 Legacy** Grandpa Wren's wrecked Kettle: the opening, restoration at Tobi's, upkeep, roof pots and
-  the raft garden; the code split into `js/`; the two-button controls; phone fixes.
-- **0.5.1 Lively Harbor, part 1 (current, live)** Stardew-like pacing for skills and friendship, one friend
-  card for everyone, friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat.
-  Numbers: skill levels need 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and 10,000 XP; hearts need
-  30, 70, 120, 180, 250, 340, 450, 580, 730 and 900 points (tables `XPT`, `FR_AT`, `FR_GAIN` in
-  `02-data.js`).
+**0.5.1 Lively Harbor, part 1**, live on Pages: Stardew-like pacing for skills and friendship, one friend
+card for everyone, friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat. Every
+version and every fixed bug is in `CHANGELOG.md`; the numbers are in `js/02-data.js` (`XPT`, `FR_AT`,
+`FR_GAIN`).
 
 ## What comes next
 
@@ -140,8 +107,8 @@ Things to settle in the plan: which fields go in `S` (for example `S.wx`, `S.ev`
 migration test; where the mailbox sits on the Kettle (cached art, a generous tap target, its place in the
 tap order); how rain and fog look within the performance budget and with Reduce motion; and how each
 event is offered (a speech bubble, a toast, an action button) without blocking other actions. The
-letters need writing in Grandpa Wren's warm voice (see his opening letter in the game and "The world in
-brief").
+letters need writing in Grandpa Wren's warm voice (see his opening letter in the game and
+"World and story" in `docs/DESIGN.md`).
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events
@@ -149,9 +116,9 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-None right now. On 8 December 2026 the owner asked Claude to decide the open questions; the 15 decisions
-are in the Decision log at the end of `docs/DESIGN.md`. The owner can overturn any of them: if they do,
-update `docs/DESIGN.md` and this file. New questions go here, each with the version it blocks.
+None right now. On 8 December 2026 the owner asked Claude to decide the open questions; those 15
+decisions, and the owner's 16th (retire the artifacts), are in the Decision log at the end of
+`docs/DESIGN.md`. The owner can overturn any of them: if they do, update `docs/DESIGN.md` and this file. New questions go here, each with the version it blocks.
 
 ## Known issues and limits
 
@@ -169,13 +136,12 @@ All decisions are in the Decision log at the end of `docs/DESIGN.md`. The ones c
 friendship only, no romance; cozy, no fail states; Grandpa Wren is the grandfather; original creatures;
 the raft is the farm; at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;
-GitHub Pages is the main home and the artifact a mirror.
+GitHub Pages is the only home (the Claude artifacts are retired).
 
 ## Backups and rollback
 
 - Git history on GitHub is the main backup. The first commit (`bbb8b7b`) is alpha 0.5.1; from now on
   each release is a commit named `Release 0.x.y: Name` (`git log --grep "^Release"`).
 - To roll the live game back: revert the bad commit on `main` (`git revert`, then push), and tell the
-  owner. For the artifact mirror (Claude only), republish an earlier version's `index.html` and `js/`
-  from git; the artifact also keeps its own history.
-- Older versions (before 0.5.1) exist only in the artifact's history.
+  owner.
+- Versions before 0.5.1 exist only in the retired Claude artifact's history.
