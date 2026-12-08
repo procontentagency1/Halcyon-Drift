@@ -10,8 +10,7 @@ A personal side project by Ardy. Current version: **alpha 0.5.1 "Lively Harbor, 
   The same version is also a Claude artifact (link in `HANDOFF.md`).
 - **Status, roadmap and open questions:** `HANDOFF.md`
 - **How the code works and the rules for changing it:** `AGENTS.md`
-- **Design (the full game plan):** the owner's private design document; `HANDOFF.md` summarizes what
-  the code needs from it (roadmap, decisions, open questions)
+- **Design (the full game plan and every decision):** `docs/DESIGN.md`
 
 ## Run it
 
@@ -61,6 +60,8 @@ scripts, the save format and its migrations, the performance rules and the produ
 index.html     markup, CSS, HUD and panel elements, and the ordered list of scripts
 js/            the game, 22 classic scripts loaded in file-name order (see AGENTS.md)
 tests/         browser tests (Playwright) and their runner
+docs/DESIGN.md the design: world, people, systems, numbers, build plan, decision log
+CHANGELOG.md   every feature, change and fixed bug
 AGENTS.md      how the code works, rules, testing, releasing
 HANDOFF.md     where the project stands, what comes next, known issues, decisions
 CLAUDE.md      entry point for Claude Code sessions (loads AGENTS.md and HANDOFF.md)

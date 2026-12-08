@@ -11,7 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 ## Unreleased
 
 - Docs: `README.md`, `CLAUDE.md`, this changelog; `HANDOFF.md` and `AGENTS.md` rewritten for handing
-  the project to a new conversation; GitHub Pages set up (`.nojekyll`). No change to the game.
+  the project to a new conversation; GitHub Pages set up (`.nojekyll`); the design moved into `docs/DESIGN.md` with the decisions of
+  8 December 2026. No change to the game.
 
 ## 0.5.1 Lively Harbor, part 1 (December 2026)
 

@@ -30,7 +30,7 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
 - Keep the look: soft pastel, outlined shapes, film grain overlay, reflections on the water.
   Do not trade beauty for speed: make it faster with caching instead (see Performance rules).
 - Respect "Reduced motion" (`CALM`, `MO(full, calm)`) for any new animation.
-- The design document is the source of truth for design decisions. Ask before changing a decision in it.
+- `docs/DESIGN.md` is the source of truth for design decisions. Ask the owner before changing a decision in it.
 
 ## Files
 
@@ -74,6 +74,7 @@ tests/                browser tests (Playwright); run with `npm test`
   09-life             routines, chatter, Pip, the harbor cat
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
+docs/DESIGN.md        the design: world, people, systems, numbers, build plan, decision log
 CHANGELOG.md          every feature, change and fixed bug, per version; add to it with every change
 HANDOFF.md            status, what's next, open questions, known issues, decisions, how the owner works
 README.md             for people: what the game is, how to run, host and test it
@@ -293,7 +294,8 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
 3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`
    for the slug and the public-sharing arguments). Call the artifact's `list_files` first.
 4. Update `CHANGELOG.md` (rename **Unreleased** to the version and date), `HANDOFF.md` (version history,
-   what comes next, known issues), and the progress and build order in the design document.
+   what comes next, known issues), and the Build plan in `docs/DESIGN.md`
+   (the illustrated design artifact can be refreshed when the owner asks).
 5. Git: the code lives at https://github.com/procontentagency1/Halcyon-Drift (branch `main`). Commit and
    push only when the owner asks. Never commit screenshots, `node_modules` or `tests/out`. Do not deploy
    anywhere else unless asked.
