@@ -68,7 +68,10 @@ function drawBoat(c, P, cut) {
         drawNet(c);
       }
     );
-    if (L.tarp) drawDebris(c, 0, 1);
+    if (L.tarp) {
+      drawDebris(c, 0, 1);
+      if (zoomT < 0.5) drawMailbox(c);
+    }
   }
   if (scene !== 'cabin') drawPip(c, P, false); // on the roof; indoors he is drawn beside you (below)
   const fw = Math.sin(T * 4) * 2;

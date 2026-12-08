@@ -135,6 +135,7 @@ function openHarbor(tab = 'sell', focus = null) {
     const hm = hullMax(),
       rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
     h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' TM' : 'Free'}</button></div>`;
+    if (rustyAround()) h += '<p><button class="btn alt big" data-act="rusty">Pat Rusty</button></p>';
   } else if (tab === 'friends') h += npcHTML('marisol') + npcHTML('tobi');
   else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
   h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : 'Set sail'}</button></p>`;
@@ -159,6 +160,7 @@ function openHarbor(tab = 'sell', focus = null) {
       )
     )
       return;
+    if (a === 'rusty') return patRusty();
     if (a === 'sellall') {
       let sum = 0;
       for (const f of S.hold.slice()) sum += sellFish(f);
@@ -326,6 +328,7 @@ function openLog(tab = 'goals') {
     ['friends', 'Friends'],
     ['skills', 'Skills'],
     ['fish', 'Fish log'],
+    ['mail', unreadMail() ? `Letters · ${unreadMail()}` : 'Letters'],
     ['help', 'How to play']
   ];
   let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
@@ -353,11 +356,13 @@ function openLog(tab = 'goals') {
   } else if (tab === 'goals') {
     const ob = objective();
     h += `<div class="wren" style="font-style:normal"><b>${esc(ob.t)}</b>${S.req && !S.req.done ? `<br>Today: ${esc(reqText(S.req))}.` : ''}</div>`;
+    h += surpriseHTML();
     h += GOALS.map(
       g =>
         `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)} <span class="note">· ${g.coins ? g.coins + ' TM' : g.bait + ' glow bait'}</span></span></div>`
     ).join('');
-  } else if (tab === 'kettle') h += kettleHTML();
+  } else if (tab === 'mail') h += mailHTML();
+  else if (tab === 'kettle') h += kettleHTML();
   else if (tab === 'fish') {
     h += `<p>${Object.keys(S.fishLog).length} of ${FISH.length} species logged.</p><div class="grid">`;
     for (const f of FISH) {
@@ -371,6 +376,13 @@ function openLog(tab = 'goals') {
     const t = e.target.closest('[data-tab]');
     if (t) {
       openLog(t.dataset.tab);
+      return;
+    }
+    const mail = e.target.closest('[data-letter]');
+    if (mail) return readLetter(Number(mail.dataset.letter));
+    if (e.target.closest('[data-act=surprise]')) {
+      closePanel();
+      actOnSurprise();
       return;
     }
     const b = e.target.closest('[data-act=patch]');
@@ -494,10 +506,69 @@ function openNote(n) {
     `<div class="wren">${esc(NOTES[n])}<br>· W.</div><button class="btn big" data-close>Keep it</button>`
   );
 }
+function openSaveTransfer(exporting, pastedCode = '') {
+  panel(
+    exporting ? 'Export save' : 'Import save',
+    `<p>${exporting ? 'Keep this code somewhere safe. Paste it into Import save on your other device or site.' : 'Paste the code from Export save.'}</p>
+    <label for="save-code">Save code</label>
+    <textarea class="save-code" id="save-code" spellcheck="false" autocapitalize="off" autocomplete="off"${exporting ? ' readonly' : ''}></textarea>
+    <p id="save-code-status" role="status"></p>
+    <div class="acts"><button class="btn alt big" data-act="back">Back to menu</button>
+    <button class="btn big" data-act="transfer">${exporting ? 'Copy code' : 'Review import'}</button></div>`
+  );
+  const field = $('#save-code'),
+    status = $('#save-code-status');
+  field.value = exporting ? exportSaveCode() : pastedCode;
+  pnl.querySelector('.sheet').scrollTop = 0;
+  pB.oninput = () => (status.textContent = '');
+  pB.onclick = async e => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'back') openMenu();
+    if (act !== 'transfer') return;
+    if (exporting) {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = 'Save code copied.';
+      } catch (err) {
+        field.focus();
+        field.select();
+        status.textContent = 'Code selected. Use your device’s Copy command.';
+      }
+      return;
+    }
+    const data = readSaveCode(field.value);
+    if (!data) {
+      status.textContent = 'This save code is invalid or from an unsupported version. Try copying the full code again.';
+      return;
+    }
+    confirmSaveImport(data, field.value);
+  };
+}
+
+function confirmSaveImport(data, code) {
+  panel(
+    'Replace this save?',
+    `<p>Incoming voyage: day ${esc(fmt(data.day))} · ${esc(fmt(data.coins))} TM</p>
+    <p>This will replace your progress in this browser.</p>
+    <p id="save-code-status" role="status"></p>
+    <div class="acts"><button class="btn alt big" data-act="cancel">Cancel</button>
+    <button class="btn big" data-act="import">Replace save</button></div>`
+  );
+  pnl.querySelector('.sheet').scrollTop = 0;
+  pB.querySelector('[data-act="cancel"]').focus({ preventScroll: true });
+  pB.onclick = e => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'cancel') openSaveTransfer(false, code);
+    if (act === 'import' && !importSave(data))
+      $('#save-code-status').textContent =
+        'This browser could not save the import. Your current progress is still here.';
+  };
+}
+
 function openMenu() {
   panel(
     'Menu',
-    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.5.1 · a personal side project. Your progress is saved in this browser.</p>`
+    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Save transfer</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}${PLAYTEST ? '<h3>Playtest</h3><button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.5.2 · a personal side project. Your progress is saved in this browser.</p>`
   );
   pB.oninput = e => {
     const r = e.target.closest('[data-vol]');
@@ -510,6 +581,10 @@ function openMenu() {
     if (a === 'save') {
       save();
       toast('Saved');
+    } else if (a === 'debug') {
+      openPlaytest();
+    } else if (a === 'export' || a === 'import') {
+      openSaveTransfer(a === 'export');
     } else if (a === 'full') {
       try {
         const d = document.documentElement;

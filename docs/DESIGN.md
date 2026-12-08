@@ -172,16 +172,19 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
 ### 0.5.2 Surprises
 
 - **Weather**, rolled each night: clear, cloudy, rain, morning fog. Rain (about 1 day in 5) waters the
-  roof pots and the raft and makes fish bite more eagerly; fog brings rarer fish and a misty look.
+  roof pots and the raft and makes fish bite more eagerly. Morning fog brings rarer fish and lifts
+  by 10 AM. The new day grows yesterday’s watered crops before applying today’s rain.
   **Decided** 8 Dec 2026: **no storms for now.** Storms come with the far zones that need them
   (Spireback Atolls), as a gentle "rough sea" with richer catches, never damage you cannot avoid.
 - **One random daily event**, picked by zone, weather and moon: dolphins to follow (faster, no fuel), a
   message in a bottle (a clue to a small treasure), a short rain, a stranded fisher to tow home (reward
   and friendship), a fish swirl (a super spot for one game hour), rare fish in morning fog, an evening
-  rainbow. Missing one costs nothing; it comes back.
+  rainbow. The Log gives the time and waters to watch, and Wren’s chart marks the location while it
+  is active. Missing one costs nothing. An accepted tow can be finished on a later day.
 - **Penny the gull postie** leaves a letter in the Kettle's mailbox each morning: lost letters from
   Grandpa Wren (collected in the Log; they also carry the story thread toward Beacon Two), requests,
-  invitations, Tobi's funny bills. **Decided** 8 Dec 2026: the postie is Penny; Juno stays the
+  invitations, Tobi's funny bills. Unread letters stay in the mailbox and can be read in delivery
+  order. **Decided** 8 Dec 2026: the postie is Penny; Juno stays the
   salvage diver.
 - **Rusty**, Tobi's dog, dozes by the shed and can be patted. **Decided** 8 Dec 2026, so the puppy in
   0.6 has a mother players already know.
@@ -516,7 +519,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.3.1 | Performance | Done |
 | 0.4 | Legacy: Grandpa Wren's Kettle | Done |
 | 0.5.1 | Lively Harbor part 1: pacing, cards, life | Done |
-| 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Next |
+| 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.6 | Friends and pets | Planned |
 | 0.7 | Festivals and Beacon Two | Planned |
 | 0.8 | Garden and Fernwick | Planned |
@@ -558,3 +561,7 @@ owner can overturn any of them:
 13. GitHub Pages is the main home; save export and import in 0.5.2; the artifact is a mirror.
 14. Only energy, fuel and hull as pressures; pantry, water, hold grid and freshness are dropped.
 15. The economy simulator comes with 0.8 at the latest; hidden playtest tools in 0.5.2.
+
+**8 December 2026, approved by the owner:** unread letters accumulate in Penny's mailbox so the player
+can read them in delivery order later. The initial delivery sequence interleaves four unique Wren
+letters with notes from the harbor. The Log keeps the letters available after reading.

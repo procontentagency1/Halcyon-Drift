@@ -138,6 +138,10 @@ function plant(cl) {
     cl.m = 1;
   }
   S.leg.planted = 1;
+  if (raining()) {
+    cl.wat = 1;
+    S.leg.watered = 1;
+  }
   return `Planted ${CROPS[id].name}${cl.g ? ' with guano' : ''}${cl.m ? (cl.g ? ' and moss' : ' with moss') : ''}`;
 }
 // one tap does whatever the spot needs most: clear it, harvest, water, or plant
@@ -150,8 +154,13 @@ function plotTap(g, i) {
     const it = cl.moss || cl.st === 'dead' ? 'moss' : cl.cov === 'drift' ? 'driftwood' : 'shell',
       n = 1 + (S.upg.scraper >= 1 ? 1 : 0);
     S.items[it] = (S.items[it] || 0) + n;
-    if (cl.moss) cl.moss = 0;
-    else emptyCell(cl);
+    if (cl.moss) {
+      cl.moss = 0;
+      if (raining() && needsWater(cl)) {
+        cl.wat = 1;
+        S.leg.watered = 1;
+      }
+    } else emptyCell(cl);
     msg = `+${n} ${ITEMS[it].name}`;
     AU.sfx('pickup');
   } else if (ripe(cl)) {
@@ -830,6 +839,7 @@ function seaTap(px, py) {
     scrapeAt(bi);
     return;
   }
+  if (mailboxTap(p)) return;
   if (pipHit(p)) {
     pipTap();
     return;
@@ -839,6 +849,7 @@ function seaTap(px, py) {
     openGarden();
     return;
   }
+  if (surpriseTap(wx, wy)) return;
   if (onBoat) {
     openLog('kettle');
     return;

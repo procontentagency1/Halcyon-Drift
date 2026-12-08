@@ -9,7 +9,11 @@ function newState() {
   return {
     v: 1,
     pace: 1, // 0.5 pacing scales (see load)
+    importId: null, // ties an artifact snapshot to the voyage the player last imported
     day: 1,
+    wx: 'clear',
+    ev: null,
+    mail: { inbox: [] },
     time: 18 * 60,
     coins: 150,
     stamina: 100,
@@ -64,19 +68,27 @@ function newState() {
   };
 }
 let S = newState();
+let importingSave = false,
+  stateReady = false;
 function save() {
+  // Visibility can change both before startup finishes and during a reload for import.
+  if (!stateReady || importingSave) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {}
 }
 function load(d) {
-  let o = d && d.day ? d : null;
-  if (!o) {
-    try {
-      o = JSON.parse(localStorage.getItem(KEY) || 'null');
-    } catch (e) {
-      o = null;
-    }
+  let stored = null;
+  try {
+    stored = JSON.parse(localStorage.getItem(KEY) || 'null');
+  } catch (e) {}
+  // Artifact hosts can keep offering a snapshot from before the import on later reloads.
+  // A snapshot from the imported voyage itself can still carry newer live progress.
+  const imported = stored?.v === 1 && stored.pendingImport === true;
+  const olderSnapshot = stored?.v === 1 && stored.importId && stored.importId !== d?.importId;
+  const o = !imported && !olderSnapshot && d?.day ? d : stored;
+  if (imported) {
+    delete o.pendingImport;
   }
   if (o && o.v === 1) {
     const fresh = newState();
@@ -113,6 +125,167 @@ function load(d) {
     if (S.upg.scraper === undefined) S.upg.scraper = 0;
     if (!S.seeds) S.seeds = {};
     if (!S.deb) S.deb = [];
+    if (!Object.hasOwn(WEATHER, S.wx)) S.wx = 'clear';
+    if (!validSurpriseSave(S.ev)) S.ev = null;
+    if (!validMailSave(S.mail)) S.mail = { inbox: [] };
     S.hull = Math.min(S.hull, hullMax());
   }
+  stateReady = true;
+  if (imported) save();
+}
+
+const SAVE_CODE_PREFIX = 'HD1:';
+function exportSaveCode() {
+  // Encode the UTF-8 bytes so text in the save also survives copy and paste.
+  const bytes = new TextEncoder().encode(JSON.stringify(S));
+  return SAVE_CODE_PREFIX + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+}
+
+function readSaveCode(code) {
+  code = code.trim();
+  if (!code.startsWith(SAVE_CODE_PREFIX)) return null;
+  try {
+    const bytes = Uint8Array.from(atob(code.slice(SAVE_CODE_PREFIX.length)), ch => ch.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes), (key, value) => {
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype' || key === 'pendingImport')
+        throw new Error('Invalid save key');
+      return value;
+    });
+    return validImportedSave(data) ? data : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function validImportedSave(data) {
+  const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const list = (value, check) => Array.isArray(value) && value.every(check);
+  const inTable = (table, id) => typeof id === 'string' && Object.hasOwn(table, id);
+  const count = value => Number.isSafeInteger(value) && value >= 0;
+  const index = (value, table) => count(value) && value < table.length;
+  const numbers = value => record(value) && Object.values(value).every(count);
+  if (!record(data) || data.v !== 1 || !count(data.day) || data.day < 1 || !count(data.coins)) return false;
+  if (
+    !Number.isFinite(data.time) ||
+    data.time < 360 ||
+    data.time > 1560 ||
+    !Number.isFinite(data.boatX) ||
+    data.boatX < 0 ||
+    data.boatX > WORLD
+  )
+    return false;
+
+  // Older saves may omit whole fields. Fields that are present must be safe for the game to use.
+  const defaults = newState();
+  for (const [key, value] of Object.entries(data)) {
+    if (value === null && (['fr', 'leg', 'seeds', 'deb'].includes(key) || (key === 'gd' && !data.leg))) continue;
+    const sample = defaults[key];
+    if (Array.isArray(sample) && !Array.isArray(value)) return false;
+    if (record(sample) && !record(value)) return false;
+    if (typeof sample === 'number' && !Number.isFinite(value)) return false;
+  }
+  for (const key of ['items', 'furn', 'sold', 'bc', 'seeds']) {
+    if (data[key] && !numbers(data[key])) return false;
+  }
+  if (
+    data.hold &&
+    !list(
+      data.hold,
+      fish => record(fish) && inTable(FM, fish.id) && Number.isFinite(fish.size) && [1, 2, 3].includes(fish.stars)
+    )
+  )
+    return false;
+  if (
+    data.fishLog &&
+    !Object.values(data.fishLog).every(entry => record(entry) && count(entry.n) && Number.isFinite(entry.best))
+  )
+    return false;
+  if (data.furn && !Object.keys(data.furn).every(id => inTable(FURN, id))) return false;
+  if (data.placed && !Object.values(data.placed).every(id => inTable(FURN, id))) return false;
+  if (data.walls && !Object.values(data.walls).every(id => inTable(WALLS, id))) return false;
+  if (data.ownWalls && !list(data.ownWalls, id => inTable(WALLS, id))) return false;
+  if (data.notes && !list(data.notes, n => index(n, NOTES))) return false;
+  if (
+    data.upg &&
+    !Object.entries(UPG).every(
+      ([id, upgrade]) => (id === 'scraper' && !Object.hasOwn(data.upg, id)) || index(data.upg[id], upgrade.lv)
+    )
+  )
+    return false;
+  if (
+    data.fr &&
+    !Object.entries(data.fr).every(
+      ([id, friend]) =>
+        inTable(NPCS, id) &&
+        record(friend) &&
+        count(friend.p) &&
+        count(friend.t) &&
+        count(friend.g) &&
+        list(friend.ev, count) &&
+        list(friend.known, gift => typeof gift === 'string')
+    )
+  )
+    return false;
+  if (data.sk && !['fishing', 'sailing'].every(id => Number.isFinite(data.sk[id]))) return false;
+  if (
+    data.td &&
+    (!['fish', 'coins', 'fx', 'sx'].every(key => Number.isFinite(data.td[key])) ||
+      (data.td.best != null && typeof data.td.best !== 'string'))
+  )
+    return false;
+  if (data.pip && data.pip.find != null && !PIP_FINDS.some(find => find.id === data.pip.find)) return false;
+  if (
+    data.leg &&
+    (!record(data.leg.rest) ||
+      !list(data.leg.clutter, n => index(n, CLUT)) ||
+      (data.leg.pend != null && !REST.some(job => job.id === data.leg.pend)))
+  )
+    return false;
+  if (data.gd) {
+    const plot = cell =>
+      record(cell) &&
+      ['empty', 'cov', 'dead', 'crop'].includes(cell.st) &&
+      (cell.st !== 'crop' || (inTable(CROPS, cell.crop) && count(cell.age)));
+    if (
+      !list(data.gd.pots, plot) ||
+      !list(data.gd.raft, plot) ||
+      data.gd.pots.length !== defaults.gd.pots.length ||
+      data.gd.raft.length !== defaults.gd.raft.length ||
+      !inTable(CROPS, data.gd.sel) ||
+      !count(data.gd.ver)
+    )
+      return false;
+  }
+  if (data.deb && !list(data.deb, spot => record(spot) && index(spot.s, DSL) && inTable(DYIELD, spot.t))) return false;
+  if (
+    data.req != null &&
+    (!record(data.req) ||
+      !inTable(NPCS, data.req.npc) ||
+      !inTable(FM, data.req.fish) ||
+      !count(data.req.day) ||
+      !count(data.req.n))
+  )
+    return false;
+  if (data.importId != null && (typeof data.importId !== 'string' || !/^[a-f0-9]{32}$/.test(data.importId)))
+    return false;
+  if (data.wx !== undefined && !inTable(WEATHER, data.wx)) return false;
+  if (data.ev !== undefined && !validSurpriseSave(data.ev)) return false;
+  if (data.mail !== undefined && !validMailSave(data.mail)) return false;
+  if (data.news?.fin && !REST.some(job => job.id === data.news.fin)) return false;
+  return true;
+}
+
+function importSave(data) {
+  if (importingSave) return true;
+  try {
+    const importId = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
+      byte.toString(16).padStart(2, '0')
+    ).join('');
+    localStorage.setItem(KEY, JSON.stringify({ ...data, importId, pendingImport: true }));
+  } catch (e) {
+    return false;
+  }
+  importingSave = true;
+  location.reload();
+  return true;
 }

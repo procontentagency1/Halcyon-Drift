@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 8 December 2026** (after alpha 0.5.1 and the documentation pass). Update this date and
+**Last updated: 8 December 2026** (0.5.2 Surprises release). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -26,8 +26,10 @@ Other agents cannot open or change these; skip this part and tell the owner if a
   calls `list_files` before `publish_files`, and sends only `index.html` and the files in `js/`.
 - Illustrated design: slug `8e7dc344-4e00-48ab-9fc7-b7b862cc4837`, private to the owner. Refresh it only
   when the owner asks; `docs/DESIGN.md` is what counts.
-- Saves are per site: the owner's progress so far lives in the artifact's browser storage. Save export
-  and import (planned for 0.5.2) lets them move it to Pages.
+- The owner's progress lives in the artifact's browser storage. With the save transfer update on both
+  copies, open **Menu → Export save** in the artifact, then **Menu → Import save** on Pages. Check the
+  incoming day and TM before tapping **Replace save**. Keep the copied code until the new save has
+  been checked after a reload. The artifact update is for the owner to request in Claude.
 
 ## Starting a new conversation
 
@@ -114,11 +116,13 @@ Full details, including every fixed bug, are in `CHANGELOG.md`. In short:
 - **0.3.1** About 10× fewer canvas calls per frame with the same look.
 - **0.4 Legacy** Grandpa Wren's wrecked Kettle: the opening, restoration at Tobi's, upkeep, roof pots and
   the raft garden; the code split into `js/`; the two-button controls; phone fixes.
-- **0.5.1 Lively Harbor, part 1 (current, live)** Stardew-like pacing for skills and friendship, one friend
+- **0.5.1 Lively Harbor, part 1** Stardew-like pacing for skills and friendship, one friend
   card for everyone, friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat.
   Numbers: skill levels need 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and 10,000 XP; hearts need
   30, 70, 120, 180, 250, 340, 450, 580, 730 and 900 points (tables `XPT`, `FR_AT`, `FR_GAIN` in
   `02-data.js`).
+- **0.5.2 Surprises (current)** Weather, one daily surprise, Penny and Grandpa Wren’s letters, Rusty,
+  save export/import, and the hidden playtest tools.
 
 ## What comes next
 
@@ -126,22 +130,33 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
 
 | Version | Theme | Main contents |
 |---|---|---|
-| **0.5.2 (next)** | Surprises | Weather (clear, cloudy, rain, morning fog; no storms), one daily event, Penny the gull postie with Grandpa Wren's lost letters, Rusty (Tobi's dog), save export and import, hidden playtest tools (`?debug=1`) |
-| 0.6 | Friends and pets | Auntie Ondo, Kiki and Bas, Mira's adoption house, story pets (cat, Rusty's puppy, turtle), heart scenes at 6 and 8, Tobi's pet corner for a 3rd pet |
+| **0.6 (next)** | Friends and pets | Auntie Ondo, Kiki and Bas, Mira's adoption house, story pets (cat, Rusty's puppy, turtle), heart scenes at 6 and 8, Tobi's pet corner for a 3rd pet |
 | 0.7 | Festivals and Beacon Two | Moon Market on full moons, fishing contest on new moons, Flower Festival on day 14, calendar, birthdays, 10-heart scenes and keepsakes, Beacon Two, the first Lantern Festival at the end of Stillwater |
 | 0.8 | Garden and Fernwick | Crops for every season (Nell's seeds), raft growth, drip coil, Farming skill and specializations, processing; the economy simulator |
 | 0.9 | Ranch and Beacon Three | Puffhens, Milk snails, Fluffrays, coops and barns on the raft |
 | 1.0 | Floating homestead and Coralcourt | The Kettle's third floor, free raft layout, Glasshouse, exterior customising |
 
-**How to start 0.5.2:** propose a short plan to the owner first (parts, new saved fields, new files,
-tests), as in "Starting a new conversation". Suggested parts: (a) weather and the debug tools,
-(b) daily events, (c) Penny, the mailbox and the letters, plus Rusty, (d) save export and import.
-Things to settle in the plan: which fields go in `S` (for example `S.wx`, `S.ev`, `S.mail`) with a
-migration test; where the mailbox sits on the Kettle (cached art, a generous tap target, its place in the
-tap order); how rain and fog look within the performance budget and with Reduce motion; and how each
-event is offered (a speech bubble, a toast, an action button) without blocking other actions. The
-letters need writing in Grandpa Wren's warm voice (see his opening letter in the game and "The world in
-brief").
+**0.5.2 release notes for the next session:**
+
+1. **Save transfer.** Menu export/import uses an `HD1:` code, reviews the incoming day and TM, and
+   runs the normal migrations. For the owner’s real save, have Claude update the existing artifact
+   before exporting there and importing on GitHub Pages.
+2. **Weather and playtest tools.** Weather persists in `S.wx`. Rain waters the garden and helps
+   bites, fog lifts at 10 AM, and Reduce motion freezes rain streaks. `?debug=1` enables the Menu
+   controls for advancing a day, adding 500 TM and setting weather.
+3. **Daily surprises.** One event is rolled at dawn into `S.ev`, weighted by zone, weather and moon.
+   The Log offers the keyboard and touch interaction, Wren’s chart marks active events, and accepted
+   tows can be completed the next day.
+4. **Penny and Rusty.** `S.mail` keeps letters in delivery order, including four unique Wren letters.
+   The deck mailbox and Log open the same archive. Rusty can be patted by the shed or in the Slipway.
+
+The full suite passed all 269 checks. The standalone performance run passed all eight scenes, including rain at the harbor (2,313 canvas
+calls per frame against 2,400) and fog at sea (1,615 against 2,200). The aquarium uses cached fish poses
+and glass details. Screenshots were checked at PC, portrait phone and landscape phone sizes. The
+preview also passed a Clipboard API transfer between two separate HTTP origins using a simulated save.
+
+**Next build:** 0.6 Friends and pets. The Claude artifact mirror is updated separately by the owner’s
+Claude session.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events
@@ -149,7 +164,7 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-None right now. On 8 December 2026 the owner asked Claude to decide the open questions; the 15 decisions
+None right now. The decisions of 8 December 2026, including how unread letters accumulate,
 are in the Decision log at the end of `docs/DESIGN.md`. The owner can overturn any of them: if they do,
 update `docs/DESIGN.md` and this file. New questions go here, each with the version it blocks.
 

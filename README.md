@@ -4,10 +4,10 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.5.1 "Lively Harbor, part 1"**.
+A personal side project by Ardy. Current version: **alpha 0.5.2 "Surprises"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
-  The same version is also a Claude artifact (link in `HANDOFF.md`).
+  The Claude artifact mirror is listed in `HANDOFF.md`.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
 - **Status, next step and open questions:** `HANDOFF.md`
 - **How the code works and the rules for changing it:** `AGENTS.md`
@@ -26,7 +26,8 @@ generated with Web Audio, so there are no image or audio files.
   same way with no build command.
 
 Progress is saved in the browser (`localStorage`), per device and per site: a save on GitHub Pages is
-separate from a save in the Claude artifact.
+separate from a save in the Claude artifact. Use **Menu → Export save** on the original copy and
+**Menu → Import save** on the destination to transfer progress.
 
 ## Controls
 

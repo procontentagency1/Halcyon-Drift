@@ -33,7 +33,7 @@ Halcyon Drift is a cozy houseboat life-sim for phone and PC. The player inherits
 wrecked houseboat, the Kettle, at Lantern Harbor, fixes her up, grows a garden, fishes, makes friends,
 and relights the beacons of the Lantern Routes. It is a personal side project by Ardy.
 
-- **Static site, no build step.** `index.html` (markup and CSS) plus 22 plain script files in `js/`.
+- **Static site, no build step.** `index.html` (markup and CSS) plus plain script files in `js/`.
   Double-click `index.html` and it runs, even from disk (no server needed).
   Any static host works (GitHub Pages, Cloudflare Pages, Netlify).
 - **No dependencies at runtime.** Art is drawn in code on a `<canvas>`; music and sound are generated
@@ -66,6 +66,7 @@ js/                   the game, split by topic; loaded in file-name order
   02-data.js          game data tables: zones, fish, items, furniture, upgrades, recipes, goals, people
   03-legacy-data.js   0.4 data: crops, restoration jobs, debris spots, cabin clutter, starting state
   03b-life-data.js    0.5 data: friends' daily routines, the lines they say out loud, Pip's finds
+  03c-surprises-data.js  0.5.2 weather odds, daily events, Penny’s letters
   04-state.js         the saved state S: newState(), save(), load() and migrations
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
@@ -76,6 +77,7 @@ js/                   the game, split by topic; loaded in file-name order
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
+  12c-surprises.js    0.5.2 weather, events, mailbox, Penny, Rusty and playtest tools
   13-loop.js          update loop (sailing, new day, docking), render loop, adaptive quality
   14-hud.js           HUD and item icons
   15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, menu)
@@ -97,6 +99,10 @@ tests/                browser tests (Playwright); run with `npm test`
   07-controls         the action buttons, tapping friends, the boarded-up galley
   08-pace-and-cards   skill and friendship pacing, old-save conversion, gift limits, friend cards
   09-life             routines, chatter, Pip, the harbor cat
+  10-save-transfer    copy and paste, invalid codes, confirmation, cross-browser progress, old saves
+  11-weather          weather at daybreak, rain, fog, hidden playtest controls
+  12-daily-surprises  the seven daily events, controls, rewards and reload
+  13-penny-and-rusty  mail, the small-phone tap targets and the Slipway
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
 docs/DESIGN.md        the design: world, people, systems, numbers, build plan, decision log
@@ -177,6 +183,12 @@ The code uses some very short names for things used on almost every line:
 - **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
   `save()` writes `S` as JSON to `localStorage['halcyon-drift-alpha-1']`. The game also saves when a panel
   closes, every 20 s, on sleep, and when the page is hidden.
+- **Save transfer.** The Menu exports the live `S` as an `HD1:` code with Base64-encoded UTF-8 JSON.
+  `readSaveCode()` validates the code before confirmation. Only a successful write triggers a reload.
+  On startup `load()` migrates the save and clears the one-time import marker. The saved `importId`
+  identifies the imported voyage so an earlier artifact snapshot cannot replace it on subsequent
+  reloads. A snapshot of the same voyage may contain newer progress. Keep transfer validation and
+  tests compatible with previous saves when you change the save schema.
 - **Adding a saved field.** Add it to `newState()`. `load()` does `Object.assign(newState(), saved)`,
   so new top-level fields get their default automatically. Nested objects do not: if you add a key inside
   an existing object (for example `S.upg.scraper`), add a line in `load()` that fills it in for old saves.
@@ -269,7 +281,7 @@ npm run format           # format js/ with Prettier
   (`H.tapLocal`, button clicks), and use `HD` only to set up state or read results.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run was **204 passed, 0 failed**. A new version should only add to that number.
+- The last full run on the 0.5.2 Surprises build was **269 passed, 0 failed**.
 - Performance at 0.5.1, canvas calls per frame: harbor about 1,980, sea about 1,770, cabin about 1,680.
   Budgets: harbor 2,400, sea 2,200, mesas 2,500, flats 2,500, cabin 3,800, dive 1,200.
 
@@ -293,9 +305,10 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
 - **Phones first.** Most bugs were found on a small phone: a button covering a world object, a tap target
   too small, a reach distance too short. Check every new tappable thing in `06-small-phone` sizes, in
   landscape and portrait, and with the HUD buttons that can appear at the same time.
-- **One tap, one meaning.** Taps are resolved in a fixed order: the Kettle's clutter and furniture, then
-  Pip, then friends and the cat, then the rest. A new tappable thing gets a place in that order and a
-  test where it overlaps something else. Actions go through `actions()`, never a special case.
+- **One tap, one meaning.** Specific targets win over opening a general panel. At sea the order is
+  debris, mailbox, Pip, the harbor cat and friends, Rusty and the shed, roof pots, event marker, then
+  the generic boat or raft tap. Test new targets where they overlap. Context action buttons go
+  through `actions()`; optional events also have a keyboard-accessible button in the Log.
 - **A second action button can appear** (for example a hungry Pip adds "Feed Pip"). Tests that count
   buttons must set up state for it (`H.restoredKettle` feeds Pip).
 - **Hidden elements cannot be changed visibly.** Resetting the scroll of a panel that is already hidden

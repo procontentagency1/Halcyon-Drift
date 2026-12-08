@@ -114,6 +114,7 @@ function friendTap(px, py) {
       return true;
     }
   }
+  if (!onBoat && rustyTap(wx, wy)) return true;
   const t = TOBI_SHED;
   if (!onBoat && wx > t.x0 && wx < t.x1 && wy > t.y0 && wy < t.y1) {
     visitFriend('tobi');
@@ -513,11 +514,14 @@ function openMap() {
   const ob = objective();
   if (ob.x !== null)
     svg += `<text x="${cx(ob.x)}" y="${wy(ob.x) - (ob.x > HARBOR_X + 400 ? 92 : 78)}" text-anchor="middle" class="star">★</text>`;
+  if (surpriseMarker())
+    svg += `<circle cx="${cx(S.ev.x)}" cy="${wy(S.ev.x) + 42}" r="9" fill="#f4bf83" stroke="#665074" stroke-width="2"><title>${esc(surpriseLabel())}</title></circle>`;
   const bxx = cx(S.boatX);
   svg += `<g transform="translate(${bxx} ${wy(S.boatX)})"><circle r="13" fill="#f5c6e7" stroke="#3b3458" stroke-width="2.5"><animate attributeName="r" values="11;15;11" dur="1.6s" repeatCount="indefinite"/></circle><path d="M-6 2 L6 2 L4 6 L-4 6 Z M-1 -7 L-1 2 L5 0 Z" fill="#3b3458"/></g>`;
   svg += `</svg>`;
   const pct = Math.round(Math.min(1, ch / WORLD) * 100);
   let h = `<div class="chart">${svg}</div><p class="note">You · ★ next goal · charted ${pct}% of the home waters. Blue bubbles are today's hotspots, where rarer fish bite.</p>`;
+  if (surpriseMarker()) h += '<p>The amber mark shows today’s surprise. Check the Log for details.</p>';
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
   h += `<p>Each beacon you light brings a sea town back within reach, and makes the Lantern Festival at the end of the year a little brighter.</p>`;
   panel("Wren's chart", h);
@@ -533,7 +537,7 @@ function daySummary(td, day) {
   const fullIn = (4 - phase() + 7) % 7;
   let h = `<h3>Day ${day} in the logbook</h3><div class="sumg"><div><b>${td.fish}</b><span>fish caught</span></div><div><b>+${fmt(td.coins)}</b><span>TM earned</span></div><div><b>+${td.fx}</b><span>Fishing XP · Lv ${slv('fishing')}</span></div><div><b>+${td.sx}</b><span>Sailing XP · Lv ${slv('sailing')}</span></div></div>`;
   if (td.best) h += `<p>Best catch: ${esc(td.best)}.</p>`;
-  h += `<p>${bn}</p><h3>Kettle radio, this morning</h3><p>${esc(PHASES[phase()])}${fullIn ? `, full moon in ${fullIn} day${fullIn > 1 ? 's' : ''}` : ''}. Fish are gathering at hotspots in ${esc(hot)}.</p>`;
+  h += `<p>${bn}</p><h3>Kettle radio, this morning</h3><p>${esc(weatherName())} · ${esc(PHASES[phase()])}${fullIn ? `, full moon in ${fullIn} day${fullIn > 1 ? 's' : ''}` : ''}. Fish are gathering at hotspots in ${esc(hot)}.</p>`;
   if (S.req && !S.req.done) h += `<p>${esc(reqText(S.req))}.</p>`;
   const nw = S.news || {},
     gl = [];
@@ -543,6 +547,9 @@ function daySummary(td, day) {
       `The season turned. ${nw.withered} crop${nw.withered > 1 ? 's' : ''} withered and became sea moss for compost.`
     );
   if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
+  if (nw.rainWatered) gl.push('Rain watered the roof pots and raft.');
+  if (S.leg.tarp && S.ev) gl.push(`Today’s surprise: ${SURPRISES[S.ev.id].name}. Check the Log for details.`);
+  if (S.mail.inbox.at(-1)?.day === S.day) gl.push('Penny left a letter in the Kettle’s mailbox.');
   if (nw.ripe) gl.push(`${nw.ripe} crop${nw.ripe > 1 ? 's are' : ' is'} ready to harvest.`);
   const dry = [...S.gd.pots, ...S.gd.raft].filter(needsWater).length;
   if (dry) gl.push(`${dry} plant${dry > 1 ? 's' : ''} to water today.`);

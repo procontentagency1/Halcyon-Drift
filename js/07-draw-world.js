@@ -429,6 +429,7 @@ let glows = [],
 function pane(x, y, w, h, r) {
   panes.push([x, y, w, h, r]);
 }
+const AQUARIUM_SPRITES = new Map();
 function drawHarbor(c, P) {
   const x0 = HARBOR_X - camX;
   if (x0 < -460 || x0 > VW + 420) return;
@@ -442,17 +443,35 @@ function drawHarbor(c, P) {
     ay = sy + 22,
     aw = 74,
     ah = 34;
-  // live: the aquarium fish swim, windows glow at night, Marisol and Tobi
-  for (let i = 0; i < 3; i++) {
-    const fx2 = ax + 12 + ((T * (8 + i * 5) + i * 30) % (aw - 24));
-    drawFish(c, FISH[[1, 5, 6][i]], fx2, ay + 10 + i * 8, 12, i % 2 ? 1 : -1, T + i);
-  }
-  c.fillStyle = 'rgba(255,255,255,.35)';
-  c.fillRect(ax + 4, ay + 3, 2, ah - 8);
-  c.fillStyle = '#7cc873';
-  for (let i = 0; i < 5; i++) {
-    rr(c, ax + 6 + i * 15, ay + ah - 8 - (i % 2) * 4, 3, 8 + (i % 2) * 4, 1.5);
-    c.fill();
+  if (ax + aw > -24 && ax < VW + 24) {
+    // Keep each fish's path smooth, but reuse its small tail poses in the main view and reflection.
+    const poses = 12;
+    for (const [i, fishId] of ['puffcod', 'wrasse', 'sunsnapper'].entries()) {
+      const x = ax + 12 + ((T * MO(1, 0.65) * (8 + i * 5) + i * 30) % (aw - 24));
+      const y = ay + 10 + i * 8;
+      const pose = MO(Math.round(((T + i) * 9 * poses) / TAU) % poses, 0);
+      cached(
+        c,
+        `aquarium-${fishId}-${pose}`,
+        0,
+        x - 10,
+        y - 8,
+        20,
+        16,
+        c => drawFish(c, FM[fishId], x, y, 12, i % 2 ? 1 : -1, (pose * TAU) / (9 * poses)),
+        AQUARIUM_SPRITES,
+        96
+      );
+    }
+    cached(c, 'aquarium-front', 0, ax, ay, aw + 2, ah, c => {
+      c.fillStyle = 'rgba(255,255,255,.35)';
+      c.fillRect(ax + 4, ay + 3, 2, ah - 8);
+      c.fillStyle = '#7cc873';
+      for (let i = 0; i < 5; i++) {
+        rr(c, ax + 6 + i * 15, ay + ah - 8 - (i % 2) * 4, 3, 8 + (i % 2) * 4, 1.5);
+        c.fill();
+      }
+    });
   }
   pane(sx + 108, sy + 32, 12, 9, 2);
   pane(sx + 142, sy + 24, 18, 14, 2);
@@ -462,6 +481,7 @@ function drawHarbor(c, P) {
     glows.push({ x: sx + 120, y: sy + 34, r: 40, c: [255, 200, 110], a: 0.35 * P.li });
   }
   drawCat(c);
+  drawRusty(c);
   drawFriend(c, 'marisol', py - 5); // where their routine has them (12b-life.js)
   drawFriend(c, 'tobi', py - 5);
 }

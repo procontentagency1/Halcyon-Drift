@@ -36,7 +36,7 @@ function timeOK(tag) {
 function eligible() {
   return FISH.filter(f => f.zones.includes(S.zone) && timeOK(f.time));
 }
-const fw = f => f.w * (D.hot ? 1 + f.price / 40 : 1);
+const fw = f => f.w * (1 + f.price * (D.hot ? 1 / 40 : 0) + f.price * (morningFog() ? 1 / 85 : 0));
 function pickFish(list) {
   let tot = 0;
   for (const f of list) tot += fw(f);
@@ -81,8 +81,10 @@ function startDive() {
   D.eng = null;
   D.reel = null;
   D.used = false;
-  D.hot = !!nearHot();
-  if (D.hot) toast('Hotspot! Rarer fish are biting here.');
+  const surprise = surpriseCast();
+  D.hot = !!nearHot() || surprise;
+  if (surprise) toast('Today’s surprise: fish are gathering right here.');
+  else if (D.hot) toast('Hotspot! Rarer fish are biting here.');
   const r = rng(Math.floor(S.boatX / 40) + S.day * 31);
   D.rocks = [];
   for (let i = 0; i < 7; i++)
@@ -145,7 +147,7 @@ function updateDive(dt) {
         Math.abs(f.x) < 130 &&
         S.hold.length < holdCap()
       ) {
-        const p = 0.4 * ((S.items.bait || 0) > 0 ? 1.8 : 1) * (D.hot ? 1.5 : 1) * dt;
+        const p = 0.4 * ((S.items.bait || 0) > 0 ? 1.8 : 1) * (D.hot ? 1.5 : 1) * biteWeather() * dt;
         if (Math.random() < p) {
           f.st = 'come';
           D.eng = f;

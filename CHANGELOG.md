@@ -11,7 +11,33 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-No change to the game yet. Documentation for the long run:
+## 0.5.2 Surprises (December 2026)
+
+### Added
+
+- **Save transfer** in the Menu. Copy a code from Export save, then paste it into Import save in
+  another browser, device, or copy of the game. Review the incoming day and TM before replacing your
+  local progress. Import uses the same migrations as loading an older save.
+
+- **Weather and fishing.** Every morning can bring clear skies, clouds, rain or fog. Rain waters
+  the roof pots and raft and helps fish bite. Morning fog lifts at 10 AM and improves the chance of
+  rarer fish. Kettle Radio reports the weather, and Reduce motion holds the rain streaks still.
+- **Playtest tools.** With `?debug=1`, the Menu can advance to the next day, add 500 TM or set weather.
+- **Daily surprises.** Look in the Log and on Wren's chart for passing dolphins, a message in a
+  bottle and its cache, a shower, a stranded fisher, a one-hour fish swirl, fish in morning fog, or
+  an evening rainbow. Each is optional. Accepting a tow lets you finish it after sleeping or reloading.
+- **Penny's post.** Penny brings mail in the morning. Unread letters wait in the deck mailbox in
+  delivery order. Read them in the Log, including four lost letters from Grandpa Wren that hint at
+  Beacon Two.
+- **Rusty** dozes by Tobi's shed. Pat her on the dock or in the Slipway panel.
+
+### Changed
+
+- The harbor aquarium reuses small sprites for its fish and glass details to keep the dock within
+  the canvas budget in rain. The fish still swim along the same paths.
+
+### Documentation
+
 - `README.md`, `CLAUDE.md`, this changelog and `docs/DESIGN.md` (the design, moved out of the Claude
   artifact, with the decisions of 8 December 2026) added.
 - `AGENTS.md` is the entry point for any AI agent, with a reading order, "Which file owns what", the

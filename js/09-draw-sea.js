@@ -157,6 +157,7 @@ function paintNear(x, cvs, s, P) {
   drawPickups(x, P);
   drawBoat(x, P, zoomT > 0.5 && s === 1);
   drawGulls(x);
+  if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
   if (s === 1) drawSaying(x);
   const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 1);
   if (tintA > 0.01) {
@@ -200,6 +201,7 @@ function renderSea(P) {
   drawMesas(c, P, false);
   drawFeatures(c, P);
   drawIslands(c, P);
+  if (zoomT < 0.5 && S.ev?.id === 'rainbow') drawSurprise(c);
   drawBirds(c, P);
   // reflection canvas
   const hzPx = Math.max(0, Math.floor(toPxY(HZ))),
@@ -309,6 +311,10 @@ function renderSea(P) {
   drawRoute(c, P);
   drawHot(c, P);
   drawWake(c, P);
+  if (zoomT < 0.5) {
+    if (S.ev?.id !== 'rainbow') drawSurprise(c);
+    drawFisherTow(c);
+  }
   // glows
   c.globalCompositeOperation = 'lighter';
   for (const g of glows) {
@@ -343,6 +349,7 @@ function renderSea(P) {
     c.strokeText(f.txt, x, y);
     c.fillText(f.txt, x, y);
   }
+  drawWeather(c);
 }
 function drawFore(c, P, a) {
   drawFore0(c, P, a);

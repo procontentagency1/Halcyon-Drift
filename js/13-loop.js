@@ -32,6 +32,7 @@ function update(dt) {
     return;
   }
   lifeUpdate(dt); // friends' routines, chatter, Pip, gulls (12b-life.js)
+  updateSurprise();
   if (scene === 'sea') updateSea(dt);
   else if (scene === 'dive') updateDive(dt);
   else updateCabin(dt);
@@ -52,6 +53,7 @@ function updateSea(dt) {
   const eng = UPG.engine.lv[S.upg.engine],
     ls = slv('sailing'),
     route = inRoute(),
+    dolphins = dolphinCurrent(),
     R = S.leg.rest;
   let dir = I.r - I.l;
   if (!S.leg.tarp && dir) {
@@ -62,7 +64,8 @@ function updateSea(dt) {
     }
   }
   let max = 92 * eng.spd * (1 + 0.02 * (ls - 1)) * (route ? (ls >= 8 ? 1.7 : 1.5) : 1);
-  if (S.fuel <= 0 && !route) max = 22;
+  if (dolphins) max *= DOLPHIN_SPEED;
+  if (S.fuel <= 0 && !route && !dolphins) max = 22;
   if (S.hull < 30) max *= 0.75;
   if (!R.engine) max *= 0.8;
   const nb = barnN();
@@ -84,7 +87,7 @@ function updateSea(dt) {
     toast("The engine coughs and won't go farther than the Shallows. Tobi can patch it.");
   }
   const wear = 1 - 0.04 * (ls - 1);
-  if (S.fuel > 0 && !route) S.fuel = Math.max(0, S.fuel - (dist / 150) * eng.eff * wear);
+  if (S.fuel > 0 && !route && !dolphins) S.fuel = Math.max(0, S.fuel - (dist / 150) * eng.eff * wear);
   S.hull = Math.max(0, S.hull - (dist / 520) * wear);
   sailAcc += dist;
   if (sailAcc >= 50) {
@@ -183,7 +186,10 @@ function dock() {
   S.boatX = d.x;
   save();
   if (d.id === 'beacon') openBeacon();
-  else openHarbor();
+  else {
+    finishFisherTow();
+    openHarbor();
+  }
 }
 function newDay(pass) {
   AU.sfx('morning');
@@ -205,7 +211,11 @@ function newDay(pass) {
     S.leg.pend = null;
     gv();
   }
-  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin };
+  rollWeather();
+  rollSurprise();
+  deliverMail();
+  const rainWatered = S.wx === 'rain' && rainWaterGarden();
+  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin, rainWatered };
   if (phase() === 4) toast('Tonight is a full moon. Strange fish rise out on the Flats.');
   if (daysLeft(S.day) === 3)
     toast(`${SEASONS[seasonOf(S.day)]} ends in 3 days. Harvest what you can; crops still growing then will wither.`);

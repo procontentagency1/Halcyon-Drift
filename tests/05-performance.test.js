@@ -4,7 +4,9 @@
 // is being drawn live every frame: put it in a cached() sprite (see AGENTS.md, "Performance rules").
 const BUDGET = { harbor: 2400, sea: 2200, mesas: 2500, flats: 2500, cabin: 3800, dive: 1200 };
 const SCENES = [['harbor', { t: 20 * 60, x: 470 }], ['sea', { t: 21 * 60, x: 1500 }], ['mesas', { t: 18.5 * 60, x: 3000 }],
-  ['flats', { t: 23 * 60, x: 5200 }], ['cabin', { t: 20 * 60, x: 470, cabin: 1 }], ['dive', { t: 12 * 60, x: 1500, dive: 1 }]];
+  ['flats', { t: 23 * 60, x: 5200 }], ['cabin', { t: 20 * 60, x: 470, cabin: 1 }], ['dive', { t: 12 * 60, x: 1500, dive: 1 }],
+  ['rain at harbor', { t: 9 * 60, x: 470, weather: 'rain', budget: BUDGET.harbor }],
+  ['fog at sea', { t: 8.5 * 60, x: 1500, weather: 'fog', budget: BUDGET.sea, surprise: 'fogfish' }]];
 // counts every CanvasRenderingContext2D method call on the page
 const COUNT = `(() => { window.CC = { n: 0 }; const P = CanvasRenderingContext2D.prototype;
   for (const k of Object.getOwnPropertyNames(P)) { const d = Object.getOwnPropertyDescriptor(P, k);
@@ -20,10 +22,21 @@ module.exports = async (t, H) => {
   await p.evaluate(() => { const S = HD.S; S.tutDone = 1; S.leg.tarp = 1; S.leg.clutter = []; HD.upkeepNight(); HD.upkeepNight(); });
   for (const [name, sc] of SCENES) {
     await p.evaluate(o => { const S = HD.S; S.time = o.t; S.boatX = o.x; HD.B.v = 0;
+      S.wx = o.weather || 'clear';
+      S.ev = o.surprise ? { id: o.surprise, day: S.day, x: o.x + 160, stage: 'ready', passenger: false } : null;
       if (HD.scene === 'dive') HD.setScene('sea'); if (o.cabin && HD.scene !== 'cabin') HD.enterCabin(); if (!o.cabin && HD.scene === 'cabin') HD.leaveCabin(); if (o.dive) HD.startDive(); }, sc);
-    await H.wait(p, 2500);   // let the sprite cache warm up
+    // A scene swap can also move and zoom the camera. Wait for the actual scene and view to settle
+    // before warming their caches, even when browser scheduling makes the transition take longer.
+    await p.waitForFunction(({ cabin, dive }) => {
+      const expected = cabin ? 'cabin' : dive ? 'dive' : 'sea';
+      const target = cabin ? HD.S.boatX - 28 - VW / 2 : clamp(HD.S.boatX - VW * 0.4, 0, WORLD - VW);
+      return HD.scene === expected && !fadeTo && Math.abs(zoomT - (cabin ? 1 : 0)) < 0.01 &&
+        Math.abs(camX - target) < 2;
+    }, sc);
+    await H.wait(p, 2500);
     const n = await p.evaluate(() => new Promise(res => { let i = 0, c0; const f = () => { if (i === 0) c0 = CC.n; if (++i < 61) requestAnimationFrame(f); else res((CC.n - c0) / 60); }; requestAnimationFrame(f); }));
-    t.ok(n <= BUDGET[name], `${name}: ${Math.round(n)} canvas calls per frame (budget ${BUDGET[name]})`);
+    const budget = sc.budget || BUDGET[name];
+    t.ok(n <= budget, `${name}: ${Math.round(n)} canvas calls per frame (budget ${budget})`);
   }
   t.ok(p.errs.length === 0, 'no page errors' + (p.errs.length ? ': ' + p.errs.join(' | ') : ''));
   await ctx.close();
