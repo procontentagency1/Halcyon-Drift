@@ -399,12 +399,14 @@ thirds of Stardew, because our world is smaller and this is a side project; they
 ### Order of work
 
 1. **0.6.1:** the art pass (unchanged).
-2. **0.7 becomes "year one complete"**, built in three parts (decided): 0.7.1 crops for every season (moved
-   forward from 0.9) with more cooking and crafting recipes; 0.7.2 festivals, calendar, birthdays and
-   the Lantern Harbor people's lines and heart scenes to the year-one target; 0.7.3 Beacon Two and
+2. **0.7 becomes "year one complete"**, built in four parts (decided): 0.7.1 crops for every season (moved
+   forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
+   Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
+   scenes to the year-one target; 0.7.4 Beacon Two and
    chapter 1 with the logbook pages, the shipping crate and the Today list.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
-4. **A walkable Lantern Harbor** comes with 0.11, before Coralcourt (decided); other towns stay panels.
+4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen
+   among the people; two or three walkable interiors in 0.11. Other towns stay panels with a picture.
 
 ## World and story
 
@@ -524,8 +526,8 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
 - **Little daily reasons**: three hotspots, one request, a morning summary with the moon and weather.
 - **Wren's logbook pages** (replacing the older "beacon offerings"): small sets of things from several
   systems that visibly restore the harbor and routes (Vision to 1.0).
-- **Decided:** towns stay panels (menus) for now. Lantern Harbor becomes walkable with 0.11 (decided 8
-  December 2026); other towns stay panels.
+- **Decided:** towns stay panels (menus) for now. Lantern Harbor becomes walkable in two stages (decided 8
+  December 2026; see Walking Lantern Harbor); other towns stay panels.
 
 ## Lively Harbor (0.5 to 0.7)
 
@@ -631,8 +633,24 @@ Ranching is planned for 0.10.
 
 ### 0.7 Festivals and Beacon Two
 
-**Decided** 8 Dec 2026: 0.7 is built as "year one complete" in three parts (0.7.1 crops and recipes,
-0.7.2 festivals and lines, 0.7.3 Beacon Two); see the Build plan and the Depth plan.
+**Decided** 8 Dec 2026: 0.7 is built as "year one complete" in four parts (0.7.1 crops and recipes,
+0.7.2 the harbor boardwalk, 0.7.3 festivals and lines, 0.7.4 Beacon Two); see the Build plan, the Depth
+plan and Walking Lantern Harbor.
+
+### Walking Lantern Harbor (decided 8 December 2026)
+
+Built the way the cabin is (0.5.3): its own scene and camera, the same walking (`walkTo`), cached
+people and buildings, the same action buttons.
+
+- **Stage A, the boardwalk (0.7.2):** step off the Kettle when docked and walk left and right along a
+  boardwalk about three screens long: Marisol's shop, Tobi's slipway, Mira's house, the request board,
+  Penny's post nest, the musholla, the chapel and the festival square. Friends stand and walk there on
+  their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
+  opens them.
+- **Stage B, interiors (0.11):** two or three buildings to walk into, Marisol's shop first; the others
+  stay panels with a picture.
+- **Watch:** the canvas budget (cache the boardwalk like the cabin), tap targets for doors and people
+  on a small phone, routines at every hour, Reduce motion.
 
 **Decided** 8 Dec 2026: the game has no weekdays, only the 7-day moon cycle, so weekly events follow
 the moon instead of named days.
@@ -952,6 +970,26 @@ lining up for docks. Keep the dock prompt easy to catch when approaching at spee
 and keyboard, and keep the same braking and control feedback with Reduce motion enabled. Running
 low on fuel follows the existing sailing rules.
 
+**Engines and boosts (decided 8 December 2026):**
+
+| Engine | Speed | Comes with |
+|---|---|---|
+| Sputter engine | 1× | The start |
+| Tidal engine | 1.35×, uses less fuel | In the game |
+| Current engine | 1.6× | Reefcopper (0.8) |
+| Gale engine | 1.85× | Glimmer iron |
+| Moon engine | 2.1× | Moonsilver |
+| Song engine | 2.4×, rides the beacons' light | Songsteel |
+
+- **Full throttle:** hold to go faster for more fuel (the proposal above, from 0.7.4).
+- **Kelp-oil boost:** a crafted fuel cell gives 5 to 10 seconds of turbo.
+- **Current lanes:** visible streaks on the sea give free speed to whoever steers into them.
+- **Sails:** on windy days the Kettle's mast carries a sail and sails without fuel (ties to weather).
+- **Beacon flare:** sail straight to a lit beacon, like Stardew's totems.
+- **Cozy rules:** at boost speed floating finds cannot be picked up (fast or curious, the player
+  chooses); the dock prompt stays easy to catch; speed streaks are reduced with Reduce motion; the
+  boost button appears only at sea, through `actions()`.
+
 Measure the same crossing with the patched engine, the Tidal engine at cruise and full throttle,
 and a lit route. Include time, fuel used, missed landmarks, and whether the player can dock on
 the first approach. Tune the speed gain, fuel cost, and control placement after the phone playtest.
@@ -1139,12 +1177,13 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
 | 0.7.1 | Year one complete, part 1: crops for every season, more cooking and crafting recipes | Planned |
-| 0.7.2 | Year one complete, part 2: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
-| 0.7.3 | Chapter 1, Beacon Two: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
+| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A) | Planned |
+| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
-| 0.11 | Chapter 4, Coralcourt: Beacon Four, a walkable Lantern Harbor, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
+| 0.11 | Chapter 4, Coralcourt: Beacon Four, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, Hum and the Tidefolk, songs, the seabed farm | Planned |
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, rough-sea days, the stranded Wayfin calf | Planned |
@@ -1264,9 +1303,12 @@ from material and craft); Beacon One's "offerings" become "supplies" in 0.6.1.
 added. Proposed and still to confirm: 0.7 as "year one complete" in three parts, with crops for every
 season moved forward from 0.9, and a walkable Lantern Harbor with 0.11.
 
-**8 December 2026, by the owner (all agreed):** 0.7 is "year one complete" in three parts (0.7.1 crops
-for every season and recipes, moved forward from 0.9; 0.7.2 festivals, birthdays and lines; 0.7.3
-chapter 1 and Beacon Two). Lantern Harbor becomes walkable with 0.11. Item lists for crops (8 in each
+**8 December 2026, by the owner (all agreed):** 0.7 is "year one complete" in four parts (0.7.1 crops
+for every season and recipes, moved forward from 0.9; 0.7.2 the harbor boardwalk; 0.7.3 festivals,
+birthdays and lines; 0.7.4 chapter 1 and Beacon Two). Lantern Harbor becomes walkable in two stages:
+the boardwalk in 0.7.2, interiors in 0.11. Engines follow the material ladder up to the Song engine
+(2.4×), with full throttle, a kelp-oil boost, current lanes, sails on windy days and beacon flares
+(Sailing speed). Item lists for crops (8 in each
 of three seasons, underwater crops, coral trees), ranch products, processing machines, five tool tiers
 and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **cordial press**
 (no alcohol in the game).

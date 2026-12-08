@@ -26,7 +26,8 @@ faith, kindness with real effects, the Sharing Moon and Memories; charms renamed
 New writing guide `docs/WRITING.md`, and a Depth plan in `docs/DESIGN.md` with Stardew as the close
 reference for how much each system holds; 0.7 split into three parts (year one complete), item lists for
 crops, ranch products, machines, tools and crafting, the ferment cask renamed cordial press, and a
-walkable Lantern Harbor planned with 0.11.
+walkable Lantern Harbor in two stages (the boardwalk in 0.7.2, interiors in 0.11); an engine ladder
+up to the Song engine with full throttle, a kelp-oil boost, current lanes, sails and beacon flares.
 
 ## 0.6.0 Friends and Pets (December 2026)
 
