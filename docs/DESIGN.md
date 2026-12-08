@@ -576,19 +576,47 @@ or engage in a light encounter. If the player runs low on energy or gets overwhe
 them to the Kettle with the materials they already gathered. Saltmarrow Wrecks and Kelp Cathedral
 are possible settings. The submersible has no assigned release.
 
-**Owner's idea (8 December 2026): submarine caves and sea companions.** Proposal; brainstorm the
-details with the owner before planning a version.
+**Deep Caves: submarine combat and sea companions (decided with the owner, 8 December 2026).**
+Inspired by the feel of Stardew's mines (not its content). Not the same as the 0.7 tidal cave, which
+is a calm stop on the surface route.
 
-- **Caves with combat, inspired by the feel of Stardew's mines** (the feel, not its content): the
-  submarine goes down a sea cave floor by floor, deeper floors are harder and pay better (ore,
-  salvage, rare fish, materials for upgrades). Creatures can be fought and defeated; the challenge is
-  real. Losing only tows you back to the Kettle; what you carry is kept (pillar 2).
-- **Sea companions:** underwater pets that ride along in the submarine and help in caves, from small
-  ones up to a megalodon as the rare late-game companion. Each is earned (rescued, befriended, hatched),
-  grows stronger, and has its own way of helping. The megalodon may get a Lumora name and look so it
-  feels like this world's own creature.
-- Questions to settle: how combat is controlled on a phone with one thumb; how sea companions relate
-  to the pet places aboard (0.6 rules); submarine upgrades; where it sits in the roadmap.
+- **Loop:** the submarine goes down a sea cave floor by floor. Each floor is a small cave with
+  monsters, rocks and coral to break for materials, salvage chests and the way down. Deeper floors are
+  harder and pay better. Every 5 floors a stop you can start from next time; every 10 floors a boss
+  with clear attack patterns (for example a giant crab, an ink octopus, a lightning eel).
+- **Health is the Hull** (decision 14: no new resource). Hull at zero tows the submarine home; what
+  you carry is kept. No game over.
+- **Controls:** shooting is **automatic** on every device: the submarine aims at the nearest target.
+  Phone: move with the left thumb, hold the fire button to keep firing, a second button for the special
+  weapon. PC: WASD or arrows to move, `Space` to fire, `G` for the special weapon.
+- **What can be shot: only monsters and cave creatures.** Ordinary fish are never shot; they stay
+  with the fishing mini-game, so fishing keeps its value. Caves have their own creatures and finds.
+- **Weapons**, each upgradeable (damage, fire rate, a special effect): Harpoon gun (single strong
+  shot, the first weapon), Bubble blaster (spread, for swarms), Sonar pulse (a ring that stuns),
+  Flare (lights dark caves, scares light-shy creatures), Torpedo (very strong, ammo crafted from cave
+  materials).
+- **Submarine upgrades:** stronger Hull, faster engine, brighter lamps, more cargo. Paid with TM and
+  cave materials, at Tobi's or a new submarine dock. The loop: go deeper, better materials, a stronger
+  submarine and weapons.
+- **Sea companions, bought** at an aquarium shop (a new person to design), and they level up as they
+  come along. They ride in the submarine; how they relate to the pet places aboard (0.6) is settled
+  when the version is planned.
+
+  | Tier | Examples | Role |
+  |---|---|---|
+  | Common (cheap) | lantern fish, seahorse | picks up loot, lights the cave |
+  | Middle | turtle, small octopus | slowly repairs the Hull, inks enemies |
+  | Rare | reef shark, electric ray | attacks, shocks swarms |
+  | Top | **Megalodon** | big attacks, small monsters flee |
+
+  The Megalodon is expensive **and** only offered after beating a deep boss, so it feels earned. It may
+  get a Lumora name and look so it feels like this world's own creature.
+- **Start small:** a prototype with 10 floors, one boss, 2 weapons (Harpoon gun and Sonar pulse),
+  4 monster kinds and 2 common sea companions. The owner plays it on a phone; if it is fun, grow it
+  toward more floors, weapons, companions and the Megalodon.
+- **Watch:** canvas budget underwater (cache cave tiles and creature poses), Reduce motion for
+  shakes and flashes, tap targets and buttons on a small phone, readable telegraphs before attacks.
+- **When:** after 0.7 and before 0.8; the version number is set when it is planned.
 
 ## Fishing
 
@@ -648,6 +676,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.7 | Festivals and Beacon Two, with a proposed route and sea-cave prototype | Planned |
+| After 0.7 | Deep Caves prototype: submarine, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions | Planned |
 | 0.8 | Garden and Fernwick | Planned |
 | 0.9 | Ranch and Beacon Three | Planned |
 | 1.0 | Floating homestead and Coralcourt | Planned |
@@ -724,3 +753,8 @@ income, and bring a basic four-pot drip coil forward to give the first harvests 
 are defeated is allowed, as long as there is no game over and nothing is lost for good (pillar 2). The
 story's ending stays peaceful: the Tidefolk and the Wayfins are not enemies. Submarine caves with
 combat and sea companions (up to a megalodon) are recorded as a proposal under Underwater exploration.
+
+**8 December 2026, by the owner:** the Deep Caves plan under Underwater exploration is agreed:
+automatic aiming, only monsters and cave creatures can be shot (never ordinary fish), weapons and the
+submarine are upgradeable, sea companions are bought in tiers up to the Megalodon (offered after a deep
+boss), starting with a small prototype after 0.7.

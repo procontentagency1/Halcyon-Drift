@@ -94,6 +94,7 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
 | Version | Theme | Main contents |
 |---|---|---|
 | **0.7 (next)** | Festivals and Beacon Two | Moon Market on full moons, fishing contest on new moons, Flower Festival on day 14, calendar, birthdays, 10-heart scenes and keepsakes, Beacon Two, the first Lantern Festival at the end of Stillwater |
+| After 0.7 | Deep Caves prototype | Submarine caves with auto-aim combat (only monsters), upgradeable weapons and submarine, sea companions bought in tiers up to the Megalodon; start with 10 floors (`docs/DESIGN.md`, Underwater exploration) |
 | 0.8 | Garden and Fernwick | Crops for every season (Nell's seeds), raft growth, expanded irrigation, Farming skill and specializations, processing; the economy simulator |
 | 0.9 | Ranch and Beacon Three | Puffhens, Milk snails, Fluffrays, coops and barns on the raft |
 | 1.0 | Floating homestead and Coralcourt | The Kettle's third floor, free raft layout, Glasshouse, exterior customising |
