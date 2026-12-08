@@ -322,8 +322,11 @@ it (0.5.1, 0.5.2…). Every part is a release the owner can play. A fix-only rel
 
 **Where the version appears** (change all of them together):
 `js/15-panels.js` (the menu's "Halcyon Drift alpha 0.x.y" line), `package.json` (`version`),
-`README.md` ("Current version"), `CHANGELOG.md` (the heading), `HANDOFF.md` (Version history), and a
-git tag `v0.x.y` on the release commit.
+`README.md` ("Current version"), `CHANGELOG.md` (the heading), `HANDOFF.md` (Version history), and
+the subject of the release commit: `Release 0.x.y: Name`. That commit subject is how a release is found
+in the history (`git log --grep "^Release"`). A git tag `v0.x.y` is welcome where your environment can
+push tags (Claude Code cloud sessions cannot: the push is refused); the owner can also add one later
+under Releases on GitHub.
 
 **Branches.** `main` is what players get: GitHub Pages serves it at
 https://procontentagency1.github.io/Halcyon-Drift/ about a minute after each push. Work in progress
@@ -341,7 +344,7 @@ or secrets: the repository is public.
    `0.x.y Name (Month Year)` and start a new empty **Unreleased**.
 3. Update `HANDOFF.md` (date, version history, what comes next, known issues) and the Build plan
    status in `docs/DESIGN.md`.
-4. With the owner's go: merge to `main`, tag `v0.x.y`, push both (`git push origin main --tags`).
+4. With the owner's go: merge to `main` with the release commit `Release 0.x.y: Name`, and push.
 5. Open the Pages URL and check that the game starts without errors (a page with the right version in
    the menu, no errors in the console).
 6. **Only for Claude sessions in the owner's claude.ai account:** also republish the mirror artifact

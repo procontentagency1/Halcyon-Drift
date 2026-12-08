@@ -173,8 +173,8 @@ GitHub Pages is the main home and the artifact a mirror.
 
 ## Backups and rollback
 
-- Git history on GitHub is the main backup. The first commit is alpha 0.5.1 (tag `v0.5.1`); each release
-  has a tag `v0.x.y`.
+- Git history on GitHub is the main backup. The first commit (`bbb8b7b`) is alpha 0.5.1; from now on
+  each release is a commit named `Release 0.x.y: Name` (`git log --grep "^Release"`).
 - To roll the live game back: revert the bad commit on `main` (`git revert`, then push), and tell the
   owner. For the artifact mirror (Claude only), republish an earlier version's `index.html` and `js/`
   from git; the artifact also keeps its own history.

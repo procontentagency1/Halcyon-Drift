@@ -17,7 +17,6 @@ No change to the game yet. Documentation for the long run:
 - `AGENTS.md` is the entry point for any AI agent, with a reading order, "Which file owns what", the
   bug workflow, lessons from past bugs, and versions, branches and releasing.
 - `HANDOFF.md` rewritten for new conversations; GitHub Pages is the game's main home (`.nojekyll`).
-- Git tag `v0.5.1` on the first commit.
 
 ## 0.5.1 Lively Harbor, part 1 (December 2026)
 
