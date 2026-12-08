@@ -15,7 +15,7 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
 | Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
 | Fernwick Reeds | A beacon | Low tide shows the mudflats | Puffcod, clams, seeds |
-| Saltmarrow Wrecks | Crane | Low tide exposes the Ark hulls | Scrap, engine parts, relics |
+| Saltmarrow Wrecks | Crane | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
 | Kelp Cathedral | Dive bell | Dark below | Lantern eels, song-pearls |
 | Spireback Atolls | Beacon 5 | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
@@ -168,7 +168,8 @@ is a calm stop on the surface route.
   One, closed by rubble since the Quiet; the mouth opens in chapter 2 when Tobi finishes the Teacup.
   Close enough for a short dive every day, like Stardew's mines. The caves are their own scene, like the
   cabin: each floor is a small cave seen from the side, and the Teacup moves freely in it.
-- **Story:** the monsters are the beacons' static given shape (Vision to 1.0); bosses guard song-shards.
+- **Story:** the monsters are creatures twisted by the dark of the Long Dark (Vision to 1.0); bosses
+  guard song-shards, pieces of the Wayfin song. The calf senses song-stones and guides the Teacup.
   The Megalodon keeps "Megalodon" as a working name until it gets a Lumora name and look.
 
 ## Sailing speed

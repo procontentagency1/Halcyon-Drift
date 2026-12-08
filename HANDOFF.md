@@ -99,7 +99,7 @@ version table is its Build plan. In short:
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave |
+| 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |
@@ -137,13 +137,8 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-One story choice still needs the owner's yes (marked *to confirm* in `docs/DESIGN.md`); 1.0 as the
-ending and Grandpa Wren's fate were decided on 8 December 2026 (Decision log).
-
-1. **Director Vale** of the Beacon Guild as a person on the other side, persuaded and not defeated?
-   The owner asked whether he contradicts the game's spirit of lighting the beacons; Claude proposed
-   that the harm comes from the Guild's forced amplifiers, not from the player's lighting, and gave him
-   a backstory (afraid of the dark since the Quiet; he dismissed Wren's warning). Blocks chapter 3 (0.9).
+None at the moment. The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director
+Vale were decided on 8 December 2026 (Decision log in `docs/DESIGN.md`).
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.

@@ -89,65 +89,113 @@ ending changes the world and opens more to do:
 | Year-two lines, later heart scenes, Wren's last letter on each anniversary | Year-two dialogue |
 | Co-op, after 1.0 | Multiplayer |
 
-### The story, built on Pixar and Disney principles
+### The story: "Love lets go" (decided by the owner, 8 December 2026)
 
-- **Theme: listening.** The beacons "shouted" (pushed brighter and louder) and hurt the sea; healing
-  comes from listening. Wren listened to the sea, but nobody listened to Wren. Making friends is
-  listening to people. Every main arc reflects the theme.
-- **Story spine.** Once upon a time, Lumora's towns were joined by light. Every day since the Quiet,
-  Lantern Harbor has got by alone. One day you arrive with Wren's Kettle. Because of that, Beacon One
-  lights and the harbor hopes again. Because of that, the Beacon Guild wants every beacon brighter and
-  faster. Because of that, the sea grows restless: fish keep away and the caves fill with static.
-  Until finally you learn what Wren knew and retune the beacons with song instead of force. And ever
-  since, people and the sea live side by side.
-- **Want and need.** The player *wants* to finish Wren's work by lighting every beacon; the player
-  *needs* to understand that Wren's real work was healing the sea.
-- **Midpoint reversal (chapter 5, Saltmarrow):** the Ark wrecks prove the beacons caused the Quiet. The
-  beacons you lit made things worse.
-- **All is lost (chapter 7):** a Wayfin calf strands at Lantern Harbor, confused by the beacons' hum,
-  and the harbor splits between "brighter is safer" and the truth. Nobody dies; the stakes are the
-  people you care about.
-- **Climax:** at the last Lantern Festival every friend you helped retunes a beacon from their own
-  town. The friendships you built save the sea.
-- **Grandpa Wren** is the mystery that pulls through the whole game: Penny's letters and the logbook
-  reveal what he found, why nobody believed him, and where he went. **Decided** (owner, 8 December
-  2026): he reached the Moonwell late in life, came home, wrote his letters for his grandchild and died
-  peacefully; his last letter waits at the Moonwell. Warm, not sad, and it agrees with the game's text
-  ("since he passed"). His letters are real things he wrote while alive: **no ghost or spirit ever
-  appears or speaks** (Faith and kindness); death is treated with respect and grief gently.
-- **A person on the other side, not a villain** *(to confirm)*: Director Vale of the Beacon Guild wants
-  the beacons brighter because he is afraid. He is persuaded, not defeated.
+Replaces the earlier "listening" story, whose midpoint ("the beacons you lit made things worse") made
+the player's work feel wrong. Lighting a beacon is now **always good**.
+
+- **In one sentence:** raise a lost Wayfin calf and relight the beacons that guide her family home,
+  finishing the promise your grandfather gave his life to.
+- **Theme, simple enough for a child:** love lets go, and what we love comes home. It covers the calf
+  (letting her go), Tobi (letting go of anger), Pell and Vale (letting go of guilt) and the player
+  (forgiving Wren).
+- **The world's rules:** the **Wayfins**, huge gentle whales with glowing fin-lines, once guided ships
+  between the towns; the Lantern Routes are their old migration paths and the beacons stand on their
+  song-stones. Forty years ago, in a great storm, **the Long Dark**, every beacon failed: the Wayfins
+  lost their way and vanished, and the towns drifted apart. That is **the Quiet**. Every beacon lit
+  reconnects a town and calls the Wayfins closer.
+- **The spine.** Once upon a time, Wayfins and beacons joined Lumora's towns. Every day since the
+  Quiet, Lantern Harbor has got by alone. One day you arrive with Wren's Kettle and find the calf he
+  left in your care. Because of that, you light the beacons one by one and she grows. Because of that,
+  towns, friends and families find each other again, and old wounds open. Until finally, at the
+  Moonwell, her family comes and you let her go. And ever since, she comes home to visit.
+- **Want and need.** The player *wants* to light every beacon and keep the calf; the player *needs* to
+  learn to let go, and to forgive Wren for leaving his family.
+- **Three layers of secret**, each answering one question and raising the next:
+
+  | Chapter | Revealed | The question that pulls the player on |
+  |---|---|---|
+  | 1 | Wren left the calf in a hidden cove: "Look after her for me." | Why did Wren care so much for this whale? |
+  | 5 (midpoint) | Wren's journal in his first boat's wreck: on the night of the Long Dark the calf's mother died saving his boat; he promised to bring her calf home, and the promise cost him his family | But why did every beacon fail that night? |
+  | 7 (all is lost) | **Director Vale confesses:** as a young keeper on duty that night he forced the beacons past their limit to cut through the storm, on the Guild's orders; they overloaded and all went dark. He buried Wren's name to hide it and has carried the guilt for forty years | Can the harbor forgive? |
+  | Finale | Wren's last letter, and a letter from the player's parent | (answered) |
+
+- **Director Vale** (decided): the Beacon Guild's friendly, very protective director. He helps the
+  player with contracts, money and materials, but always urges "slowly, safely" and warns against the
+  long voyages, which feels wise until it feels odd. His secret is only about the past: the player's
+  beacons, lit Wren's way, are always good. Not a villain: he confesses, Tobi is angry for one scene and
+  forgives at the festival, and Vale lights the last beacon himself to make amends.
+- **Small conflicts between people** (subtle, through heart scenes and lines): Tobi resents Wren for
+  leaving him to rebuild alone, then turns that anger on Vale, then forgives both; Pell believes his
+  dark beacon was his fault and learns it was not; Marisol and Tobi argue whether the harbor should be
+  rebuilt or left; Anwen (data) and Hum (songs) disagree about the Wayfins and both turn out right;
+  Juno wants to sell Wayfin relics and changes her mind; Kiki wants to sail away while Bas wants to stay,
+  a small mirror of letting go; the player's parent, never seen, writes now and then, still hurt by
+  Wren, and at the end receives his journal page and makes peace.
+- **Arcs kept from before:** Marisol, who looks after everyone, finds a dream of her own; Hum, who
+  distrusts people, trusts the player because of the calf; every new person gets a flaw and an arc.
+- **Progress always feels good.** Sad moments are allowed only as the spark for a happier one after
+  them, as in *Up*. About nine tenths of the journey is light and joyful.
+
+  | Sad moment | The happier moment it leads to |
+  |---|---|
+  | The mother's death (chapter 5), told as a brave rescue | Gratitude; the calf sings her mother's song for the first time |
+  | The storm (chapter 7): the calf strands, frightened but not badly hurt | The whole harbor keeps her company all night with lamps, songs and food: the warmest scene in the game, where every kindness pays off |
+  | Vale's confession | The harbor makes peace; Vale lights the last beacon |
+  | Letting her go at the Moonwell, framed as a graduation | The next morning she greets the Kettle at the harbor mouth |
+
+- **The calf is a joy, never a chore.** The player names her. She grows on every Beacon Night and learns
+  a new trick (splashing, jumping, following the Kettle, bringing small gifts like Pip) and a new
+  ability: herding fish toward the line, pushing the Kettle faster, finding treasure, guiding the way
+  in the caves, towing the homestead raft, singing. She is never sick, hungry or sad from neglect;
+  feeding and play are optional and give hearts and small gifts; after an absence she is glad, never
+  reproachful. Small weekly moments (a new trick through play) keep her growth visible between beacons,
+  and Wren's logbook keeps a "growing up" page with a picture per chapter. No timer ever: she waits.
+- **Beacon Night: every beacon is a celebration** (like the Junimo scene after a Community Center room):
+  the light runs along the route, the calf sings and her family answers from far away; at once a new
+  town, new shop goods, new seeds and fish, a gift from the keeper, and the calf grows. **People gain
+  too:** the lit route is fast and needs no fuel, trade returns with better goods and prices, a new
+  resident moves to the harbor, more boats moor, houses light their windows, fish come back, and a bond
+  between towns is mended. The next morning's summary shows the harbor changed ("Lantern Harbor: two
+  new boats moored"), a lantern is added for the Lantern Festival, and a letter from Wren points to the
+  next beacon with one more clue.
+- **Climax:** in the worst storm of the Long Dark season the Kettle's engine fails on the way to the
+  Moonwell and **Tobi tows her**, as Wren once towed him home. Every friend's town lights its beacon;
+  the beacons sing; the Wayfins come.
 - **Setups and payoffs**
 
   | Setup | Payoff |
   |---|---|
-  | Wren hums a strange tune in his letters | It is a Tidefolk song, the key to the last retuning |
-  | Pip's lantern flickers for no reason | It answers song-stones: Pip was a Tidefolk companion who sailed with Wren |
-  | Wren towed Tobi home after the Quiet | At the climax Tobi tows the Kettle to the Moonwell when her engine fails |
-  | The opening letter: "If you're reading this, the Kettle is yours" | Wren's last letter opens the same way, now proud |
+  | Wren hums a strange tune in his letters | It is the calf's mother's song; the calf sings it at the midpoint and at the Moonwell |
+  | Pip's lantern flickers for no reason | It answers song-stones: Pip sailed with Wren and the Tidefolk |
+  | Wren towed Tobi home after the Quiet | At the climax Tobi tows the Kettle to the Moonwell |
+  | Vale always says "slowly, safely" | His confession: he once pushed too hard, and everyone paid |
+  | The opening letter: "If you're reading this, the Kettle is yours" | Wren's last letter opens the same way: "I chose the sea and missed you growing up. You chose both. I'm proud." |
   | The logbook's blank pages | The last page is written by the player |
 
-- **Character arcs** (each friend's 2 to 10 heart scenes tell one): Tobi, gruff, learns to listen and
-  admits he misses Wren; Pell forgives himself for the beacon going dark on his watch; Marisol, who
-  looks after everyone, finds a dream of her own; Hum, who distrusts people, trusts you because you
-  listened; Vale learns that safe is not the same as bright. Every new person gets a flaw and an arc.
-- **Cave monsters fit the theme:** they are the beacons' static given shape (working name: static-touched
-  creatures), not ordinary animals, so fighting them clears the noise. Defeated, they burst into light
-  and song-shards. The Tidefolk and the Wayfins are never enemies.
+- **Cave monsters:** creatures twisted by the dark of the Long Dark (working name: dark-touched),
+  drawn to the deep caves; defeated, they burst into light and song-shards. The Tidefolk, keepers of
+  the Wayfin songs who have avoided people since the Long Dark, and the Wayfins are never enemies.
+- **Grandpa Wren** (decided): he reached the Moonwell late in life, came home, wrote his letters for his
+  grandchild and died peacefully; his last letter waits at the Moonwell. It agrees with the game's text
+  ("since he passed"). His letters are real things he wrote while alive: **no ghost or spirit ever
+  appears or speaks** (Faith and kindness); death is treated with respect and grief gently.
+- **After the ending:** the calf, grown, visits the harbor mouth at every new moon; on every Moonwell
+  Night she comes with her family, and one year with a calf of her own. What we love comes home.
 
 ### Chapters
 
 | Chapter | Beacon and place | Key people | Story | New play |
 |---|---|---|---|---|
 | Prologue (built; 0.6.1 polishes it) | Beacon One, Lantern Harbor | Marisol, Tobi, Pell | Restore the Kettle, light Beacon One | Fishing, garden, friends, pets |
-| 1 | Beacon Two, past Moonglass Flats | Dr. Anwen Ka | Anwen's data: fish leave whenever a beacon lights; the first hint something is wrong | Festivals, calendar, Wren's logbook pages, tidal cave |
-| 2 | The Deep Caves under the harbor | Tobi, the aquarium keeper | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the caves are full of static | Submarine combat, sea companions, tool upgrades |
-| 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | A song-stone under the beacon; the Guild arrives | The homestead aboard, coral trees, processing, ranch |
-| 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for a tuning lens; a frightened Tidefolk child | The Kettle's third floor, free decorating, customising |
-| 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | The Ark wrecks: why the Quiet happened | Crane, dive bell, deeper caves |
-| 6 | Beacon Six, Kelp Cathedral | Hum | Earning the Tidefolk's trust; retuning with song | Tidefolk barter, songs, the seabed farm |
-| 7 (all is lost) | Beacon Seven, Spireback Atolls | The last keeper | Rough seas; the stranded Wayfin calf; the harbor divided | Rough-sea days, long routes |
-| Finale | The Moonwell | Everyone | Wren's last letter; the Wayfins come home; the whole sea lights | The ending |
+| 1 | Beacon Two, past Moonglass Flats | Dr. Anwen Ka | **The calf** in a hidden cove with Wren's note; Anwen helps her grow strong | Festivals, calendar, Wren's logbook pages, the calf, tidal cave |
+| 2 | The Deep Caves under the harbor | Tobi, the aquarium keeper | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the calf senses song-stones and guides it; dark-touched creatures | Submarine combat, sea companions, tool upgrades |
+| 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | The Guild arrives, kind and cautious; Fernwick says Wren left his family; Tobi admits his resentment; the calf tows the raft | The homestead aboard, coral trees, processing, ranch |
+| 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for the beacon's lens; a frightened Tidefolk child; the calf finds a hidden route | The Kettle's third floor, free decorating, customising |
+| 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | Wren's first boat and journal: the mother's rescue and Wren's promise; the calf sings her mother's song | Crane, dive bell, deeper caves |
+| 6 | Beacon Six, Kelp Cathedral | Hum | Earning the Tidefolk's trust; Hum teaches the Wayfin song; her family answers for the first time | Tidefolk barter, songs, the seabed farm |
+| 7 (all is lost) | Beacon Seven, Spireback Atolls | The last keeper, Vale | The worst storm; the calf strands at the harbor and everyone keeps her company; Vale confesses | Rough-sea days, long routes |
+| Finale | The Moonwell | Everyone | Tobi tows the Kettle; Vale lights the last beacon; the Wayfins come; letting her go; Wren's last letter | The ending |
 | After the ending | Everywhere | — | Year two and beyond | Endless deep floors, collections, festivals |
 
 ### What ties every system together: Wren's logbook
@@ -165,7 +213,7 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
 |---|---|
 | Fishing: TM, specimens for Anwen's research, cooking | Meals, logbook pages, the smoker |
 | Garden and ranch: produce and goods | Sales, gifts, meals, pet food, processing, logbook pages |
-| Deep Caves: ores, salvage, song-shards | Tool, Kettle and submarine upgrades; logbook pages; beacons |
+| Deep Caves: ores, salvage, song-shards (pieces of the Wayfin song) | Tool, Kettle and submarine upgrades; logbook pages; beacons |
 | Cooking: meals with buffs | Energy, better bites, cave strength, a tougher hull |
 | Friends: recipes, discounts, personal quests | Help at the climax, keepsakes |
 | Decor: comfort | More energy each day |
@@ -303,7 +351,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A) | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
@@ -472,3 +520,12 @@ Grandpa Wren reached the Moonwell late in life, came home, wrote his letters and
 letters are real, and no ghost or spirit appears. Director Vale is still open. The design is split into
 an index (`docs/DESIGN.md`: Vision, Build plan, Decision log) and topic files in `docs/design/`, so an
 agent reads only what a task needs; nothing in the content changed.
+
+**8 December 2026, by the owner:** the story becomes **"Love lets go"** (Vision to 1.0): the player
+raises a lost Wayfin calf that Wren left in their care and relights the beacons that guide her family
+home; lighting a beacon is always good; the Quiet came from the Long Dark storm, when the beacons were
+forced past their limit; three layers of secret (the calf, Wren's promise, Vale's confession); Director
+Vale is decided as a kind, protective director who hid his guilt and makes amends; small conflicts
+between people; sad moments only as the spark for happier ones; the calf is a joy, never a chore;
+Beacon Night celebrates every beacon with gains for people too; she visits after the ending. Replaces
+the "listening" story and the Guild's amplifiers.

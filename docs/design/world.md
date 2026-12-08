@@ -21,9 +21,11 @@ route is a current that makes the boat faster and uses no fuel.
 **The Lantern Festival** is held at the end of each year (end of Stillwater), and every beacon you have
 lit makes it brighter.
 
-**The secret:** the beacons stand on the song-stones of the **Tidefolk**, a shy amphibious people, and
-drowned out the call of the **Wayfins**, huge whales whose migration keeps the currents alive. The ending
-is no fight: you retune the beacons with the Tidefolk, the Wayfins come home, and the festival lights the
+**The story** is "Love lets go" in Vision to 1.0 (`docs/DESIGN.md`): the **Wayfins**, huge gentle whales
+whose old migration paths are the Lantern Routes, vanished when every beacon failed in the storm of **the
+Long Dark**. Wren left a lost Wayfin calf in the player's care; lighting the beacons calls her family
+home. The **Tidefolk**, a shy amphibious people, keep the Wayfin songs and have avoided people since the
+Long Dark. The ending is no fight: the beacons sing, the Wayfins come home, and the festival lights the
 whole sea.
 
 ### Seasons and acts
@@ -34,7 +36,7 @@ Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
 |---|---|
 | Bloomtide | Patch the Kettle, learn to fish, meet Lantern Harbor, relight Beacon One |
 | Glimmertide | Lantern Routes: beacons 2 to 4 open Fernwick and Coralcourt, the first trade runs |
-| Driftfall | Salt and static: dive the Ark wrecks at Saltmarrow, learn why the Quiet happened |
+| Driftfall | Salt and wrecks: dive the wrecks at Saltmarrow, find Wren's first boat and his journal |
 | Stillwater | The festival: beacons 5 to 7, the voyage to the Moonwell, every town on the water at once |
 
 These acts describe the full game. The builds reach them gradually (see Build plan); a player does not
@@ -61,7 +63,8 @@ need to finish an act within its season.
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
 | The anchor-smith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
-| **Director Vale** (to confirm) | The Beacon Guild | Wants the beacons brighter because he is afraid; persuaded, not defeated | Chapter 3 |
+| **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends | Chapter 3 |
+| **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
 
 Target by the ending: about 22 to 26 people. Lantern Harbor grows to 8 to 10 (two or three new
@@ -85,7 +88,7 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 | Hush Atoll | 2: Anwen and one more (to design) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
 | Fernwick Floats | 3: Nell and two more (to design); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
 | Coralcourt | 3: Sora, Ilo and one more (to design) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
-| Saltmarrow | 3: Juno and two more (to design) | Juno's salvage contracts; Ark relics for Collections | 5 |
+| Saltmarrow | 3: Juno and two more (to design) | Juno's salvage contracts; wreck relics for Collections | 5 |
 | Kelp Cathedral | 2: Hum and one more Tidefolk (to design) | Song barter with the Tidefolk; song-pearls | 6 |
 | Spireback Atolls | 2: the last keeper and one more (to design) | Big catches on rough-sea days; storm glass | 7 |
 | At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |
@@ -155,8 +158,7 @@ stopping the player:
   (patience and gratitude).
 - A letter from Wren: "A smile and a helping hand are charity too."
 - The keeper or Anwen, when the player releases a fish: the sea is given to us in trust; take what you
-  need. This ties into the theme of listening (the beacons' static is what happens when no one
-  listens to the sea).
+  need.
 - A prayer mat is ordinary cabin furniture with the same Comfort as any other piece, and no bonus.
 
 **Rules for writing:**

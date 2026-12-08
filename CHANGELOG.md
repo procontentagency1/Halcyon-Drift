@@ -36,6 +36,8 @@ A Build catalogue with every building, tier, cost and version; room effects and 
 Farming and ranching made to feel like Stardew: physical farming, layout, compost, quality, events.
 1.0 is the ending and Grandpa Wren's fate decided; `docs/DESIGN.md` split into an index and topic files
 in `docs/design/`, so an agent reads only what a task needs.
+The story becomes "Love lets go": a Wayfin calf to raise, beacons that are always good to light,
+three layers of secret with Director Vale, and Beacon Night for every beacon.
 
 ## 0.6.0 Friends and Pets (December 2026)
 
