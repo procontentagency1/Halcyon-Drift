@@ -254,3 +254,8 @@ daily requests of five kinds (at most two open), chapter goals as checklists, a 
 chapter's logbook pages, lanterns at year's end instead of a judgement, a small celebration per
 milestone, a ★ that never says "wait", and no pile of red dots (Missions and motivation in
 `docs/DESIGN.md`).
+
+**8 December 2026, by the owner:** a Kettle Style screen (a large preview with day and night, tabs for
+paint, parts, deck and roof, and the name plate), with colour swatches instead of sliders, free painting
+once unlocked and new parts as rewards: paint and flag in 0.7.5, buildings and the other tabs in 0.9
+(`docs/design/building.md`, Visible progress).

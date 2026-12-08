@@ -195,6 +195,26 @@ that version's spec (for example the copper stove cooks two dishes at once).
   of the journey. Seven in all by 1.0.
 - **Night is the showcase:** more lit windows, hanging lights and glowing plants with every stage.
 
+**The Kettle Style screen (decided 8 December 2026).** Where rule 6 happens. A large preview of the Kettle
+on the left, with a day and night switch to see her lamps; big icon tabs on the right, framed in the
+logbook-paper look:
+
+1. **Paint:** hull, stripe, cabin walls, roof and trim.
+2. **Parts:** window shapes, door, railings, chimney, flag.
+3. **Deck and roof:** lamps, pots, barrels, life rings and decorations in set slots.
+4. **Name plate:** the lettering of "The Kettle".
+
+- **Colour swatches, not RGB sliders:** 12 to 16 colours per part, chosen to sit well with the pastel
+  palette, because sliders are fiddly on a phone and free colours easily spoil the look. More swatches
+  come from the painter at Coralcourt, festivals and Ondo.
+- **Painting is free** once a colour is unlocked, like painting buildings in Stardew, so trying costs
+  nothing.
+- **New parts are rewards:** from the Refits, Ondo, festivals, logbook pages and Legends.
+- The Kettle is a cached sprite, so a change only redraws it once.
+- **When:** the basic screen (paint for hull, stripe and trim, and the flag) in 0.7.5 with the Kettle
+  album and the view at anchor; in 0.9 the same screen paints the homestead's buildings and gains the
+  Parts and Deck and roof tabs.
+
 **The garden**
 
 | Stage | What you see | When |
