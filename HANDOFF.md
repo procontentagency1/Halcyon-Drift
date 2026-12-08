@@ -191,6 +191,16 @@ The plans below are agreed in outline. Details marked *idea* were proposed but n
 - **After 1.0, from the design document:** more towns and beacons (Fernwick, Coralcourt, Saltmarrow…),
   the hold grid and freshness, tides and the moon, the story to the Moonwell, and 2-player co-op once
   the game is at least half finished.
+- **The economy simulator** from the design document (84 days played by three kinds of player, each
+  milestone within 3 days of its target) is not built. Build it with 0.8 Garden at the latest, when money
+  starts to matter; the pacing numbers of 0.5.1 were estimated, not simulated.
+- **Hidden debug buttons** (skip a day, add money) for quick playtests are planned in the design document
+  but not built; `window.HD` covers this for tests only.
+- **Co-op preparation** (design document): keep game rules apart from drawing and input, make every change
+  a small action (CatchFish, PlaceChair), give every item, room and fish a stable id, keep saves
+  versioned. New systems should follow this so co-op is not a rewrite later.
+- **Seasons without content:** until 0.8 only Bloomtide has crops and festivals. Players past day 21 get
+  a quieter world; 0.5–0.7 events and letters should also work in the other seasons.
 - *Parked idea:* a second beacon keeper or a marine researcher met at Moonglass Flats, as the bridge to
   Beacon Two (the design document already has Dr. Anwen Ka at Hush Atoll).
 
@@ -219,6 +229,29 @@ Ask these before building the part they affect. Do not decide them alone.
 3. **Friends' birthdays** with a gift bonus: in or out? Ask before 0.6.
 4. **Festival days:** Friday for the market and Sunday for the contest were proposed; the owner has not
    confirmed. Ask before 0.7.
+5. **When does the main story continue?** The game already tells players "Beacon Two waits past the
+   Flats (next update)", but no version before 1.0 builds Beacon Two, a new zone or a new town. That is
+   six versions without progress on the main goal. Options: a small story step in each version (for
+   example Beacon Two in 0.6 or 0.7), or a story version of its own. Ask before planning 0.6.
+6. **Pet space before the Kettle grows.** Pets aboard are limited by space ("2 at first, more as she
+   grows"), but the Kettle only grows in 1.0. How does space grow in 0.6 to 0.9: a pet bed upgrade from
+   Tobi, or a fixed 2 until 1.0? Ask before 0.6.
+7. **Storms.** The design document has storms (hull 100 is "safe in storms", storm fish, Spireback storm
+   days); 0.5.2's weather list has none. Leave storms for later, or add a gentle storm now? Ask before 0.5.2.
+8. **Hearts 9 and 10.** 0.6 adds heart events at 6 and 8. What do 9 and 10 hearts give? Ask before 0.6.
+9. **Length of a day.** The game's day is 12 real minutes (6:00 to 2:00, `S.time += dt / 0.6`). The design
+   document says 12 in the farm section but about 16 in the daily loop and mobile sections. Keep 12 and
+   correct the document? (Recommended: keep 12; it is what pacing was tuned on.)
+10. **Where players play.** The game is now on GitHub Pages and in the Claude artifact, with separate
+    saves. Keep updating both, or make Pages the main one? A save export and import (copy a code between
+    devices, as the design document's "Cross-save" plans) would let a player move.
+11. **The survival meters.** The design document plans pantry, fresh water, a shaped hold grid and fish
+    freshness ("soft survival"). The game has energy, fuel and hull. Are the others still wanted in a game
+    that has become more cozy, and when? Ask before planning after 1.0.
+12. **The yearly Lantern Festival / Long Tide** from the story is not in 0.7 Festivals. Is it part of 0.7
+    (with Stillwater) or of the story's end?
+13. **Tobi's dog** does not exist yet. Introduce it early (for example lying by his shed in 0.5.2) so the
+    puppy in 0.6 makes sense?
 
 ## Known issues and limits
 
