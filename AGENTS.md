@@ -1,0 +1,234 @@
+# AGENTS.md: working on Halcyon Drift
+
+Read this before changing anything. For where the project stands and what comes next, read `HANDOFF.md`.
+
+## What this is
+
+Halcyon Drift is a cozy houseboat life-sim for phone and PC. The player inherits Grandpa Wren's
+wrecked houseboat, the Kettle, at Lantern Harbor, fixes her up, grows a garden, fishes, makes friends,
+and relights the beacons of the Lantern Routes. It is a personal side project by Ardy.
+
+- **Static site, no build step.** `index.html` (markup and CSS) plus 22 plain script files in `js/`.
+  Double-click `index.html` and it runs, even from disk (no server needed).
+  Any static host works (GitHub Pages, Cloudflare Pages, Netlify).
+- **No dependencies at runtime.** Art is drawn in code on a `<canvas>`; music and sound are generated
+  with Web Audio. There are no image or audio files.
+- **Plain JavaScript, no modules.** The files share one scope (see "How the files fit together").
+  `window.HD` is a debug handle used by the tests.
+- **Text in the game is English.** The owner talks in Indonesian; write chat replies in Indonesian.
+
+## Product rules (do not break these)
+
+- Cozy, never stressful: no game over, no fail states, no timers that punish. Running out of energy or
+  fuel means someone tows you home.
+- **Friendship only, no romance.** Co-op is planned for later; keep that in mind, but do not build it yet.
+- Grandpa Wren is the player's **grandfather** (he/him). He left the Kettle to the player.
+- Creatures and fish are original, not copies of another game's.
+- Phone and PC are equal. Every action works by tap and by keyboard. Tap targets on a phone are small
+  in world space (about 0.8 px per world unit in portrait), so use generous hit radii and panels with big
+  buttons instead of tiny world taps.
+- Keep the look: soft pastel, outlined shapes, film grain overlay, reflections on the water.
+  Do not trade beauty for speed: make it faster with caching instead (see Performance rules).
+- Respect "Reduced motion" (`CALM`, `MO(full, calm)`) for any new animation.
+- The design document is the source of truth for design decisions. Ask before changing a decision in it.
+
+## Files
+
+```
+index.html            markup, all CSS, the HUD and panel elements, and the list of scripts
+js/                   the game, split by topic; loaded in file-name order
+  01-utils.js         helpers: math, random, escaping HTML, shapes, textures
+  02-data.js          game data tables: zones, fish, items, furniture, upgrades, recipes, goals, people
+  03-legacy-data.js   0.4 data: crops, restoration jobs, debris spots, cabin clutter, starting state
+  03b-life-data.js    0.5 data: friends' daily routines, the lines they say out loud, Pip's finds
+  04-state.js         the saved state S: newState(), save(), load() and migrations
+  05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
+  06-world.js         world generation and runtime variables (scene, boat motion, character, input)
+  07-draw-world.js    sky, sea, islands, harbor, beacon, buoys, pickups
+  08-draw-boat.js     the Kettle (outside and cut-away), and people
+  09-draw-sea.js      fish art, composing the sea scene, ambient life
+  10-dive.js          the fishing mini-game
+  11-cabin.js         inside the cabin: walking, taps, decorating, comfort
+  12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
+  12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
+  13-loop.js          update loop (sailing, new day, docking), render loop, adaptive quality
+  14-hud.js           HUD and item icons
+  15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, menu)
+  16-friends-days.js  friends, skills, logbook, Beacon One, map, day summary, dialogue scenes
+  17-guide.js         first-voyage guide and one-time tips
+  18-sound.js         generative music, ambience, sound effects
+  19-input.js         keyboard, touch buttons, canvas taps
+  20-boot.js          start-up, intro, window.HD, hot reload
+tests/                browser tests (Playwright); run with `npm test`
+  run.js              runs every *.test.js; `node tests/run.js garden` runs matching files only
+  helpers.js          open the game, close panels, tap in world units, screenshots
+  00-structure        script list and load order (see below)
+  01-new-game         the 0.4 opening, played through on PC and phone
+  02-save-migration   pre-0.4 saves and 0.4 save round-trip
+  03-kettle-and-garden  restoration jobs, engine limit, hull patch, seed stall, season wither
+  04-older-systems    harbor, cabin, decorating, sleeping, Beacon One, map, logbook, reduced motion
+  05-performance      canvas calls per frame per scene, against a budget
+  06-small-phone      bugs found on a real phone: the net on the deck, flicker on quality change
+  07-controls         the action buttons, tapping friends, the boarded-up galley
+  08-pace-and-cards   skill and friendship pacing, old-save conversion, gift limits, friend cards
+  09-life             routines, chatter, Pip, the harbor cat
+  out/                screenshots from the last run (ignored by git)
+AGENTS.md             this file
+HANDOFF.md            status, what's next, known issues
+package.json          dev scripts: test, format; dev tools only (nothing ships)
+.prettierrc.json      code formatting rules (Prettier); .prettierignore keeps the data tables as tables
+```
+
+## How the files fit together
+
+The files in `js/` are classic scripts (not ES modules), so the game still runs from a double-clicked
+`index.html`. Top-level `const`, `let` and `function` in one file are visible to every other file, as
+if they were one big file. Two rules follow, and `tests/00-structure.test.js` checks both:
+
+1. **`index.html` lists every file in `js/`, in name order.** A new file gets a number that puts it in the
+   right place, a `<script>` tag, and starts with `'use strict';` and a one-line description.
+2. **Code that runs while a file loads may only use names from the same or an earlier file.** That means
+   top-level initializers like `const S = newState()`. Code inside functions can use anything, because
+   functions run after every file has loaded.
+
+Other things to know:
+
+- Every top-level name lives in one shared scope, so names must be unique across all files.
+- Each file starts with banner comments (`/* ===== name ===== */`) that mark sections; search for them.
+- The table below says where to look for each topic.
+
+| Topic | File | Key names |
+|---|---|---|
+| Helpers | 01 | `$`, `clamp`, `lerp`, `rng(seed)`, `esc` (always escape text you put in HTML), `fmt`, `rr`, `circ`, `ell`, `speck`, `grain` |
+| Data | 02, 03 | `ZONES`, `FISH`, `ITEMS`, `FURN`, `WALLS`, `SLOTS`/`ROOMS`/`INTER`/`FLOORS` (cabin), `UPG`, `GOALS`, `NOTES`, `SEASONS`, `DOCKS`, `NPCS`, `GIFTABLE`, `SKILLS`, `CROPS`, `REST`, `DSL`, `CLUT`, `newGarden`, `newLeg` |
+| Saving | 04 | `KEY`, `newState()`, `save()`, `load()` |
+| Drawing tools | 05 | `palette(time)`, `resize()`, `view()`, `cached()` (read its comment) |
+| Art | 07, 08, 09 | `drawSky`, `drawIslands`, `drawHarbor`, `drawBeacon`, `drawBoat`, `boatBody`, `drawPerson2`, `renderSea`, `paintNear` |
+| Fishing | 10 | `startDive`, `updateDive`, `hook`, `catchFish` |
+| Cabin | 11 | `cabinTap`, `walkTo`, `comfort`, `tier` |
+| 0.5 life | 03b, 12b | `ROUTINE`, `CHATTER`, `npcAt`/`npcX`, `drawFriend`, `talk`/`speech`, `PIP`, `pipTap`, `pipNight`, `GULLS`, `CAT` |
+| 0.4 systems | 12 | `scrapeAt`, `upkeepNight`, `gardenDay`, `plant`, `harvest`, `plotTap`, `openGarden`, `drawRaft`, `drawDebris`, `uncover`, `clearClutter`, `seaTap`, `kettleHTML`, `legacyObj` |
+| Game loop | 13 | `update(dt)`, `updateSea`, `newDay`, `passOut`, `dock`, `render`, `frame` |
+| Screens | 14, 15, 16 | `toast`, `icon(kind, id)`, `panel()`, `closePanel()`, `openHarbor`, `openBag`, `openLog`, `openBeacon`, `openMap`, `daySummary`, `playScene`, `objective` |
+| Guide | 17 | `TUT`, `guideTick`, `tips()`, `intro` |
+| Sound | 18 | `AU` |
+| Input and start | 19, 20 | `cvUp`, `start`, `window.HD` |
+
+## Short names (glossary)
+
+The code uses some very short names for things used on almost every line:
+
+| Name | Meaning |
+|---|---|
+| `S` | the saved game state (see `newState()`); `S.leg` the Kettle's restoration, `S.gd` the garden, `S.deb` debris on the boat, `S.fr` friendships, `S.sk` skill XP, `S.pip` Pip's breakfast and find |
+| `P` | the color palette for the current time of day, from `palette(S.time)`; `P.li` is how much lamps glow (0 by day, 1 at night) |
+| `T` | seconds since the game started (drives animation) |
+| `B` | the boat's motion: speed `B.v`, `B.docked` |
+| `CH` | the player character in the cabin: floor `f`, position `x`, walk target |
+| `I` | input held right now: `l`, `r`, `u`, `d`, `act` |
+| `D` | the fishing mini-game state |
+| `W` | the generated world (clouds, mesas, islands, stars, pickups, hotspots) |
+| `FX` | ambient effects (birds, shooting stars, jumping fish) |
+| `G` | the first-voyage guide's state |
+| `AU` | sound and music |
+| `c` | the canvas 2D context being drawn on |
+| `VW`, `VH`, `k`, `oy` | view width and height in world units, pixels per unit, vertical offset |
+| `camX` | the camera's world x |
+| `PV`, `LIQ` | palette and lamp-light steps; sprite versions use them so cached art follows the time of day |
+| `MO(full, calm)` | pick an animation amount, smaller in Reduced motion |
+| `gv()` | bump the garden version so the garden sprites redraw |
+| `hrt(id)`, `slv(id)` | friendship hearts with a person, level of a skill |
+
+## Core ideas you need
+
+- **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
+  `save()` writes `S` as JSON to `localStorage['halcyon-drift-alpha-1']`. The game also saves when a panel
+  closes, every 20 s, on sleep, and when the page is hidden.
+- **Adding a saved field.** Add it to `newState()`. `load()` does `Object.assign(newState(), saved)`,
+  so new top-level fields get their default automatically. Nested objects do not: if you add a key inside
+  an existing object (for example `S.upg.scraper`), add a line in `load()` that fills it in for old saves.
+  If old players should get something different from new players, branch on a field they lack
+  (see the `if (!o.leg)` block). Add a case to `tests/02-save-migration.test.js`.
+- **Time.** `S.time` is minutes after midnight of the current day; a day starts at 6:00 (360) and the
+  player passes out at 2:00 AM (`26 * 60`). `S.day` counts from 1. Seasons are 21 days (`SEASON_LEN`),
+  four of them (`SEASONS`). `newDay()` runs every overnight system: the garden, upkeep, Tobi's job,
+  new pickups and requests. `daySummary()` shows what happened.
+- **Coordinates.** World units, not pixels. The view is 360 units tall (`VH0`); its width depends on the
+  screen (at least 480). The waterline is `WL = 252`. `S.boatX` is the boat's world x; the camera follows it.
+  Boat art is drawn in **boat-local** units: the hull spans x −120 to 140, the deck is at y −28, the lower
+  floor at y −88 to −28, the upper floor at −131 to −88, the roof at −138, the mast at x 110.
+  `HD.toScreen(x, y)` and `HD.toLocal(px, py)` convert boat-local units to screen pixels and back.
+- **Scenes.** `scene` is `'sea'`, `'dive'` or `'cabin'`. The cabin is the same boat drawn zoomed in with
+  the walls cut away (`cut = true`).
+- **Panels.** `panel(title, html, onClose)` opens the modal and pauses the game. Buttons inside use
+  `data-act` / `data-id` attributes and one delegated `pB.onclick` handler per panel. Re-render a panel by
+  calling its open function again (keep the scroll position if the list is long, as `openGarden` does).
+  `playScene(title, lines, done)` shows dialogue one line at a time. `toast(msg)` shows a short message.
+- **Controls.** The action buttons come from `actions()` (`13-loop.js`): a list of `{ label, run }` for what
+  is in reach, best first. The big button runs `[0]`, the small one `[1]`. Add a new action there, not as a
+  special case in `onAction` or the HUD. Everything else is a tap: `cabinTap`, `seaTap` and `friendTap`.
+  The Kettle's own things win a tap over a friend standing behind her.
+- **Friends.** Hearts come from points (`FR_AT`), skills from XP (`XPT`), both in `02-data.js`; what a chat
+  or gift gives is `FR_GAIN`. Show a friend with `npcCard(id)` (short, at their place) or `npcHTML(id)`
+  (full, Friends tab), never a new card. A new friend needs: `NPCS` and `S.fr` entries, a `ROUTINE` and
+  `CHATTER` list, a spot in `FRIEND_SPOTS`, and a `drawFriend` call where they stand.
+- **Panels from taps.** Pass a CSS selector as the last argument (`openHarbor('tobi', '#rest-upper')`) to
+  scroll to it and make it glow (`focusIn`). Give rows that can be pointed at an `id`.
+- **Objective.** `objective()` decides the ★ goal shown at the top-left and on the map. 0.4 goals come
+  first through `legacyObj()`. Keep exactly one clear next step.
+- **Guide.** `TUT` is the first-voyage tip list; each step has `done()`. The tip counter is computed from
+  `TUT.length`. One-time contextual tips live in `tips()`, as `once(id, condition, text)` lines.
+
+## Performance rules
+
+The game targets 60 fps on mid-range phones. In 0.3.1 drawing went from about 16,000 canvas calls per
+frame to about 1,700–3,000 without changing the look. Keep it there:
+
+1. **Anything that does not change every frame goes in a sprite** with
+   `cached(c, id, ver, x0, y0, w, h, paint)`. It is painted once into an offscreen canvas and stamped.
+   `ver` must change whenever the picture should change (for example the boat's `ver` includes the
+   restoration state, the garden version `S.gd.ver`, and the debris list). `x0, y0, w, h` is the box the
+   painting fits in, in local units: anything drawn outside it is cut off.
+2. **When you change data that a sprite shows, bump its version.** For the garden call `gv()`.
+3. **Animated details are drawn live on top** of the cached sprite (smoke, flags, sparkles, glowing panes).
+4. **People** use `drawPerson2`, which caches the idle pose. Do not draw people with raw paths each frame.
+5. The near layer, including the boat, is drawn twice: full size and half size for the reflection.
+   Live work there costs double.
+6. Run `npm run test:perf` after visual changes. Budgets are in `tests/05-performance.test.js`.
+7. `?aq=0` turns off adaptive quality (useful for measuring). `?tex=0`, `?pix=N`, `?chr=0` are art-lab flags.
+
+## Code style
+
+- Formatting is automatic: run `npm run format` (Prettier, settings in `.prettierrc.json`) before you
+  finish. The data files 02 and 03, and the palette table, stay one entry per line on purpose.
+- Prefer clear names for new code. Do not rename the short names in the glossary; they are everywhere.
+- Comment the *why*, not the *what*: hidden rules, units, and anything a reader could get wrong.
+- Escape every player-visible string that goes into HTML with `esc()`.
+- In-game copy: warm, short, plain English. Use `·` as a separator.
+- Keep data (tables at the top) apart from logic. A new crop, fish or item should be a data entry,
+  not new code paths.
+- Do not add a framework, bundler or runtime dependency without asking.
+
+## Testing
+
+```
+npm install              # once; installs Playwright, Prettier and acorn (dev only)
+npx playwright install chromium   # once, on a new machine
+npm test                 # all tests, about 2.5 minutes
+node tests/run.js save   # only files whose name contains "save"
+npm run format           # format js/ with Prettier
+```
+
+- Every test fails on any page error or console error.
+- Screenshots of each step land in `tests/out/`. **Look at them** after a visual change, on PC and phone.
+- Write a test for every new system: play it through the real UI where possible
+  (`H.tapLocal`, button clicks), and use `HD` only to set up state or read results.
+- `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems.
+
+## Releasing
+
+1. `npm test` must pass, and check the screenshots.
+2. Bump the version shown in the menu ("Halcyon Drift alpha 0.x") and in `package.json`.
+3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`).
+4. Update the progress section of the design document.
+5. Do not push to git or deploy anywhere unless the owner asks.

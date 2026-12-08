@@ -1,0 +1,558 @@
+'use strict';
+/* Halcyon Drift · 15-panels.js
+   Panels: the modal itself, harbor, bag, cooking, crafting, sleep, decorating, menu.
+   All files share one scope and load in order from index.html; see AGENTS.md. */
+
+/* ================= panels ================= */
+const pnl = $('#panel'),
+  pT = $('#pT'),
+  pB = $('#pB');
+let onClose = null;
+function panel(title, html, close) {
+  pB.onclick = null;
+  pB.oninput = null;
+  pT.textContent = title;
+  pB.innerHTML = html;
+  const fresh = pnl.hidden;
+  pnl.hidden = false;
+  if (fresh) pnl.querySelector('.sheet').scrollTop = 0; // a newly opened panel starts at the top; a redraw keeps its place
+  paused = true;
+  onClose = close || null;
+  for (const k2 in I) I[k2] = 0;
+}
+function closePanel() {
+  pnl.hidden = true;
+  paused = false;
+  const f = onClose;
+  onClose = null;
+  save();
+  if (f) f();
+}
+$('#pX').addEventListener('click', closePanel);
+pnl.addEventListener('click', e => {
+  if (e.target === pnl) closePanel();
+  const b = e.target.closest('[data-close]');
+  if (b) closePanel();
+});
+const needStr = need =>
+  Object.entries(need)
+    .map(([id, n]) => (id === 'rare' ? `${n} rare fish (120+ TM)` : `${n} ${ITEMS[id].name}`))
+    .join(', ');
+const haveNeed = need =>
+  Object.entries(need).every(([id, n]) =>
+    id === 'rare' ? S.hold.some(f => FM[f.id].price >= 120) : (S.items[id] || 0) >= n
+  );
+function useNeed(need) {
+  for (const [id, n] of Object.entries(need)) {
+    if (id === 'rare') {
+      const i = S.hold.findIndex(f => FM[f.id].price >= 120);
+      S.hold.splice(i, 1);
+    } else S.items[id] -= n;
+  }
+}
+function fishPrice(f) {
+  const base = FM[f.id].price * [1, 1.25, 1.6][f.stars - 1];
+  const n = S.sold[f.id] || 0;
+  return Math.max(1, Math.round(base * Math.pow(0.95, Math.max(0, n - 9)) * (hrt('marisol') >= 3 ? 1.1 : 1)));
+}
+
+let harborBack = 'friends'; // the tab a chat or gift returns to
+// focus: a CSS selector to scroll to and highlight, for panels opened by tapping something (see focusIn)
+function openHarbor(tab = 'sell', focus = null) {
+  if (!tab.startsWith('gift:')) harborBack = tab;
+  const tabs = [
+    ['sell', 'Sell'],
+    ['buy', 'Shop'],
+    ['tobi', 'Slipway'],
+    ['friends', 'Friends']
+  ];
+  const disc = n => Math.round(n * (hrt('tobi') >= 3 ? 0.8 : 1));
+  let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
+  if (tab === 'sell') {
+    const groups = {};
+    S.hold.forEach(f => {
+      const key = f.id + '|' + f.stars;
+      (groups[key] = groups[key] || { f, n: 0 }).n++;
+    });
+    h += npcCard('marisol');
+    h += `<p>Fish hold ${S.hold.length}/${holdCap()}. Prices drop a little after 10 of one kind in a day.</p>`;
+    if (S.hold.length)
+      h += `<button class="btn big" data-act="sellall">Sell all fish · ${fmt(S.hold.reduce((a, f) => a + fishPrice(f), 0))} TM</button>`;
+    for (const { f, n } of Object.values(groups))
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} TM each</div></div><div class="acts"><button class="btn alt" data-act="sell1" data-id="${f.id}" data-st="${f.stars}">Sell 1</button><button class="btn" data-act="sellg" data-id="${f.id}" data-st="${f.stars}">Sell ${n}</button></div></div>`;
+    for (const id of Object.keys(CROPS))
+      if (S.items[id])
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} TM each</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button><button class="btn" data-act="sellc" data-id="${id}">Sell ${S.items[id]}</button></div></div>`;
+    for (const id of ['driftwood', 'kelp', 'scrap', 'glass', 'scales', 'shell', 'moss', 'guano'])
+      if (S.items[id])
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} TM each · keep some for crafting</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button></div></div>`;
+    if (!S.hold.length && !Object.keys(CROPS).some(id => S.items[id]))
+      h += `<p>No fish to sell yet. Sail out, press Cast, and bring something back.</p>`;
+  } else if (tab === 'buy') {
+    const fuelCost = Math.ceil((100 - S.fuel) * 1.2);
+    h += `<h3>Supplies</h3><div class="row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fill the fuel tank</div><div class="sub">${Math.round(S.fuel)}/100 now</div></div><button class="btn" data-act="fuel" ${fuelCost < 1 || S.coins < fuelCost ? 'disabled' : ''}>${fuelCost} TM</button></div>`;
+    for (const id of ['bait', 'riceball', 'tea']) {
+      const it = ITEMS[id];
+      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div><button class="btn" data-act="buyi" data-id="${id}" ${S.coins < it.buy ? 'disabled' : ''}>${it.buy} TM</button></div>`;
+    }
+    const sn = seasonOf(S.day),
+      dl = daysLeft(S.day);
+    h += `<h3>Seeds</h3>`;
+    if (sn === 0) {
+      h += `<p class="note">Bloomtide seeds. A crop grows one day for each day you water it. Bloomtide has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
+      for (const [id, cr] of Object.entries(CROPS)) {
+        const late = cr.days > dl - 1;
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} days${cr.regrow ? `, then every ${cr.regrow}` : ''} · sells for ${cr.sell} TM · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Bloomtide ends</b>' : ''}</div></div><div class="acts"><button class="btn alt" data-act="buys" data-id="${id}" data-n="1" ${S.coins < cr.seed ? 'disabled' : ''}>${cr.seed} TM</button><button class="btn" data-act="buys" data-id="${id}" data-n="5" ${S.coins < cr.seed * 5 ? 'disabled' : ''}>×5 · ${cr.seed * 5}</button></div></div>`;
+      }
+    } else
+      h += `<p class="note">${SEASONS[sn]} seeds arrive with the next update. Bloomtide seeds come back next spring.</p>`;
+    h += `<h3>Furniture</h3>`;
+    for (const [id, f] of Object.entries(FURN))
+      if (f.price)
+        h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">${f.type} · +${f.comfort} comfort${S.furn[id] ? ` · you own ${S.furn[id]}` : ''}</div></div><button class="btn" data-act="buyf" data-id="${id}" ${S.coins < f.price ? 'disabled' : ''}>${f.price} TM</button></div>`;
+    h += `<h3>Wallpaper</h3>`;
+    for (const [id, w] of Object.entries(WALLS))
+      if (w.price)
+        h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} TM</button>`}</div>`;
+  } else if (tab === 'tobi') {
+    h += npcCard('tobi');
+    if (REST.some(r => !S.leg.rest[r.id])) {
+      h += `<h3>Restoring the Kettle</h3><p class="note">Tobi works overnight, one job at a time.</p>`;
+      for (const r of REST) {
+        const done = S.leg.rest[r.id],
+          pend = S.leg.pend === r.id,
+          cst = disc(r.cost);
+        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : `<button class="btn" data-act="rest" data-id="${r.id}" ${S.leg.pend || S.coins < cst || !haveNeed(r.mat) ? 'disabled' : ''}>${fmt(cst)} TM</button>`}</div>`;
+      }
+      h += `<h3>Upgrades</h3>`;
+    }
+    for (const [key, u] of Object.entries(UPG)) {
+      const lv = S.upg[key],
+        cur = u.lv[lv],
+        nxt = u.lv[lv + 1];
+      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? `<button class="btn" data-act="upg" data-id="${key}" ${S.coins < disc(nxt.cost) || !haveNeed(nxt.mat) ? 'disabled' : ''}>${fmt(disc(nxt.cost))} TM</button>` : ''}</div>`;
+    }
+    const hm = hullMax(),
+      rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
+    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' TM' : 'Free'}</button></div>`;
+  } else if (tab === 'friends') h += npcHTML('marisol') + npcHTML('tobi');
+  else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
+  h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : 'Set sail'}</button></p>`;
+  panel('Lantern Harbor', h);
+  focusIn(focus);
+  pB.onclick = e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) {
+      openHarbor(t.dataset.tab);
+      return;
+    }
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const a = b.dataset.act,
+      id = b.dataset.id,
+      st = +b.dataset.st;
+    if (
+      npcAct(
+        b,
+        () => openHarbor(harborBack),
+        nid => openHarbor('gift:' + nid)
+      )
+    )
+      return;
+    if (a === 'sellall') {
+      let sum = 0;
+      for (const f of S.hold.slice()) sum += sellFish(f);
+      S.hold = [];
+      toast(`Sold for ${fmt(sum)} TM`);
+    } else if (a === 'sell1' || a === 'sellg') {
+      const list = S.hold.filter(f => f.id === id && f.stars === st);
+      const n = a === 'sell1' ? 1 : list.length;
+      for (let i = 0; i < n; i++) {
+        const f = list[i];
+        sellFish(f);
+        S.hold.splice(S.hold.indexOf(f), 1);
+      }
+    } else if (a === 'sellm') {
+      S.items[id]--;
+      S.coins += ITEMS[id].sell;
+    } else if (a === 'sellc') {
+      const n = S.items[id];
+      S.items[id] = 0;
+      S.coins += n * ITEMS[id].sell;
+      toast(`Sold ${n} ${ITEMS[id].name} for ${fmt(n * ITEMS[id].sell)} TM`);
+    } else if (a === 'buys') {
+      const n = +b.dataset.n,
+        cr = CROPS[id];
+      if (S.coins < cr.seed * n) return;
+      S.coins -= cr.seed * n;
+      S.seeds[id] = (S.seeds[id] || 0) + n;
+      S.gd.sel = id;
+      toast(`${n} ${cr.name} seed${n > 1 ? 's' : ''} in your Bag. Tap the roof pots or the raft to plant.`);
+    } else if (a === 'rest') {
+      const r = REST.find(x => x.id === id);
+      if (S.leg.pend || S.coins < disc(r.cost) || !haveNeed(r.mat)) return;
+      S.coins -= disc(r.cost);
+      useNeed(r.mat);
+      S.leg.pend = id;
+      toast(`Tobi: "${r.name}? Leave her with me tonight."`);
+    } else if (a === 'fuel') {
+      const cst = Math.ceil((100 - S.fuel) * 1.2);
+      S.coins -= cst;
+      S.fuel = 100;
+    } else if (a === 'buyi') {
+      const it = ITEMS[id];
+      S.coins -= it.buy;
+      S.items[id] = (S.items[id] || 0) + (it.pack || 1);
+    } else if (a === 'buyf') {
+      S.coins -= FURN[id].price;
+      S.furn[id] = (S.furn[id] || 0) + 1;
+      toast(`${FURN[id].name} is in your Bag. Place it from the cabin.`);
+    } else if (a === 'buyw') {
+      S.coins -= WALLS[id].price;
+      S.ownWalls.push(id);
+      toast('Wallpaper bought. Tap a room while decorating to use it.');
+    } else if (a === 'upg') {
+      const nxt = UPG[id].lv[S.upg[id] + 1];
+      S.coins -= disc(nxt.cost);
+      useNeed(nxt.mat);
+      S.upg[id]++;
+      toast(`Tobi fitted the ${nxt.name}.`);
+      if (id === 'rod') goal('rod2');
+    } else if (a === 'repair') {
+      S.coins -= hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hullMax() - S.hull) * 2));
+      S.hull = hullMax();
+    }
+    openHarbor(tab);
+  };
+}
+function sellFish(f) {
+  const p = fishPrice(f);
+  S.coins += p;
+  S.sold[f.id] = (S.sold[f.id] || 0) + 1;
+  S.soldTotal++;
+  if (S.soldTotal >= 5) goal('sell5');
+  return p;
+}
+function upDesc(key, l) {
+  return key === 'scraper'
+    ? l.desc
+    : key === 'rod'
+      ? `reaches ${l.depth} m, stronger reel`
+      : key === 'hold'
+        ? `${l.cap} fish`
+        : `${Math.round(l.spd * 100)}% speed, uses less fuel`;
+}
+
+function openBag(tab = 'fish') {
+  const tabs = [
+    ['fish', 'Fish'],
+    ['items', 'Items'],
+    ['furn', 'Furniture'],
+    ['notes', 'Notes']
+  ];
+  let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
+  if (tab === 'fish') {
+    h += `<p>Hold ${S.hold.length}/${holdCap()}. Fillet a fish for food and scales, or release it.</p>`;
+    S.hold.forEach((f, i) => {
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">${f.size} cm · worth ${fishPrice(f)} TM</div></div><div class="acts"><button class="btn alt" data-act="rel" data-i="${i}">Release</button><button class="btn" data-act="fil" data-i="${i}">Fillet</button></div></div>`;
+    });
+    if (!S.hold.length) h += `<p>Your hold is empty.</p>`;
+  } else if (tab === 'items') {
+    const ids = Object.keys(ITEMS).filter(id => S.items[id] > 0);
+    const sub = id => {
+      const it = ITEMS[id];
+      return it.food
+        ? `+${it.food} energy`
+        : id === 'bait'
+          ? 'Used up when you hook a fish'
+          : it.crop
+            ? `A crop · Marisol pays ${it.sell} TM`
+            : id === 'guano'
+              ? 'Fertilizer: seeds planted with it grow a day faster'
+              : id === 'moss'
+                ? 'Compost: seeds planted with it may give a bonus crop'
+                : id === 'shell'
+                  ? 'From barnacles · Marisol buys them'
+                  : 'Crafting material';
+    };
+    for (const id of ids) {
+      const it = ITEMS[id];
+      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name} ×${S.items[id]}</div><div class="sub">${sub(id)}</div></div>${it.food ? `<button class="btn" data-act="eat" data-id="${id}" ${S.stamina >= maxSta() ? 'disabled' : ''}>Eat</button>` : '<span></span>'}</div>`;
+    }
+    for (const id of Object.keys(CROPS))
+      if (S.seeds[id] > 0)
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${CROPS[id].name} seeds ×${S.seeds[id]}</div><div class="sub">Plant them in the roof pots or on Grandpa's raft</div></div><span></span></div>`;
+    if (!ids.length && !Object.values(S.seeds).some(n => n > 0))
+      h += `<p>Nothing here yet. Sail over floating things to pick them up.</p>`;
+  } else if (tab === 'furn') {
+    for (const [id, n] of Object.entries(S.furn)) {
+      if (!n) continue;
+      const used = Object.values(S.placed).filter(x => x === id).length;
+      h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${FURN[id].name}</div><div class="sub">${FURN[id].type} · +${FURN[id].comfort} comfort · ${used}/${n} placed</div></div><span></span></div>`;
+    }
+    h += `<p class="note">Place furniture from the cabin: press Cabin, then Decorate.</p>`;
+  } else {
+    if (!S.notes.length) h += `<p>Message bottles float out at sea. Some hold pages from Wren's logbook.</p>`;
+    for (const n of S.notes.slice().sort((a, b) => a - b)) h += `<div class="wren">${esc(NOTES[n])}<br>· W.</div>`;
+  }
+  panel('Bag', h);
+  pB.onclick = e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) {
+      openBag(t.dataset.tab);
+      return;
+    }
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const a = b.dataset.act;
+    if (a === 'rel') S.hold.splice(+b.dataset.i, 1);
+    else if (a === 'fil') {
+      S.hold.splice(+b.dataset.i, 1);
+      S.items.fillet = (S.items.fillet || 0) + 1;
+      S.items.scales = (S.items.scales || 0) + 2;
+    } else if (a === 'eat') {
+      const id = b.dataset.id;
+      S.items[id]--;
+      S.stamina = Math.min(maxSta(), S.stamina + ITEMS[id].food);
+      toast(`+${ITEMS[id].food} energy`);
+    }
+    openBag(tab);
+  };
+}
+function openLog(tab = 'goals') {
+  const tabs = [
+    ['goals', 'Goals'],
+    ['kettle', 'Kettle'],
+    ['friends', 'Friends'],
+    ['skills', 'Skills'],
+    ['fish', 'Fish log'],
+    ['help', 'How to play']
+  ];
+  let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
+  if (tab === 'friends') {
+    for (const id of Object.keys(NPCS)) {
+      if (id === 'pell' && !S.met.pell) {
+        h += `<div class="npc"><div class="npch"><b>???</b></div><div class="sub">Someone keeps a dark beacon past the Shallows.</div></div>`;
+        continue;
+      }
+      const n = NPCS[id],
+        f = S.fr[id],
+        lv2 = f.known.filter(k => n.loves.includes(k)).map(k => (FM[k] ? FM[k].name : ITEMS[k].name));
+      h += `<div class="npc"><div class="npch"><b>${esc(n.name)}</b><span class="hearts sm">${heartStr(id)}</span></div><div class="sub">${esc(n.role)}</div><p class="note">Loves: ${lv2.length ? esc(lv2.join(', ')) : 'not found yet. Try gifts!'}</p><p class="perk ${hrt(id) >= 3 ? 'on' : ''}">3♥ · ${esc(n.perks[3])}</p><p class="perk ${hrt(id) >= 6 ? 'on' : ''}">6♥ · ${esc(n.perks[6])}</p></div>`;
+    }
+    h += `<p class="note">Chat once a day and bring gifts they love. New hearts unlock stories and perks.</p>`;
+  } else if (tab === 'skills') {
+    for (const [id, sk] of Object.entries(SKILLS)) {
+      const l = slv(id),
+        a = XPT[l],
+        b = l < 10 ? XPT[l + 1] : a,
+        pc = l < 10 ? ((S.sk[id] - a) / (b - a)) * 100 : 100;
+      h += `<div class="npc"><div class="npch"><b>${sk.name}</b><span>Level ${l}${l < 10 ? ` · ${S.sk[id] - a}/${b - a} XP` : ' · max'}</span></div><div class="xpbar"><i style="width:${pc.toFixed(1)}%"></i></div><p class="note">Every level: ${esc(sk.each)}.</p><p class="perk ${l >= 5 ? 'on' : ''}">Level 5 · ${esc(sk.p5)}</p><p class="perk ${l >= 8 ? 'on' : ''}">Level 8 · ${esc(sk.p8)}</p></div>`;
+    }
+    h += `<p class="note">Fishing grows with every catch. Sailing grows with distance and things you scoop up.</p>`;
+  } else if (tab === 'goals') {
+    const ob = objective();
+    h += `<div class="wren" style="font-style:normal"><b>${esc(ob.t)}</b>${S.req && !S.req.done ? `<br>Today: ${esc(reqText(S.req))}.` : ''}</div>`;
+    h += GOALS.map(
+      g =>
+        `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)} <span class="note">· ${g.coins ? g.coins + ' TM' : g.bait + ' glow bait'}</span></span></div>`
+    ).join('');
+  } else if (tab === 'kettle') h += kettleHTML();
+  else if (tab === 'fish') {
+    h += `<p>${Object.keys(S.fishLog).length} of ${FISH.length} species logged.</p><div class="grid">`;
+    for (const f of FISH) {
+      const l = S.fishLog[f.id];
+      h += `<div class="cell">${l ? `<img src="${icon('fish', f.id)}" alt=""><b>${esc(f.name)}</b>×${l.n} · best ${l.best} cm` : `<div style="height:46px;display:grid;place-items:center;font:700 26px Fredoka;color:#6a64b0">?</div><b>???</b>${esc(ZONES[f.zones[0]].name)}`}<br><span class="note">${f.d[0]}–${f.d[1]} m · ${{ any: 'any time', day: 'daytime', twilight: 'dawn and dusk', night: 'night', fullnight: 'full moon night' }[f.time]}</span></div>`;
+    }
+    h += `</div>`;
+  } else h += helpHTML();
+  panel("Wren's logbook", h);
+  pB.onclick = e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) {
+      openLog(t.dataset.tab);
+      return;
+    }
+    const b = e.target.closest('[data-act=patch]');
+    if (b && !b.disabled) {
+      S.items.driftwood -= 2;
+      S.hull = Math.min(Math.min(80, hullMax()), S.hull + 10);
+      S.leg.patched = 1;
+      gv();
+      AU.sfx('pickup');
+      toast('Patched. She sounds a little less leaky.');
+      save();
+      openLog('kettle');
+    }
+  };
+}
+function helpHTML() {
+  return `<h3>Buttons and taps</h3><p>The big button does the nearest thing. When two things are in reach, the small pink button beside it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap.</p>
+  <h3>Sailing</h3><p>Hold ◀ ▶ (or <kbd>A</kbd> <kbd>D</kbd>) to sail. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses fuel; refill at Marisol's.</p>
+  <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move up or down with ▲ ▼, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
+  <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
+  <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
+  <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
+  <h3>Home</h3><p>Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> to leave. Tap the bed to sleep and save, the stove to cook, and the workbench on the deck to craft. Press <b>Decorate</b> to place furniture and change wallpaper. Comfort raises your max energy.</p>
+  <h3>Days</h3><p>A day runs from 6 AM to 2 AM. Sleep before 2 AM or you'll be towed home. Different fish appear by zone, depth, time and moon.</p>`;
+}
+function openSleep() {
+  panel(
+    'Sleep until morning?',
+    `<p>The game saves when you sleep. You'll wake at 6 AM with full energy (${maxSta()}).</p><div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="sleep">Sleep</button><button class="btn alt big" data-close>Not yet</button></div>`
+  );
+  pB.onclick = e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    closePanel();
+    const td = S.td,
+      d0 = S.day;
+    transition(() => {
+      newDay(false);
+      daySummary(td, d0);
+    });
+  };
+}
+function openCook() {
+  let h = `<p>Cooked food gives much more energy than raw fillets.</p>`;
+  for (const r of RECIPES_COOK) {
+    const it = ITEMS[r.id];
+    h += `<div class="row"><img src="${icon('item', r.id)}" alt=""><div><div class="nm">${it.name}</div><div class="sub">+${it.food} energy · needs ${needStr(r.need)}</div></div><button class="btn" data-id="${r.id}" ${haveNeed(r.need) ? '' : 'disabled'}>Cook</button></div>`;
+  }
+  h += `<p class="note">Get fillets by filleting fish in your Bag.</p>`;
+  panel('Galley stove', h);
+  pB.onclick = e => {
+    const b = e.target.closest('[data-id]');
+    if (!b || b.disabled) return;
+    const r = RECIPES_COOK.find(x => x.id === b.dataset.id);
+    useNeed(r.need);
+    S.items[r.id] = (S.items[r.id] || 0) + 1;
+    goal('cook');
+    toast(`Cooked ${ITEMS[r.id].name}`);
+    openCook();
+  };
+}
+function openCraft() {
+  let h = `<p>Turn what you gather into furniture.</p>`;
+  for (const id of RECIPES_CRAFT) {
+    const f = FURN[id];
+    h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">+${f.comfort} comfort · needs ${needStr(f.craft)}</div></div><button class="btn" data-id="${id}" ${haveNeed(f.craft) ? '' : 'disabled'}>Craft</button></div>`;
+  }
+  panel('Workbench', h);
+  pB.onclick = e => {
+    const b = e.target.closest('[data-id]');
+    if (!b || b.disabled) return;
+    const id = b.dataset.id;
+    useNeed(FURN[id].craft);
+    S.furn[id] = (S.furn[id] || 0) + 1;
+    toast(`Crafted ${FURN[id].name}`);
+    openCraft();
+  };
+}
+function openSlot(s) {
+  const cur = S.placed[s.id];
+  let h = `<p>${ROOMS[s.room].name} · ${s.type === 'big' ? 'large furniture' : s.type === 'small' ? 'small furniture' : s.type} spot</p>`;
+  const opts = Object.entries(S.furn).filter(([id, n]) => n > 0 && FURN[id].type === s.type);
+  for (const [id, n] of opts) {
+    const used = Object.entries(S.placed).filter(([sid, x]) => x === id && sid !== s.id).length;
+    const free = n - used;
+    h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${FURN[id].name}</div><div class="sub">+${FURN[id].comfort} comfort · ${free} free</div></div><button class="btn" data-id="${id}" ${free < 1 || cur === id ? 'disabled' : ''}>${cur === id ? 'Placed' : 'Place'}</button></div>`;
+  }
+  if (!opts.length)
+    h += `<p>You don't own anything for this spot yet. Buy it at Marisol's or craft it at the workbench.</p>`;
+  if (cur) h += `<p><button class="btn alt big" data-id="">Clear this spot</button></p>`;
+  panel('Decorate', h);
+  pB.onclick = e => {
+    const b = e.target.closest('[data-id]');
+    if (!b || b.disabled) return;
+    const id = b.dataset.id;
+    if (id) {
+      S.placed[s.id] = id;
+      goal('decor');
+    } else delete S.placed[s.id];
+    if (comfort() >= 20) goal('homey');
+    closePanel();
+  };
+}
+function openWalls(room) {
+  let h = `<p>Wallpaper for the ${ROOMS[room].name.toLowerCase()}.</p><div class="grid">`;
+  for (const id of S.ownWalls)
+    h += `<button class="cell" data-id="${id}" style="border:${S.walls[room] === id ? '2px solid #ffd76a' : '1px solid transparent'};color:#fff"><img src="${icon('wall', id)}" alt=""><b>${WALLS[id].name}</b>+${WALLS[id].comfort} comfort</button>`;
+  h += `</div><p class="note">Buy more patterns at Marisol's.</p>`;
+  panel('Wallpaper', h);
+  pB.onclick = e => {
+    const b = e.target.closest('[data-id]');
+    if (!b) return;
+    S.walls[room] = b.dataset.id;
+    if (comfort() >= 20) goal('homey');
+    closePanel();
+  };
+}
+function openNote(n) {
+  panel(
+    "A page from Wren's logbook",
+    `<div class="wren">${esc(NOTES[n])}<br>· W.</div><button class="btn big" data-close>Keep it</button>`
+  );
+}
+function openMenu() {
+  panel(
+    'Menu',
+    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.5.1 · a personal side project. Your progress is saved in this browser.</p>`
+  );
+  pB.oninput = e => {
+    const r = e.target.closest('[data-vol]');
+    if (r) AU.setVol(r.dataset.vol, r.value / 100);
+  };
+  pB.onclick = e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'save') {
+      save();
+      toast('Saved');
+    } else if (a === 'full') {
+      try {
+        const d = document.documentElement;
+        (document.fullscreenElement
+          ? document.exitFullscreen()
+          : (d.requestFullscreen || d.webkitRequestFullscreen).call(d)
+        ).catch?.(() => toast('Full screen is not available here.'));
+      } catch (er) {
+        toast('Full screen is not available here.');
+      }
+    } else if (a === 'tips') {
+      S.tutDone = 0;
+      S.tips = {};
+      G.step = -2;
+      save();
+      closePanel();
+    } else if (a === 'calm') {
+      setCalm(!CALM);
+      b.textContent = CALM ? 'Reduce motion: on' : 'Reduce motion: off';
+      b.classList.toggle('alt', !CALM);
+    } else if (a === 'snd') {
+      AU.toggle();
+      b.textContent = AU.pref.on ? 'Sound on' : 'Sound off';
+      b.classList.toggle('alt', !AU.pref.on);
+    } else if (a === 'reset') {
+      if (b.dataset.sure) {
+        try {
+          localStorage.removeItem(KEY);
+        } catch (er) {}
+        S = newState();
+        genPickups();
+        makeReq();
+        lastCoinsT = S.coins;
+        G.step = -2;
+        camX = 0;
+        lastZone = -1;
+        scene = 'sea';
+        closePanel();
+        intro();
+      } else {
+        b.dataset.sure = 1;
+        b.textContent = 'Tap again to erase everything';
+      }
+    }
+  };
+}

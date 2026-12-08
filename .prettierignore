@@ -1,0 +1,7 @@
+# data tables stay one entry per line, like a spreadsheet
+js/02-data.js
+js/03-legacy-data.js
+# tests and docs keep their own layout
+tests/
+*.md
+index.html

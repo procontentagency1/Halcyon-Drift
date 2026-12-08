@@ -1,0 +1,30 @@
+// Canvas calls per frame in each scene: a machine-independent measure of drawing work.
+// Before the 0.3.1 sprite cache every scene drew about 16,000 calls per frame; now about 1,700–3,000.
+// The budgets below leave about 25% headroom over alpha 0.4. If a change goes over, something heavy
+// is being drawn live every frame: put it in a cached() sprite (see AGENTS.md, "Performance rules").
+const BUDGET = { harbor: 2400, sea: 2200, mesas: 2500, flats: 2500, cabin: 3800, dive: 1200 };
+const SCENES = [['harbor', { t: 20 * 60, x: 470 }], ['sea', { t: 21 * 60, x: 1500 }], ['mesas', { t: 18.5 * 60, x: 3000 }],
+  ['flats', { t: 23 * 60, x: 5200 }], ['cabin', { t: 20 * 60, x: 470, cabin: 1 }], ['dive', { t: 12 * 60, x: 1500, dive: 1 }]];
+// counts every CanvasRenderingContext2D method call on the page
+const COUNT = `(() => { window.CC = { n: 0 }; const P = CanvasRenderingContext2D.prototype;
+  for (const k of Object.getOwnPropertyNames(P)) { const d = Object.getOwnPropertyDescriptor(P, k);
+    if (typeof d.value !== 'function' || k === 'constructor') continue; const f = d.value; P[k] = function (...a) { CC.n++; return f.apply(this, a); }; } })();`;
+
+module.exports = async (t, H) => {
+  const ctx = await t.browser.newContext(H.PC);
+  await ctx.addInitScript(COUNT);
+  const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
+  await p.goto(H.GAME + '?aq=0'); await H.wait(p, 1200);   // aq=0: no adaptive quality, so numbers are comparable
+  await H.closePanels(p);
+  // a realistic 0.4 boat: tarp off, the cabin clear, a full set of debris
+  await p.evaluate(() => { const S = HD.S; S.tutDone = 1; S.leg.tarp = 1; S.leg.clutter = []; HD.upkeepNight(); HD.upkeepNight(); });
+  for (const [name, sc] of SCENES) {
+    await p.evaluate(o => { const S = HD.S; S.time = o.t; S.boatX = o.x; HD.B.v = 0;
+      if (HD.scene === 'dive') HD.setScene('sea'); if (o.cabin && HD.scene !== 'cabin') HD.enterCabin(); if (!o.cabin && HD.scene === 'cabin') HD.leaveCabin(); if (o.dive) HD.startDive(); }, sc);
+    await H.wait(p, 2500);   // let the sprite cache warm up
+    const n = await p.evaluate(() => new Promise(res => { let i = 0, c0; const f = () => { if (i === 0) c0 = CC.n; if (++i < 61) requestAnimationFrame(f); else res((CC.n - c0) / 60); }; requestAnimationFrame(f); }));
+    t.ok(n <= BUDGET[name], `${name}: ${Math.round(n)} canvas calls per frame (budget ${BUDGET[name]})`);
+  }
+  t.ok(p.errs.length === 0, 'no page errors' + (p.errs.length ? ': ' + p.errs.join(' | ') : ''));
+  await ctx.close();
+};

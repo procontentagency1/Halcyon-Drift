@@ -1,0 +1,18 @@
+{
+  "name": "halcyon-drift",
+  "version": "0.5.1",
+  "private": true,
+  "description": "Halcyon Drift: a cozy houseboat life-sim for phone and PC. Static site, no build step.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:perf": "node tests/run.js performance",
+    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "format": "prettier --write js",
+    "format:check": "prettier --check js"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.8.1"
+  }
+}

@@ -1,0 +1,130 @@
+'use strict';
+/* Halcyon Drift · 20-boot.js
+   Start-up: load the save, the intro, the debug handle window.HD, hot reload.
+   All files share one scope and load in order from index.html; see AGENTS.md. */
+
+/* ================= boot ================= */
+function start(data) {
+  load(data);
+  resize();
+  genWorld();
+  genPickups();
+  if (!S.req || S.req.day !== S.day) makeReq();
+  lastCoinsT = S.coins;
+  camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  fx = S.boatX - camX - 28;
+  fy = WL - 76;
+  lastZone = zoneAt(S.boatX);
+  S.zone = lastZone;
+  $('#loading').remove();
+  document.body.classList.toggle('calm', CALM);
+  if (STY.tex && !$('#grain')) {
+    const g = document.createElement('div');
+    g.id = 'grain';
+    g.style.backgroundImage = `url(${grain().toDataURL()})`;
+    cv.after(g);
+    const v = document.createElement('div');
+    v.id = 'vign';
+    g.after(v);
+  }
+  if (!S.intro) intro();
+  else if (S.news && S.news.gift) {
+    S.news = null;
+    setTimeout(() => toast("New: Grandpa's roof pots and garden raft. Marisol left you 10 radish seeds."), 1200);
+    save();
+  }
+  window.claude?.hot?.snapshot?.(() => S);
+  requestAnimationFrame(t => {
+    last = t;
+    requestAnimationFrame(frame);
+  });
+}
+window.HD = {
+  get QS() {
+    return QS;
+  },
+  daySummary,
+  openBeacon,
+  openMap,
+  lightBeacon,
+  addFr,
+  addXP,
+  slv,
+  hrt,
+  objective,
+  get W() {
+    return W;
+  },
+  AU,
+  FX,
+  CH,
+  setCalm,
+  get calm() {
+    return CALM;
+  },
+  get S() {
+    return S;
+  },
+  set S(v) {
+    S = v;
+  },
+  D,
+  B,
+  I,
+  startDive,
+  hook,
+  onAction,
+  actions,
+  PIP,
+  pipTap,
+  pipNight,
+  npcX,
+  get talk() {
+    return talk;
+  },
+  enterCabin,
+  leaveCabin,
+  openHarbor,
+  dock,
+  setScene: s => (scene = s),
+  get scene() {
+    return scene;
+  },
+  cabinTap,
+  comfort,
+  newDay,
+  save,
+  catchFish,
+  setDeco: v => (deco = v),
+  toLocal: screenToLocal,
+  toScreen: localToScreen,
+  seaTap,
+  openGarden,
+  plotTap,
+  scrapeAt,
+  clearClutter,
+  uncover,
+  upkeepNight,
+  gardenDay,
+  openLog,
+  DSL,
+  CLUT,
+  RAFT_X,
+  CROPS,
+  get raftOK() {
+    return atHarbor() && still();
+  },
+  sleep: () => {
+    const td = S.td,
+      d0 = S.day;
+    newDay(false);
+    daySummary(td, d0);
+  }
+};
+const boot = () => {
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+  else start(window.claude?.hot?.data ?? {});
+};
+if (document.fonts && document.fonts.ready)
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(boot);
+else boot();
