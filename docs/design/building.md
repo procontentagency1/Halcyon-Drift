@@ -1,0 +1,163 @@
+# Halcyon Drift design: Building and upgrading
+
+Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Who makes what, the material ladder, the Build catalogue, boat upkeep, ship building, rooms and decor. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+date, and add a line to the Decision log.
+
+## Upgrading and building: who makes what
+
+The same clarity as Stardew, in our own way. One person per kind of job, one ladder of materials, rules
+the player can predict.
+
+| Who | Makes | Like |
+|---|---|---|
+| **Tobi**, shipwright | Big builds: the Kettle's floors and rooms, raft sections, coops and pens, the Teacup | The builder |
+| **The anchor-smith** (a new harbor resident, to design) | Tool, weapon and submarine-module upgrades, rings | The blacksmith |
+| **You**, at the workbench | Small things from recipes: chests, processing machines, drip coils, gull scarecrows, bait, furniture | Crafting |
+
+The first roof drip coil stays Tobi's job as a story moment (0.6); later drip coils are crafted.
+
+**One ladder of materials** for tools, weapons, submarine modules, big chests and deluxe buildings:
+
+| Tier | Material | From | Name on tools and weapons |
+|---|---|---|---|
+| Basic | Driftwood, scrap, glass, kelp, shells | The sea and the harbor | Plain |
+| 1 | Reefcopper | Deep Caves floors 1–10 | Reef |
+| 2 | Glimmer iron | Floors 11–20 | Glimmer |
+| 3 | Moonsilver | Floors 21–30 (Saltmarrow) | Moonsilver |
+| 4 | Songsteel | Bosses and the Tidefolk | Song |
+
+No other currencies: TM, the basic materials, the four tiers, and song-shards for the beacons only.
+
+**What unlocks what:** big builds and raft sections by **story chapter**; tool and weapon tiers by
+**cave depth** (their material); machine and small-item recipes by **skill level**; discounts, special
+goods and keepsakes by **hearts**.
+
+**The flow**
+
+1. **Tobi's job board**, one menu for the Kettle, the homestead and the submarine (it replaces the
+   separate restoration list over time). Each job shows coin, materials, days, and why it is locked.
+   One job at a time; done in 1 or 2 nights. Choose where a building goes on the raft; move it later
+   for free; upgrade it in place. One job is marked **suggested**, and the ★ goal can point to it.
+2. **Tool upgrades** at the anchor-smith take one night, and the tool is away meanwhile, as in Stardew
+   (a rainy day is the right day for the watering can). A choice to plan, never a penalty.
+3. **Crafting** at the workbench, from all chests aboard.
+4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
+   richer, the Kettle gets prettier.
+5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines.
+
+Moving the existing 0.4 restoration jobs, the Pet Corner and the drip coil onto the job board needs a
+careful save migration and a test.
+
+## Build catalogue (decided 8 December 2026)
+
+Every building, every tier, what it adds, what it costs and when it opens, in one place, like Robin's
+shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgrading and building).
+Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.8) sets the
+real ones. "Bars" are salvage bars (smelted scrap) or the cave metals of the material ladder.
+
+**The Kettle** (each stage opens something to do, not only a new look):
+
+| Build | Adds | Cost (start) | Days | Opens |
+|---|---|---|---|---|
+| Restoration jobs | Galley, engine, hull, mast lamps, roof drip coil, Pet Corner | In the game | 1 | In the game |
+| Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 TM, 60 driftwood, 20 salvage bars | 2 | 0.9 |
+| Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 TM, 120 driftwood, 30 salvage bars, 10 moonglass | 3 | 0.11 |
+| Pantry cellar (in the hull) | Ages cheese and cordials for higher quality (no alcohol) | 40,000 TM, 20 Glimmer iron bars | 3 | Year two |
+| Roof glasshouse | 12 pots safe from the season | A logbook reward, like Stardew's greenhouse | 2 | Year two |
+| A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 TM to build; changing a purpose later 500 TM | 1 | 0.11 |
+
+**Rooms and their effects:** workshop (crafting uses a little less material), aquarium (live fish you
+caught on show, Comfort), pet room (one more pet place), small glasshouse (pots safe from the season),
+study (a little faster XP from reading Wren's notes).
+
+**The homestead:**
+
+| Build | Tiers and what they add | Cost (start) | Days | Opens |
+|---|---|---|---|---|
+| Grandpa's raft | 24 spots; lashed to the Kettle in the story | Free | 0 | 0.9 |
+| Raft section | More room; 4 or 5 sections at most | 5,000, then 10,000, then 20,000 TM, with driftwood and salvage bars | 2 | 0.9 |
+| Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
+| Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Cloudhen, auto-feeder) | 2,400 → 6,000 → 12,000 TM, with driftwood and bars | 2 | 0.10 |
+| Kelp Barn | Small (Milk snail) → big → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 TM | 2 | 0.10 |
+| Ray pen | Two sizes (Fluffray) | 5,000 → 11,000 TM | 2 | 0.10 |
+| Seal pool | Two sizes (Snoutseal) | 6,000 → 12,000 TM | 2 | 0.10 |
+| Lagoon pen | Two sizes (Lullatee) | 9,000 → 18,000 TM | 2 | Late, 0.10 |
+| Fish pen | Holds 3 fish, then 7, then 10, each step after the fish ask for an item (like Stardew's ponds) | 3,000 TM | 1 | 0.10 |
+| Kelp feeder | Turns kelp lines into stored feed (like a silo) | 300 TM, 20 driftwood | 1 | 0.10 |
+| Storage barge | Room for machines and chests (like a shed), then a big one | 9,000 → 18,000 TM | 2 | 0.9 |
+| Crab helpers' hut | Pip's cousins harvest nearby crops and fill a chest (like junimo huts) | 20,000 TM, 20 Moonsilver bars | 2 | After the ending |
+
+Crafted at the workbench, not built: the jelly bell (Honeyjelly), rain barrel (refills the watering
+can), drip coils, chests, machines.
+
+**Tools at the anchor-smith** (away one night): Reefcopper 1,200 TM, Glimmer iron 3,000, Moonsilver
+6,000, Songsteel 15,000, each with 5 bars of that metal (Stardew: 2,000, 5,000, 10,000, 25,000).
+
+**Rules:** buildings on the homestead **move freely at no cost**, can be **painted** in a few palettes
+once built, and every tier looks different; build costs rise per section so growth is a choice.
+
+## Ship building
+
+The Kettle grows at Tobi's slipway, a little and never into a giant; the homestead grows beside her
+as raft sections (see `homestead.md`). **Decided:** at most three floors
+plus a usable roof, each narrower than the one below; the leftover roof of each floor becomes a terrace
+for pots. A fourth floor would force the camera back and shrink everything on a phone. The third floor
+gets a phone mock-up, upright and sideways, before it is built.
+
+| Stage | Looks like | Usually |
+|---|---|---|
+| Inherited | Floor one dirty, floor two boarded up, roof garden dead | Day 1 |
+| Restored | Floor two open, roof garden alive, mast lamps lit | Bloomtide |
+| Stern deck | A little longer: room for the smoker and an outdoor workbench | Glimmertide |
+| Loft (floor three) | A small loft or wheelhouse plus a terrace of pots | Late Driftfall |
+| Pantry cellar | Ages cheese and cordials for quality | Year two |
+| Roof glasshouse | 12 pots safe from season change | Year two |
+
+Upgrade tracks: engine (patched, then the Tidal engine; a wind sail later), rod and line, lamp (night
+fishing), sonar, crane and dive bell, nets and anchor (catch while idle), hull plating, bag space.
+
+## Rooms and decor
+
+Going through the cabin door opens a dedicated interior view. The view shows both floors of the
+Kettle; you walk between them, cook, sleep and arrange furniture on a side-view grid. Rooms have purposes (galley, bedroom, living room, study, aquarium). Customise
+wallpaper, floor, windows, lighting, and later the outside: paint, trim, flag, lamps, terrace pots.
+
+In the game now (`tier()` in `js/11-cabin.js`):
+
+| Comfort | Points | Bonus |
+|---|---|---|
+| Bare | 0–9 | Nothing |
+| Snug | 10–19 | +10 max energy |
+| Homey | 20–34 | +20 max energy |
+| Lovely | 35+ | +30 max energy |
+
+*Later (decided 8 December 2026):* a Legendary tier where friends visit for tea; room purposes with
+effects (Build catalogue); a set bonus (4 matching pieces of one town's style double their points).
+**Where furniture comes from:** Marisol's stock of four pieces that changes daily (like Robin's), each
+town's own style (Coralcourt glass, Fernwick cloth), festivals, gifts and rewards, and crafting; about
+150 pieces by 1.0 (Depth plan).
+
+**Interior presentation (0.5.3).** The door switches to an interior camera, with warm lighting,
+quieter waves, and the view outside contained within windows. The bedroom, galley, and workshop
+keep their relative positions so the ladder and decoration slots stay easy to locate. The door in
+the workshop leads outside, alongside the Go out button. Reduce motion removes the door fade.
+Playtest how easily people find the exit, bed, and ladder on a small phone before trying a tighter
+room-by-room camera.
+
+## Boat upkeep (built in 0.4)
+
+A few small things grow on the Kettle overnight. Clearing them takes a tap each and gives materials;
+leaving them costs only a little.
+
+| Grows overnight | Where | Clear it for | Left alone |
+|---|---|---|---|
+| Barnacles | Hull | Shells | Many of them slow the boat a little |
+| Moss | Deck and roof | Moss, for compost | Can cover a roof pot until cleared |
+| Snagged driftwood | Anchor chain and raft | Driftwood | Nothing; a bonus |
+| Seabird droppings | Roof | Guano, a fertilizer | Nothing; a bonus |
+
+2 to 3 new spots a night, at most 8; one tap and 2 energy each. Hull wear comes from sailing. Two ways
+to fix the hull: patch it yourself (2 driftwood, +10, up to 80) or Tobi's slipway (to 100; cheaper at 3
+hearts, free at 6). The scraper upgrades twice. *Later variety:* rust in Driftfall and Stillwater, a
+rare seabird nest with an egg or feather to gift.

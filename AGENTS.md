@@ -12,10 +12,10 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
    versions only when you hunt a bug that may have happened before.
-4. `docs/DESIGN.md` (about 27k tokens): not the whole file. Start with **Vision to 1.0** (the big
-   picture, about 5k tokens); then list its headings
-   (`grep -n "^#" docs/DESIGN.md`) and read only the sections for the version or system you work on, plus the
-   **Decision log** at the end. Read it whole only for big design work.
+4. `docs/DESIGN.md` (about 9k tokens): the index of the design, **Vision to 1.0** (the big picture),
+   the **Build plan** and the **Decision log**. Its table "Where the details are" names the topic file
+   for every system in `docs/design/` (world, harbor, homestead, building, sea, depth; 2k to 4k tokens
+   each). Read only the topic files the task needs, and only the sections in them you work on.
 5. `docs/WRITING.md` (about 2k tokens): before you write any line, letter, scene or event.
 6. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).
 
@@ -28,7 +28,7 @@ below wins, and you fix the summary.
 
 | Information | Owner file | Update it when |
 |---|---|---|
-| Design: world, people, systems, numbers, plans per version, every decision | `docs/DESIGN.md` | A design decision is made or changed (with the owner), or a plan becomes concrete |
+| Design: world, people, systems, numbers, plans per version, every decision | `docs/DESIGN.md` (index, Vision, Build plan, Decision log) and its topic files in `docs/design/` | A design decision is made or changed (with the owner), or a plan becomes concrete |
 | How to write people, lines, letters and scenes | `docs/WRITING.md` | The way of writing changes (with the owner) |
 | What changed for players, every fixed bug | `CHANGELOG.md` | In the same commit as the change |
 | Current status, next step, open questions, open bugs, how the owner works | `HANDOFF.md` | At the end of every working session and every release |
@@ -123,7 +123,8 @@ tests/                browser tests (Playwright); run with `npm test`
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
-docs/DESIGN.md        the design: world, people, systems, numbers, build plan, decision log
+docs/DESIGN.md        the design's index: Vision to 1.0, build plan, decision log, where the details are
+docs/design/          the design per topic: world, harbor, homestead, building, sea, depth
 docs/WRITING.md       how to write people, lines, letters and heart scenes, with line counts
 CHANGELOG.md          every feature, change and fixed bug, per version; add to it with every change
 HANDOFF.md            status, what's next, open questions, known issues, decisions, how the owner works

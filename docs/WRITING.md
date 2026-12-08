@@ -4,9 +4,9 @@
 with Stardew Valley as the close reference for depth and structure. Every word is our own: never copy
 or closely paraphrase another game's lines, names or characters. Written 8 December 2026 at the owner's
 request; the line counts are targets to reach by 1.0, version by version (see "Depth plan" in
-`docs/DESIGN.md`).
+`docs/design/depth.md`).
 
-The world, the story and every person are in `docs/DESIGN.md` (Vision to 1.0, World and story, People,
+The world, the story and every person are in `docs/DESIGN.md` (Vision to 1.0) and `docs/design/world.md` (World and story, People,
 Faith and kindness). This file says **how** to write them.
 
 ## What makes the writing deep
@@ -31,7 +31,7 @@ Stardew's people feel real because of a few habits. We use the same habits:
 
 ## Before writing a person: the character sheet
 
-Every person needs a sheet (in `docs/DESIGN.md`, People, or a sub-heading under it) before any line is
+Every person needs a sheet (in `docs/design/world.md`, People, or a sub-heading under it) before any line is
 written. Keep it short:
 
 | Field | Example (Marisol; a proposal until the owner confirms it) |
@@ -115,7 +115,7 @@ Lines live in the data files, one per line of code, so any agent can add more wi
 5. **Point at the world:** name a fish, a place, a person or the season when it fits.
 6. **Humour and sadness** both belong; neither is cruel. Nobody mocks a person, a faith or a body.
 7. **Never:** romance, swearing, alcohol, gambling, sermons. Faith is shown in behaviour only and
-   follows Faith and kindness in `docs/DESIGN.md`; the owner reviews every line touching any faith.
+   follows Faith and kindness in `docs/design/world.md`; the owner reviews every line touching any faith.
 8. Game text uses `·` as a separator and no em dashes in short UI text.
 
 ## Checklist before a batch is done

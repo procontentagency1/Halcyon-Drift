@@ -65,7 +65,7 @@ scripts, the save format and its migrations, the performance rules and the produ
 index.html     markup, CSS, HUD and panel elements, and the ordered list of scripts
 js/            the game, 22 classic scripts loaded in file-name order (see AGENTS.md)
 tests/         browser tests (Playwright) and their runner
-docs/DESIGN.md the design: world, people, systems, numbers, build plan, decision log
+docs/DESIGN.md the design's index: vision, build plan, decision log (details in docs/design/)
 CHANGELOG.md   every feature, change and fixed bug
 AGENTS.md      start here: reading order, how the code works, rules, testing, releasing
 HANDOFF.md     where the project stands, what comes next, known issues, decisions

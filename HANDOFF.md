@@ -78,7 +78,7 @@ A prompt the owner can paste into any AI to start a new conversation:
 
 Lumora, an ocean planet; Lantern Harbor; Grandpa Wren's Kettle; seven dark beacons to relight; no
 deadline and no way to fail. Before writing letters, lines or events, read "World and story" and
-"People" in `docs/DESIGN.md` (story, secret, every character, seasons), and Wren's opening letter in
+"People" in `docs/design/world.md` (story, secret, every character, seasons), and Wren's opening letter in
 the game (`intro` in `js/17-guide.js`). Then follow `docs/WRITING.md`, which sets how deep the
 writing goes (Stardew as the close reference).
 
@@ -104,7 +104,7 @@ version table is its Build plan. In short:
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
-| 1.0 | Finale | The Moonwell and the ending (to confirm) |
+| 1.0 | Finale | The Moonwell and the ending |
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
@@ -129,7 +129,7 @@ version table is its Build plan. In short:
 a Tidal engine full-throttle prototype. Keep the cave optional for story progress and check on a phone
 that the landmark, dock, and safe high-tide alternative are easy to understand. Tune travel time, fuel
 use, tide timing and controls in playtest, then apply the approach to Fernwick in 0.8. The full proposal
-and playtest questions are in `docs/DESIGN.md` under Exploration and repeat visits and Sailing speed.
+and playtest questions are in `docs/design/sea.md` under Exploration and repeat visits and Sailing speed.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events
@@ -137,15 +137,13 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-Three story choices from the 8 December 2026 brainstorm still need the owner's yes (they block the
-chapters named; marked *to confirm* in `docs/DESIGN.md`):
+One story choice still needs the owner's yes (marked *to confirm* in `docs/DESIGN.md`); 1.0 as the
+ending and Grandpa Wren's fate were decided on 8 December 2026 (Decision log).
 
-1. Is **1.0 the ending** (the Moonwell), with one chapter per version before it? Blocks the version
-   numbers from 0.11 on.
-2. **Grandpa Wren's fate**: reached the Moonwell late in life, left a last letter, died peacefully?
-   Blocks the letters written from 0.7 on.
-3. **Director Vale** of the Beacon Guild as a person on the other side, persuaded and not defeated?
-   Blocks chapter 3 (0.9).
+1. **Director Vale** of the Beacon Guild as a person on the other side, persuaded and not defeated?
+   The owner asked whether he contradicts the game's spirit of lighting the beacons; Claude proposed
+   that the harm comes from the Guild's forced amplifiers, not from the player's lighting, and gave him
+   a backstory (afraid of the dark since the Quiet; he dismissed Wren's warning). Blocks chapter 3 (0.9).
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.
@@ -177,7 +175,7 @@ friendship only, no romance; cozy, no fail states; Grandpa Wren is the grandfath
 the farm and ranch travel aboard the Kettle (from 0.9); at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;
 GitHub Pages is the only home (the Claude artifacts are retired); Islamic values woven in quietly,
-never as a core mechanic, with people of more than one faith (Faith and kindness in `docs/DESIGN.md`).
+never as a core mechanic, with people of more than one faith (Faith and kindness in `docs/design/world.md`).
 
 ## Backups and rollback
 

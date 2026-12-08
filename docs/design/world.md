@@ -1,0 +1,179 @@
+# Halcyon Drift design: World, story and people
+
+Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+The world, its story, every person, every place and the values the game carries (Faith and kindness). The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+date, and add a line to the Decision log.
+
+## World and story
+
+**Lumora** is an ocean planet with a giant pale moon, **Ama**. Settlers built floating towns joined by
+the **Lantern Routes**: glowing currents kept bright by seven beacons. Forty years ago the beacons went
+dark in **the Quiet**; towns drifted apart and trade dried up. The coin is the Tidemark (**TM**).
+
+**You** arrive to claim what your grandfather **Wren** left you: the Kettle and the garden raft. Grandpa
+Wren (he/him) was a beacon keeper who never stopped trying. The Kettle has sat under a tarp for years.
+His logbook has blank pages and a chart with seven circles.
+
+**The goal:** relight the seven beacons with the keepers, one at a time, so the Lantern Routes glow and
+the towns can visit again. Each beacon brings a town within reach. No deadline, no way to fail. A lit
+route is a current that makes the boat faster and uses no fuel.
+
+**The Lantern Festival** is held at the end of each year (end of Stillwater), and every beacon you have
+lit makes it brighter.
+
+**The secret:** the beacons stand on the song-stones of the **Tidefolk**, a shy amphibious people, and
+drowned out the call of the **Wayfins**, huge whales whose migration keeps the currents alive. The ending
+is no fight: you retune the beacons with the Tidefolk, the Wayfins come home, and the festival lights the
+whole sea.
+
+### Seasons and acts
+
+Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
+
+| Season | Act |
+|---|---|
+| Bloomtide | Patch the Kettle, learn to fish, meet Lantern Harbor, relight Beacon One |
+| Glimmertide | Lantern Routes: beacons 2 to 4 open Fernwick and Coralcourt, the first trade runs |
+| Driftfall | Salt and static: dive the Ark wrecks at Saltmarrow, learn why the Quiet happened |
+| Stillwater | The festival: beacons 5 to 7, the voyage to the Moonwell, every town on the water at once |
+
+These acts describe the full game. The builds reach them gradually (see Build plan); a player does not
+need to finish an act within its season.
+
+### People
+
+| Who | Home | Role | When |
+|---|---|---|---|
+| **Marisol** | Lantern Harbor | Runs the general store; Wren's old friend; first buyer of your fish | In the game |
+| **Tobi** | Lantern Harbor | Gruff shipwright; every repair and upgrade goes through his slipway. Wren towed him home after the Quiet | In the game |
+| **Old Pell** | Beacon One | Wren's friend, keeper of the first beacon, tows you home | In the game |
+| **Pip** | The Kettle | Grandpa Wren's lantern crab: breakfast, finds, follows you | In the game (0.5.1) |
+| The harbor cat | Lantern Harbor | Naps on the crates; becomes a story pet | In the game (0.5.1); pet in 0.6 |
+| **Rusty**, Tobi's dog | Tobi's shed | Dozes by the shed; later has puppies | 0.5.2 |
+| **Penny**, the gull postie | Lantern Harbor | Brings a letter to the Kettle's mailbox each morning | 0.5.2 |
+| **Auntie Ondo** | At sea | Travelling trader boat twice a moon cycle: recipes, rare seeds, furniture, barter | 0.6 |
+| **Kiki and Bas** | Lantern Harbor | Twins with dock challenges, prizes of stickers and boat decorations; now and then mischievous | 0.6 |
+| **Mira** | Lantern Harbor | Cheerful animal lover; runs the adoption house | 0.6 |
+| **Nell** | Fernwick Floats | Botanist on the farm rafts: seeds for every season, garden tips, fabric | Chapter 3 |
+| **Sora and Ilo** | Coralcourt | Twin glassmakers: windows, lamps, the aquarium | Chapter 4 |
+| **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Chapter 5 |
+| **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
+| **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
+| The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
+| The anchor-smith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
+| **Director Vale** (to confirm) | The Beacon Guild | Wants the beacons brighter because he is afraid; persuaded, not defeated | Chapter 3 |
+| The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
+
+Target by the ending: about 22 to 26 people. Lantern Harbor grows to 8 to 10 (two or three new
+residents over the chapters), and each new town gets 3 or 4. Every person gets a distinct look
+(silhouette, palette, clothes, hair, age, a prop from their work), a flaw and an arc. Fewer, deeper
+people beat many shallow ones. People are of more than one faith, living well together (see Faith and
+kindness).
+
+### Every place worth returning to (decided 8 December 2026)
+
+Today almost every person and every mission is at Lantern Harbor, so the other towns risk being
+visited once for the story and then left. As Stardew's island has its own goals that keep players coming
+back, **every place gets five things**: two to four people with a character sheet and an arc
+(`docs/WRITING.md`); its own source of missions; a weekly reason to return (goods sold only there, a
+local fish or forage, a local activity); a part in a festival; and one set of Wren's logbook pages.
+
+| Place | People by 1.0 | Own missions and weekly reason | Chapter |
+|---|---|---|---|
+| Lantern Harbor | 9: Marisol, Tobi, Mira, Kiki and Bas, the aquarium keeper, the anchor-smith, two more | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
+| Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
+| Hush Atoll | 2: Anwen and one more (to design) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
+| Fernwick Floats | 3: Nell and two more (to design); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
+| Coralcourt | 3: Sora, Ilo and one more (to design) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
+| Saltmarrow | 3: Juno and two more (to design) | Juno's salvage contracts; Ark relics for Collections | 5 |
+| Kelp Cathedral | 2: Hum and one more Tidefolk (to design) | Song barter with the Tidefolk; song-pearls | 6 |
+| Spireback Atolls | 2: the last keeper and one more (to design) | Big catches on rough-sea days; storm glass | 7 |
+| At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |
+
+That is about 26 people, inside the 22 to 26 target; about ten are still to design, two or three per
+chapter.
+
+- **Life at sea too:** each route has its own encounters (other fishers, a boat in trouble to help,
+  which ties to Faith and kindness) and daily surprises of its own, so the crossing feels inhabited.
+- **Towns become physical step by step (decided 8 December 2026):** from chapter 3 (Fernwick, 0.9) every
+  new town gets a **walkable dock street one screen long**, built on the harbor boardwalk of 0.7.2, with
+  its people standing and walking on their routines; shops and trades stay panels. Hush Atoll (chapter
+  1, before the boardwalk is proven) gets its street with Fernwick. After 1.0 one town per update is
+  widened (1.1 Fernwick, 1.2 Coralcourt, …). Town panels keep an illustration with the people in it.
+- **Missions are spread on purpose:** a new chapter adds its town's mission source, so the harbor never
+  holds every goal.
+
+## Story steps in later versions
+
+**Decided** 8 Dec 2026: every version from 0.7 on moves the main story one step, so the goal never
+stalls. The chapters are in **Vision to 1.0**; which version builds which chapter is in the Build plan.
+
+## Faith and kindness (agreed with the owner, 8 December 2026)
+
+Halcyon Drift carries Islamic values, and it carries them **quietly**: through what people do, not
+through rules, screens or sermons. The values belong to everyone (sharing, honesty, patience,
+gratitude, caring for neighbours, not wasting, the sea held in trust), so any player feels at home.
+Faith is **seasoning, not the meal**: the fun stays fishing, farming, sailing, the caves and friends.
+A player who never notices the meaning still enjoys every mechanic below for its own sake.
+
+**What is not in the game:** no prayer button or prayer mechanic, no religious points or streaks, no
+lectures, no choice that forces belief, nothing that rewards worship with luck, drops or money.
+
+**People of more than one faith, living well together.** Some harbor people are Muslim (a few wear a
+hijab), some are Christian, and some never mention religion. All are equally kind and equally flawed;
+no faith is ever the butt of a joke or the villain. The harbor has a small **musholla** and a small
+**chapel** as part of town life: people walk there on their routines, as they walk to the market. The
+player can greet them and get to know them but never worships or makes offerings. Tolerance is shown in
+deeds: neighbours help prepare each other's gatherings.
+
+**Kindness with real effects**, paid back through the world and its people, never as a trade:
+
+| Kindness | What it changes |
+|---|---|
+| **Harbor giving projects** (a giving box at the harbor) | Named projects with a clear target, like Stardew's bundles: "Dock lamps for the night fishers", "A new boat for a family". Finished projects appear in the world and people use them. A goal, never a bottomless money sink. |
+| **Quiet kindness** (food left at a door, a neighbour's boat mended) | No reaction at the time. Days later, an unexpected thank-you arrives with Penny: a family recipe, a rare seed, handmade furniture. Not every time, never predictable. |
+| **Helping someone in need** | Opens scenes and quests, and that person helps back later (Tobi mends for free in an emergency, a fisher shares where a rare fish bites). |
+| **Sharing a harvest** instead of letting it spoil | Hearts with several people at once; now and then seeds come back as a better crop. |
+| **Releasing small fish** (an optional choice on a small catch) | Days later bigger fish, or more rare fish, at that spot. The sea held in trust, taught by a reward, never a scolding. |
+| **Lost things** (a wallet, a ring, a letter found now and then) | Return it to its owner, who thanks you later through Penny. Lost things cannot be sold, so the game never tempts. |
+| **Visiting a lonely or sick neighbour** | Bringing a meal opens that person's story. |
+| **The Sharing Moon** (one moon cycle each Driftfall) | Suppers at sunset at the harbor, open to everyone; each family brings a dish from its own tradition. Recipes are swapped, everyone grows a little closer, and a community lantern is added to the Lantern Festival. |
+
+**How the game answers.** A direct kindness gets a warm word and a small smile or heart from the person
+helped ("Thank you, dear. May your nets be full."), never "+10" or any number. **Memories**, a page in
+the Log, keeps thank-you letters and short stories told from the helped person's side: no count, no
+percentage, no reward for filling it. Quiet kindness reaches Memories only later, by letter. **At the
+ending**, the people in Memories come to the Moonwell and help; there is no bad ending, and repeating a
+kindness never stacks (each person has one meaningful moment), so kindness cannot be farmed.
+
+**Values in the right moment.** Rare, one or two lines at most, only when the moment fits, and never
+stopping the player:
+
+- A Muslim fisher says "Bismillah" softly when hauling nets, and "Alhamdulillah" at a good catch; it is
+  simply his habit, never explained.
+- After a storm wrecks a crop, an old neighbour remembers how the harbor shared through hard years
+  (patience and gratitude).
+- A letter from Wren: "A smile and a helping hand are charity too."
+- The keeper or Anwen, when the player releases a fish: the sea is given to us in trust; take what you
+  need. This ties into the theme of listening (the beacons' static is what happens when no one
+  listens to the sea).
+- A prayer mat is ordinary cabin furniture with the same Comfort as any other piece, and no bonus.
+
+**Rules for writing:**
+
+1. Show values through behaviour; never preach.
+2. Lines that sound like a saying are a character's own words, not quotations. No verse of the Quran
+   becomes an item, is sold or thrown away. **The owner reviews every line touching any faith** before a
+   release.
+3. Muslim characters have varied jobs (a doctor, a boatbuilder, a shopkeeper, a researcher), not only
+   fishers and grandmothers.
+4. **No amulets, offerings or worshipped creatures.** Gear gives bonuses through its materials and
+   craft, never through luck or protection; the in-game word "offering" goes (Beacon One's
+   "offerings" become "supplies" in 0.6.1); the great creatures (Hum, the Wayfin, the sea itself) are
+   created beings, never gods.
+5. The game has no alcohol, pork or gambling (checked 8 December 2026); keep it so.
+
+**Rollout:** one small piece per version, never a big system of its own: 0.6.1 the word "offering"
+replaced; 0.7 the Sharing Moon among the festivals, warm thanks and Memories; 0.8 lost things; 0.9 the
+harbor giving projects with Tobi's job board; 0.10 releasing small fish with deeper fishing; neighbours'
+stories and quiet kindness grow chapter by chapter, and the ending gathers them.

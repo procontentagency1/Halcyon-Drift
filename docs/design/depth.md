@@ -1,0 +1,118 @@
+# Halcyon Drift design: Depth plan
+
+Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Stardew as the close reference for depth: the item web, counts, what each system needs, order of work. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+date, and add a line to the Decision log.
+
+## Depth plan: every system as deep as Stardew (agreed 8 December 2026)
+
+The owner asked for Stardew Valley as a **very close reference for depth**: how much there is in each
+system and how the systems lock together. Structure, pacing and counts may follow Stardew closely;
+names, creatures, people, words, art and music stay our own (product rules). The Stardew numbers below
+are approximate, from memory of the game, not counted. Our 1.0 targets sit at roughly half to two
+thirds of Stardew, because our world is smaller and this is a side project; they grow after 1.0.
+
+**Principles.**
+
+1. **Depth comes from content in data, not from new systems.** Most of the gap is entries: crops, fish,
+   recipes, lines. Keep them in the data tables so any agent can add more without new code.
+2. **Year one complete before the game grows wider.** A full first year (every season with crops,
+   fish, a festival and lines for everyone) beats seven thin chapters.
+3. **Every system feeds two others** (One web of systems, in the Vision in `docs/DESIGN.md`): a cave find becomes a crafting
+   material, a ring, a Collection entry and a gift.
+4. **If time runs short, cut breadth, never depth:** fewer towns or merged chapters, not thinner people.
+
+### Every item has a use: the item web (decided 8 December 2026)
+
+In Stardew almost every item has three uses or more, so nothing is junk and every find feels worth
+something. Today ours mostly have one or two, and the basic materials lose their use once the Kettle is
+restored. **Rules:**
+
+1. **Every item has at least three uses** among: selling, a gift (with each person's taste), a cooking
+   or crafting recipe, a processing machine, a logbook page, a request or order, and Collections.
+2. **Every material keeps a use late in the game,** so nothing only piles up.
+3. **A test** (in `tests/00-structure.test.js`) fails when an item has fewer than three uses, so no
+   agent can add a dead-end item.
+
+| Item | Uses today | Uses to add |
+|---|---|---|
+| Driftwood | Kettle restoration, three crafts, selling | Paths, fences, chests, smoker fuel, homestead floats, Tobi's job board |
+| Kelp | Meals, restoration, crafts, Pip's food | Compost, feed, kelp oil for fuel cells |
+| Scrap metal | Engine upgrade, the glass tank | Smelted at the anchor-smith into salvage bars for chests, machines and drip coils |
+| Moonglass shard | Two crafts, the mast lamps, selling | Coralcourt's glass commissions, windows, rings, lamps |
+| Fish scales | The scale lamp, the mast lamps | Hull varnish (less wear in upkeep), sequins for festival boat decoration, bait |
+| Shell | Ondo's seed trade, gifts | Lime for compost (better crop quality), decor, barter |
+| Fish | Selling, fillets for cooking, gifts, the fish log | Quality stars that change the price, the smoker and dryer, Anwen's research, fish pens |
+| **Crops** | **Selling and gifts only** | **Cooking** (soups, salads, bread from Saltwheat), processing, seeds, Nell's requests, the Driftfall show |
+| Meals | Energy only | Buffs for voyages and dives (speed, finding things, Hull toughness), loved gifts |
+
+**First step:** cooking with crops comes in 0.7.1, with the crops for every season and the new recipes.
+
+### Counts: now, Stardew and our target
+
+| System | Now (0.6.0) | Stardew (about) | Halcyon at 1.0 | Grows in |
+|---|---|---|---|---|
+| People to befriend | 7, plus Pip, Penny, Rusty, the cat | 30+ | 22–26 | every chapter |
+| Lines per core person | 5–30 | 150–300 | about 190 (`docs/WRITING.md`) | 0.7 on |
+| Heart scenes per core person | 0–2 | 5 to 7 | 5 | 0.7 on |
+| Crops | 5, one season | 40+ and 8 fruit trees | 24 outdoor (8 in each of three seasons), Stillwater forage, underwater crops and 4 coral trees | 0.7, 0.9 |
+| Fish | 13 | about 70 | 50, with 5 legendaries | every chapter |
+| Cooking recipes | 4 | about 80 | 50 | every version |
+| Crafting recipes | 5 | about 130 | 80 | every version |
+| Processing machines | 0 | about 15 | 10 | 0.9, 0.10 |
+| Ranch animals | 0 | about 10 | 7 | 0.10 |
+| Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.12 |
+| Cave creatures, weapons, rings | 0, 0, 0 | 40+, 50+, 30 | 24, 15, 16 | 0.8 on |
+| Festivals a year | 0 (weekly moon events) | about 10 | 8 (2 a season) and the weekly moon events | 0.7 on |
+| Logbook pages (like bundles) | Beacon One's 3 sets | 30 bundles | 30 pages | 0.7 on |
+| Collections | fish log | museum of 95, shipping, fish, recipes | fish, cave creatures, minerals, wreck relics, shells, recipes, letters | 0.7 on |
+| Requests and orders | small daily requests | Help Wanted, Special Orders | daily requests, 20 harbor orders, 20 Wren's secret notes | 0.7 on |
+| Furniture and decor | 18 pieces, 6 walls | hundreds | about 150 | every version |
+| Tool tiers | 4 upgrades | 5 tiers | 5 tiers (basic and the four materials) | 0.8 on |
+| Skills | 2 | 5, choices at 5 and 10 | 5, choices at 5 and 10 | 0.7 on |
+
+### What each system needs to feel deep
+
+- **Fishing:** fish by season, weather, hour and place; quality stars that change the price; bait and
+  tackle that change the mini-game; crab traps; cave-pool fish; five legendaries, one a season plus
+  Ama's Daughter; fish pens that breed. A fish worth chasing every day of the year.
+- **Farming:** 8 crops in each of Bloomtide, Glimmertide and Driftfall (Stillwater has forage and the
+  Glasshouse, as in Stardew's winter), some regrowing, some spanning two seasons; quality from compost (made
+  from kelp and scraps); drip coil tiers like sprinklers; giant crops; a seed maker; coral trees that
+  fruit every season; the Glasshouse for any crop in year two.
+- **Cooking:** recipes from friends' letters, Ondo, festivals and a weekly cooking programme on the
+  cabin radio; meal buffs for voyages and dives; dishes as loved gifts.
+- **Crafting:** recipes unlocked by skill levels (two or three per level), friends and the logbook.
+  Families: storage, processing machines, drip coils, bait and tackle, blast charges for the caves,
+  paths, fences and lights for the homestead, beacon flares that sail you straight to a lit beacon,
+  furniture, field snacks. Every cave material has a use.
+- **Processing:** about 10 machines (preserves, pickling, drying, smoking fish, kelp loom, pearl
+  polisher, oil press and more, named in 0.9); processed goods sell for more and are the best gifts.
+- **Deep Caves:** the way down is found by breaking rocks and coral (sometimes hidden); a stop every
+  5 floors; treasure floors and swarm floors; ore nodes for the material ladder; **cave nodules** opened
+  at the anchor-smith for minerals and Collections; cave-only fish in pools; three bands with their own
+  look, creatures and ore; a boss every 10 floors; **hunting goals** from the aquarium keeper (defeat
+  so many of a creature for a reward, like Stardew's guild); rings found and crafted.
+- **Friends:** five heart scenes for core people, birthdays, gift tables, lines for every season,
+  weather and heart band, a web of ties between people (`docs/WRITING.md`).
+- **Festivals:** two a season with a game or contest, a shop with festival-only goods, every friend
+  there with lines; names and contents decided per version.
+- **Goals and quests:** Wren's logbook pages (bundles) with visible rewards in the world; daily
+  requests; harbor orders with a deadline you choose to accept; Wren's secret notes; Collections
+  milestones; late money goals.
+- **Home:** about 150 pieces of furniture, walls and floors, outside decor, the Kettle's floors and
+  rooms, the homestead layout.
+
+### Order of work
+
+1. **0.6.1:** the art pass (unchanged).
+2. **0.7 becomes "year one complete"**, built in four parts (decided): 0.7.1 crops for every season (moved
+   forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
+   Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
+   scenes to the year-one target; 0.7.4 Beacon Two and
+   chapter 1 with the logbook pages, the shipping crate and the Today list.
+3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
+4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen
+   among the people; two or three walkable interiors in 0.11. From chapter 3 every new town gets a
+   walkable dock street one screen long (decided 8 December 2026); after 1.0 one town is widened per
+   update.

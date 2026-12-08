@@ -1,0 +1,215 @@
+# Halcyon Drift design: The sea
+
+Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+The chart of routes, sailing speed and engines, exploration, the Deep Caves and fishing. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+date, and add a line to the Decision log.
+
+## The sea
+
+The 7-day moon cycle already shapes catches and appears in the HUD. The broader tide system is
+planned for later. The sea cave is a proposal for testing tidal access at one location first.
+
+| Zone | Opens with | Tide and moon | Signature finds |
+|---|---|---|---|
+| Lantern Shallows | Start | Always open | Glassfin, kelp, driftwood |
+| Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
+| Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
+| Fernwick Reeds | A beacon | Low tide shows the mudflats | Puffcod, clams, seeds |
+| Saltmarrow Wrecks | Crane | Low tide exposes the Ark hulls | Scrap, engine parts, relics |
+| Kelp Cathedral | Dive bell | Dark below | Lantern eels, song-pearls |
+| Spireback Atolls | Beacon 5 | Rough-sea days are rich | Starback tuna, storm glass |
+| The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
+
+### The chart: a network of routes (decided 8 December 2026)
+
+One long line would be too far: today the whole world is 6,400 units, under a minute end to end with
+the Tidal engine; seven beacons on one line would take about seven minutes of a 12-minute day. So the
+world becomes **short routes joined at junctions**, like Stardew's maps joined at their edges. Sailing
+stays left and right.
+
+```
+                    Fernwick (B3, 0.9)
+                         |
+  Coralcourt (B4) — HARBOR — Beacon One — Mesas — Flats — Hush Atoll / Beacon Two (0.7.4)
+        |                                         |
+  Spireback (B7)                         Saltmarrow (B5) — Kelp Cathedral (B6)
+                    … the Moonwell (1.0), open at the year's end
+```
+
+The East route is today's world, extended to Beacon Two. The Deep Caves open under the breakwater between
+the harbor and Beacon One, so a dive needs no long trip. Positions are a proposal to tune.
+
+**Rules that keep it easy:**
+
+1. **Left is always toward home, right always onward**, on every route, without exception.
+2. **Few junctions, two choices at most,** each a named buoy with a lantern. Sailing past goes straight
+   on; turning needs a big button ("Turn to Fernwick", through `actions()`), so nobody turns by mistake.
+   A turn plays a short fade and the chart's animation, about a second.
+3. **Each route lasts about 1 to 1.5 minutes at cruise,** with something to find about every 20 seconds.
+4. **A small route bar** at the top shows where you are, the next stop and the time to it
+   (`Harbor ◀──●──▶ Beacon Two`); the ★ goal points the way ("← Harbor · 40 s", "Turn at the Twin Buoy").
+5. **Sail from the chart:** tap a known place on Wren's chart and the Kettle sails there at cruise;
+   stop any time; floating finds still pass by. This helps phones most.
+6. **One new route per chapter**, so the player learns them one at a time.
+7. **Each route has its own name banner on entry, sea colour, sky and music.**
+8. Running out of fuel or energy still means a tow home.
+
+**Not only left and right:** fishing, the homestead's underwater layer and the cave floors go down;
+tides open shortcuts through reefs; wrecks, tidal caves and Wren's secret notes hide at route edges.
+
+**What opens when (decided 8 December 2026).** As in Stardew, the home waters are open from the start and
+special places are locked behind progress. Main places open with the story; side places open with
+tools and upgrades, so an upgrade is rewarded with somewhere new.
+
+| Place | Opens |
+|---|---|
+| Lantern Shallows, the harbor, Beacon One | From the start |
+| Coral Mesas, Moonglass Flats | When the Kettle's engine is patched (in the game) |
+| The tidal cave, Hush Atoll, Beacon Two | Chapter 1 (0.7.4), led by Wren's letters |
+| The Deep Caves | Chapter 2 (0.8), with the Teacup; deeper bands by depth and material |
+| Fernwick | Chapter 3, after Beacon Two is lit |
+| Coralcourt | Chapter 4 |
+| Saltmarrow Wrecks | Chapter 5, with the crane |
+| Kelp Cathedral | Chapter 6, with the dive bell |
+| Spireback Atolls | Chapter 7, after Beacon Five is lit |
+| The Moonwell | The ending, only at the year's end |
+| Side places (to design per route) | Tools and upgrades: a reef gap for the Reefcopper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
+
+**Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
+lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).
+
+**Code:** today one world (`WORLD`, `ZONES`); each route gets its own data (length, zones, docks,
+junctions) and the save keeps the current route; old saves move to the East route. **Prototype first in
+0.7.4 with 2 routes and 1 junction;** the owner checks on a phone: "can I reach Beacon Two and come home
+without getting confused?" Only then do more routes follow the same pattern.
+
+### Exploration and repeat visits
+
+The goal is the familiar daily rhythm that makes Stardew's map satisfying. Let players learn a
+place, make their own plans around it, and find a reason to return. Each stop should have a
+recognisable landmark from the water, an activity worth the detour, and something that can vary
+with time, tide, season, or the people there. Make clues available through existing systems such as
+Wren's letters and dockside chatter. Record discovered stops on Wren's chart.
+
+**Proposed rollout**
+
+| Version | Exploration scope |
+|---|---|
+| 0.6 | Auntie Ondo's travelling boat as a changing stop within the existing waters (built). |
+| 0.7 | One crossing beyond Moonglass Flats and one optional tidal cave on the way to Beacon Two. |
+| 0.8 | The Deep Caves below the harbor, by submarine. |
+| 0.9 | Fernwick Floats and Fernwick Reeds; anchorages for the homestead. |
+| Later | One new stop per chapter, each with its own activity, as in Vision to 1.0. |
+
+**First cave playtest.** A letter from Wren hints at a visible cave mouth. At low tide the player can
+dock and visit one chamber, find shells or a note, and discover a reason to come back. At high tide
+the outer cove stays available for fishing. Any visit already started keeps a safe exit, and missing
+the tide costs nothing. Keep the clue optional for Beacon Two. Start with a dock interaction and
+one small visit area, in line with the panel-first approach to settlements.
+
+Check on a small phone in portrait and landscape, and on keyboard. Can a player spot the entrance
+from the boat, understand when it opens, dock without overshooting, and find a useful alternative at
+high tide? Test a reload near the cave, a tide change during a visit, and Beacon Two progression
+without entering the cave. The exact location, tide window, finds, and presentation are playtest
+choices. Other between-town stops can grow from the same pattern after the first crossing works.
+
+### Underwater exploration (long-term proposal)
+
+Start with a dive bell at one wreck, then consider a small submersible launched from the Kettle
+for deeper routes. Prototype one wreck with a few connected rooms, salvage and one optional
+encounter. Try creatures with readable patterns that the player can avoid, ward off with light,
+or engage in a light encounter. If the player runs low on energy or gets overwhelmed, return
+them to the Kettle with the materials they already gathered. Saltmarrow Wrecks and Kelp Cathedral
+are possible settings. The submersible has no assigned release.
+
+**Deep Caves: submarine combat and sea companions (decided with the owner, 8 December 2026).**
+Inspired by the feel of Stardew's mines (not its content). Not the same as the 0.7 tidal cave, which
+is a calm stop on the surface route.
+
+- **Loop:** the submarine goes down a sea cave floor by floor. Each floor is a small cave with
+  monsters, rocks and coral to break for materials, salvage chests and the way down. Deeper floors are
+  harder and pay better. Every 5 floors a stop you can start from next time; every 10 floors a boss
+  with clear attack patterns (for example a giant crab, an ink octopus, a lightning eel).
+- **Health is the Hull** (decision 14: no new resource). Hull at zero tows the submarine home; what
+  you carry is kept. No game over.
+- **Controls:** shooting is **automatic** on every device: the submarine aims at the nearest target.
+  Phone: move with the left thumb, hold the fire button to keep firing, a second button for the special
+  weapon. PC: WASD or arrows to move, `Space` to fire, `G` for the special weapon.
+- **What can be shot: only monsters and cave creatures.** Ordinary fish are never shot; they stay
+  with the fishing mini-game, so fishing keeps its value. Caves have their own creatures and finds.
+- **Weapons**, each upgradeable (damage, fire rate, a special effect): Harpoon gun (single strong
+  shot, the first weapon), Bubble blaster (spread, for swarms), Sonar pulse (a ring that stuns),
+  Flare (lights dark caves, scares light-shy creatures), Torpedo (very strong, ammo crafted from cave
+  materials).
+- **Submarine upgrades:** stronger Hull, faster engine, brighter lamps, more cargo. Paid with TM and
+  cave materials, at Tobi's or a new submarine dock. The loop: go deeper, better materials, a stronger
+  submarine and weapons.
+- **Sea companions, bought** at an aquarium shop (a new person to design), and they level up as they
+  come along. They ride in the submarine; how they relate to the pet places aboard (0.6) is settled
+  when the version is planned.
+
+  | Tier | Examples | Role |
+  |---|---|---|
+  | Common (cheap) | lantern fish, seahorse | picks up loot, lights the cave |
+  | Middle | turtle, small octopus | slowly repairs the Hull, inks enemies |
+  | Rare | reef shark, electric ray | attacks, shocks swarms |
+  | Top | **Megalodon** | big attacks, small monsters flee |
+
+  The Megalodon is expensive **and** only offered after beating a deep boss, so it feels earned. It may
+  get a Lumora name and look so it feels like this world's own creature.
+- **Start small:** a prototype with 10 floors, one boss, 2 weapons (Harpoon gun and Sonar pulse),
+  4 monster kinds and 2 common sea companions. The owner plays it on a phone; if it is fun, grow it
+  toward more floors, weapons, companions and the Megalodon.
+- **Watch:** canvas budget underwater (cache cave tiles and creature poses), Reduce motion for
+  shakes and flashes, tap targets and buttons on a small phone, readable telegraphs before attacks.
+- **When:** 0.8, chapter 2 (the Teacup). Deeper floors come with Saltmarrow (chapter 5) and after the
+  ending.
+- **Where (decided 8 December 2026):** under the old breakwater cliffs between Lantern Harbor and Beacon
+  One, closed by rubble since the Quiet; the mouth opens in chapter 2 when Tobi finishes the Teacup.
+  Close enough for a short dive every day, like Stardew's mines. The caves are their own scene, like the
+  cabin: each floor is a small cave seen from the side, and the Teacup moves freely in it.
+- **Story:** the monsters are the beacons' static given shape (Vision to 1.0); bosses guard song-shards.
+  The Megalodon keeps "Megalodon" as a working name until it gets a Lumora name and look.
+
+## Sailing speed
+
+The engine patch already opens the waters past the Shallows. The Tidal engine already raises base
+top speed by 35%. Lit Lantern Routes already boost speed and save fuel.
+
+**Proposed for the 0.7 route playtest.** Give the Tidal engine a player-controlled full-throttle mode
+for open crossings, with extra fuel cost. Cruise is the comfortable pace for spotting finds and
+lining up for docks. Keep the dock prompt easy to catch when approaching at speed, support touch
+and keyboard, and keep the same braking and control feedback with Reduce motion enabled. Running
+low on fuel follows the existing sailing rules.
+
+**Engines and boosts (decided 8 December 2026):**
+
+| Engine | Speed | Comes with |
+|---|---|---|
+| Sputter engine | 1× | The start |
+| Tidal engine | 1.35×, uses less fuel | In the game |
+| Current engine | 1.6× | Reefcopper (0.8) |
+| Gale engine | 1.85× | Glimmer iron |
+| Moon engine | 2.1× | Moonsilver |
+| Song engine | 2.4×, rides the beacons' light | Songsteel |
+
+- **Full throttle:** hold to go faster for more fuel (the proposal above, from 0.7.4).
+- **Kelp-oil boost:** a crafted fuel cell gives 5 to 10 seconds of turbo.
+- **Current lanes:** visible streaks on the sea give free speed to whoever steers into them.
+- **Sails:** on windy days the Kettle's mast carries a sail and sails without fuel (ties to weather).
+- **Beacon flare:** sail straight to a lit beacon, like Stardew's totems.
+- **Cozy rules:** at boost speed floating finds cannot be picked up (fast or curious, the player
+  chooses); the dock prompt stays easy to catch; speed streaks are reduced with Reduce motion; the
+  boost button appears only at sea, through `actions()`.
+
+Measure the same crossing with the patched engine, the Tidal engine at cruise and full throttle,
+and a lit route. Include time, fuel used, missed landmarks, and whether the player can dock on
+the first approach. Tune the speed gain, fuel cost, and control placement after the phone playtest.
+
+## Fishing
+
+Cast, and the camera drops into an underwater cross-section: lower the line through depth bands, watch
+silhouettes that move in their own ways, then reel against a tension bar. On a full moon fish fight
+harder and rare ones rise. Every species has size and quality stars in the logbook. *Later:* overnight
+nets and crab pots, spear dives with the dive bell, an anchor mode where nets fill slowly. The legendary
+fish is Ama's Daughter (abyss, full moon, once a year).
