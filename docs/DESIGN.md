@@ -109,7 +109,7 @@ to 1.0 = the ending, which moves the old 1.0 contents earlier.)*
 | Prologue (built; 0.6.1 polishes it) | Beacon One, Lantern Harbor | Marisol, Tobi, Pell | Restore the Kettle, light Beacon One | Fishing, garden, friends, pets |
 | 1 | Beacon Two, past Moonglass Flats | Dr. Anwen Ka | Anwen's data: fish leave whenever a beacon lights; the first hint something is wrong | Festivals, calendar, Wren's logbook pages, tidal cave |
 | 2 | The Deep Caves under the harbor | Tobi, the aquarium keeper | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the caves are full of static | Submarine combat, sea companions, tool upgrades |
-| 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | A song-stone under the beacon; the Guild arrives | The homestead aboard, all-season crops, ranch |
+| 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | A song-stone under the beacon; the Guild arrives | The homestead aboard, coral trees, processing, ranch |
 | 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for a tuning lens; a frightened Tidefolk child | The Kettle's third floor, free decorating, customising |
 | 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | The Ark wrecks: why the Quiet happened | Crane, dive bell, deeper caves |
 | 6 | Beacon Six, Kelp Cathedral | Hum | Earning the Tidefolk's trust; retuning with song | Tidefolk barter, songs, the seabed farm |
@@ -323,7 +323,7 @@ Phones first (one thumb, big targets, portrait and landscape); 60 fps with the n
 most one new big system per version; new ideas go into a queue for a later version, not into the
 release being built.
 
-## Depth plan: every system as deep as Stardew (proposed 8 December 2026)
+## Depth plan: every system as deep as Stardew (agreed 8 December 2026)
 
 The owner asked for Stardew Valley as a **very close reference for depth**: how much there is in each
 system and how the systems lock together. Structure, pacing and counts may follow Stardew closely;
@@ -399,12 +399,12 @@ thirds of Stardew, because our world is smaller and this is a side project; they
 ### Order of work
 
 1. **0.6.1:** the art pass (unchanged).
-2. **0.7 becomes "year one complete"**, built in parts (proposed): 0.7.1 crops for every season (moved
+2. **0.7 becomes "year one complete"**, built in three parts (decided): 0.7.1 crops for every season (moved
    forward from 0.9) with more cooking and crafting recipes; 0.7.2 festivals, calendar, birthdays and
    the Lantern Harbor people's lines and heart scenes to the year-one target; 0.7.3 Beacon Two and
    chapter 1 with the logbook pages, the shipping crate and the Today list.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
-4. **A walkable Lantern Harbor** gets a version before 1.0 (proposed: with 0.11, before Coralcourt).
+4. **A walkable Lantern Harbor** comes with 0.11, before Coralcourt (decided); other towns stay panels.
 
 ## World and story
 
@@ -524,7 +524,8 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
 - **Little daily reasons**: three hotspots, one request, a morning summary with the moon and weather.
 - **Wren's logbook pages** (replacing the older "beacon offerings"): small sets of things from several
   systems that visibly restore the harbor and routes (Vision to 1.0).
-- **Decided:** towns stay panels (menus) for now. Walkable towns come after the core loop is fun.
+- **Decided:** towns stay panels (menus) for now. Lantern Harbor becomes walkable with 0.11 (decided 8
+  December 2026); other towns stay panels.
 
 ## Lively Harbor (0.5 to 0.7)
 
@@ -630,6 +631,9 @@ Ranching is planned for 0.10.
 
 ### 0.7 Festivals and Beacon Two
 
+**Decided** 8 Dec 2026: 0.7 is built as "year one complete" in three parts (0.7.1 crops and recipes,
+0.7.2 festivals and lines, 0.7.3 Beacon Two); see the Build plan and the Depth plan.
+
 **Decided** 8 Dec 2026: the game has no weekdays, only the 7-day moon cycle, so weekly events follow
 the moon instead of named days.
 
@@ -726,9 +730,19 @@ comes with the Flower Festival in 0.7:
 | Coral cauliflower | 70 | 11 days | 165 | 8.6 | Big bet; three in a row can grow a giant |
 | Pearlberry | 90 | 7 days, then every 4 | 55 | 6.5 in year two | Only at the Flower Festival's seed stall; an investment |
 
-Other seasons follow the same pattern: Glimmertide melons, berries and corn; Driftfall pumpkins,
-cran-kelp and grapes; Stillwater has no outdoor crops (the Glasshouse comes later). Watering costs 1
-energy per plot. Crops have star quality like fish; Farming level raises the odds.
+**Crops for every season (decided 8 December 2026; they come in 0.7.1, numbers set by the simulator).**
+Eight outdoor crops in each of three seasons, as in Stardew; Stillwater has forage, the underwater
+crops and, from year two, the Glasshouse.
+
+| Season | Crops |
+|---|---|
+| Bloomtide | The six above, plus **Sea pea** (regrows on a trellis net) and **Mist tulip** (a flower) |
+| Glimmertide | **Sunmelon** (big), **Bramble berry** (regrows), **Glass tomato** (regrows), **Ember pepper** (regrows), **Tidecorn** (Glimmertide and Driftfall), **Saltwheat** (Glimmertide and Driftfall; flour for bread), **Starflower** (flower; flavours sea honey), **Lantern gourd** (festival lanterns) |
+| Driftfall | **Moonpumpkin** (big), **Cran-kelp** (regrows), **Duskgrape** (regrows; cordial and jam), **Honey tuber**, **Copper beet**, **Ink aubergine** (regrows), **Pearl artichoke** (rare, from Ondo), and Tidecorn and Saltwheat carried over |
+| Underwater (from 0.10) | Oyster cages (pearls), kelp lines (feed), sea grapes, a sponge garden (crafting), coral cuttings (decor and gifts), all year |
+| Coral trees (from 0.9) | **Blushfruit**, **Lanternplum**, **Saltlime**, **Pearlfig**: planted once, they fruit in their season for years, like Stardew's fruit trees |
+
+Watering costs 1 energy per plot. Crops have star quality like fish; Farming level raises the odds.
 
 **Season change, decided:** crops still growing wither when the season turns, softened three ways: the
 seed stall warns when a crop cannot ripen in time, a warning 3 days before, and withered crops become
@@ -743,7 +757,12 @@ compost.
 | Pickle jar | Farming 4 | 2× price + 30 | 2.5 days |
 | Cheese press | Farming 6 | Milk to cheese, about 1.9× | 3 hours |
 | Loom | Farming 7 | Fluff to cloth | 4 hours |
-| Ferment cask | Farming 8 | Fruit 3×, vegetables 2.25× | 4 to 6 days |
+| Cordial press | Farming 8 | Fruit to cordial 3×, vegetables to juice 2.25× (no alcohol) | 4 to 6 days |
+| Composter | Farming 1 | Kelp and scraps to compost (three grades) | 1 day |
+| Dryer | Farming 3 | Fruit, mushrooms and fish dried, 1.5× and keeps | 1 day |
+| Seed maker | Farming 5 | Any crop back to seeds | Overnight |
+| Oil press | Farming 6 | Sea truffles and seeds to oil | 6 hours |
+| Pearl polisher | Fishing 6 | Pearls to polished pearls (a top gift and Collection) | 1 day |
 
 ### Ranching (decided: original sea creatures with familiar roles)
 
@@ -764,6 +783,12 @@ the feeder) raises hearts and product quality.
 
 Oyster cages and kelp lines are underwater crops, not animals.
 
+**Products, deeper (decided 8 December 2026):** every product has star quality from the animal's hearts
+and care; at 5 hearts an animal also gives the large kind (large Puff egg, rich snail milk). Puffhens
+now and then drop a puff feather (crafting, gifts). Sea honey takes the flavour of the nearest flower
+(Starflower honey, Mist tulip honey) and the price with it. Sea truffles go to the oil press, sea cream
+churns to butter, fluff goes to the loom for cloth that Ondo turns into clothes.
+
 | Building | Upgrades |
 |---|---|
 | Shell Coop | Small (Puffhen), big, deluxe (Cloudhen, incubator, auto-feeder) |
@@ -780,19 +805,41 @@ about 20 days when the eggs become custard. The simulator tunes them.
 
 ### Tools (upgraded at the anchor-smith's with cave ores, away one night)
 
-| Tool | Starts | Ends |
+Five tiers, as in Stardew: **basic, Reefcopper, Glimmer iron, Moonsilver, Songsteel** (the material
+ladder in Vision to 1.0). From Reefcopper on, a tool can be **held to charge** and reach a bigger
+area, and every tier costs less energy per use. Each tier looks different.
+
+| Tool | Basic | Up to Songsteel |
 |---|---|---|
-| Watering can | 1 plot | 3×3, refilled from the sea at the raft's edge |
-| Scraper (already upgrades twice) | Debris | Coral and wreckage on new sections |
-| Seed basket | 1 plot | A row at once |
+| Watering can | 1 plot | 3 plots, 5, a 3×3 square, a 5×5 square; refilled from the sea at the raft's edge |
+| Seed basket | 1 plot | A whole row at once |
+| Kelp sickle (new) | Cuts one kelp line or weed | A wide sweep; harvests kelp lines and grass for feed |
+| Scraper (already upgrades twice) | Debris | Coral and wreckage on new sections, faster |
 | Brush and pail | One animal at a time | Faster, more hearts |
-| Rod (already in the game) | | Plus special bait and hooks |
+| Rod (already in the game) | Driftwood rod | Takes bait, then one tackle slot, then two |
+| Submarine drill (a module, 0.8) | Soft coral and rock | Every ore band in the caves |
+
+### Crafting recipes (target about 80 by 1.0, decided 8 December 2026)
+
+Recipes come from skill levels (two or three per level), friends' letters, the logbook and Ondo. The
+workbench takes materials from every chest aboard.
+
+| Family | Examples |
+|---|---|
+| Storage | Chest, big chest, the galley icebox, seed box |
+| Garden | Drip coil in three tiers (like sprinklers), compost in three grades, gull scarecrow and its deluxe kind, trellis net |
+| Fishing | Bait, scent bait (draws one kind of fish), magnet bait (draws treasure), tackle (spinner, steady float, treasure hook), crab trap, fish pen |
+| Caves | Blast charge (small, big), Hull repair kit, flare and torpedo ammunition, sonar buoy (shows the way down) |
+| Travel | Beacon flare (sail straight to a lit beacon), fuel cell from kelp oil |
+| Homestead | Paths, fences, lamps, bridges, signs |
+| Rings | 16 sea-glass and metal rings: wider pick-up reach, a stronger Hull, light in the caves and more; bonuses come from material and craft |
+| Food for the road | Sailor's biscuit and other field snacks |
 
 ### Farming skill (crops and animals together)
 
 XP per harvest is about 1 + sell price ÷ 25. Level 1 kelp compost; 2 expanded irrigation and
 custard churn; 3 tide feed; 4 pickle jar; **5 choose Tiller (+10% crop prices) or Rancher (+20% animal
-goods)**; 6 large drip coil (a whole shelf) and cheese press; 8 ferment cask; **10 a second choice**:
+goods)**; 6 large drip coil (a whole shelf) and cheese press; 8 cordial press; **10 a second choice**:
 Tiller splits into Preserver (+30% processed goods) or Green Hand (crops grow 10% faster), Rancher into
 Coop Keeper (animals warm up faster) or Sea Shepherd (chance of double goods). **Decided:** a choice can
 be changed at Beacon One with Old Pell for about 1,500 TM.
@@ -809,7 +856,7 @@ be changed at Beacon One with Old Pell for about 1,500 TM.
 | Bloomtide 14 | Flower Festival, pearlberry seeds | Egg Festival |
 | Bloomtide 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
 | Glimmertide | Summer crops, Kelp Barn, Farming 6 | Summer |
-| Driftfall | Farming 8, casks, second raft extension; money flows | Fall |
+| Driftfall | Farming 8, cordial presses, second raft extension; money flows | Fall |
 | Stillwater | Crops rest; animals, fishing, the Lantern Festival | Winter |
 
 Daily income targets: about 150 TM in week one, 600 in week three, 1,400 in Glimmertide, 2,600 in
@@ -1091,11 +1138,13 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
-| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave, the Sharing Moon and Memories | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, more cooking and crafting recipes | Planned |
+| 0.7.2 | Year one complete, part 2: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
+| 0.7.3 | Chapter 1, Beacon Two: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
-| 0.11 | Chapter 4, Coralcourt: Beacon Four, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
+| 0.11 | Chapter 4, Coralcourt: Beacon Four, a walkable Lantern Harbor, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, Hum and the Tidefolk, songs, the seabed farm | Planned |
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, rough-sea days, the stranded Wayfin calf | Planned |
@@ -1214,3 +1263,10 @@ from material and craft); Beacon One's "offerings" become "supplies" in 0.6.1.
 **Depth plan** (counts now, in Stardew and at 1.0; what each system needs; year one complete first)
 added. Proposed and still to confirm: 0.7 as "year one complete" in three parts, with crops for every
 season moved forward from 0.9, and a walkable Lantern Harbor with 0.11.
+
+**8 December 2026, by the owner (all agreed):** 0.7 is "year one complete" in three parts (0.7.1 crops
+for every season and recipes, moved forward from 0.9; 0.7.2 festivals, birthdays and lines; 0.7.3
+chapter 1 and Beacon Two). Lantern Harbor becomes walkable with 0.11. Item lists for crops (8 in each
+of three seasons, underwater crops, coral trees), ranch products, processing machines, five tool tiers
+and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **cordial press**
+(no alcohol in the game).
