@@ -107,7 +107,8 @@ version table is its Build plan. In short:
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave |
+| 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
+| 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |

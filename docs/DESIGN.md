@@ -358,7 +358,8 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave | Planned |
+| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
@@ -556,3 +557,8 @@ the Wayfin calf (story at sea), sea companions (caves) and ranch animals (produc
 sea finds, home gifts stay the pets'. Pets are "who stays" in the story and grow too: they walk with
 the player on the boardwalk (0.7.2), a pet parade and birthdays (0.7.3), moments with the calf (0.7.4),
 bonds and tricks (0.9), the pet room (0.11); never a chore (Pets after 0.6 in `docs/design/harbor.md`).
+
+**8 December 2026, by the owner:** 0.7.4 was too full for "at most one new big system per version", so
+it is split: 0.7.4 the route network, Beacon Two, the Wayfin calf, the first Beacon Night and the tidal
+cave; 0.7.5 Wren's logbook pages, skill branches, the shipping crate, the Today list and Memories. 0.7 now
+has five parts.

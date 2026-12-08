@@ -183,8 +183,9 @@ taps on a small phone, and respects Reduce motion.
 
 ### 0.7 Festivals and Beacon Two
 
-**Decided** 8 Dec 2026: 0.7 is built as "year one complete" in four parts (0.7.1 crops and recipes,
-0.7.2 the harbor boardwalk, 0.7.3 festivals and lines, 0.7.4 Beacon Two); see the Build plan, the Depth
+**Decided** 8 Dec 2026: 0.7 is built as "year one complete" in five parts (0.7.1 crops and recipes,
+0.7.2 the harbor boardwalk, 0.7.3 festivals and lines, 0.7.4 Beacon Two and the Wayfin calf, 0.7.5 the
+logbook pages, skill branches, shipping crate, Today list and Memories); see the Build plan, the Depth
 plan and Walking Lantern Harbor.
 
 ### Walking Lantern Harbor (decided 8 December 2026)
