@@ -161,6 +161,26 @@ Price, savings after early expenses, and a 20 TM recovery path are first-build p
 Larger irrigation, farming skills, processing and seasonal crops are planned for 0.9 (Homestead).
 Ranching is planned for 0.10.
 
+### Pets after 0.6: the home side (decided 8 December 2026)
+
+With the Wayfin calf in the story, pets get a role of their own instead of being outshone: **the calf is
+adventure and goes; pets are home and stay.** Each pet keeps the trait it has today (the cat's morning
+gifts, the puppy barking at floating finds and hotspots, the turtle keeping roof moss off and finding
+shells, the parrot repeating words) and gains more, step by step:
+
+| What | Version |
+|---|---|
+| **Walk with you:** one pet follows on the harbor boardwalk (and later the towns' dock streets), as Pip follows today; people greet it by name | 0.7.2 |
+| **A pet parade** at one festival and **pets' birthdays** (the day they came aboard: a treat and a line from Mira) | 0.7.3 |
+| **Moments with the calf** on calm days: the cat naps on her back, the puppy swims beside her, the parrot copies her song | 0.7.4 |
+| **Bonds and tricks:** playing grows a bond; each level teaches a trick and opens a bed, collar or scarf (looks only, never an amulet); pets roam the walkable homestead | 0.9 |
+| **The pet room** (Build catalogue) for more space and pet furniture | 0.11 |
+
+**In the story** they are who stays: at the player's side on the storm night and comforting them the
+morning after the farewell. **Never a chore:** no hunger or sadness penalties beyond today's small
+sulk, no timers. **Watch:** a following pet uses cached poses (canvas budget), stays out of the way of
+taps on a small phone, and respects Reduce motion.
+
 ### 0.7 Festivals and Beacon Two
 
 **Decided** 8 Dec 2026: 0.7 is built as "year one complete" in four parts (0.7.1 crops and recipes,

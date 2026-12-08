@@ -38,6 +38,7 @@ Farming and ranching made to feel like Stardew: physical farming, layout, compos
 in `docs/design/`, so an agent reads only what a task needs.
 The story becomes "Love lets go": a Wayfin calf to raise, beacons that are always good to light,
 three layers of secret with Director Vale, and Beacon Night for every beacon.
+Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

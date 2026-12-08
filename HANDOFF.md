@@ -171,6 +171,8 @@ the farm and ranch travel aboard the Kettle (from 0.9); at most 3 floors; towns 
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;
 GitHub Pages is the only home (the Claude artifacts are retired); Islamic values woven in quietly,
 never as a core mechanic, with people of more than one faith (Faith and kindness in `docs/design/world.md`).
+The story is "Love lets go" (a Wayfin calf to raise; lighting a beacon is always good; progress
+always feels good); four kinds of animals with separate roles (pets stay, the calf goes and visits).
 
 ## Backups and rollback
 

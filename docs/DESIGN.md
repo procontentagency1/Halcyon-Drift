@@ -145,12 +145,16 @@ the player's work feel wrong. Lighting a beacon is now **always good**.
   | Letting her go at the Moonwell, framed as a graduation | The next morning she greets the Kettle at the harbor mouth |
 
 - **The calf is a joy, never a chore.** The player names her. She grows on every Beacon Night and learns
-  a new trick (splashing, jumping, following the Kettle, bringing small gifts like Pip) and a new
+  a new trick (splashing, jumping, following the Kettle, bringing finds from the sea such as treasure or where a rare fish bites; home
+  gifts stay the pets' job) and a new
   ability: herding fish toward the line, pushing the Kettle faster, finding treasure, guiding the way
   in the caves, towing the homestead raft, singing. She is never sick, hungry or sad from neglect;
   feeding and play are optional and give hearts and small gifts; after an absence she is glad, never
   reproachful. Small weekly moments (a new trick through play) keep her growth visible between beacons,
   and Wren's logbook keeps a "growing up" page with a picture per chapter. No timer ever: she waits.
+- **Pets are who stays.** The calf goes and comes back; the pets are home. On the storm night they stay
+  at the player's side, and the morning after the farewell the cat sleeps on the player's lap and the
+  puppy waits on deck. Pets keep their own role and grow too (`docs/design/harbor.md`, Pets after 0.6).
 - **Beacon Night: every beacon is a celebration** (like the Junimo scene after a Community Center room):
   the light runs along the route, the calf sings and her family answers from far away; at once a new
   town, new shop goods, new seeds and fish, a gift from the keeper, and the calf grows. **People gain
@@ -276,8 +280,11 @@ Who makes what, the material ladder, unlock rules and Tobi's job board: `docs/de
    things everyone loves; each person gets lines per season, weather, heart level and story event.
 7. **Wren's secret notes:** hidden in odd places, found through bottles or Pip's finds, leading to small
    treasures, hidden spots or a legendary fish.
-8. **Three kinds of animals, kept apart:** **pets** (home, comfort, little gifts), **sea companions**
-   (helpers in the caves) and **ranch animals** (produce). Each has its own tab and its own rules.
+8. **Four kinds of animals, kept apart** (decided 8 December 2026): **pets** (home and daily life,
+   many and small, they stay for good), **the Wayfin calf** (story and adventure at sea, only one, grows
+   by chapter, goes home and visits), **sea companions** (helpers in the caves, bought and levelled up
+   to the Megalodon) and **ranch animals** (produce). Each has its own tab and its own rules, and none
+   does another's job.
 9. **A calm screen:** one morning summary and one **Today** list in the Log gather everything; the
    main screen shows only the ★ goal; at most 3 new things are offered per day.
 10. **Late money goals:** big harbor projects, rare decor, luxury Kettle customising, the Megalodon,
@@ -349,11 +356,11 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test | Planned |
-| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A) | Planned |
-| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
+| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk | Planned |
+| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
@@ -529,3 +536,9 @@ Vale is decided as a kind, protective director who hid his guilt and makes amend
 between people; sad moments only as the spark for happier ones; the calf is a joy, never a chore;
 Beacon Night celebrates every beacon with gains for people too; she visits after the ending. Replaces
 the "listening" story and the Guild's amplifiers.
+
+**8 December 2026, by the owner:** four kinds of animals with separate roles: pets (home, they stay),
+the Wayfin calf (story at sea), sea companions (caves) and ranch animals (produce); the calf's gifts are
+sea finds, home gifts stay the pets'. Pets are "who stays" in the story and grow too: they walk with
+the player on the boardwalk (0.7.2), a pet parade and birthdays (0.7.3), moments with the calf (0.7.4),
+bonds and tricks (0.9), the pet room (0.11); never a chore (Pets after 0.6 in `docs/design/harbor.md`).
