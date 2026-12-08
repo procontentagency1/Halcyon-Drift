@@ -356,6 +356,32 @@ thirds of Stardew, because our world is smaller and this is a side project; they
    material, a ring, a Collection entry and a gift.
 4. **If time runs short, cut breadth, never depth:** fewer towns or merged chapters, not thinner people.
 
+### Every item has a use: the item web (decided 8 December 2026)
+
+In Stardew almost every item has three uses or more, so nothing is junk and every find feels worth
+something. Today ours mostly have one or two, and the basic materials lose their use once the Kettle is
+restored. **Rules:**
+
+1. **Every item has at least three uses** among: selling, a gift (with each person's taste), a cooking
+   or crafting recipe, a processing machine, a logbook page, a request or order, and Collections.
+2. **Every material keeps a use late in the game,** so nothing only piles up.
+3. **A test** (in `tests/00-structure.test.js`) fails when an item has fewer than three uses, so no
+   agent can add a dead-end item.
+
+| Item | Uses today | Uses to add |
+|---|---|---|
+| Driftwood | Kettle restoration, three crafts, selling | Paths, fences, chests, smoker fuel, homestead floats, Tobi's job board |
+| Kelp | Meals, restoration, crafts, Pip's food | Compost, feed, kelp oil for fuel cells |
+| Scrap metal | Engine upgrade, the glass tank | Smelted at the anchor-smith into salvage bars for chests, machines and drip coils |
+| Moonglass shard | Two crafts, the mast lamps, selling | Coralcourt's glass commissions, windows, rings, lamps |
+| Fish scales | The scale lamp, the mast lamps | Hull varnish (less wear in upkeep), sequins for festival boat decoration, bait |
+| Shell | Ondo's seed trade, gifts | Lime for compost (better crop quality), decor, barter |
+| Fish | Selling, fillets for cooking, gifts, the fish log | Quality stars that change the price, the smoker and dryer, Anwen's research, fish pens |
+| **Crops** | **Selling and gifts only** | **Cooking** (soups, salads, bread from Saltwheat), processing, seeds, Nell's requests, the Driftfall show |
+| Meals | Energy only | Buffs for voyages and dives (speed, finding things, Hull toughness), loved gifts |
+
+**First step:** cooking with crops comes in 0.7.1, with the crops for every season and the new recipes.
+
 ### Counts: now, Stardew and our target
 
 | System | Now (0.6.0) | Stardew (about) | Halcyon at 1.0 | Grows in |
@@ -1293,7 +1319,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, more cooking and crafting recipes | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A) | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
@@ -1445,3 +1471,6 @@ harbor and Beacon One; main places open with the story and side places with tool
 opens when); the game goes on after the ending (After the ending: the Trench, the keepers' challenges,
 completion, big projects, year two); from chapter 3 every new town gets a one-screen walkable dock
 street, and after 1.0 one town per update is widened.
+
+**8 December 2026, by the owner:** the item web (Depth plan): every item has at least three uses and a
+late use, checked by a test; cooking with crops comes in 0.7.1.

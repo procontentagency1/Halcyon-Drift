@@ -96,7 +96,7 @@ version table is its Build plan. In short:
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" |
-| 0.7.1 | Year one, part 1 | Crops for every season, more cooking and crafting recipes |
+| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave |
