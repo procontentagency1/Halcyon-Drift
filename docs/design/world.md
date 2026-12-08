@@ -79,6 +79,68 @@ residents over the chapters), and each new town gets 3 or 4. Every person gets a
 people beat many shallow ones. People are of more than one faith, living well together (see Faith and
 kindness).
 
+### How people look: the body kit and the cast (decided 8 December 2026)
+
+Until 0.6.0 every person is drawn from one body (`personRaw` in `js/08-draw-boat.js`): the same height,
+build and pose, with only colours and a bun, cap, beard or scarf changing. That is why the new people
+look alike. From the 0.6.1 art pass, people are put together from a **body kit**:
+
+1. **Height:** child, short, medium, tall. **Build:** slim, round, broad. **Age:** child, adult, elder
+   (a slight stoop, sometimes a stick).
+2. **Hair and headwear**, about 12: bun, braid, curls, short, bald, long, ponytail, hijab, fisher's cap,
+   straw hat, bandana, diving goggles.
+3. **Clothes**, about 10: shirt, overalls, apron, coat, long dress or robe, vest, diving suit, lab coat,
+   knitted jumper, Tidefolk wraps.
+4. **A prop from their work**, always with them, and **an idle action of their own**, so a person is known
+   from afar.
+5. **One signature colour each**, not shared with anyone else in the same town.
+6. **A touch of the town** on its people, each still distinct: Fernwick woven reed and straw hats,
+   Coralcourt glass beads and bright colours, Saltmarrow rugged clothes, oil stains and goggles, Hush
+   Atoll research gear, the Tidefolk not human at all (fins, glowing patterns).
+7. **Variety that feels natural:** skin tones, ages (children and elders), body shapes, and clothes that
+   show faith, such as some Muslim women in a hijab and modest dress, never pointed at (Faith and
+   kindness). The owner reviews these.
+8. **Never two alike:** no two people in a town share the same height, build, hair and clothes.
+9. **The silhouette test:** every version that adds people makes one screenshot of everyone in a row as
+   flat dark shapes (in `tests/out/`); each must still be known by shape alone. The portraits (0.7.3)
+   come from the same data, so a person looks the same in the world and in dialogue.
+
+The kit is drawn once into cached sprites, so it costs no speed on a phone.
+
+**The cast** (looks for the seven in the game are redrawn in 0.6.1; the rest are proposals, set in each
+chapter's character sheet; names of new people come later):
+
+| Person | Town | Age, height, build | Hair, clothes | Colour | Prop · idle |
+|---|---|---|---|---|---|
+| Marisol | Lantern Harbor | Adult, medium, round | Bun with a scarf, apron over a shirt | Teal | Coffee pot · wipes a cup |
+| Tobi | Lantern Harbor | Adult, tall, broad | Fisher's cap, beard, overalls | Rust | Hammer · taps the hull |
+| Mira | Lantern Harbor | Young adult, short, slim | Curly ponytail, knitted jumper | Lilac | Treat tin · kneels to pet an animal |
+| Kiki | Lantern Harbor | Child | Pigtails and a cap, shorts | Peach | Kite · hops |
+| Bas | Lantern Harbor | Child, round | Short hair, goggles on the forehead, vest | Sea green | Hand net · skips a pebble |
+| The blacksmith | Lantern Harbor | Adult, medium, broad | Bald with a bandana, leather apron | Ember orange | Tongs · wipes their brow |
+| The library and museum keeper | Lantern Harbor | Elder, tall, slim | Glasses, long cardigan | Plum | A stack of books · reads |
+| The night cook | Lantern Harbor | Adult, short, round | Hijab, apron over a long dress | Warm red | Ladle · stirs the pot |
+| Pell | Beacon One | Elder, medium, slim, stooped | White hair and beard, keeper's coat | Navy | Lantern · leans on it |
+| Auntie Ondo | At sea | Elder, medium, round | Head wrap, long coat and scarf | Ochre | Ledger · counts coins |
+| Anwen | Hush Atoll | Adult, tall, slim | Short bob, lab coat | Seafoam | Notebook · writes |
+| The radio operator | Hush Atoll | Young adult, medium, slim | Curls under headphones, vest | Sunny yellow | Microphone · turns a dial |
+| Nell | Fernwick | Adult, short, round | Hijab under a straw hat, gardening dress | Moss green | Trowel · waters a pot |
+| The tailor | Fernwick | Adult, tall, slim | Long braid, patterned vest | Coral | Tape measure · sews |
+| The miller | Fernwick | Elder, medium, broad | Flour-dusted, rolled sleeves | Wheat | Sack · lifts it |
+| Sora | Coralcourt | Elder, short, round | Silver bun, glass-bead necklace | Cobalt | Blowpipe · turns it |
+| Ilo | Coralcourt | Teenager, tall, slim | Messy hair, goggles, apron | Turquoise | Glass jar · polishes it |
+| The painter | Coralcourt | Adult, medium, slim | Beret, paint-spattered smock | Magenta | Brush · paints in the air |
+| Juno | Saltmarrow | Young adult, medium, broad | Short hair, diving suit rolled down | Orange | Diving helmet · stretches |
+| The engine mechanic | Saltmarrow | Adult, short, broad | Bandana, oil-stained overalls | Steel blue | Wrench · wipes it |
+| The salvage captain | Saltmarrow | Elder, tall, broad | Big beard, captain's coat and hat | Burgundy | Spyglass · looks through it |
+| Hum | Kelp Cathedral | Tidefolk, medium | Fins, glowing patterns, wraps | Sea teal | Shell horn · sways, singing |
+| The song teacher | Kelp Cathedral | Tidefolk elder, tall | Long fins, wraps | Pale violet | Chime staff · hums |
+| The last keeper | Spireback Atolls | Adult, tall, slim | Hood, oilskin coat | Storm grey | Lantern key · watches the sky |
+| The storm fisher | Spireback Atolls | Adult, medium, broad | Knitted cap, thick jumper | Deep red | Heavy rod · casts |
+| Director Vale | The Beacon Guild | Elder, tall, slim, very upright | Long Guild coat with silver trim | Midnight blue | Pocket watch · checks it |
+
+Spread: 2 children and a teenager, 8 elders, 2 Tidefolk, 2 hijabs, 3 beards, every height and build.
+
 ### Every place worth returning to (decided 8 December 2026)
 
 Today almost every person and every mission is at Lantern Harbor, so the other towns risk being

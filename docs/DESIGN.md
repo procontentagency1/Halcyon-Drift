@@ -15,7 +15,7 @@ decision.
 | File | Sections |
 |---|---|
 | `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, **Decision log** |
-| `docs/design/world.md` | World and story, Seasons and acts, People, Every place worth returning to, Wren's writings, Story steps in later versions, Faith and kindness |
+| `docs/design/world.md` | World and story, Seasons and acts, People (with the body kit and the cast), Every place worth returning to, Wren's writings, Story steps in later versions, Faith and kindness |
 | `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, Shops and convenience, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
@@ -376,7 +376,7 @@ The first five and the toasts come in the 0.6.1 art pass, after the owner sees a
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026); the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts), after a phone mock-up | Next |
+| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026); the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts), after a phone mock-up; the body kit for people (height, build, age, hair, clothes, prop, idle action) and the silhouette test, redrawing the seven people in the game | Next |
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop and "Buy what's missing" | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue | Planned |
@@ -659,3 +659,9 @@ four steps, wonders of creation and never magic, never pushed on the player) and
 during play, small rewards. The interface gets its own look, "the Kettle and Wren's logbook", with ease
 first: a porthole clock, a life-ring action button, logbook paper and night glass panels, portraits,
 stamps.
+
+**8 December 2026, by the owner:** how people look: a body kit (height, build, age, about 12 kinds of
+hair and headwear, about 10 kinds of clothes, a prop and an idle action each, one signature colour per
+town), natural variety (skin tones, ages, body shapes, some Muslim women in a hijab), never two alike in a
+town, a silhouette test for every version that adds people, and a cast table for all 26
+(`docs/design/world.md`). Built in the 0.6.1 art pass for the seven people in the game.

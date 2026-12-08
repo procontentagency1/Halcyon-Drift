@@ -55,6 +55,7 @@ Every person has a purpose (three of five roles), roles tidied and every open sl
 convenience (Marisol as the one stop, "Buy what's missing", Penny's catalogue, open or closed on the map).
 Legends of the Lantern Routes and richer surprises that never get in the way; the interface's own look
 ("the Kettle and Wren's logbook"): porthole clock, life-ring button, two families of panels, portraits.
+How people look: a body kit, a cast table for all 26 people, natural variety and a silhouette test.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

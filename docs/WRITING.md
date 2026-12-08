@@ -48,7 +48,7 @@ written. Keep it short:
 | Gift tastes | loved / liked / neutral / disliked items, with a reason that fits her |
 | Faith (if shown) | How it shows in behaviour only; see Faith and kindness |
 | Arc over 10 hearts | From "I can manage" to asking the player and the town for help |
-| Look and prop | Silhouette, palette, hair, age, the coffee pot she carries |
+| Look (the body kit, `docs/design/world.md`) | Age, height, build, hair and headwear, clothes, signature colour, prop, idle action: adult, medium, round; bun with a scarf, apron; teal; the coffee pot; wipes a cup |
 
 ## Kinds of lines and how many
 

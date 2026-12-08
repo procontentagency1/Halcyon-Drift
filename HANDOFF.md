@@ -166,7 +166,8 @@ here, each with the version it blocks.
 
 - **Art pass as 0.6.1, before 0.7 adds more people and buildings** (owner, 8 December 2026): the
   new characters look too much alike, and the new buildings are not beautiful enough. Give each person
-  a distinct silhouette, palette, clothes, hair, age and a prop from their job; bring the new buildings
+  a distinct silhouette, palette, clothes, hair, age and a prop from their job, using the body kit and
+  the cast table (`docs/design/world.md`, How people look); bring the new buildings
   (Mira's house, Ondo's boat and the like) up to the soft, textured look of the old harbor. Show the
   owner before and after screenshots on a phone, and propose the plan first.
 
