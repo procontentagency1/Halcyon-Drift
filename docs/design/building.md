@@ -1,7 +1,7 @@
 # Halcyon Drift design: Building and upgrading
 
 Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
-Who makes what, the material ladder, the Build catalogue, boat upkeep, ship building, rooms and decor. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+Who makes what, the material ladder, the Build catalogue, boat upkeep, ship building, visible progress, rooms and decor. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 
 ## Upgrading and building: who makes what
@@ -43,7 +43,7 @@ goods and keepsakes by **hearts**.
    (a rainy day is the right day for the watering can). A choice to plan, never a penalty.
 3. **Crafting** at the workbench, from all chests aboard.
 4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
-   richer, the Kettle gets prettier.
+   richer, the Kettle gets prettier (Visible progress, below).
 5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines.
 
 Moving the existing 0.4 restoration jobs, the Pet Corner and the drip coil onto the job board needs a
@@ -116,6 +116,92 @@ gets a phone mock-up, upright and sideways, before it is built.
 
 Upgrade tracks: engine (patched, then the Tidal engine; a wind sail later), rod and line, lamp (night
 fishing), sonar, crane and dive bell, nets and anchor (catch while idle), hull plating, bag space.
+
+## Visible progress (decided 8 December 2026)
+
+What motivates most in Stardew is seeing progress: the farm grows bigger and tidier, the house gets
+lovelier, the barns fill with animals. In Halcyon Drift the Kettle is the farmhouse, so she and her
+homestead must visibly change at every stage, inside and out. Today this works well in the opening
+(the wrecked Kettle and the overgrown raft become clean and alive) and then stops; this section keeps
+it going to the end.
+
+**Rules**
+
+1. **No version ships without a visible change** to the Kettle, the homestead, the harbor or the sea.
+   Its spec names the change, and the owner gets before and after screenshots on a phone.
+2. **Advanced, but warm and handmade:** brass and copper, stained glass, glowing kelp lamps, wooden
+   gears, a round sonar like an old clock. Never chrome or sci-fi; keep the soft pastel, textured look.
+3. **Every stage reads on a phone by its silhouette**, not by small details. At most three floors and
+   four or five raft sections (decided); the camera pulls back a little as the homestead grows.
+4. **What you own is what you see:** every animal you have is drawn (up to 12 per building; more are
+   shown by a small sign), every upgrade shows on the tool, the building or the boat.
+5. **Performance:** stages are cached sprites redrawn only when they change; live drawing is kept to
+   moving animals, water and lights, and checked against the canvas budget (`AGENTS.md`).
+6. **Style is the player's:** hull paint, trim colour, window shapes and a flag are chosen freely, so a
+   better Kettle is also more *yours*, not only more expensive.
+
+**The Kettle, outside and inside**
+
+| Stage | Outside | Inside | When |
+|---|---|---|---|
+| Inherited | Peeling paint, cracked windows, holed planks | Dark, dusty, broken furniture | In the game |
+| Restored | Fresh paint, mast lamps lit, roof garden alive | Clean and warm, oil lamps | In the game |
+| Reefcopper fittings | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
+| Stern deck (Build catalogue) | A longer stern; the engine turning in view | An outdoor workbench and the smoker | 0.9 |
+| Glimmer iron fittings | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | When floors 11–20 open |
+| Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11 |
+| Moonsilver fittings | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
+| Songsteel fittings | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
+| Year two | The roof glasshouse | The pantry cellar | After 1.0 |
+
+The four metal stages come as a **fittings job** at Tobi's job board once that metal is in reach (the
+anchor-smith makes the parts). Each gives a new look and one small gain, decided in that version's
+spec (for example the copper stove cooks two dishes at once), so no stage is only a new look.
+
+- **The engine shows:** every engine on the ladder (`docs/design/sea.md`, Sailing speed) changes the
+  stern: propeller, chimney, sail. Speed and looks rise together.
+- **Keepsakes from the story:** after each Beacon Night a keepsake from that beacon's keeper or the
+  Wayfins hangs aboard (a lantern, a shell chime, a shed Wayfin scale), so the Kettle becomes the album
+  of the journey. Seven in all by 1.0.
+- **Night is the showcase:** more lit windows, hanging lights and glowing plants with every stage.
+
+**The garden**
+
+| Stage | What you see | When |
+|---|---|---|
+| Start | Old crates, dry soil, piled driftwood (the raft today) | In the game |
+| Clean | Neat wooden beds, plank paths between rows | 0.7.1 (raft and roof pots) |
+| Tended | Copper drip coils that visibly sprinkle, gull scarecrows, rope fences | 0.9 |
+| Lovely | Coral-stone beds, lamps strung over the rows, flowers along the edges, little bridges between sections | 0.11 to 0.12 |
+| Peak | The glasshouse shining; coral trees in fruit; glowing crops lit at night | 0.13 to year two |
+
+**Animal buildings** (the Shell Coop as the example; the others follow the same pattern):
+
+| Tier | What you see |
+|---|---|
+| Small | A simple shell hut, one window, 4 nests; up to 4 Puffhens in view |
+| Big | Two floors, a little ladder, a porch; up to 8 hens |
+| Deluxe | A pearl-shell roof, lamps, a glowing incubator, an auto-feeder that moves; up to 12 hens with Cloudhens |
+
+Animals wander the raft by day, sleep in a heap at night, and their young follow them.
+
+**The underwater layer, seen from above** (0.10): a row of kelp floats on the surface, Fluffray
+shadows gliding under the water, net pens on coloured posts, and at night the Honeyjellies glowing
+softly from below. From the surface you can tell the homestead is thriving.
+
+**The world changes too**
+
+- **Lantern Harbor livens up** as you help: repaired boats, dock lamps, new stalls, finished giving
+  projects in place (`docs/design/world.md`), from the boardwalk in 0.7.2 on.
+- **Every lit beacon** makes its route glow at night and fills the sky with a few more stars; the
+  Wayfin family is seen more often in the distance.
+
+**"Look what I built"**
+
+- **The view at anchor** (0.7.5): anchor at dusk and the camera pulls slowly back to show the Kettle and
+  her whole homestead as one picture; tap to return.
+- **The Kettle album** (0.7.5, in Memories): a picture of the Kettle taken on day 1 and at the end of
+  every season, side by side, so the player sees how far they came.
 
 ## Rooms and decor
 

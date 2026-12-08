@@ -41,6 +41,8 @@ three layers of secret with Director Vale, and Beacon Night for every beacon.
 One version, one release (parts are internal checkpoints; the owner plays midway only in 0.8, 0.9
 and 0.11); a 0.15 Polish version; every spec covers content targets, music and sound, tutorials and
 side places; a table of content targets per version; save slots and a settings menu in 0.7.1.
+Visible progress: the Kettle, the garden, the animal buildings, the underwater layer, the harbor and
+the routes each get a ladder of visible stages; every version must show a visible change.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

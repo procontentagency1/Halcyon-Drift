@@ -18,7 +18,7 @@ decision.
 | `docs/design/world.md` | World and story, Seasons and acts, People, Every place worth returning to, Story steps in later versions, Faith and kindness |
 | `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
-| `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, Rooms and decor, Boat upkeep |
+| `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
 | `docs/design/sea.md` | The sea, The chart (routes and navigation), What opens when, Exploration, the Deep Caves, Sailing speed (engines and boosts), Fishing |
 | `docs/design/depth.md` | Depth plan: the item web, counts against Stardew, what each system needs, order of work |
 | `docs/WRITING.md` | How to write people, lines, letters and scenes |
@@ -356,10 +356,10 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size) | Planned |
-| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk | Planned |
+| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave | Planned |
-| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories | Planned |
+| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
@@ -396,6 +396,8 @@ the next versions; later ones are outlines, because playtests change them. Befor
      (the Wayfin's song, Wren's tune, Beacon Night). The AI cannot hear them, so the owner judges them
      by ear in each playtest; recorded tracks are optional, later.
    - **Tutorial:** every new system brings its own first-time tips (`tips()` in `js/17-guide.js`).
+   - **Visible change:** what visibly changes on the Kettle, the homestead, the harbor or the sea
+     (`docs/design/building.md`, Visible progress), with before and after screenshots on a phone.
    - **Side places:** a chapter's spec designs one or two side places per new route
      (`docs/design/sea.md`, What opens when).
 3. Show the owner a short summary in Indonesian and wait for a yes; then build it part by part
@@ -583,3 +585,9 @@ checkpoints, and the owner plays midway only in 0.8, 0.9 and 0.11. A 0.15 Polish
 Every spec covers its content targets, music and sound (composed in code by the AI, judged by the
 owner's ear), tutorials and side places. A table of content targets per version in
 `docs/design/depth.md`. Save slots and a settings menu go in 0.7.1.
+
+**8 December 2026, by the owner:** Visible progress (`docs/design/building.md`): no version ships without
+a visible change; the Kettle gets more beautiful and more advanced (warm and handmade, never sci-fi)
+inside and out with each metal of the material ladder, through a fittings job with one small gain;
+the garden, the animal buildings and the underwater layer each have a visible ladder; every animal
+owned is drawn; the harbor and the lit routes change too; the view at anchor and the Kettle album in 0.7.5.
