@@ -12,7 +12,9 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 ## Unreleased
 
 No change to the game. Documentation: current test and performance numbers in `AGENTS.md`;
-`HANDOFF.md` notes shortened and brought up to 0.6.0.
+`HANDOFF.md` notes shortened and brought up to 0.6.0. The owner's decision that cozy allows real
+challenge and combat, and the submarine-cave and sea-companion idea, recorded in `docs/DESIGN.md`; the
+art pass for new people and buildings recorded in `HANDOFF.md`.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

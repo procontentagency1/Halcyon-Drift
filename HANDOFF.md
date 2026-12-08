@@ -134,6 +134,14 @@ owner's decision to retire the Claude artifacts) are in the Decision log at the 
 The owner can overturn any of them: if they do, update `docs/DESIGN.md` and this file. New questions go
 here, each with the version it blocks.
 
+## Owner feedback to act on
+
+- **Art pass before 0.7 adds more people and buildings** (owner, 8 December 2026, after 0.6.0): the
+  new characters look too much alike, and the new buildings are not beautiful enough. Give each person
+  a distinct silhouette, palette, clothes, hair, age and a prop from their job; bring the new buildings
+  (Mira's house, Ondo's boat and the like) up to the soft, textured look of the old harbor. Show the
+  owner before and after screenshots on a phone, and propose the plan first.
+
 ## Known issues and limits
 
 Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.

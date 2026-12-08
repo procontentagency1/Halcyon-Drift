@@ -54,7 +54,8 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
 ## Product rules (do not break these)
 
 - Cozy, never stressful: no game over, no fail states, no timers that punish. Running out of energy or
-  fuel means someone tows you home.
+  fuel means someone tows you home. Cozy is not the same as no challenge: optional combat is allowed
+  (`docs/DESIGN.md`, pillar 2), but losing only sends you home with what you carried.
 - **Friendship only, no romance.** Co-op is planned for later; keep that in mind, but do not build it yet.
 - Grandpa Wren is the player's **grandfather** (he/him). He left the Kettle to the player.
 - Creatures and fish are original, not copies of another game's.

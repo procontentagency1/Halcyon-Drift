@@ -29,7 +29,9 @@ romance. Two-player online co-op comes once the game is at least half finished.
 1. **The boat is home, the raft is the farm.** The Kettle is the home you sail and restore; Grandpa's
    garden raft moored at the harbor is the farm you expand.
 2. **Cozy, never punishing.** Energy, fuel and hull matter, but nothing kills you and nothing is lost for
-   good. Running out means a tow home.
+   good. Running out means a tow home. Cozy does not mean no challenge: optional combat, where sea
+   creatures can be fought and defeated, fits as long as losing only sends you home (decided by the
+   owner, 8 December 2026).
 3. **Several ways to earn.** Fishing, gathering, the garden and (later) trading each pay; a player can
    lean on one style and still progress.
 4. **A world that notices you.** Friends keep routines and talk about what you did; weather, the moon
@@ -574,6 +576,20 @@ or engage in a light encounter. If the player runs low on energy or gets overwhe
 them to the Kettle with the materials they already gathered. Saltmarrow Wrecks and Kelp Cathedral
 are possible settings. The submersible has no assigned release.
 
+**Owner's idea (8 December 2026): submarine caves and sea companions.** Proposal; brainstorm the
+details with the owner before planning a version.
+
+- **Caves with combat, inspired by the feel of Stardew's mines** (the feel, not its content): the
+  submarine goes down a sea cave floor by floor, deeper floors are harder and pay better (ore,
+  salvage, rare fish, materials for upgrades). Creatures can be fought and defeated; the challenge is
+  real. Losing only tows you back to the Kettle; what you carry is kept (pillar 2).
+- **Sea companions:** underwater pets that ride along in the submarine and help in caves, from small
+  ones up to a megalodon as the rare late-game companion. Each is earned (rescued, befriended, hatched),
+  grows stronger, and has its own way of helping. The megalodon may get a Lumora name and look so it
+  feels like this world's own creature.
+- Questions to settle: how combat is controlled on a phone with one thumb; how sea companions relate
+  to the pet places aboard (0.6 rules); submarine upgrades; where it sits in the roadmap.
+
 ## Fishing
 
 Cast, and the camera drops into an underwater cross-section: lower the line through depth bands, watch
@@ -703,3 +719,8 @@ later versions.
 **8 December 2026, by the owner:** finish the remaining 0.6 content and the early garden and income
 improvements in one playtest build. Lead with growing and selling crops, keep fishing as same-day
 income, and bring a basic four-pot drip coil forward to give the first harvests a savings goal.
+
+**8 December 2026, by the owner:** cozy does not mean no challenge. Optional combat in which creatures
+are defeated is allowed, as long as there is no game over and nothing is lost for good (pillar 2). The
+story's ending stays peaceful: the Tidefolk and the Wayfins are not enemies. Submarine caves with
+combat and sea companions (up to a megalodon) are recorded as a proposal under Underwater exploration.
