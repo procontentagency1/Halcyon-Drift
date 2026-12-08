@@ -8,8 +8,10 @@ A personal side project by Ardy. Current version: **alpha 0.5.1 "Lively Harbor, 
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
   The same version is also a Claude artifact (link in `HANDOFF.md`).
-- **Status, roadmap and open questions:** `HANDOFF.md`
+- **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
+- **Status, next step and open questions:** `HANDOFF.md`
 - **How the code works and the rules for changing it:** `AGENTS.md`
+- **What changed in each version:** `CHANGELOG.md`
 - **Design (the full game plan and every decision):** `docs/DESIGN.md`
 
 ## Run it
@@ -62,9 +64,9 @@ js/            the game, 22 classic scripts loaded in file-name order (see AGENT
 tests/         browser tests (Playwright) and their runner
 docs/DESIGN.md the design: world, people, systems, numbers, build plan, decision log
 CHANGELOG.md   every feature, change and fixed bug
-AGENTS.md      how the code works, rules, testing, releasing
+AGENTS.md      start here: reading order, how the code works, rules, testing, releasing
 HANDOFF.md     where the project stands, what comes next, known issues, decisions
-CLAUDE.md      entry point for Claude Code sessions (loads AGENTS.md and HANDOFF.md)
+CLAUDE.md      for Claude Code: points to AGENTS.md and loads it with HANDOFF.md
 ```
 
 ## Rules in one breath

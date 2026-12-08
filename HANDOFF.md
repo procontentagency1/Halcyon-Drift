@@ -1,44 +1,55 @@
 # Handoff: Halcyon Drift
 
-Status as of 8 December 2026. Read `AGENTS.md` first for how the code works and the rules.
+**Last updated: 8 December 2026** (after alpha 0.5.1 and the documentation pass). Update this date and
+the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| Playable alpha (published from this repository) | https://claude.ai/artifact/GtonJRd9FL6bnGZU2v4EBf (artifact slug `80b4d78e-0b39-400c-8771-cef963c35f66`) |
-| **Design (source of truth)** | `docs/DESIGN.md` in this repository |
-| Illustrated design document (copy, may lag) | https://claude.ai/artifact/JbY2DbQLrEmzZaLXaLQcgE (slug `8e7dc344-4e00-48ab-9fc7-b7b862cc4837`), private to the owner |
-| Playable game on GitHub Pages | https://procontentagency1.github.io/Halcyon-Drift/ (deployed automatically from `main`) |
-| Code (GitHub) | https://github.com/procontentagency1/Halcyon-Drift, branch `main`: `index.html` and `js/` (22 script files) |
-| Tests | `tests/`, run with `npm test` (see AGENTS.md, Testing, for cloud sessions) |
+| **The game (main home)** | https://procontentagency1.github.io/Halcyon-Drift/, GitHub Pages, deployed from `main` |
+| Code, docs, tests | https://github.com/procontentagency1/Halcyon-Drift (public), branch `main` |
+| Design and every decision | `docs/DESIGN.md` |
+| Every shipped change and fixed bug | `CHANGELOG.md` |
+| Mirror of the game (Claude artifact) | https://claude.ai/artifact/GtonJRd9FL6bnGZU2v4EBf |
+| Illustrated design (Claude artifact, private, may lag) | https://claude.ai/artifact/JbY2DbQLrEmzZaLXaLQcgE |
 
-The game artifact is **public** (anyone with the link): every republish must pass `shared_live: "public"` and
-`artifact_title: "Halcyon Drift Alpha"`, and call `list_files` before `publish_files`. Publish only
-`index.html` and the files in `js/`. The illustrated design artifact is private to the owner (no `shared_live`).
-**This repository is public** (free GitHub Pages needs that): never put saves, personal details or
-secrets in it. The design itself is public here by the owner's choice (8 December 2026).
-Both artifacts belong to the owner's claude.ai account: a session signed in elsewhere cannot publish to
-them. If you cannot reach them, work in the repository and tell the owner.
+The repository is **public** (free GitHub Pages needs that), and the owner chose to keep the design
+public in it. Never put saves, personal details or secrets in it.
+
+### Claude artifacts (only for Claude sessions in the owner's claude.ai account)
+
+Other agents cannot open or change these; skip this part and tell the owner if a task needs it.
+
+- Game mirror: slug `80b4d78e-0b39-400c-8771-cef963c35f66`, title "Halcyon Drift Alpha", shared
+  **public**. Every republish passes `shared_live: "public"` and `artifact_title: "Halcyon Drift Alpha"`,
+  calls `list_files` before `publish_files`, and sends only `index.html` and the files in `js/`.
+- Illustrated design: slug `8e7dc344-4e00-48ab-9fc7-b7b862cc4837`, private to the owner. Refresh it only
+  when the owner asks; `docs/DESIGN.md` is what counts.
+- Saves are per site: the owner's progress so far lives in the artifact's browser storage. Save export
+  and import (planned for 0.5.2) lets them move it to Pages.
 
 ## Starting a new conversation
 
-1. Read `AGENTS.md`, then this file to the end (Claude Code loads both through `CLAUDE.md`), then the
-   top of `CHANGELOG.md` (Unreleased and the latest version), then `docs/DESIGN.md` (at least the
-   sections for the version you are building, and its Decision log).
-2. Check the repository is clean and current: `git status`, `git log --oneline -5`.
-3. Run the tests once before changing anything (`node tests/run.js`, about 4 minutes; see AGENTS.md for
-   cloud sessions). They should all pass. If not, tell the owner before building on top.
+1. Read the files in the order `AGENTS.md` gives: `AGENTS.md`, this file, the top of `CHANGELOG.md`,
+   `docs/DESIGN.md`.
+2. Check the repository is clean and current: `git status`, `git log --oneline -5`, and whether any
+   `work/…` branch holds unfinished work (`git branch -a`).
+3. Run the tests once before changing anything (`npm test`, about 4 minutes; setup in `AGENTS.md`,
+   Testing). They should all pass. If not, tell the owner before building on top.
 4. Ask nothing the documents already answer. If the owner's request touches an open question below,
    ask that question first.
 5. Before larger work, say the plan in a few lines (in Indonesian) and wait for a yes. Then build it in
-   small parts, test each part, look at the screenshots on PC and phone, and publish.
+   small parts on a branch, test each part, look at the screenshots on PC and phone, and release it
+   following `AGENTS.md` when the owner says go.
+6. At the end of the session, update this file (date, status, next step, open questions, known issues).
 
-A prompt the owner can paste to start a new conversation:
+A prompt the owner can paste into any AI to start a new conversation:
 
-> Lanjutkan pengerjaan Halcyon Drift dari repo procontentagency1/Halcyon-Drift. Baca CLAUDE.md,
-> AGENTS.md dan HANDOFF.md dulu sampai habis, jalankan tesnya, lalu ringkas statusnya dan langkah
-> berikutnya dalam bahasa Indonesia sebelum mengubah apa pun.
+> Lanjutkan pengerjaan game Halcyon Drift dari repo GitHub procontentagency1/Halcyon-Drift. Mulai dari
+> AGENTS.md dan baca semua file yang diminta di sana (HANDOFF.md, bagian atas CHANGELOG.md,
+> docs/DESIGN.md) sampai habis. Jalankan tesnya, lalu ringkas status, langkah berikutnya, dan rencanamu
+> dalam bahasa Indonesia sebelum mengubah apa pun.
 
 ## How the owner works
 
@@ -65,8 +76,9 @@ A prompt the owner can paste to start a new conversation:
     a burden; pacing quick at first and slower in the middle.
   - Simple to use but not too simple: controls should never block each other.
   - This is a personal side project, not for sale.
-- Git: push only when asked. A push to `main` goes live on GitHub Pages, and the game artifact is public,
-  so both get only finished, tested work.
+- **Git and releases:** commit and push only when the owner asks or approves a release. A push to
+  `main` goes live on GitHub Pages at once, so `main` only gets finished, tested work (see `AGENTS.md`,
+  Versions, branches and releasing).
 
 ## The world in brief
 
@@ -135,10 +147,6 @@ Design rules for the life features: every daily chore is optional and never puni
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events
 and letters work in every season. Play each version yourself before calling it fun.
 
-**Done before 0.5:** the old single `game.js` was split into 20 files in `js/` and formatted with
-Prettier. The split was proven to change nothing: at 51 checkpoints every canvas pixel, all HUD and panel
-text and the whole saved state were byte-for-byte the same as before, and all tests passed.
-
 ## Open questions for the owner
 
 None right now. On 8 December 2026 the owner asked Claude to decide the open questions; the 15 decisions
@@ -154,7 +162,6 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
   turning the phone sideways; landscape has no overlap.
 - Debris and raft taps are small on phones in portrait. Taps snap to the nearest spot within 24 units,
   and the garden is played through a panel of big buttons, which works, but landscape is nicer.
-- The drawing files (07, 08, 09) are long, because art is drawn in code. Find things by function name.
 
 ## Decisions already made (do not reopen without the owner)
 
@@ -166,8 +173,9 @@ GitHub Pages is the main home and the artifact a mirror.
 
 ## Backups and rollback
 
-- Git history on GitHub is the main backup. The first commit is alpha 0.5.1.
-- To roll the live game back: on GitHub Pages, revert the commit on `main` (`git revert`, then push);
-  for the artifact, republish an earlier version's `index.html` and `js/` from git. The artifact also
-  keeps its own version history.
+- Git history on GitHub is the main backup. The first commit is alpha 0.5.1 (tag `v0.5.1`); each release
+  has a tag `v0.x.y`.
+- To roll the live game back: revert the bad commit on `main` (`git revert`, then push), and tell the
+  owner. For the artifact mirror (Claude only), republish an earlier version's `index.html` and `js/`
+  from git; the artifact also keeps its own history.
 - Older versions (before 0.5.1) exist only in the artifact's history.

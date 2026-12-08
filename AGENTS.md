@@ -1,6 +1,31 @@
 # AGENTS.md: working on Halcyon Drift
 
-Read this before changing anything. For where the project stands and what comes next, read `HANDOFF.md`.
+**Start here, whichever AI or tool you are.** This file is the entry point for every agent (Claude Code
+reaches it through `CLAUDE.md`). Before changing anything, read in this order:
+
+1. This file, to the end: how the code works, the rules, testing, releasing.
+2. `HANDOFF.md`: where the project stands, what to do next, how the owner works.
+3. The top of `CHANGELOG.md`: **Unreleased** and the latest version.
+4. `docs/DESIGN.md`: at least the sections for the version you are building, and its Decision log.
+
+Then follow "Starting a new conversation" in `HANDOFF.md`.
+
+## Which file owns what
+
+Each kind of information has one home. Other files may summarize it, but if they disagree, the owner
+below wins, and you fix the summary.
+
+| Information | Owner file | Update it when |
+|---|---|---|
+| Design: world, people, systems, numbers, plans per version, every decision | `docs/DESIGN.md` | A design decision is made or changed (with the owner), or a plan becomes concrete |
+| What changed for players, every fixed bug | `CHANGELOG.md` | In the same commit as the change |
+| Current status, next step, open questions, open bugs, how the owner works | `HANDOFF.md` | At the end of every working session and every release |
+| How the code works, rules, tests, release steps, lessons from bugs | `AGENTS.md` (this file) | The code's structure or a rule changes |
+| What the game is, how to run it | `README.md` | Controls, setup or the current version change |
+| Real numbers the game uses | the code (`js/02-data.js`, `js/03-legacy-data.js`, `js/03b-life-data.js`) | Always wins over any document; fix the document |
+
+Documents are written in English (so any agent and any future contributor can read them); chat with the
+owner is in Indonesian. Dates are written as "8 December 2026".
 
 ## What this is
 
@@ -29,7 +54,7 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
   buttons instead of tiny world taps.
 - Keep the look: soft pastel, outlined shapes, film grain overlay, reflections on the water.
   Do not trade beauty for speed: make it faster with caching instead (see Performance rules).
-- Respect "Reduced motion" (`CALM`, `MO(full, calm)`) for any new animation.
+- Respect "Reduce motion" (the menu option; `CALM`, `MO(full, calm)`) for any new animation.
 - `docs/DESIGN.md` is the source of truth for design decisions. Ask the owner before changing a decision in it.
 
 ## Files
@@ -101,7 +126,8 @@ Other things to know:
 
 - Every top-level name lives in one shared scope, so names must be unique across all files.
 - Each file starts with banner comments (`/* ===== name ===== */`) that mark sections; search for them.
-- The table below says where to look for each topic.
+- The table below says where to look for each topic. The drawing files (07, 08, 09) are long because
+  art is drawn in code; find things by function name.
 
 | Topic | File | Key names |
 |---|---|---|
@@ -141,7 +167,8 @@ The code uses some very short names for things used on almost every line:
 | `VW`, `VH`, `k`, `oy` | view width and height in world units, pixels per unit, vertical offset |
 | `camX` | the camera's world x |
 | `PV`, `LIQ` | palette and lamp-light steps; sprite versions use them so cached art follows the time of day |
-| `MO(full, calm)` | pick an animation amount, smaller in Reduced motion |
+| `MO(full, calm)` | pick an animation amount, smaller with Reduce motion on |
+| `weekOf(day)` | the 7-day week a day belongs to (days 1–7, 8–14, …); the game has no weekday names |
 | `gv()` | bump the garden version so the garden sprites redraw |
 | `hrt(id)`, `slv(id)` | friendship hearts with a person, level of a skill |
 
@@ -287,19 +314,36 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
   reflections, a lighter grain). Compare screenshots before and after any performance change.
 - **Slow phones must not play in slow motion.** Below 20 fps the loop takes two steps per frame; keep that.
 
-## Releasing
+## Versions, branches and releasing
 
-1. `npm test` must pass, and check the screenshots.
-2. Bump the version shown in the menu ("Halcyon Drift alpha 0.x") and in `package.json`.
-3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`
-   for the slug and the public-sharing arguments). Call the artifact's `list_files` first.
-4. Update `CHANGELOG.md` (rename **Unreleased** to the version and date), `HANDOFF.md` (version history,
-   what comes next, known issues), and the Build plan in `docs/DESIGN.md`
-   (the illustrated design artifact can be refreshed when the owner asks).
-5. Git: the code lives at https://github.com/procontentagency1/Halcyon-Drift (branch `main`). Commit and
-   push only when the owner asks. Never commit screenshots, `node_modules` or `tests/out`. Do not deploy
-   anywhere else unless asked.
-6. **GitHub Pages serves `main`** at https://procontentagency1.github.io/Halcyon-Drift/, so a push to `main` is a release: players get it a minute
-   later. Push to `main` only tested work that is ready to play. Unfinished work goes on another branch
-   (for example `claude/0.5.2-weather`) until it is done. After pushing, open the Pages URL once and check
-   the game starts without errors.
+**Version numbers.** `0.x` is a theme (0.5 Lively Harbor, 0.6 Friends and pets…); `0.x.y` is one part of
+it (0.5.1, 0.5.2…). Every part is a release the owner can play. A fix-only release bumps the last number
+(0.5.2 → 0.5.3). The plan for each version is in `docs/DESIGN.md` (Build plan).
+
+**Where the version appears** (change all of them together):
+`js/15-panels.js` (the menu's "Halcyon Drift alpha 0.x.y" line), `package.json` (`version`),
+`README.md` ("Current version"), `CHANGELOG.md` (the heading), `HANDOFF.md` (Version history), and a
+git tag `v0.x.y` on the release commit.
+
+**Branches.** `main` is what players get: GitHub Pages serves it at
+https://procontentagency1.github.io/Halcyon-Drift/ about a minute after each push. Work in progress
+goes on its own branch (for example `work/0.5.2-weather`); it reaches `main` only when it is tested and
+the owner says go. Documentation-only commits may go straight to `main` when the owner asks.
+
+**Commits.** English, short imperative subject ("Add morning fog"), one topic per commit, with its
+`CHANGELOG.md` entry in the same commit. Never commit screenshots, saves, `node_modules`, `tests/out`
+or secrets: the repository is public.
+
+**Release checklist**
+
+1. Full tests pass (`npm test`), and you have looked at the screenshots on PC and phone.
+2. Bump the version everywhere listed above. In `CHANGELOG.md` rename **Unreleased** to
+   `0.x.y Name (Month Year)` and start a new empty **Unreleased**.
+3. Update `HANDOFF.md` (date, version history, what comes next, known issues) and the Build plan
+   status in `docs/DESIGN.md`.
+4. With the owner's go: merge to `main`, tag `v0.x.y`, push both (`git push origin main --tags`).
+5. Open the Pages URL and check that the game starts without errors (a page with the right version in
+   the menu, no errors in the console).
+6. **Only for Claude sessions in the owner's claude.ai account:** also republish the mirror artifact
+   (slug and rules in `HANDOFF.md`). Other agents skip this and tell the owner it was not done.
+7. Tell the owner, in Indonesian, what changed and what to try on the phone.

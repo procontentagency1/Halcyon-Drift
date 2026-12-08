@@ -2,7 +2,8 @@
 
 Every change that a player could notice goes here: new features, changes, and fixed bugs.
 Newest first. Write the entry in the same commit as the change, under **Unreleased**; when a version is
-released, rename that heading to the version and date. Bugs that are still open live in `HANDOFF.md`
+released, rename that heading to the version and date (see `AGENTS.md`, Versions, branches and
+releasing). Bugs that are still open live in `HANDOFF.md`
 (Known issues); when one is fixed, move it here under **Fixed** and add a regression test.
 
 Each fixed bug says what the player saw, the cause, and the fix, so the same mistake is not made twice.
@@ -10,9 +11,13 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-- Docs: `README.md`, `CLAUDE.md`, this changelog; `HANDOFF.md` and `AGENTS.md` rewritten for handing
-  the project to a new conversation; GitHub Pages set up (`.nojekyll`); the design moved into `docs/DESIGN.md` with the decisions of
-  8 December 2026. No change to the game.
+No change to the game yet. Documentation for the long run:
+- `README.md`, `CLAUDE.md`, this changelog and `docs/DESIGN.md` (the design, moved out of the Claude
+  artifact, with the decisions of 8 December 2026) added.
+- `AGENTS.md` is the entry point for any AI agent, with a reading order, "Which file owns what", the
+  bug workflow, lessons from past bugs, and versions, branches and releasing.
+- `HANDOFF.md` rewritten for new conversations; GitHub Pages is the game's main home (`.nojekyll`).
+- Git tag `v0.5.1` on the first commit.
 
 ## 0.5.1 Lively Harbor, part 1 (December 2026)
 

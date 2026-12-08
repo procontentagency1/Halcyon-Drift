@@ -5,10 +5,17 @@ artifact as the place where decisions live; the artifact is a picture book of th
 Change a decision here only with the owner's agreement, and note the date. Status of what is built is in
 `HANDOFF.md`, every shipped change in `CHANGELOG.md`, how the code works in `AGENTS.md`.
 
-Version 1.0 of this file, 8 December 2026 (converted from the design artifact v0.8, with the decisions of
-8 December 2026 applied; see "Decision log" at the end).
+**Last updated: 8 December 2026.** Moved here from the illustrated design artifact, with the decisions
+of 8 December 2026 applied (see the Decision log at the end). When you change this file, update the date
+and add a line to the Decision log for every decision.
 
 Names, numbers and characters are proposals to try and tune by playing, unless marked **Decided**.
+When a number here differs from the code, the code is what players have; fix whichever is wrong, with
+the owner if it is a design choice.
+
+Terms: a **day** is 12 real minutes; a **week** is 7 days counted from day 1 (days 1–7, 8–14, …; the game
+has no weekday names); a **moon cycle** is also 7 days, but offset (the full moon falls on days 2, 9,
+16, …); a **season** is 21 days; a **year** is 4 seasons, 84 days.
 
 ## The game in one paragraph
 
