@@ -9,11 +9,31 @@ date, and add a line to the Decision log.
 The same clarity as Stardew, in our own way. One person per kind of job, one ladder of materials, rules
 the player can predict.
 
-| Who | Makes | Like |
+**Four places to upgrade, no more (decided 8 December 2026).** Stardew has about five (Clint, Robin,
+Pierre, Willy, crafting) and the player always knows where to go. An earlier plan here had about ten
+overlapping tracks (fittings and engines on the same metal, sonar in three places, hull plating beside
+both), so they are folded into four:
+
+| Where | Makes | Like |
 |---|---|---|
-| **Tobi**, shipwright | Big builds: the Kettle's floors and rooms, raft sections, coops and pens, the Teacup | The builder |
-| **The anchor-smith** (a new harbor resident, to design) | Tool, weapon and submarine-module upgrades, rings | The blacksmith |
-| **You**, at the workbench | Small things from recipes: chests, processing machines, drip coils, gull scarecrows, bait, furniture | Crafting |
+| **Tobi**, shipwright (the job board) | Everything built: the Kettle's floors and rooms, the **Refits**, raft sections, coops and pens, the Teacup and its modules | Robin |
+| **The anchor-smith** (a new harbor resident, to design) | Tools and weapons, five tiers each | Clint |
+| **Shops**, three tiers each | Gear: the rod and line (Marisol), the lamp and bag space (Ondo), the sonar (Hush Atoll) | Pierre, Willy |
+| **You**, at the workbench | Small things from recipes: chests, processing machines, the Kiln, drip coils, gull scarecrows, rings, bait, furniture | Crafting |
+
+**A Refit per metal.** Each metal of the ladder brings one Refit of the Kettle at Tobi's: a new engine
+(the engine ladder in `docs/design/sea.md`), a tougher hull (less wear, so upkeep is lighter), a new
+look outside and inside (Visible progress, below) and one small gain. One big, exciting job instead of
+three small ones: the Kettle is faster, stronger and lovelier in the same morning, which is the moment
+players remember. The Sputter and Tidal engines stay as they are in the game; the four Refits are the
+other four engines.
+
+**At most one new upgrade track per version**, so the player is never swamped; each spec says which. A
+new Refit or a new tier on a track the player already knows does not count as a new track.
+
+**The Kiln** (crafted at the workbench in 0.8, in the workshop, not one of the machine slots): smelts
+scrap into salvage bars and cave ore into metal bars, burning driftwood, so the player smelts aboard
+instead of sailing to the anchor-smith (like Stardew's furnace). The anchor-smith still smelts for a fee.
 
 The first roof drip coil stays Tobi's job as a story moment (0.6); later drip coils are crafted.
 
@@ -44,7 +64,7 @@ goods and keepsakes by **hearts**.
 3. **Crafting** at the workbench, from all chests aboard.
 4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
    richer, the Kettle gets prettier (Visible progress, below).
-5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines.
+5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines (the Kiln is extra).
 
 Moving the existing 0.4 restoration jobs, the Pet Corner and the drip coil onto the job board needs a
 careful save migration and a test.
@@ -114,8 +134,9 @@ gets a phone mock-up, upright and sideways, before it is built.
 | Pantry cellar | Ages cheese and cordials for quality | Year two |
 | Roof glasshouse | 12 pots safe from season change | Year two |
 
-Upgrade tracks: engine (patched, then the Tidal engine; a wind sail later), rod and line, lamp (night
-fishing), sonar, crane and dive bell, nets and anchor (catch while idle), hull plating, bag space.
+Upgrade tracks (folded into the four places above, 8 December 2026): engine and hull plating are the
+Refits; rod and line, lamp, sonar and bag space are gear from shops; crane and dive bell (0.12) and nets
+and anchor (catch while idle, 0.9) are Tobi's jobs; the wind sail is a craft.
 
 ## Visible progress (decided 8 December 2026)
 
@@ -146,20 +167,20 @@ it going to the end.
 |---|---|---|---|
 | Inherited | Peeling paint, cracked windows, holed planks | Dark, dusty, broken furniture | In the game |
 | Restored | Fresh paint, mast lamps lit, roof garden alive | Clean and warm, oil lamps | In the game |
-| Reefcopper fittings | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
+| Reefcopper Refit | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
 | Stern deck (Build catalogue) | A longer stern; the engine turning in view | An outdoor workbench and the smoker | 0.9 |
-| Glimmer iron fittings | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | 0.10 (floors 11–20) |
+| Glimmer iron Refit | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | 0.10 (floors 11–20) |
 | Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11 |
-| Moonsilver fittings | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
-| Songsteel fittings | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
+| Moonsilver Refit | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
+| Songsteel Refit | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
 | Year two | The roof glasshouse | The pantry cellar | After 1.0 |
 
-The four metal stages come as a **fittings job** at Tobi's job board once that metal is in reach (the
-anchor-smith makes the parts). Each gives a new look and one small gain, decided in that version's
-spec (for example the copper stove cooks two dishes at once), so no stage is only a new look.
+The four metal stages are the **Refits** (Four places to upgrade, above): at Tobi's job board once that
+metal is in reach, each with a new engine, a tougher hull, the new look and one small gain decided in
+that version's spec (for example the copper stove cooks two dishes at once).
 
-- **The engine shows:** every engine on the ladder (`docs/design/sea.md`, Sailing speed) changes the
-  stern: propeller, chimney, sail. Speed and looks rise together.
+- **The engine shows:** every engine (`docs/design/sea.md`, Sailing speed) changes the stern:
+  propeller, chimney, sail. Speed and looks rise together, in the same Refit.
 - **Keepsakes from the story:** after each Beacon Night a keepsake from that beacon's keeper or the
   Wayfins hangs aboard (a lantern, a shell chime, a shed Wayfin scale), so the Kettle becomes the album
   of the journey. Seven in all by 1.0.

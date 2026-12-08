@@ -188,10 +188,11 @@ material here came from one place: 30 random floating finds a day. From 0.7.1 ev
 | Material | Main source (tool) | Random finds | Shop fallback | Automation |
 |---|---|---|---|---|
 | Driftwood | Log jams on island shores, pulled free with the boat hook; they come back every few days | Floating; many more the morning after a storm | Tobi | An anchor net while anchored (0.9) |
-| Scrap | Wrecks at route edges, worked with the hook, later the crane | Floating, cave chests | Saltmarrow | A salvage crew (late) |
-| Glass | Sea glass in rock pools at low tide, richest on the Flats | Bottles | Coralcourt | A kiln that melts sand (0.9) |
+| Scrap | Wrecks at route edges, worked with the hook, later the crane | Floating, cave chests | Saltmarrow | A salvage crew (late); the Kiln turns it into salvage bars (0.8) |
+| Moonglass shard (glass) | Shards in rock pools at low tide, richest on the Flats | Bottles | Coralcourt | A glass-bloom pot from the Flats that grows a shard every few nights (0.9) |
 | Kelp | Kelp beds cut with the kelp sickle | Floating | Marisol | Kelp lines under the homestead (0.10) |
 | Shells | Barnacles scraped off the hull, rock pools | Floating | Not sold: always found | Oyster cages (0.10) |
+| Sea moss, guano | Upkeep on the Kettle (deck and roof) | The turtle's finds | Not sold | None needed: by-products |
 
 - **Every area has a signature material**, most common there, so the player learns "need glass: the
   Flats at low tide". New areas keep the rule (each town's local find, `docs/design/world.md`).
@@ -224,10 +225,10 @@ low on fuel follows the existing sailing rules.
 |---|---|---|
 | Sputter engine | 1× | The start |
 | Tidal engine | 1.35×, uses less fuel | In the game |
-| Current engine | 1.6× | Reefcopper (0.8) |
-| Gale engine | 1.85× | Glimmer iron (0.10) |
-| Moon engine | 2.1× | Moonsilver (0.12) |
-| Song engine | 2.4×, rides the beacons' light | Songsteel (0.13 to 0.14) |
+| Current engine | 1.6× | Reefcopper Refit (0.8) |
+| Gale engine | 1.85× | Glimmer iron Refit (0.10) |
+| Moon engine | 2.1× | Moonsilver Refit (0.12) |
+| Song engine | 2.4×, rides the beacons' light | Songsteel Refit (0.13 to 0.14) |
 
 - **Full throttle:** hold to go faster for more fuel (the proposal above, from 0.7.4).
 - **Kelp-oil boost:** a crafted fuel cell gives 5 to 10 seconds of turbo.

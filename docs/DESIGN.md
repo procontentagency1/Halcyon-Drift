@@ -360,7 +360,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places | Planned |
 | 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
-| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
+| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Reefcopper), the Kiln, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show; cave floors 11–20 and Glimmer iron | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
@@ -588,7 +588,7 @@ owner's ear), tutorials and side places. A table of content targets per version 
 
 **8 December 2026, by the owner:** Visible progress (`docs/design/building.md`): no version ships without
 a visible change; the Kettle gets more beautiful and more advanced (warm and handmade, never sci-fi)
-inside and out with each metal of the material ladder, through a fittings job with one small gain;
+inside and out with each metal of the material ladder, through a Refit with one small gain;
 the garden, the animal buildings and the underwater layer each have a visible ladder; every animal
 owned is drawn; the harbor and the lit routes change too; the view at anchor and the Kettle album in 0.7.5.
 
@@ -598,3 +598,9 @@ Where every material comes from). Wren's writings are of three kinds, each place
 journal in fixed places per chapter, about 20 secret notes per open route with a weekly guarantee, and
 logbook pages that show where each item comes from (`docs/design/world.md`). Cave floors 11–20 and
 Glimmer iron come in 0.10, so the metals arrive one every two versions (0.8, 0.10, 0.12, 0.13 to 0.14).
+
+**8 December 2026, by the owner:** four places to upgrade, no more: Tobi (everything built, including
+a **Refit** of the Kettle per metal: engine, hull, look and one small gain together), the anchor-smith
+(tools and weapons), shops (gear in three tiers: rod, lamp, bag, sonar) and the workbench (crafts, the
+**Kiln** to smelt aboard from 0.8). At most one new upgrade track per version. Sea moss and guano get
+real uses. The goal stays fun and addictive: fewer, bigger upgrade moments, always clear where to go.

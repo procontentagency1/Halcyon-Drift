@@ -46,6 +46,8 @@ the routes each get a ladder of visible stages; every version must show a visibl
 Where every material comes from (a main source with a tool, random finds, a shop fallback, automation
 later); Wren's writings placed on purpose (journal, secret notes, logbook pages); cave floors 11–20 and
 Glimmer iron in 0.10.
+Upgrades folded into four places (Tobi with a Refit of the Kettle per metal, the anchor-smith, shops,
+the workbench with a Kiln), at most one new upgrade track per version; uses for sea moss and guano.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

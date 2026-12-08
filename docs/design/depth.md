@@ -38,7 +38,9 @@ restored. **Rules:**
 |---|---|---|
 | Driftwood | Kettle restoration, three crafts, selling | Paths, fences, chests, smoker fuel, homestead floats, Tobi's job board |
 | Kelp | Meals, restoration, crafts, Pip's food | Compost, feed, kelp oil for fuel cells |
-| Scrap metal | Engine upgrade, the glass tank | Smelted at the anchor-smith into salvage bars for chests, machines and drip coils |
+| Scrap metal | Engine upgrade, the glass tank | Smelted in the Kiln aboard (or at the anchor-smith) into salvage bars for chests, machines and drip coils |
+| Sea moss | Selling (2 TM) | Compost, a green dye for paint and clothes, rope for nets and fences |
+| Guano | Selling (1 TM) | Fertilizer (faster growth), compost, Fernwick buys it high for its reed beds |
 | Moonglass shard | Two crafts, the mast lamps, selling | Coralcourt's glass commissions, windows, rings, lamps |
 | Fish scales | The scale lamp, the mast lamps | Hull varnish (less wear in upkeep), sequins for festival boat decoration, bait |
 | Shell | Ondo's seed trade, gifts | Lime for compost (better crop quality), decor, barter |
@@ -128,7 +130,7 @@ items beats filler, and the owner can move a number.
 
 Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
-- **Animals and machines:** 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
+- **Animals and machines:** the Kiln in 0.8, 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
 - **Caves:** creatures, weapons and rings come in 0.8, 0.10, 0.12 and 0.14, reaching 24, 15 and 16.
 - **Lines:** each person reaches about half their `docs/WRITING.md` target in the version they arrive,
   and the full target by 0.15.
