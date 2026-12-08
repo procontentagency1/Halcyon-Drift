@@ -59,6 +59,21 @@ owner's yes. Details per system are in the sections below; this section is how t
 Everything before it is a chapter. Co-op comes after 1.0. *(to confirm: the owner has not yet said yes
 to 1.0 = the ending, which moves the old 1.0 contents earlier.)*
 
+### After the ending (decided 8 December 2026)
+
+**The game goes on the morning after the Moonwell**, as Stardew does after the Community Center. The
+ending changes the world and opens more to do:
+
+| After the ending | Like Stardew's |
+|---|---|
+| The world changes: every beacon lit, the Tidefolk visit the harbor, a new yearly festival, Moonwell Night | The town after the Community Center |
+| **The Trench:** endless cave floors, harder the deeper, with the Megalodon | Skull Cavern |
+| **The keepers' challenges:** hard orders with rare rewards | Mr. Qi's challenges |
+| **Completion:** every Collection and logbook page, a second round of legendary fish, a homestead and ranch at top quality | Perfection |
+| **Big money projects:** luxury decor, Kettle customising, town projects | Robin's late projects |
+| Year-two lines, later heart scenes, Wren's last letter on each anniversary | Year-two dialogue |
+| Co-op, after 1.0 | Multiplayer |
+
 ### The story, built on Pixar and Disney principles
 
 - **Theme: listening.** The beacons "shouted" (pushed brighter and louder) and hurt the sea; healing
@@ -406,7 +421,9 @@ thirds of Stardew, because our world is smaller and this is a side project; they
    chapter 1 with the logbook pages, the shipping crate and the Today list.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
 4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen
-   among the people; two or three walkable interiors in 0.11. Other towns stay panels with a picture.
+   among the people; two or three walkable interiors in 0.11. From chapter 3 every new town gets a
+   walkable dock street one screen long (decided 8 December 2026); after 1.0 one town is widened per
+   update.
 
 ## World and story
 
@@ -499,9 +516,11 @@ chapter.
 
 - **Life at sea too:** each route has its own encounters (other fishers, a boat in trouble to help,
   which ties to Faith and kindness) and daily surprises of its own, so the crossing feels inhabited.
-- **Towns stay panels** (only Lantern Harbor is walkable), so each town panel gets an illustration of
-  the town with its people standing in it, and their lines follow `docs/WRITING.md`, so the town does
-  not feel thin.
+- **Towns become physical step by step (decided 8 December 2026):** from chapter 3 (Fernwick, 0.9) every
+  new town gets a **walkable dock street one screen long**, built on the harbor boardwalk of 0.7.2, with
+  its people standing and walking on their routines; shops and trades stay panels. Hush Atoll (chapter
+  1, before the boardwalk is proven) gets its street with Fernwick. After 1.0 one town per update is
+  widened (1.1 Fernwick, 1.2 Coralcourt, …). Town panels keep an illustration with the people in it.
 - **Missions are spread on purpose:** a new chapter adds its town's mission source, so the harbor never
   holds every goal.
 
@@ -558,7 +577,7 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
 - **Wren's logbook pages** (replacing the older "beacon offerings"): small sets of things from several
   systems that visibly restore the harbor and routes (Vision to 1.0).
 - **Decided:** towns stay panels (menus) for now. Lantern Harbor becomes walkable in two stages (decided 8
-  December 2026; see Walking Lantern Harbor); other towns stay panels.
+  December 2026; see Walking Lantern Harbor); other towns get a one-screen dock street from chapter 3.
 
 ## Lively Harbor (0.5 to 0.7)
 
@@ -1081,8 +1100,8 @@ stays left and right.
                     … the Moonwell (1.0), open at the year's end
 ```
 
-The East route is today's world, extended to Beacon Two. The Deep Caves open near the harbor, so a dive
-needs no long trip. Positions are a proposal to tune.
+The East route is today's world, extended to Beacon Two. The Deep Caves open under the breakwater between
+the harbor and Beacon One, so a dive needs no long trip. Positions are a proposal to tune.
 
 **Rules that keep it easy:**
 
@@ -1101,6 +1120,24 @@ needs no long trip. Positions are a proposal to tune.
 
 **Not only left and right:** fishing, the homestead's underwater layer and the cave floors go down;
 tides open shortcuts through reefs; wrecks, tidal caves and Wren's secret notes hide at route edges.
+
+**What opens when (decided 8 December 2026).** As in Stardew, the home waters are open from the start and
+special places are locked behind progress. Main places open with the story; side places open with
+tools and upgrades, so an upgrade is rewarded with somewhere new.
+
+| Place | Opens |
+|---|---|
+| Lantern Shallows, the harbor, Beacon One | From the start |
+| Coral Mesas, Moonglass Flats | When the Kettle's engine is patched (in the game) |
+| The tidal cave, Hush Atoll, Beacon Two | Chapter 1 (0.7.4), led by Wren's letters |
+| The Deep Caves | Chapter 2 (0.8), with the Teacup; deeper bands by depth and material |
+| Fernwick | Chapter 3, after Beacon Two is lit |
+| Coralcourt | Chapter 4 |
+| Saltmarrow Wrecks | Chapter 5, with the crane |
+| Kelp Cathedral | Chapter 6, with the dive bell |
+| Spireback Atolls | Chapter 7, after Beacon Five is lit |
+| The Moonwell | The ending, only at the year's end |
+| Side places (to design per route) | Tools and upgrades: a reef gap for the Reefcopper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
 
 **Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
 lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).
@@ -1191,6 +1228,10 @@ is a calm stop on the surface route.
   shakes and flashes, tap targets and buttons on a small phone, readable telegraphs before attacks.
 - **When:** 0.8, chapter 2 (the Teacup). Deeper floors come with Saltmarrow (chapter 5) and after the
   ending.
+- **Where (decided 8 December 2026):** under the old breakwater cliffs between Lantern Harbor and Beacon
+  One, closed by rubble since the Quiet; the mouth opens in chapter 2 when Tobi finishes the Teacup.
+  Close enough for a short dive every day, like Stardew's mines. The caves are their own scene, like the
+  cabin: each floor is a small cave seen from the side, and the Teacup moves freely in it.
 - **Story:** the monsters are the beacons' static given shape (Vision to 1.0); bosses guard song-shards.
   The Megalodon keeps "Megalodon" as a working name until it gets a Lumora name and look.
 
@@ -1257,14 +1298,14 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
-| 0.11 | Chapter 4, Coralcourt: Beacon Four, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
-| 0.12 | Chapter 5, Saltmarrow: Beacon Five, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
-| 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, Hum and the Tidefolk, songs, the seabed farm | Planned |
-| 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, rough-sea days, the stranded Wayfin calf | Planned |
-| 1.0 | Finale, the Moonwell: the ending, Wren's last letter, the world after (year two, endless floors, the Megalodon) | Planned |
-| After 1.0 | Online co-op; walkable towns where they add most | Ideas |
+| 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
+| 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
+| 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, songs, the seabed farm | Planned |
+| 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, Spireback's dock street, rough-sea days, the stranded Wayfin calf | Planned |
+| 1.0 | Finale, the Moonwell: the ending, Wren's last letter, the world after (After the ending: the Trench and the Megalodon, the keepers' challenges, completion, year two) | Planned |
+| After 1.0 | Online co-op; one town widened per update (1.1 Fernwick, 1.2 Coralcourt, …) | Ideas |
 
 Each version is playable and tested on its own, built in parts, and played by the owner on a phone.
 
@@ -1398,3 +1439,9 @@ before more routes are built.
 under People): each town gets two to four people, its own missions, a weekly reason to return, a part in
 a festival and a set of logbook pages; about 26 people by 1.0, about ten still to design; encounters on
 every route; illustrated town panels.
+
+**8 December 2026, by the owner (all agreed):** the Deep Caves open under the breakwater between the
+harbor and Beacon One; main places open with the story and side places with tools and upgrades (What
+opens when); the game goes on after the ending (After the ending: the Trench, the keepers' challenges,
+completion, big projects, year two); from chapter 3 every new town gets a one-screen walkable dock
+street, and after 1.0 one town per update is widened.

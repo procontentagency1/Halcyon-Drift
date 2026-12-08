@@ -29,6 +29,8 @@ crops, ranch products, machines, tools and crafting, the ferment cask renamed co
 walkable Lantern Harbor in two stages (the boardwalk in 0.7.2, interiors in 0.11); an engine ladder
 up to the Song engine with full throttle, a kelp-oil boost, current lanes, sails and beacon flares; the world planned as a network of short routes with simple navigation rules. People and missions
 planned for every town, not only the harbor, each with a reason to return.
+Where the Deep Caves are, what opens when, what to do after the ending, and walkable dock streets
+for every town from chapter 3 added to the design.
 
 ## 0.6.0 Friends and Pets (December 2026)
 
