@@ -1,6 +1,6 @@
 # Halcyon Drift design: World, story and people
 
-Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Part of the design; the index, the Vision and the Build plan are in `docs/DESIGN.md`, the Decision log in `docs/design/decisions.md`.
 The world, its story, every person, every place, Wren's writings and the values the game carries (Faith and kindness). The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 

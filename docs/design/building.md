@@ -1,6 +1,6 @@
 # Halcyon Drift design: Building and upgrading
 
-Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Part of the design; the index, the Vision and the Build plan are in `docs/DESIGN.md`, the Decision log in `docs/design/decisions.md`.
 Who makes what, the material ladder, the Build catalogue, boat upkeep, ship building, visible progress, rooms and decor. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 

@@ -1,6 +1,6 @@
 # Halcyon Drift design: Harbor life and progression
 
-Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Part of the design; the index, the Vision and the Build plan are in `docs/DESIGN.md`, the Decision log in `docs/design/decisions.md`.
 The first season, progression, the Lively Harbor versions (0.5 to 0.7), walking Lantern Harbor, a day and resources. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 
@@ -247,7 +247,7 @@ without its corporate villain, which would fight the cozy tone and the story:
 1. **Marisol's general store** is the one stop at the harbor: this season's seeds, basic materials at
    the fallback price, fuel, bait and simple food (0.7.1).
 2. **"Buy what's missing":** when a recipe or an upgrade lacks something a shop sells, one tap buys all
-   of it (0.7.1). Made for phones.
+   of it (0.6.2). Made for phones.
 3. **Penny's catalogue:** basic goods of any shop you have visited can be ordered from the Kettle by mail,
    about 15% dearer, delivered the next morning (0.7.4, when a second town opens). Rare and weekly goods
    are bought in person only, so every town keeps its reason to visit.

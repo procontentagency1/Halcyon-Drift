@@ -1,6 +1,6 @@
 # Halcyon Drift design: Depth plan
 
-Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
+Part of the design; the index, the Vision and the Build plan are in `docs/DESIGN.md`, the Decision log in `docs/design/decisions.md`.
 Stardew as the close reference for depth: the item web, counts, what each system needs, order of work. The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 
@@ -138,7 +138,7 @@ Also:
 
 ### Order of work
 
-1. **0.6.1:** the art pass (unchanged).
+1. **0.6.1:** the art pass; **0.6.2:** the interface (split from 0.6.1, 8 December 2026).
 2. **0.7 becomes "year one complete"**, built in five parts (decided): 0.7.1 crops for every season (moved
    forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
    Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart

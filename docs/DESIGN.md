@@ -7,20 +7,21 @@ Change a decision here only with the owner's agreement, and note the date. Statu
 
 **Last updated: 8 December 2026.** The **Vision to 1.0** section below is the agreed direction for
 the whole game (story, systems, roadmap). The details per system live in `docs/design/` (table below).
-When you change a design file, update its date here and add a line to the Decision log for every
-decision.
+When you change a design file, update its date here and add a line to the Decision log
+(`docs/design/decisions.md`) for every decision.
 
 **Where the details are** (a section named in any design file is found through this table):
 
 | File | Sections |
 |---|---|
-| `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, **Decision log** |
+| `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, Decision log (a pointer) |
 | `docs/design/world.md` | World and story, Seasons and acts, People (with the body kit and the cast), Every place worth returning to, Wren's writings, Story steps in later versions, Faith and kindness |
 | `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, Shops and convenience, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
 | `docs/design/sea.md` | The sea, The chart (routes and navigation), What opens when, Exploration, the Deep Caves, Where every material comes from, Sailing speed (engines and boosts), Fishing |
 | `docs/design/depth.md` | Depth plan: the item web, counts against Stardew, what each system needs, order of work |
+| `docs/design/decisions.md` | The Decision log: every decision with its date |
 | `docs/WRITING.md` | How to write people, lines, letters and scenes |
 
 Names, numbers and characters are proposals to try and tune by playing, unless marked **Decided**.
@@ -363,7 +364,7 @@ frames, never inside lists or text.
 9. **Sounds and motion:** a soft wooden tap, a page turning; panels unfold like paper, with Reduce
    motion respected. No new font files (Fredoka and Nunito stay).
 
-The first five and the toasts come in the 0.6.1 art pass, after the owner sees a phone mock-up.
+The first five and the toasts come in 0.6.2 Interface, after the owner sees a phone mock-up.
 
 ## Build plan
 
@@ -376,8 +377,9 @@ The first five and the toasts come in the 0.6.1 art pass, after the owner sees a
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026); the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts), after a phone mock-up; the body kit for people (height, build, age, hair, clothes, prop, idle action) and the silhouette test, redrawing the seven people in the game | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop and "Buy what's missing" | Planned |
+| 0.6.1 | Art pass: fixes from the owner's phone playtest of 0.6.0; the body kit for people (height, build, age, hair, clothes, prop, idle action) and the silhouette test, redrawing the seven people in the game; more beautiful new buildings; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler) | Next |
+| 0.6.2 | Interface: the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts clear of the meters), after a phone mock-up; save slots and a settings menu (volume, Reduce motion, text size); "Buy what's missing" | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue | Planned |
@@ -399,7 +401,7 @@ played by the owner on a phone. Its parts are internal checkpoints for the AI (t
 next part), not separate releases. The owner plays a version midway only in three places where a
 wrong feel is costly to fix late: the cave prototype (0.8), the walkable homestead (0.9) and the harbor
 interiors (0.11). Small fixes go into the next version unless they block play; a fix that blocks play
-is its own fix release (0.x.y+1). About 15 versions from 0.6.1 to 1.0, so about 18 playtests in all.
+is its own fix release (0.x.y+1). About 16 versions from 0.6.1 to 1.0, so about 19 playtests in all.
 
 **How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
 the next versions; later ones are outlines, because playtests change them. Before building a version:
@@ -427,241 +429,6 @@ the next versions; later ones are outlines, because playtests change them. Befor
 
 ## Decision log
 
-Older decisions (2026, before December): the name stays Halcyon Drift; a personal side project; a web
-app; friendship only; co-op for 2 players once the game is half finished; Grandpa Wren is the player's
-grandfather; inherit the wrecked Kettle with medium damage; the raft at the harbor is the farm (replaced 8 December 2026: the farm travels aboard); original
-sea creatures for the ranch; season change withers crops with three softeners; specializations at
-Farming 5 and 10, changeable at Beacon One; light upkeep with four debris types; at most three floors;
-towns as panels for now.
-
-December 2026, with the owner: the roadmap order (0.5 Lively Harbor, 0.6 Friends and pets, 0.7
-Festivals, 0.8 Garden, 0.9 Ranch, 1.0 Floating homestead); pets both ways (story and adoption at Mira's);
-Stardew-like skill and friendship pacing; one friend card for everyone.
-
-**8 December 2026**, decided by Claude at the owner's request ("help me decide the most logical"); the
-owner can overturn any of them:
-
-1. The design lives in this file (`docs/DESIGN.md`), readable by any AI agent; the artifact becomes an
-   illustrated copy.
-2. The gull postie is **Penny**; Juno stays the salvage diver.
-3. No storms in 0.5.2; gentle rough-sea days later with the far zones.
-4. Tobi's dog **Rusty** appears in 0.5.2.
-5. Pet space: 2 aboard, a 3rd with Tobi's pet corner, more when the Kettle grows.
-6. Heart scenes at 2, 4, 6, 8, 10; a keepsake at 10; hearts 1, 5, 7, 9 are progress only.
-7. Birthdays with triple gift points, in 0.7 with the calendar.
-8. One spring festival: the Flower Festival on day 14 includes the old Bloom Market's seed stall.
-9. Weekly events follow the moon: the Moon Market on each full moon, the fishing contest on each new moon.
-10. The Lantern Festival closes each year (end of Winter), first held in 0.7 with Beacon Two.
-11. One story step per version from 0.7 on (table above).
-12. A day stays 12 minutes.
-13. GitHub Pages is the main home; save export and import in 0.5.2; the artifact is a mirror
-    (replaced: the owner retired the artifacts, below).
-14. Only energy, fuel and hull as pressures; pantry, water, hold grid and freshness are dropped.
-15. The economy simulator comes with 0.8 at the latest; hidden playtest tools in 0.5.2.
-
-**8 December 2026, approved by the owner:** unread letters accumulate in Penny's mailbox so the player
-can read them in delivery order later. The initial delivery sequence interleaves four unique Wren
-letters with notes from the harbor. The Log keeps the letters available after reading.
-
-**8 December 2026, exploration proposal recorded with the owner:** expand by beacon routes and give
-stops distinct reasons to revisit. Use 0.6's travelling trader in the present waters, then prototype
-one optional tidal cave and a Tidal engine full-throttle mode on the 0.7 crossing to Beacon Two.
-The amount of extra map space, tide timing, and speed and fuel balance are open until playtested.
-
-**8 December 2026, interaction feedback:** test a cabin presentation that feels like entering a
-room and make the basic garden loop clearer before adding farming depth. For 0.5.3, the dedicated
-interior retains both floors in view, the garden shows the next action and progress, and everyday
-confirmations use taps or clicks. Sustained input remains useful for steering and reeling.
-
-**8 December 2026, by the owner:** the Claude artifacts (the game mirror and the illustrated
-design) are retired, frozen at 0.5.1. GitHub is the only home; the owner starts a fresh save on Pages.
-This replaces decision 13's "the artifact is a mirror".
-
-**8 December 2026, by the owner:** Pip follows only when the player asks. Keep his usual places
-aboard and add a follow command for 0.6.
-
-**8 December 2026, planning update:** build both pet acquisition paths together, with Mira and
-the harbor cat in the first playable part. Record the proposed dock layout, pet pacing and distinct
-story-pet appearances for playtesting. Keep the dive bell and submersible exploration ideas for
-later versions.
-
-
-**8 December 2026, by the owner:** finish the remaining 0.6 content and the early garden and income
-improvements in one playtest build. Lead with growing and selling crops, keep fishing as same-day
-income, and bring a basic four-pot sprinkler forward to give the first harvests a savings goal.
-
-**8 December 2026, by the owner:** cozy does not mean no challenge. Optional combat in which creatures
-are defeated is allowed, as long as there is no game over and nothing is lost for good (pillar 2). The
-story's ending stays peaceful: the Tidefolk and the Wayfins are not enemies. Submarine caves with
-combat and sea companions (up to a megalodon) are recorded as a proposal under Underwater exploration.
-
-**8 December 2026, by the owner:** the Deep Caves plan under Underwater exploration is agreed:
-automatic aiming, only monsters and cave creatures can be shot (never ordinary fish), weapons and the
-submarine are upgradeable, sea companions are bought in tiers up to the Megalodon (offered after a deep
-boss), starting with a small prototype after 0.7.
-
-**8 December 2026, with the owner (one brainstorm), recorded in Vision to 1.0:** the theme is
-listening and the story follows Pixar and Disney principles (spine, want and need, midpoint reversal,
-all is lost, setups and payoffs, an arc for every friend); Wren's logbook pages tie every system
-together and replace beacon offerings, song-shards only retune beacons; five kinds of goals and a goal
-on every horizon; skills Fishing, Sailing, Farming, Diving and Crafting with branch choices at 5 and
-10, gear slots, meal buffs, character customising; free decorating on a grid and rooms chosen by the
-player; **the farm and ranch are lashed to the Kettle and travel with her** (replacing "the raft at the
-harbor is the farm"), walkable like the cabin, with an underwater layer, anchorage bonuses, tides,
-chests and the animal list in Ranching; tools upgraded with cave ores. The roadmap becomes one chapter
-per version with the Deep Caves as 0.8 and 1.0 as the ending (to confirm), after an art pass (0.6.1).
-Cave monsters are the beacons' static given shape. Still to confirm: 1.0 = the ending, Wren's fate,
-and Director Vale.
-
-**8 December 2026, by the owner (all agreed):** upgrading and building follow one set of rules under
-Vision to 1.0: Tobi builds big things, a new blacksmith upgrades tools, weapons and modules, the player
-crafts small things; one ladder of four cave materials; unlocks by chapter, cave depth, skill level and
-hearts; Tobi's job board, one job at a time; tools away for one night while upgraded (Stardew's way,
-Claude's recommendation, the owner can change it). Also agreed: the shipping crate carried by Penny,
-a festival every season, Collections, seasonal finds, deeper fishing, gift tables and more lines per
-person, Wren's secret notes, three kinds of animals kept apart, a calm screen with a Today list, and
-late money goals.
-
-**8 December 2026, by the owner:** **Faith and kindness** under Vision to 1.0. Islamic values are woven
-in quietly, through people and the world, never as a core mechanic, a prayer button or preaching;
-people of more than one faith live well together (a musholla and a chapel only); kindness has real
-effects paid back through the world (giving projects, quiet kindness, releasing small fish, lost
-things, the Sharing Moon), warm thanks without numbers, a Memories page without counts, and the
-people helped return at the ending. Sea-glass charms become sea-glass rings (same mechanic, bonuses
-from material and craft); Beacon One's "offerings" become "supplies" in 0.6.1.
-
-**8 December 2026, by the owner:** Stardew Valley is the close reference for depth. A writing guide,
-`docs/WRITING.md` (character sheets, line kinds and counts, heart scenes, style rules, checklist), and the
-**Depth plan** (counts now, in Stardew and at 1.0; what each system needs; year one complete first)
-added. Proposed and still to confirm: 0.7 as "year one complete" in three parts, with crops for every
-season moved forward from 0.9, and a walkable Lantern Harbor with 0.11.
-
-**8 December 2026, by the owner (all agreed):** 0.7 is "year one complete" in four parts (0.7.1 crops
-for every season and recipes, moved forward from 0.9; 0.7.2 the harbor boardwalk; 0.7.3 festivals,
-birthdays and lines; 0.7.4 chapter 1 and Beacon Two). Lantern Harbor becomes walkable in two stages:
-the boardwalk in 0.7.2, interiors in 0.11. Engines follow the material ladder up to the Song engine
-(2.4×), with full throttle, a kelp-oil boost, current lanes, sails on windy days and beacon flares
-(Sailing speed). Item lists for crops (8 in each
-of three seasons, underwater crops, coral trees), ranch products, processing machines, five tool tiers
-and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **juice press**
-(no alcohol in the game).
-
-**8 December 2026, by the owner:** the world becomes a network of short routes joined at junctions
-(The chart, under The sea): left is always home, few junctions with a button to turn, a route bar,
-sailing from the chart, one new route per chapter; a 2-route prototype in 0.7.4 is played on a phone
-before more routes are built.
-
-**8 December 2026, by the owner:** every place is worth returning to (Every place worth returning to,
-under People): each town gets two to four people, its own missions, a weekly reason to return, a part in
-a festival and a set of logbook pages; about 26 people by 1.0, about ten still to design; encounters on
-every route; illustrated town panels.
-
-**8 December 2026, by the owner (all agreed):** the Deep Caves open under the breakwater between the
-harbor and Beacon One; main places open with the story and side places with tools and upgrades (What
-opens when); the game goes on after the ending (After the ending: the Trench, the keepers' challenges,
-completion, big projects, year two); from chapter 3 every new town gets a one-screen walkable dock
-street, and after 1.0 one town per update is widened.
-
-**8 December 2026, by the owner:** the item web (Depth plan): every item has at least three uses and a
-late use, checked by a test; cooking with crops comes in 0.7.1.
-
-**8 December 2026, by the owner:** the Build catalogue (every building, tier, cost, time and version in
-one table, starting numbers about 0.6× Stardew's); every Kettle stage opens a function (stern deck,
-loft, a pantry cellar for ageing without alcohol, roof glasshouse); room effects; Marisol's daily
-furniture stock and town styles; homestead buildings move free and can be painted; utilities (kelp
-feeder, rain barrel, storage barge, fish pen tiers, crab helpers' hut).
-
-**8 December 2026, by the owner:** farming and ranching made to feel like Stardew (Homestead): physical
-farming from 0.9 with the panel kept for phones, a layout puzzle, three composts, gulls as a light
-threat, star quality, giant and moonlit crops, a satisfying harvest; Mira sells ranch animals, a physical
-routine, births and small events, and automation in steps.
-
-**8 December 2026, by the owner:** 1.0 is the ending (the finished story; the game goes on after it).
-Grandpa Wren reached the Moonwell late in life, came home, wrote his letters and died peacefully; his
-letters are real, and no ghost or spirit appears. Director Vale is still open. The design is split into
-an index (`docs/DESIGN.md`: Vision, Build plan, Decision log) and topic files in `docs/design/`, so an
-agent reads only what a task needs; nothing in the content changed.
-
-**8 December 2026, by the owner:** the story becomes **"Love lets go"** (Vision to 1.0): the player
-raises a lost Wayfin calf that Wren left in their care and relights the beacons that guide her family
-home; lighting a beacon is always good; the Quiet came from the Long Dark storm, when the beacons were
-forced past their limit; three layers of secret (the calf, Wren's promise, Vale's confession); Director
-Vale is decided as a kind, protective director who hid his guilt and makes amends; small conflicts
-between people; sad moments only as the spark for happier ones; the calf is a joy, never a chore;
-Beacon Night celebrates every beacon with gains for people too; she visits after the ending. Replaces
-the "listening" story and the Guild's amplifiers.
-
-**8 December 2026, by the owner:** four kinds of animals with separate roles: pets (home, they stay),
-the Wayfin calf (story at sea), sea companions (caves) and ranch animals (produce); the calf's gifts are
-sea finds, home gifts stay the pets'. Pets are "who stays" in the story and grow too: they walk with
-the player on the boardwalk (0.7.2), a pet parade and birthdays (0.7.3), moments with the calf (0.7.4),
-bonds and tricks (0.9), the pet room (0.11); never a chore (Pets after 0.6 in `docs/design/harbor.md`).
-
-**8 December 2026, by the owner:** 0.7.4 was too full for "at most one new big system per version", so
-it is split: 0.7.4 the route network, Beacon Two, the Wayfin calf, the first Beacon Night and the tidal
-cave; 0.7.5 Wren's logbook pages, skill branches, the shipping crate, the Today list and Memories. 0.7 now
-has five parts.
-
-**8 December 2026, by the owner:** one version, one release: the parts of a version are internal
-checkpoints, and the owner plays midway only in 0.8, 0.9 and 0.11. A 0.15 Polish version before 1.0.
-Every spec covers its content targets, music and sound (composed in code by the AI, judged by the
-owner's ear), tutorials and side places. A table of content targets per version in
-`docs/design/depth.md`. Save slots and a settings menu go in 0.7.1.
-
-**8 December 2026, by the owner:** Visible progress (`docs/design/building.md`): no version ships without
-a visible change; the Kettle gets more beautiful and more advanced (warm and handmade, never sci-fi)
-inside and out with each metal of the material ladder, through a Refit with one small gain;
-the garden, the animal buildings and the underwater layer each have a visible ladder; every animal
-owned is drawn; the harbor and the lit routes change too; the view at anchor and the Kettle album in 0.7.5.
-
-**8 December 2026, by the owner:** every basic material has four ways in (a main source with a tool,
-random finds, a shop fallback, automation later) and every area a signature material (`docs/design/sea.md`,
-Where every material comes from). Wren's writings are of three kinds, each placed on purpose: the
-journal in fixed places per chapter, about 20 secret notes per open route with a weekly guarantee, and
-logbook pages that show where each item comes from (`docs/design/world.md`). Cave floors 11–20 and
-Iron come in 0.10, so the metals arrive one every two versions (0.8, 0.10, 0.12, 0.13 to 0.14).
-
-**8 December 2026, by the owner:** four places to upgrade, no more: Tobi (everything built, including
-a **Refit** of the Kettle per metal: engine, hull, look and one small gain together), the blacksmith
-(tools and weapons), shops (gear in three tiers: rod, lamp, bag, sonar) and the workbench (crafts, the
-**Furnace** to smelt aboard from 0.8). At most one new upgrade track per version. Sea moss and guano get
-real uses. The goal stays fun and addictive: fewer, bigger upgrade moments, always clear where to go.
-
-**8 December 2026, by the owner:** clearer, common names everywhere. Seasons: Bloomtide, Glimmertide,
-Driftfall, Stillwater become **Spring, Summer, Autumn, Winter**. Metals: Reefcopper, Glimmer iron,
-Moonsilver, Songsteel become **Copper, Iron, Silver, Gold**. The Tidemark (TM) becomes **coins**; the
-anchor-smith the **blacksmith**; the kiln the **Furnace**; drip coils **sprinklers**; gull scarecrows
-**scarecrows**; the moonglass shard **sea glass**; salvage bars **scrap bars**; the cordial press the
-**juice press**. Animals: Lullatee, Snoutseal, Fluffray, Cloudhen, Honeyjelly become Moon manatee, Truffle
-seal, Wool ray, Golden puffhen, Honey jellyfish. Crops: Cran-kelp, Ink aubergine, Honey tuber, Copper
-beet, Saltwheat, Tidecorn, Blushfruit, Saltlime become Kelp berry, Ink eggplant, Sweet potato, Red beet,
-Sea wheat, Sea corn, Sea peach, Sea lime, and run-together names get a space (Moon pumpkin, Dusk grape,
-Lantern plum, Pearl fig). Places, people, fish, the Wayfins, the Kettle and the Teacup keep their names.
-The game still shows the old names until 0.6.1 changes its text (only text: saves keep working).
-Tools: five at the blacksmith, five tiers each (watering can, boat hook, kelp sickle, scraper, brush and
-pail); the seed basket is dropped for swiping a row; the rod is gear and the drill a module. What is
-fixed to the Kettle is Tobi's, what you carry comes from a shop or the blacksmith. Gear in year one
-(0.7.1, 0.7.3, 0.7.4). A Machines family in crafting; make 1, 5 or 10 at once.
-
-**8 December 2026, by the owner:** every person has a purpose: at least three of five roles (a service,
-missions, a story arc, a festival part, something they open). Roles tidied: Mira handles every animal
-(the aquarium keeper is dropped), the blacksmith gives the cave hunting goals, Sora and Ilo are master
-and apprentice instead of twins, Kiki and Bas host festival games and their album is the Collections
-book, Vale runs the harbor orders board. Every open slot has a role (Lantern Harbor's library and museum
-keeper and night cook; Hush Atoll's radio operator; Fernwick's tailor and miller; Coralcourt's painter;
-Saltmarrow's mechanic and salvage captain; a Tidefolk song teacher; a storm fisher), 25 people and Vale
-by 1.0. Shops and convenience: no supermarket villain; Marisol as the one stop, "Buy what's missing",
-Penny's catalogue by mail, open or closed on the map.
-
-**8 December 2026, by the owner:** Legends of the Lantern Routes (about ten myths that turn out true, in
-four steps, wonders of creation and never magic, never pushed on the player) and richer surprises (about
-40 by 0.15) that never get in the way: at most one daily event and one morning surprise, no pop-ups
-during play, small rewards. The interface gets its own look, "the Kettle and Wren's logbook", with ease
-first: a porthole clock, a life-ring action button, logbook paper and night glass panels, portraits,
-stamps.
-
-**8 December 2026, by the owner:** how people look: a body kit (height, build, age, about 12 kinds of
-hair and headwear, about 10 kinds of clothes, a prop and an idle action each, one signature colour per
-town), natural variety (skin tones, ages, body shapes, some Muslim women in a hijab), never two alike in a
-town, a silhouette test for every version that adds people, and a cast table for all 26
-(`docs/design/world.md`). Built in the 0.6.1 art pass for the seven people in the game.
+Every decision, with its date and who made it, is in `docs/design/decisions.md` (moved there on 8
+December 2026 so this index stays short). Read it only to check why something was decided; add a line
+there for every new decision.

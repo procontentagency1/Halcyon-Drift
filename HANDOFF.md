@@ -9,7 +9,8 @@ the sections below at the end of every working session. Read `AGENTS.md` first.
 |---|---|
 | **The game (main home)** | https://procontentagency1.github.io/Halcyon-Drift/, GitHub Pages, deployed from `main` |
 | Code, docs, tests | https://github.com/procontentagency1/Halcyon-Drift (public), branch `main` |
-| Design and every decision | `docs/DESIGN.md` |
+| Design | `docs/DESIGN.md` (index) and `docs/design/` |
+| Every decision | `docs/design/decisions.md` |
 | Every shipped change and fixed bug | `CHANGELOG.md` |
 
 The repository is **public** (free GitHub Pages needs that), and the owner chose to keep the design
@@ -104,8 +105,9 @@ version table is its Build plan. In short:
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
-| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, save slots and a settings menu |
+| **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
+| 0.6.2 | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
+| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
@@ -153,13 +155,13 @@ and letters work in every season. Play each version yourself before calling it f
 ## Open questions for the owner
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
-December 2026 (Decision log in `docs/DESIGN.md`). Offline install (PWA) comes later, at the owner's
-wish. Save slots and a settings menu go in 0.7.1, and cave floors 11–20 with Iron in 0.10
+December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA) comes later, at the owner's
+wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026). No question is open now.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
-owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.
-The owner can overturn any of them: if they do, update `docs/DESIGN.md` and this file. New questions go
+owner's decision to retire the Claude artifacts) are in the Decision log (`docs/design/decisions.md`).
+The owner can overturn any of them: if they do, update the design files and this file. New questions go
 here, each with the version it blocks.
 
 ## Owner feedback to act on
@@ -177,7 +179,7 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
 - Only Bloomtide crops exist. In the other seasons the seed stall says seeds arrive with the next update.
 - Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a
-  long toast hid the Hull meter. Fix with the paper toasts in 0.6.1 (placed clear of the meters).
+  long toast hid the Hull meter. Fix with the paper toasts in 0.6.2 (placed clear of the meters).
 - On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests
   turning the phone sideways; landscape has no overlap.
 - Debris and raft taps are small on phones in portrait. Taps snap to the nearest spot within 24 units,
@@ -185,7 +187,7 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
 ## Decisions already made (do not reopen without the owner)
 
-All decisions are in the Decision log at the end of `docs/DESIGN.md`. The ones code touches most:
+All decisions are in the Decision log, `docs/design/decisions.md`. The ones code touches most:
 friendship only, no romance; cozy, no fail states; Grandpa Wren is the grandfather; original creatures;
 the farm and ranch travel aboard the Kettle (from 0.9); at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;

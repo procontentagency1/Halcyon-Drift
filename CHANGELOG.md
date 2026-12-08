@@ -56,6 +56,8 @@ convenience (Marisol as the one stop, "Buy what's missing", Penny's catalogue, o
 Legends of the Lantern Routes and richer surprises that never get in the way; the interface's own look
 ("the Kettle and Wren's logbook"): porthole clock, life-ring button, two families of panels, portraits.
 How people look: a body kit, a cast table for all 26 people, natural variety and a silhouette test.
+0.6.1 split into 0.6.1 Art pass and 0.6.2 Interface (16 versions to 1.0); the Decision log moved to
+`docs/design/decisions.md`.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.
