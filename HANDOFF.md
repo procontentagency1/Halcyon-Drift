@@ -89,15 +89,18 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story steps, Build plan). In short:
+The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
+version table is its Build plan. In short:
 
-| Version | Theme | Main contents |
+| Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.7 (next)** | Festivals and Beacon Two | Moon Market on full moons, fishing contest on new moons, Flower Festival on day 14, calendar, birthdays, 10-heart scenes and keepsakes, Beacon Two, the first Lantern Festival at the end of Stillwater |
-| After 0.7 | Deep Caves prototype | Submarine caves with auto-aim combat (only monsters), upgradeable weapons and submarine, sea companions bought in tiers up to the Megalodon; start with 10 floors (`docs/DESIGN.md`, Underwater exploration) |
-| 0.8 | Garden and Fernwick | Crops for every season (Nell's seeds), raft growth, expanded irrigation, Farming skill and specializations, processing; the economy simulator |
-| 0.9 | Ranch and Beacon Three | Puffhens, Milk snails, Fluffrays, coops and barns on the raft |
-| 1.0 | Floating homestead and Coralcourt | The Kettle's third floor, free raft layout, Glasshouse, exterior customising |
+| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0 |
+| 0.7 | 1: Festivals and Beacon Two | Festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the tidal cave |
+| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, tool upgrades, economy simulator |
+| 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, chests |
+| 0.10 | 3: the Ranch | The underwater layer and sea animals |
+| 0.11 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
+| 1.0 | Finale | The Moonwell and the ending (to confirm) |
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
@@ -130,14 +133,24 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-None right now. The decisions of 8 December 2026 (including how unread letters accumulate, and the
+Three story choices from the 8 December 2026 brainstorm still need the owner's yes (they block the
+chapters named; marked *to confirm* in `docs/DESIGN.md`):
+
+1. Is **1.0 the ending** (the Moonwell), with one chapter per version before it? Blocks the version
+   numbers from 0.11 on.
+2. **Grandpa Wren's fate**: reached the Moonwell late in life, left a last letter, died peacefully?
+   Blocks the letters written from 0.7 on.
+3. **Director Vale** of the Beacon Guild as a person on the other side, persuaded and not defeated?
+   Blocks chapter 3 (0.9).
+
+The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.
 The owner can overturn any of them: if they do, update `docs/DESIGN.md` and this file. New questions go
 here, each with the version it blocks.
 
 ## Owner feedback to act on
 
-- **Art pass before 0.7 adds more people and buildings** (owner, 8 December 2026, after 0.6.0): the
+- **Art pass as 0.6.1, before 0.7 adds more people and buildings** (owner, 8 December 2026): the
   new characters look too much alike, and the new buildings are not beautiful enough. Give each person
   a distinct silhouette, palette, clothes, hair, age and a prop from their job; bring the new buildings
   (Mira's house, Ondo's boat and the like) up to the soft, textured look of the old harbor. Show the
@@ -157,7 +170,7 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
 All decisions are in the Decision log at the end of `docs/DESIGN.md`. The ones code touches most:
 friendship only, no romance; cozy, no fail states; Grandpa Wren is the grandfather; original creatures;
-the raft is the farm; at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
+the farm and ranch travel aboard the Kettle (from 0.9); at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;
 GitHub Pages is the only home (the Claude artifacts are retired).
 

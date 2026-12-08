@@ -15,6 +15,10 @@ No change to the game. Documentation: current test and performance numbers in `A
 `HANDOFF.md` notes shortened and brought up to 0.6.0. The owner's decision that cozy allows real
 challenge and combat, and the Deep Caves plan (submarine combat, weapons, sea companions), recorded in `docs/DESIGN.md`; the
 art pass for new people and buildings recorded in `HANDOFF.md`.
+The whole direction to 1.0 agreed with the owner and written as **Vision to 1.0** in `docs/DESIGN.md`:
+the story on Pixar principles, Wren's logbook as the thread through every system, missions and
+motivation, skills and building, the farm and ranch aboard the Kettle, sea animals, storage and tools,
+and a roadmap of one chapter per version.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

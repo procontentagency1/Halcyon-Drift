@@ -12,8 +12,9 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
    versions only when you hunt a bug that may have happened before.
-4. `docs/DESIGN.md` (about 10k tokens): not the whole file. List its headings
-   (`grep -n "^#" docs/DESIGN.md`) and read the sections for the version or system you work on, plus the
+4. `docs/DESIGN.md` (about 16k tokens): not the whole file. Start with **Vision to 1.0** (the big
+   picture, about 2.5k tokens); then list its headings
+   (`grep -n "^#" docs/DESIGN.md`) and read only the sections for the version or system you work on, plus the
    **Decision log** at the end. Read it whole only for big design work.
 5. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).
 
@@ -325,9 +326,10 @@ only to see which checks ran.
   his breakfast does not add a second action button).
 - The last full run (0.6.0) was **340 passed, 0 failed** across 17 files. A new version should only
   add to that number.
-- Performance at 0.6.0, canvas calls per frame: harbor about 1,980, sea about 1,780, cabin about 60
-  (its own interior view since 0.5.3). The tightest scenes: rain at the harbor about 2,311 of 2,400,
-  Ondo at sea with three pets about 2,073 of 2,200. Budgets: harbor 2,400, sea 2,200, mesas 2,500,
+- Performance at 0.6.0 (measured 8 December 2026), canvas calls per frame: harbor about 1,770, sea
+  about 1,750, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo at sea with
+  three pets about 2,100 of 2,200, rain at the harbor about 2,130 of 2,400. Numbers vary a few percent
+  between runs. Budgets: harbor 2,400, sea 2,200, mesas 2,500,
   flats 2,500, cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
 
 **In a Claude Code cloud session** (claude.ai/code), the container already has Chromium and Playwright:
@@ -376,7 +378,7 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
 
 **Version numbers.** `0.x` is a theme (0.5 Lively Harbor, 0.6 Friends and pets…); `0.x.y` is one part of
 it (0.5.1, 0.5.2…). Every part is a release the owner can play. A fix-only release bumps the last number
-(0.5.2 → 0.5.3). The plan for each version is in `docs/DESIGN.md` (Build plan).
+(0.5.2 → 0.5.3). After 0.9 comes 0.10, then 0.11 (one chapter each) up to 1.0. The plan for each version is in `docs/DESIGN.md` (Build plan).
 
 **Where the version appears** (change all of them together):
 `js/15-panels.js` (the menu's "Halcyon Drift alpha 0.x.y" line), `package.json` (`version`),

@@ -5,8 +5,8 @@ artifact, which is retired and no longer updated.
 Change a decision here only with the owner's agreement, and note the date. Status of what is built is in
 `HANDOFF.md`, every shipped change in `CHANGELOG.md`, how the code works in `AGENTS.md`.
 
-**Last updated: 8 December 2026.** Includes the exploration and sailing proposals recorded in the
-Decision log. When you change this file, update the date and add a line to the Decision log for every
+**Last updated: 8 December 2026.** The **Vision to 1.0** section below is the agreed direction for
+the whole game (story, systems, roadmap); later sections give the details per system. When you change this file, update the date and add a line to the Decision log for every
 decision.
 
 Names, numbers and characters are proposals to try and tune by playing, unless marked **Decided**.
@@ -26,14 +26,15 @@ romance. Two-player online co-op comes once the game is at least half finished.
 
 ## Five pillars
 
-1. **The boat is home, the raft is the farm.** The Kettle is the home you sail and restore; Grandpa's
-   garden raft moored at the harbor is the farm you expand.
+1. **The boat is home, and home goes with you.** The Kettle is the home you sail and restore. Grandpa's
+   garden raft becomes part of her: farm and ranch are lashed to the Kettle and sail wherever you go
+   (from 0.9; see Homestead).
 2. **Cozy, never punishing.** Energy, fuel and hull matter, but nothing kills you and nothing is lost for
    good. Running out means a tow home. Cozy does not mean no challenge: optional combat, where sea
    creatures can be fought and defeated, fits as long as losing only sends you home (decided by the
    owner, 8 December 2026).
-3. **Several ways to earn.** Fishing, gathering, the garden and (later) trading each pay; a player can
-   lean on one style and still progress.
+3. **Several ways to earn, one web.** Fishing, the garden, the ranch, the Deep Caves and trading each
+   pay, and each feeds the others; a player can lean on one style and still progress.
 4. **A world that notices you.** Friends keep routines and talk about what you did; weather, the moon
    and daily events make each day a little different.
 5. **Anywhere, later together.** One thumb-friendly game on phone and PC, built so a friend can join later.
@@ -46,6 +47,137 @@ romance. Two-player online co-op comes once the game is at least half finished.
 | Spiritfarer | The boat as the base, rooms on a grid, free rearranging | Its grief theme, heavy platforming chores |
 | Dredge | Go out, gather, sell, upgrade; richer catches at night | Horror, very short days |
 | Orion Blue (owner's reference) | The mood: cozy fishing on a pastel alien world, side-view boat with cut-away rooms, fish to furniture | Its world, characters and art. Ours are original |
+
+## Vision to 1.0 (agreed 8 December 2026)
+
+Agreed with the owner in one brainstorm on 8 December 2026. Items marked *(to confirm)* still need the
+owner's yes. Details per system are in the sections below; this section is how they fit together.
+
+### What 1.0 means
+
+**1.0 is the finished story**: the Moonwell and the ending, with a world worth staying in afterwards.
+Everything before it is a chapter. Co-op comes after 1.0. *(to confirm: the owner has not yet said yes
+to 1.0 = the ending, which moves the old 1.0 contents earlier.)*
+
+### The story, built on Pixar and Disney principles
+
+- **Theme: listening.** The beacons "shouted" (pushed brighter and louder) and hurt the sea; healing
+  comes from listening. Wren listened to the sea, but nobody listened to Wren. Making friends is
+  listening to people. Every main arc reflects the theme.
+- **Story spine.** Once upon a time, Lumora's towns were joined by light. Every day since the Quiet,
+  Lantern Harbor has got by alone. One day you arrive with Wren's Kettle. Because of that, Beacon One
+  lights and the harbor hopes again. Because of that, the Beacon Guild wants every beacon brighter and
+  faster. Because of that, the sea grows restless: fish keep away and the caves fill with static.
+  Until finally you learn what Wren knew and retune the beacons with song instead of force. And ever
+  since, people and the sea live side by side.
+- **Want and need.** The player *wants* to finish Wren's work by lighting every beacon; the player
+  *needs* to understand that Wren's real work was healing the sea.
+- **Midpoint reversal (chapter 5, Saltmarrow):** the Ark wrecks prove the beacons caused the Quiet. The
+  beacons you lit made things worse.
+- **All is lost (chapter 7):** a Wayfin calf strands at Lantern Harbor, confused by the beacons' hum,
+  and the harbor splits between "brighter is safer" and the truth. Nobody dies; the stakes are the
+  people you care about.
+- **Climax:** at the last Lantern Festival every friend you helped retunes a beacon from their own
+  town. The friendships you built save the sea.
+- **Grandpa Wren** is the mystery that pulls through the whole game: Penny's letters and the logbook
+  reveal what he found, why nobody believed him, and where he went. *(to confirm)* He reached the
+  Moonwell late in life, left a last letter there for the player, and died peacefully; warm, not sad.
+- **A person on the other side, not a villain** *(to confirm)*: Director Vale of the Beacon Guild wants
+  the beacons brighter because he is afraid. He is persuaded, not defeated.
+- **Setups and payoffs**
+
+  | Setup | Payoff |
+  |---|---|
+  | Wren hums a strange tune in his letters | It is a Tidefolk song, the key to the last retuning |
+  | Pip's lantern flickers for no reason | It answers song-stones: Pip was a Tidefolk companion who sailed with Wren |
+  | Wren towed Tobi home after the Quiet | At the climax Tobi tows the Kettle to the Moonwell when her engine fails |
+  | The opening letter: "If you're reading this, the Kettle is yours" | Wren's last letter opens the same way, now proud |
+  | The logbook's blank pages | The last page is written by the player |
+
+- **Character arcs** (each friend's 2 to 10 heart scenes tell one): Tobi, gruff, learns to listen and
+  admits he misses Wren; Pell forgives himself for the beacon going dark on his watch; Marisol, who
+  looks after everyone, finds a dream of her own; Hum, who distrusts people, trusts you because you
+  listened; Vale learns that safe is not the same as bright. Every new person gets a flaw and an arc.
+- **Cave monsters fit the theme:** they are the beacons' static given shape (working name: static-touched
+  creatures), not ordinary animals, so fighting them clears the noise. Defeated, they burst into light
+  and song-shards. The Tidefolk and the Wayfins are never enemies.
+
+### Chapters
+
+| Chapter | Beacon and place | Key people | Story | New play |
+|---|---|---|---|---|
+| Prologue (built; 0.6.1 polishes it) | Beacon One, Lantern Harbor | Marisol, Tobi, Pell | Restore the Kettle, light Beacon One | Fishing, garden, friends, pets |
+| 1 | Beacon Two, past Moonglass Flats | Dr. Anwen Ka | Anwen's data: fish leave whenever a beacon lights; the first hint something is wrong | Festivals, calendar, Wren's logbook pages, tidal cave |
+| 2 | The Deep Caves under the harbor | Tobi, the aquarium keeper | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the caves are full of static | Submarine combat, sea companions, tool upgrades |
+| 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | A song-stone under the beacon; the Guild arrives | The homestead aboard, all-season crops, ranch |
+| 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for a tuning lens; a frightened Tidefolk child | The Kettle's third floor, free decorating, customising |
+| 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | The Ark wrecks: why the Quiet happened | Crane, dive bell, deeper caves |
+| 6 | Beacon Six, Kelp Cathedral | Hum | Earning the Tidefolk's trust; retuning with song | Tidefolk barter, songs, the seabed farm |
+| 7 (all is lost) | Beacon Seven, Spireback Atolls | The last keeper | Rough seas; the stranded Wayfin calf; the harbor divided | Rough-sea days, long routes |
+| Finale | The Moonwell | Everyone | Wren's last letter; the Wayfins come home; the whole sea lights | The ending |
+| After the ending | Everywhere | — | Year two and beyond | Endless deep floors, collections, festivals |
+
+### What ties every system together: Wren's logbook
+
+Like the bundles that rebuild a place in Stardew, but our own. Each blank page of Wren's logbook asks for
+a small set of things from several systems (a fish, a crop, a cave material, a meal, a friend's gift).
+A finished page **visibly restores something** at the harbor or on a route (a dock lamp, a bridge, a
+tea stall, a current), people react to it, and it unlocks **one memory of Wren**. Players choose which
+harbor project to finish first, so the harbor becomes theirs. The old "beacon offerings" become logbook
+pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, used only to retune beacons.
+
+### One web of systems
+
+| Gives | Feeds |
+|---|---|
+| Fishing: TM, specimens for Anwen's research, cooking | Meals, logbook pages, the smoker |
+| Garden and ranch: produce and goods | Sales, gifts, meals, pet food, processing, logbook pages |
+| Deep Caves: ores, salvage, song-shards | Tool, Kettle and submarine upgrades; logbook pages; beacons |
+| Cooking: meals with buffs | Energy, better bites, cave strength, a tougher hull |
+| Friends: recipes, discounts, personal quests | Help at the climax, keepsakes |
+| Decor: comfort | More energy each day |
+
+### Missions and motivation
+
+- **Five kinds of goals:** the main chapter goal (always one clear ★ step); Wren's logbook pages;
+  friends' personal quests at 2, 4, 6, 8 and 10 hearts; the harbor notice board (daily and weekly
+  requests); collections (fish for Anwen, cave creatures, recipes, sea companions).
+- **A goal on every horizon:** today (water, one request, a surprise); this moon cycle (Moon Market,
+  fishing contest, Ondo); this season (a festival, a harvest, a logbook page); this chapter (the next
+  beacon); long term (the next cave floor, the Megalodon, full collections).
+- **A hook for tomorrow:** the end-of-day summary always says what waits tomorrow (a crop ripens, Ondo
+  arrives, a festival in two days, a letter from Penny). That is the "one more day".
+- **Never a burden:** every side goal is optional and never timed against the player.
+
+### Growing your character (RPG)
+
+- **Skills:** Fishing, Sailing, Farming (crops and animals), Diving (caves and combat) and Crafting
+  (salvage and cooking), each 1 to 10 on the existing XP table.
+- **Choose a branch at levels 5 and 10** for every skill (Farming's choices are below as the model).
+  Fishing and Sailing keep the level 5 and 8 abilities they already have; the choices come on top.
+- **Gear:** submarine modules (weapon, hull, lamp, engine) and **sea-glass charms** found in the caves,
+  in a few limited slots, so players pick a combination.
+- **Meals give buffs**, so cooking is preparing for a voyage or a dive.
+- **Character customising** at the start (hair, colours, clothes, name) and new clothes from Ondo and
+  Coralcourt.
+- **Pets and sea companions level up** and each grows one special skill.
+
+### Building your own place
+
+- **Free decorating** inside the Kettle on a snapping grid (floor and walls, move and turn), replacing
+  the fixed slots; a big-button edit mode on phones.
+- **Rooms with a purpose chosen by the player** on floors two and three (workshop, aquarium, small
+  glasshouse, pet room). Still at most three floors.
+- **Outside:** paint, sails, flags, lamps, a figurehead; the submarine too.
+- **The homestead aboard:** raft sections lashed to the Kettle, laid out freely (see Homestead).
+- **Harbor projects** chosen through Wren's logbook.
+
+### Watch throughout
+
+Phones first (one thumb, big targets, portrait and landscape); 60 fps with the near layer drawn twice
+(cache the homestead, simplify it when sailing); Reduce motion for every new animation and shake; at
+most one new big system per version; new ideas go into a queue for a later version, not into the
+release being built.
 
 ## World and story
 
@@ -97,11 +229,19 @@ need to finish an act within its season.
 | **Auntie Ondo** | At sea | Travelling trader boat twice a moon cycle: recipes, rare seeds, furniture, barter | 0.6 |
 | **Kiki and Bas** | Lantern Harbor | Twins with dock challenges, prizes of stickers and boat decorations; now and then mischievous | 0.6 |
 | **Mira** | Lantern Harbor | Cheerful animal lover; runs the adoption house | 0.6 |
-| **Nell** | Fernwick Floats | Botanist on the farm rafts: seeds for every season, garden tips, fabric | 0.8 |
-| **Sora and Ilo** | Coralcourt | Twin glassmakers: windows, lamps, the aquarium | Later |
-| **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Later |
-| **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Later |
-| **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Later |
+| **Nell** | Fernwick Floats | Botanist on the farm rafts: seeds for every season, garden tips, fabric | Chapter 3 |
+| **Sora and Ilo** | Coralcourt | Twin glassmakers: windows, lamps, the aquarium | Chapter 4 |
+| **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Chapter 5 |
+| **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
+| **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
+| The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
+| **Director Vale** (to confirm) | The Beacon Guild | Wants the beacons brighter because he is afraid; persuaded, not defeated | Chapter 3 |
+| The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
+
+Target by the ending: about 22 to 26 people. Lantern Harbor grows to 8 to 10 (two or three new
+residents over the chapters), and each new town gets 3 or 4. Every person gets a distinct look
+(silhouette, palette, clothes, hair, age, a prop from their work), a flaw and an arc. Fewer, deeper
+people beat many shallow ones.
 
 ## The first season: Grandpa Wren's Kettle (built in 0.4)
 
@@ -147,13 +287,14 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
     does not count toward the weekly limit. **Decided** 8 Dec 2026, built in 0.7 with the calendar.
 - **Skills** level 1 to 10, paced like Stardew: 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and
   10,000 XP in total; level 5 around day 5 of steady play, level 10 after about two seasons. Each level
-  is a small boost; levels 5 and 8 add an ability. Fishing and Sailing now; Farming in 0.8; others later.
-  **Decided** (0.5.1). The numbers are estimates until the economy simulator checks them (0.8).
+  is a small boost; levels 5 and 8 add an ability. Fishing and Sailing now; Diving with the Deep Caves,
+  Farming with the homestead, Crafting later; branch choices at 5 and 10 (Vision to 1.0). **Decided**
+  (0.5.1). The numbers are estimates until the economy simulator checks them (0.8).
 - **Wren's chart**: a map that fills in as you sail; the harbor, beacons, today's hotspots, lit routes,
   a star on the next goal, a row of seven beacon circles.
 - **Little daily reasons**: three hotspots, one request, a morning summary with the moon and weather.
-- **Beacon offerings**: each beacon needs a few bundles (a catch, materials, a bit of coin), given a
-  little at a time.
+- **Wren's logbook pages** (replacing the older "beacon offerings"): small sets of things from several
+  systems that visibly restore the harbor and routes (Vision to 1.0).
 - **Decided:** towns stay panels (menus) for now. Walkable towns come after the core loop is fun.
 
 ## Lively Harbor (0.5 to 0.7)
@@ -241,8 +382,8 @@ and shared spaces as the harbor grows into a floating village.
   - **Space, decided 8 Dec 2026:** 2 pets aboard at first; Tobi can build a **pet corner** (a
     restoration-style job: 450 TM before friendship discounts, 8 driftwood and 3 kelp, after a galley
     repair and four hearts, done overnight) for a 3rd. More space only when the Kettle
-    grows (1.0). Extra pets stay with Mira and come back any time. Pip does not count.
-  - Pets are separate from the ranch animals (0.9), which stay original sea creatures.
+    grows (third floor, 0.11). Extra pets stay with Mira and come back any time. Pip does not count.
+  - Pets are separate from the ranch animals (0.10), which stay original sea creatures.
 
 **Early income and garden.** Garden sales are the dependable first income loop. Marisol gives ten
 Bubble radish seeds, the cleared roof offers four pots, and the raft starts with six open plots.
@@ -255,8 +396,8 @@ sections can expand, and fertilizer goes in a collapsed section. New games opt i
 After the first produce sale, Tobi offers a roof drip coil for 320 TM before friendship discounts
 and two driftwood. It is an overnight job and waters four roof pots at dawn, with no raft effect.
 Price, savings after early expenses, and a 20 TM recovery path are first-build playtest cases.
-Larger irrigation, farming skills, processing and seasonal crops remain planned for 0.8. Ranching
-remains in 0.9.
+Larger irrigation, farming skills, processing and seasonal crops are planned for 0.9 (Homestead).
+Ranching is planned for 0.10.
 
 ### 0.7 Festivals and Beacon Two
 
@@ -286,20 +427,9 @@ the moon instead of named days.
 ## Story steps in later versions
 
 **Decided** 8 Dec 2026: every version from 0.7 on moves the main story one step, so the goal never
-stalls.
+stalls. The chapters are in **Vision to 1.0**; which version builds which chapter is in the Build plan.
 
-| Version | Story step |
-|---|---|
-| 0.7 | Beacon Two, the first Lantern Festival |
-| 0.8 Garden | The new route reaches **Fernwick Floats** (as a panel): Nell sells seeds for every season |
-| 0.9 Ranch | Beacon Three; ranch animals come from Fernwick's farm rafts |
-| 1.0 | Beacon Four and **Coralcourt**: Sora and Ilo's glass for the Kettle's new floor and the Glasshouse |
-| After 1.0 | Driftfall's wrecks (Saltmarrow, Juno), beacons 5 to 7, the Tidefolk, the Moonwell, the ending |
-
-*Parked idea:* a second beacon keeper or a marine researcher met at Moonglass Flats as the guide to
-Beacon Two (Dr. Anwen Ka could fill that role early).
-
-## Homestead raft: farming and ranching (0.8 Garden, 0.9 Ranch)
+## Homestead: farming and ranching aboard (0.9 Homestead, 0.10 Ranch)
 
 Goal: the same "one more day" pull as Stardew, from crops that grow while you sleep, goods you process
 for more, and money you put back in. A day here is 12 minutes (Stardew about 14); seasons are 21 days
@@ -315,22 +445,41 @@ more crops and processing. Keep each plot's next action visible and show progres
 even when the plant is dry. Playtest the first radish harvest on a phone, then try ways to give
 players different reasons to grow a crop, such as a meal, a village request, or saving for an upgrade.
 
-### Land (decided)
+### Land: the homestead aboard (decided 8 December 2026)
 
-Grandpa Wren's garden raft at Lantern Harbor (24 spots in 0.4) plus 4 roof pots on the Kettle, and
-terrace pots as she grows. The raft grows sideways, not up: Tobi joins new sections with little bridges.
-Each section is a row of slots where plots, coops, sheds, paths and decorations go anywhere and can be
-moved later. On a phone: tap a plot to do what it needs; drag along a shelf to water a row.
+Farm and ranch travel with the Kettle. In chapter 3 Tobi lashes Grandpa Wren's garden raft to the
+Kettle ("now everything Wren had sails with you"); until then it stays moored at the harbor as it is
+in the game today, and the roof pots stay the first little garden.
 
-| Stage | Adds | Usually |
-|---|---|---|
-| Start | Grandpa's raft, a tool shed | Bloomtide 1 to 2 |
-| Section 1 | A new section and the Shell Coop | Late Bloomtide |
-| Section 2 | Kelp Barn and the fodder bin | Glimmertide |
-| Section 3 | Processing shed (casks, loom) and more plots | Driftfall |
-| Section 4 | Glasshouse raft, safe from season change | Stillwater or year two |
+```
+ [section 3]    [section 2]    [section 1] ==[ KETTLE, at most 3 floors ]
+  coop, machines  crops          crops          cabin, galley, workshop, storage
+ ~~~~~~~~~~~~~~~~~~~~~~~ waterline ~~~~~~~~~~~~~~~~~~~~~~~
+  ray pen, oyster cages, kelp lines              (the underwater layer, 0.10)
+```
 
-Each building costs coin plus materials; Tobi builds it in 1 to 2 days.
+- **Walk it like the cabin.** Step from the cabin onto the deck and the raft in a zoomed view of its
+  own (the same approach as the 0.5.3 interior): tap a plot to act, swipe along a row to water, a small
+  tool bar at the bottom. The garden panel stays as a shortcut ("Water all").
+- **Underwater layer** under each section: kelp lines, oyster and pearl cages, pens for water animals,
+  reached by a dive ladder with a simple helmet. The deeper seabed is reached by submarine and belongs
+  to the Deep Caves, not the daily farm.
+- **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days) and laid
+  out freely (plots, coops, machines, chests, decorations). Grandpa's raft (24 spots in the game today)
+  is the first; a Glasshouse section, safe from season change, comes in year two. At most 4 or 5
+  sections, so the boat still reads well on a phone.
+- **Where you anchor tonight matters:** Lantern Harbor (shops and friends, no bonus), Coral Mesas (warm
+  water: tropical crops and oysters grow faster), Moonglass Flats (glowing crops and moon pearls),
+  Fernwick Reeds (rich mud at low tide: bigger harvests, happier animals).
+- **The sea in the garden:** high tide waters the lowest row, low tide uncovers rock pools with shells
+  and rare seeds, rain waters everything, the full moon speeds glowing crops, fog lifts quality.
+- **Layout puzzle:** drip coils with patterns (a row, then 3×3), gull scarecrows with a reach (the gulls
+  already in the game nibble crops now and then), section shapes.
+- **No penalty for size:** a bigger homestead does not slow the Kettle or burn more fuel. The camera
+  pulls back a little as she grows; at sea the homestead is one cached picture, drawn simpler when far.
+- **Storage:** chests made from driftwood, placed anywhere, coloured and labelled; a galley cupboard;
+  crafting and cooking take from every chest aboard; "Stow all" sends items to chests that hold the
+  same kind. The Bag and the fish hold stay and grow by upgrades. Never a new pressure (decision 14).
 
 ### Crops
 
@@ -367,16 +516,46 @@ compost.
 
 ### Ranching (decided: original sea creatures with familiar roles)
 
-| | Shell Coop | Kelp Barn |
-|---|---|---|
-| Cost (Tobi builds it in 2 days) | 2,400 TM, 20 driftwood, 6 scrap | 3,600 TM, 30 driftwood, 10 scrap, 2 glass |
-| Animal | Puffhen, 450 TM: grown in 3 days, then a Puff egg (28 TM) a day | Milk snail, 900 TM: grown in 5 days, then snail milk (70 TM) a day |
-| Usually bought | Late Bloomtide | Mid Glimmertide |
+Animals live on the homestead, some on deck and some in the water under it. They can be named, have a
+nature (cuddly, shy, greedy), have young, swim out on sunny days, and never die or run away; an unfed
+animal only makes nothing tomorrow. A short daily touch each (pet a Puffhen, brush a Fluffray, fill
+the feeder) raises hearts and product quality.
 
-A third creature, the **Fluffray**, gives fluff for the loom, like a sheep. Pet each animal daily to
-raise its hearts; at 5 hearts it gives large products. Each eats 1 fodder a day, from free kelp lines
-under the raft or 12 TM at Marisol's. A fodder bin stores feed and fills the troughs. A coop with four
-hens costs about 4,200 TM and pays back in about 20 days when the eggs become custard.
+| Animal | Lives in | Gives | Familiar role |
+|---|---|---|---|
+| Puffhen | Shell Coop (deck) | Puff egg | Chicken |
+| Cloudhen (rare) | Shell Coop, upgraded | Cloud egg, very valuable | Rare chicken |
+| Milk snail | Kelp Barn (deck, on the raft posts) | Snail milk | Cow |
+| Fluffray | Ray pen (underwater) | Fluff for the loom | Sheep |
+| Honeyjelly | Jelly bell (underwater) | Sea honey | Bees |
+| Snoutseal | Seal pool (underwater) | Sea truffles and pearls dug from the seabed on fair days | Truffle pig |
+| Lullatee (late) | Lagoon pen (underwater) | Sea cream | Large cow |
+
+Oyster cages and kelp lines are underwater crops, not animals.
+
+| Building | Upgrades |
+|---|---|
+| Shell Coop | Small (Puffhen), big, deluxe (Cloudhen, incubator, auto-feeder) |
+| Kelp Barn | Small (Milk snail), big, deluxe |
+| Ray pen, seal pool, lagoon pen | Each in two or three sizes |
+| Jelly bell | One per section |
+| Kelp feeder | Turns the kelp lines into feed automatically (like a silo) |
+
+Earlier numbers to start from: Shell Coop 2,400 TM, 20 driftwood, 6 scrap; Kelp Barn 3,600 TM, 30
+driftwood, 10 scrap, 2 glass; Puffhen 450 TM, grown in 3 days, then a Puff egg (28 TM) a day; Milk
+snail 900 TM, grown in 5 days, then snail milk (70 TM) a day; at 5 hearts large products; 1 feed a day
+from free kelp lines or 12 TM at Marisol's; a coop with four hens costs about 4,200 TM and pays back in
+about 20 days when the eggs become custard. The simulator tunes them.
+
+### Tools (upgraded at Tobi's with cave ores, 1 to 2 days)
+
+| Tool | Starts | Ends |
+|---|---|---|
+| Watering can | 1 plot | 3×3, refilled from the sea at the raft's edge |
+| Scraper (already upgrades twice) | Debris | Coral and wreckage on new sections |
+| Seed basket | 1 plot | A row at once |
+| Brush and pail | One animal at a time | Faster, more hearts |
+| Rod (already in the game) | | Plus special bait and hooks |
 
 ### Farming skill (crops and animals together)
 
@@ -397,7 +576,7 @@ be changed at Beacon One with Old Pell for about 1,500 TM.
 | Bloomtide 6–10 | Clearing the raft; Save for the first roof drip coil | Spring 8–13 |
 | Bloomtide 10–15 | Beacon One usually lit | |
 | Bloomtide 14 | Flower Festival, pearlberry seeds | Egg Festival |
-| Bloomtide 14–18 | Shell Coop; Farming 4, pickle jar | Late Spring |
+| Bloomtide 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
 | Glimmertide | Summer crops, Kelp Barn, Farming 6 | Summer |
 | Driftfall | Farming 8, casks, second raft extension; money flows | Fall |
 | Stillwater | Crops rest; animals, fishing, the Lantern Festival | Winter |
@@ -409,7 +588,7 @@ Driftfall; the farm's share grows from about 20% to about 60%.
 
 1. **Economy simulator**: a script plays 84 days as a farmer, a fisher and a mixed player, and checks
    each milestone lands within 3 days of its target, no loop makes endless money, and no style falls far
-   behind. **Decided** 8 Dec 2026: built with 0.8 Garden at the latest, and used to re-check the 0.5.1
+   behind. **Decided** 8 Dec 2026: built with 0.8 at the latest (the Deep Caves add a new money flow), and used to re-check the 0.5.1
    skill and friendship pacing.
 2. All numbers in data tables.
 3. Hidden playtest tools (0.5.2).
@@ -467,7 +646,8 @@ buys anything at a fair price.
 
 ## Ship building
 
-The Kettle grows at Tobi's slipway, a little and never into a giant. **Decided:** at most three floors
+The Kettle grows at Tobi's slipway, a little and never into a giant; the homestead grows beside her
+as raft sections (see Homestead). **Decided:** at most three floors
 plus a usable roof, each narrower than the one below; the leftover roof of each floor becomes a terrace
 for pots. A fourth floor would force the camera back and shrink everything on a phone. The third floor
 gets a phone mock-up, upright and sideways, before it is built.
@@ -550,10 +730,11 @@ Wren's letters and dockside chatter. Record discovered stops on Wren's chart.
 
 | Version | Exploration scope |
 |---|---|
-| 0.6 | Use Auntie Ondo's travelling boat as a changing stop within the existing waters. |
-| 0.7 | Add one crossing beyond Moonglass Flats and prototype one optional sea cave on the way to Beacon Two. |
-| 0.8 | Reuse docking and discovery for Fernwick Floats. Try broader tidal variety at Fernwick Reeds once the cave's access rule feels clear. |
-| 0.9–1.0 | Expand through the existing Beacon Three and Coralcourt milestones. Give new stops their own activities, such as ranch supplies and glasswork. |
+| 0.6 | Auntie Ondo's travelling boat as a changing stop within the existing waters (built). |
+| 0.7 | One crossing beyond Moonglass Flats and one optional tidal cave on the way to Beacon Two. |
+| 0.8 | The Deep Caves below the harbor, by submarine. |
+| 0.9 | Fernwick Floats and Fernwick Reeds; anchorages for the homestead. |
+| Later | One new stop per chapter, each with its own activity, as in Vision to 1.0. |
 
 **First cave playtest.** A letter from Wren hints at a visible cave mouth. At low tide the player can
 dock and visit one chamber, find shells or a note, and discover a reason to come back. At high tide
@@ -616,7 +797,10 @@ is a calm stop on the surface route.
   toward more floors, weapons, companions and the Megalodon.
 - **Watch:** canvas budget underwater (cache cave tiles and creature poses), Reduce motion for
   shakes and flashes, tap targets and buttons on a small phone, readable telegraphs before attacks.
-- **When:** after 0.7 and before 0.8; the version number is set when it is planned.
+- **When:** 0.8, chapter 2 (the Teacup). Deeper floors come with Saltmarrow (chapter 5) and after the
+  ending.
+- **Story:** the monsters are the beacons' static given shape (Vision to 1.0); bosses guard song-shards.
+  The Megalodon keeps "Megalodon" as a working name until it gets a Lumora name and look.
 
 ## Fishing
 
@@ -675,12 +859,17 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.7 | Festivals and Beacon Two, with a proposed route and sea-cave prototype | Planned |
-| After 0.7 | Deep Caves prototype: submarine, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions | Planned |
-| 0.8 | Garden and Fernwick | Planned |
-| 0.9 | Ranch and Beacon Three | Planned |
-| 1.0 | Floating homestead and Coralcourt | Planned |
-| Later | Walkable towns, more beacons and the ending, tides, co-op | Ideas |
+| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0 | Next |
+| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the tidal cave | Planned |
+| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, tool upgrades from ores, the economy simulator | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, Farming skill, processing, chests | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens | Planned |
+| 0.11 | Chapter 4, Coralcourt: Beacon Four, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
+| 0.12 | Chapter 5, Saltmarrow: Beacon Five, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
+| 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, Hum and the Tidefolk, songs, the seabed farm | Planned |
+| 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, rough-sea days, the stranded Wayfin calf | Planned |
+| 1.0 | Finale, the Moonwell: the ending, Wren's last letter, the world after (year two, endless floors, the Megalodon) | Planned |
+| After 1.0 | Online co-op; walkable towns where they add most | Ideas |
 
 Each version is playable and tested on its own, built in parts, and played by the owner on a phone.
 
@@ -688,7 +877,7 @@ Each version is playable and tested on its own, built in parts, and played by th
 
 Older decisions (2026, before December): the name stays Halcyon Drift; a personal side project; a web
 app; friendship only; co-op for 2 players once the game is half finished; Grandpa Wren is the player's
-grandfather; inherit the wrecked Kettle with medium damage; the raft at the harbor is the farm; original
+grandfather; inherit the wrecked Kettle with medium damage; the raft at the harbor is the farm (replaced 8 December 2026: the farm travels aboard); original
 sea creatures for the ranch; season change withers crops with three softeners; specializations at
 Farming 5 and 10, changeable at Beacon One; light upkeep with four debris types; at most three floors;
 towns as panels for now.
@@ -758,3 +947,16 @@ combat and sea companions (up to a megalodon) are recorded as a proposal under U
 automatic aiming, only monsters and cave creatures can be shot (never ordinary fish), weapons and the
 submarine are upgradeable, sea companions are bought in tiers up to the Megalodon (offered after a deep
 boss), starting with a small prototype after 0.7.
+
+**8 December 2026, with the owner (one brainstorm), recorded in Vision to 1.0:** the theme is
+listening and the story follows Pixar and Disney principles (spine, want and need, midpoint reversal,
+all is lost, setups and payoffs, an arc for every friend); Wren's logbook pages tie every system
+together and replace beacon offerings, song-shards only retune beacons; five kinds of goals and a goal
+on every horizon; skills Fishing, Sailing, Farming, Diving and Crafting with branch choices at 5 and
+10, gear slots, meal buffs, character customising; free decorating on a grid and rooms chosen by the
+player; **the farm and ranch are lashed to the Kettle and travel with her** (replacing "the raft at the
+harbor is the farm"), walkable like the cabin, with an underwater layer, anchorage bonuses, tides,
+chests and the animal list in Ranching; tools upgraded with cave ores. The roadmap becomes one chapter
+per version with the Deep Caves as 0.8 and 1.0 as the ending (to confirm), after an art pass (0.6.1).
+Cave monsters are the beacons' static given shape. Still to confirm: 1.0 = the ending, Wren's fate,
+and Director Vale.
