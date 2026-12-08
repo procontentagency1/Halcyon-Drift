@@ -12,11 +12,12 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
    versions only when you hunt a bug that may have happened before.
-4. `docs/DESIGN.md` (about 19k tokens): not the whole file. Start with **Vision to 1.0** (the big
+4. `docs/DESIGN.md` (about 21k tokens): not the whole file. Start with **Vision to 1.0** (the big
    picture, about 5k tokens); then list its headings
    (`grep -n "^#" docs/DESIGN.md`) and read only the sections for the version or system you work on, plus the
    **Decision log** at the end. Read it whole only for big design work.
-5. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).
+5. `docs/WRITING.md` (about 2k tokens): before you write any line, letter, scene or event.
+6. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).
 
 Then follow "Starting a new conversation" in `HANDOFF.md`.
 
@@ -28,6 +29,7 @@ below wins, and you fix the summary.
 | Information | Owner file | Update it when |
 |---|---|---|
 | Design: world, people, systems, numbers, plans per version, every decision | `docs/DESIGN.md` | A design decision is made or changed (with the owner), or a plan becomes concrete |
+| How to write people, lines, letters and scenes | `docs/WRITING.md` | The way of writing changes (with the owner) |
 | What changed for players, every fixed bug | `CHANGELOG.md` | In the same commit as the change |
 | Current status, next step, open questions, open bugs, how the owner works | `HANDOFF.md` | At the end of every working session and every release |
 | How the code works, rules, tests, release steps, lessons from bugs | `AGENTS.md` (this file) | The code's structure or a rule changes |
@@ -122,6 +124,7 @@ tests/                browser tests (Playwright); run with `npm test`
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
 docs/DESIGN.md        the design: world, people, systems, numbers, build plan, decision log
+docs/WRITING.md       how to write people, lines, letters and heart scenes, with line counts
 CHANGELOG.md          every feature, change and fixed bug, per version; add to it with every change
 HANDOFF.md            status, what's next, open questions, known issues, decisions, how the owner works
 README.md             for people: what the game is, how to run, host and test it

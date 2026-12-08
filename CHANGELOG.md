@@ -23,6 +23,8 @@ Upgrading and building rules (who makes what, one material ladder, unlock rules,
 ten more agreed ideas, from the shipping crate to a calm screen, added to Vision to 1.0.
 Faith and kindness added to Vision to 1.0: Islamic values woven in quietly, people of more than one
 faith, kindness with real effects, the Sharing Moon and Memories; charms renamed rings in the plan.
+New writing guide `docs/WRITING.md`, and a Depth plan in `docs/DESIGN.md` with Stardew as the close
+reference for how much each system holds.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

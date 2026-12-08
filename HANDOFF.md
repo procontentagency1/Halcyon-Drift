@@ -79,7 +79,8 @@ A prompt the owner can paste into any AI to start a new conversation:
 Lumora, an ocean planet; Lantern Harbor; Grandpa Wren's Kettle; seven dark beacons to relight; no
 deadline and no way to fail. Before writing letters, lines or events, read "World and story" and
 "People" in `docs/DESIGN.md` (story, secret, every character, seasons), and Wren's opening letter in
-the game (`intro` in `js/17-guide.js`).
+the game (`intro` in `js/17-guide.js`). Then follow `docs/WRITING.md`, which sets how deep the
+writing goes (Stardew as the close reference).
 
 ## Current version
 
