@@ -1034,6 +1034,51 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Spireback Atolls | Beacon 5 | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
 
+### The chart: a network of routes (decided 8 December 2026)
+
+One long line would be too far: today the whole world is 6,400 units, under a minute end to end with
+the Tidal engine; seven beacons on one line would take about seven minutes of a 12-minute day. So the
+world becomes **short routes joined at junctions**, like Stardew's maps joined at their edges. Sailing
+stays left and right.
+
+```
+                    Fernwick (B3, 0.9)
+                         |
+  Coralcourt (B4) — HARBOR — Beacon One — Mesas — Flats — Hush Atoll / Beacon Two (0.7.4)
+        |                                         |
+  Spireback (B7)                         Saltmarrow (B5) — Kelp Cathedral (B6)
+                    … the Moonwell (1.0), open at the year's end
+```
+
+The East route is today's world, extended to Beacon Two. The Deep Caves open near the harbor, so a dive
+needs no long trip. Positions are a proposal to tune.
+
+**Rules that keep it easy:**
+
+1. **Left is always toward home, right always onward**, on every route, without exception.
+2. **Few junctions, two choices at most,** each a named buoy with a lantern. Sailing past goes straight
+   on; turning needs a big button ("Turn to Fernwick", through `actions()`), so nobody turns by mistake.
+   A turn plays a short fade and the chart's animation, about a second.
+3. **Each route lasts about 1 to 1.5 minutes at cruise,** with something to find about every 20 seconds.
+4. **A small route bar** at the top shows where you are, the next stop and the time to it
+   (`Harbor ◀──●──▶ Beacon Two`); the ★ goal points the way ("← Harbor · 40 s", "Turn at the Twin Buoy").
+5. **Sail from the chart:** tap a known place on Wren's chart and the Kettle sails there at cruise;
+   stop any time; floating finds still pass by. This helps phones most.
+6. **One new route per chapter**, so the player learns them one at a time.
+7. **Each route has its own name banner on entry, sea colour, sky and music.**
+8. Running out of fuel or energy still means a tow home.
+
+**Not only left and right:** fishing, the homestead's underwater layer and the cave floors go down;
+tides open shortcuts through reefs; wrecks, tidal caves and Wren's secret notes hide at route edges.
+
+**Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
+lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).
+
+**Code:** today one world (`WORLD`, `ZONES`); each route gets its own data (length, zones, docks,
+junctions) and the save keeps the current route; old saves move to the East route. **Prototype first in
+0.7.4 with 2 routes and 1 junction;** the owner checks on a phone: "can I reach Beacon Two and come home
+without getting confused?" Only then do more routes follow the same pattern.
+
 ### Exploration and repeat visits
 
 The goal is the familiar daily rhythm that makes Stardew's map satisfying. Let players learn a
@@ -1179,7 +1224,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.7.1 | Year one complete, part 1: crops for every season, more cooking and crafting recipes | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A) | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`) | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the tidal cave | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
@@ -1312,3 +1357,8 @@ the boardwalk in 0.7.2, interiors in 0.11. Engines follow the material ladder up
 of three seasons, underwater crops, coral trees), ranch products, processing machines, five tool tiers
 and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **cordial press**
 (no alcohol in the game).
+
+**8 December 2026, by the owner:** the world becomes a network of short routes joined at junctions
+(The chart, under The sea): left is always home, few junctions with a button to turn, a route bar,
+sailing from the chart, one new route per chapter; a 2-route prototype in 0.7.4 is played on a phone
+before more routes are built.
