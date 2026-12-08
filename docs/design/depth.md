@@ -103,6 +103,36 @@ restored. **Rules:**
 - **Home:** about 150 pieces of furniture, walls and floors, outside decor, the Kettle's floors and
   rooms, the homestead layout.
 
+### Content targets per version
+
+Cumulative totals the game should hold when each version ships (decided 8 December 2026). Each spec
+names its share; 0.15 checks them all. They are targets, not quotas to pad: a smaller number of good
+items beats filler, and the owner can move a number.
+
+| Version | People | Fish | Cooking | Crafting | Furniture | Festivals |
+|---|---|---|---|---|---|---|
+| 0.6.0 (now) | 7 | 13 | 4 | 5 | 18 | 0 |
+| 0.7.1 | 7 | 13 | 16 | 15 | 28 | 0 |
+| 0.7.2 | 7 | 13 | 16 | 15 | 34 | 0 |
+| 0.7.3 | 7 | 13 | 20 | 15 | 44 | 6 |
+| 0.7.4 | 8 (Anwen) | 19 | 20 | 15 | 44 | 6 |
+| 0.7.5 | 8 | 19 | 22 | 20 | 48 | 6 |
+| 0.8 | 10 | 23 | 26 | 35 | 52 | 6 |
+| 0.9 | 15 (with Vale) | 28 | 32 | 50 | 67 | 7 |
+| 0.10 | 16 | 32 | 38 | 60 | 75 | 8 |
+| 0.11 | 19 | 36 | 40 | 65 | 115 | 8 |
+| 0.12 | 22 | 40 | 43 | 70 | 125 | 8 |
+| 0.13 | 24 | 44 | 46 | 74 | 135 | 8 |
+| 0.14 | 27 (26 and Vale) | 48 | 48 | 77 | 142 | 8 |
+| 0.15 | 27 | 50 | 50 | 80 | 150 | 8 |
+
+Also:
+- **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
+- **Animals and machines:** 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
+- **Caves:** creatures, weapons and rings come in 0.8, 0.12 and 0.14, reaching 24, 15 and 16.
+- **Lines:** each person reaches about half their `docs/WRITING.md` target in the version they arrive,
+  and the full target by 0.15.
+
 ### Order of work
 
 1. **0.6.1:** the art pass (unchanged).

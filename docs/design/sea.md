@@ -73,7 +73,7 @@ tools and upgrades, so an upgrade is rewarded with somewhere new.
 | Kelp Cathedral | Chapter 6, with the dive bell |
 | Spireback Atolls | Chapter 7, after Beacon Five is lit |
 | The Moonwell | The ending, only at the year's end |
-| Side places (to design per route) | Tools and upgrades: a reef gap for the Reefcopper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
+| Side places (one or two per new route, designed in each chapter's spec) | Tools and upgrades: a reef gap for the Reefcopper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
 
 **Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
 lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).

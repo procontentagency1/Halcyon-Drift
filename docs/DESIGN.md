@@ -355,7 +355,7 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size) | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave | Planned |
@@ -367,11 +367,17 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, songs, the seabed farm | Planned |
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, Spireback's dock street, rough-sea days, the stranded Wayfin calf | Planned |
+| 0.15 | Polish: a full year balanced with the economy simulator, visuals and animation polished, tutorials checked end to end, credits, accessibility, and every content target (`docs/design/depth.md`, Content targets per version) met | Planned |
 | 1.0 | Finale, the Moonwell: the ending, Wren's last letter, the world after (After the ending: the Trench and the Megalodon, the keepers' challenges, completion, year two) | Planned |
 | After 1.0 | Online co-op; one town widened per update (1.1 Fernwick, 1.2 Coralcourt, …) | Ideas |
 | Later (owner, 8 December 2026) | Offline install on phones (PWA) | Later |
 
-Each version is playable and tested on its own, built in parts, and played by the owner on a phone.
+**One version, one release (decided 8 December 2026).** Each row is one release: built, tested, pushed and
+played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
+next part), not separate releases. The owner plays a version midway only in three places where a
+wrong feel is costly to fix late: the cave prototype (0.8), the walkable homestead (0.9) and the harbor
+interiors (0.11). Small fixes go into the next version unless they block play; a fix that blocks play
+is its own fix release (0.x.y+1). About 15 versions from 0.6.1 to 1.0, so about 18 playtests in all.
 
 **How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
 the next versions; later ones are outlines, because playtests change them. Before building a version:
@@ -382,7 +388,16 @@ the next versions; later ones are outlines, because playtests change them. Befor
 2. Write a **spec** for it in the topic file where it belongs (for example "0.7.1 spec" in
    `docs/design/homestead.md`): every new item with its numbers, screens and controls on phone and PC,
    saved fields and migration, the tests to add, and how it is split into parts. Ask the owner only what
-   the documents do not answer.
+   the documents do not answer. Every spec also covers:
+   - **Content targets:** the counts this version must reach (`docs/design/depth.md`, Content targets
+     per version).
+   - **Music and sound:** every new place, creature and festival brings its own. The AI composes them in
+     code: generative moods in `SONGS` (`js/18-sound.js`), plus fixed composed motifs for key themes
+     (the Wayfin's song, Wren's tune, Beacon Night). The AI cannot hear them, so the owner judges them
+     by ear in each playtest; recorded tracks are optional, later.
+   - **Tutorial:** every new system brings its own first-time tips (`tips()` in `js/17-guide.js`).
+   - **Side places:** a chapter's spec designs one or two side places per new route
+     (`docs/design/sea.md`, What opens when).
 3. Show the owner a short summary in Indonesian and wait for a yes; then build it part by part
    (`AGENTS.md`, Versions, branches and releasing).
 
@@ -562,3 +577,9 @@ bonds and tricks (0.9), the pet room (0.11); never a chore (Pets after 0.6 in `d
 it is split: 0.7.4 the route network, Beacon Two, the Wayfin calf, the first Beacon Night and the tidal
 cave; 0.7.5 Wren's logbook pages, skill branches, the shipping crate, the Today list and Memories. 0.7 now
 has five parts.
+
+**8 December 2026, by the owner:** one version, one release: the parts of a version are internal
+checkpoints, and the owner plays midway only in 0.8, 0.9 and 0.11. A 0.15 Polish version before 1.0.
+Every spec covers its content targets, music and sound (composed in code by the AI, judged by the
+owner's ear), tutorials and side places. A table of content targets per version in
+`docs/design/depth.md`. Save slots and a settings menu go in 0.7.1.

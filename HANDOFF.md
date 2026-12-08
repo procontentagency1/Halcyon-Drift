@@ -59,11 +59,12 @@ A prompt to build the next version:
   and say honestly what was and was not measured (for example, numbers from a simulation, not a real phone).
 - **"Brainstorm dulu, jangan diubah dulu"** means ideas only: change no code and no documents until the
   owner agrees.
-- **Plans first, then parts.** Big ideas get a short plan with options, pros and risks, and a
-  recommendation. Once agreed, each version is built in parts; each part is tested, published and
-  played by the owner on a phone before the next. Merging two small parts is fine with internal
-  checkpoints (tests green before the next part), as 0.5.1 did. Sometimes the owner asks for one
-  large release on purpose (0.6.0): that is the owner's call; name the risk once, then do it well.
+- **Plans first, then one release per version.** Big ideas get a short plan with options, pros and
+  risks, and a recommendation. Once agreed, each version gets a spec, then is built in parts that are
+  internal checkpoints (tests green before the next part), and released once for the owner to play on
+  a phone. The owner plays midway only in 0.8 (cave prototype), 0.9 (walkable homestead) and 0.11
+  (harbor interiors). Small fixes go into the next version unless they block play (decided 8 December
+  2026; `docs/DESIGN.md`, One version, one release).
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
   test (see `tests/06-small-phone` and `07-controls`).
 - Stardew Valley is the reference for pacing and feel; Spiritfarer, Dredge and Orion Blue for other parts
@@ -104,7 +105,7 @@ version table is its Build plan. In short:
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" |
-| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test |
+| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, save slots and a settings menu |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
@@ -113,6 +114,7 @@ version table is its Build plan. In short:
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
+| 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
@@ -152,10 +154,7 @@ and letters work in every season. Play each version yourself before calling it f
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/DESIGN.md`). Offline install (PWA) comes later, at the owner's
-wish. Still open:
-
-1. **Save slots and a settings menu** (volume, Reduce motion, text size): when? Claude suggested with the
-   0.7 parts, so testers can keep several voyages. Ask before the 0.7.1 spec.
+wish. Save slots and a settings menu go in 0.7.1 (decided 8 December 2026). No question is open now.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.
