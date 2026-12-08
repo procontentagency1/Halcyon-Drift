@@ -19,6 +19,8 @@ The whole direction to 1.0 agreed with the owner and written as **Vision to 1.0*
 the story on Pixar principles, Wren's logbook as the thread through every system, missions and
 motivation, skills and building, the farm and ranch aboard the Kettle, sea animals, storage and tools,
 and a roadmap of one chapter per version.
+Upgrading and building rules (who makes what, one material ladder, unlock rules, Tobi's job board) and
+ten more agreed ideas, from the shipping crate to a calm screen, added to Vision to 1.0.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

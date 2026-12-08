@@ -95,8 +95,8 @@ version table is its Build plan. In short:
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0 |
-| 0.7 | 1: Festivals and Beacon Two | Festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the tidal cave |
-| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, tool upgrades, economy simulator |
+| 0.7 | 1: Festivals and Beacon Two | Festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave |
+| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |

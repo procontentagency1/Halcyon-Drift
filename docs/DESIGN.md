@@ -172,6 +172,80 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
 - **The homestead aboard:** raft sections lashed to the Kettle, laid out freely (see Homestead).
 - **Harbor projects** chosen through Wren's logbook.
 
+### Upgrading and building: who makes what
+
+The same clarity as Stardew, in our own way. One person per kind of job, one ladder of materials, rules
+the player can predict.
+
+| Who | Makes | Like |
+|---|---|---|
+| **Tobi**, shipwright | Big builds: the Kettle's floors and rooms, raft sections, coops and pens, the Teacup | The builder |
+| **The anchor-smith** (a new harbor resident, to design) | Tool, weapon and submarine-module upgrades, charms | The blacksmith |
+| **You**, at the workbench | Small things from recipes: chests, processing machines, drip coils, gull scarecrows, bait, furniture | Crafting |
+
+The first roof drip coil stays Tobi's job as a story moment (0.6); later drip coils are crafted.
+
+**One ladder of materials** for tools, weapons, submarine modules, big chests and deluxe buildings:
+
+| Tier | Material | From | Name on tools and weapons |
+|---|---|---|---|
+| Basic | Driftwood, scrap, glass, kelp, shells | The sea and the harbor | Plain |
+| 1 | Reefcopper | Deep Caves floors 1–10 | Reef |
+| 2 | Glimmer iron | Floors 11–20 | Glimmer |
+| 3 | Moonsilver | Floors 21–30 (Saltmarrow) | Moonsilver |
+| 4 | Songsteel | Bosses and the Tidefolk | Song |
+
+No other currencies: TM, the basic materials, the four tiers, and song-shards for the beacons only.
+
+**What unlocks what:** big builds and raft sections by **story chapter**; tool and weapon tiers by
+**cave depth** (their material); machine and small-item recipes by **skill level**; discounts, special
+goods and keepsakes by **hearts**.
+
+**The flow**
+
+1. **Tobi's job board**, one menu for the Kettle, the homestead and the submarine (it replaces the
+   separate restoration list over time). Each job shows coin, materials, days, and why it is locked.
+   One job at a time; done in 1 or 2 nights. Choose where a building goes on the raft; move it later
+   for free; upgrade it in place. One job is marked **suggested**, and the ★ goal can point to it.
+2. **Tool upgrades** at the anchor-smith take one night, and the tool is away meanwhile, as in Stardew
+   (a rainy day is the right day for the watering can). A choice to plan, never a penalty.
+3. **Crafting** at the workbench, from all chests aboard.
+4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
+   richer, the Kettle gets prettier.
+5. **Slots stay few:** 4 submarine modules, 2 charms, 6 processing machines.
+
+Moving the existing 0.4 restoration jobs, the Pet Corner and the drip coil onto the job board needs a
+careful save migration and a test.
+
+### More taken from Stardew, our way
+
+1. **Shipping crate:** a crate on the Kettle's deck. Put things in any time; at dawn **Penny** flies it
+   to the harbor and the morning summary shows "Penny sold: …, +840 TM". Selling at Marisol's still pays
+   the same day.
+2. **A festival every season,** on top of the moon events: Bloomtide's Flower Festival (day 14), a
+   Glimmertide regatta of decorated boats along a Lantern Route, a Driftfall harvest and catch show
+   (judged), and the Lantern Festival closing Stillwater.
+3. **Collections** in one tab of the Log (fish for Anwen's research, cave creatures, shells and pearls,
+   recipes, sea companions, Wren's letters), with a reward at each milestone; an aquarium aboard shows
+   live fish you caught.
+4. **Seasonal finds:** floating finds and low-tide rock pools change by season (sea blossoms in
+   Bloomtide, sweet kelp fruit in Glimmertide…), for meals, gifts and logbook pages.
+5. **Fishing, deeper:** bait and tackle, seasonal fish, crab traps on the raft's edge, fish pens in the
+   underwater layer that breed fish and give roe or pearls.
+6. **Gifts and words:** a gift-taste table per person (loved, liked, neutral, disliked) plus a few
+   things everyone loves; each person gets lines per season, weather, heart level and story event.
+7. **Wren's secret notes:** hidden in odd places, found through bottles or Pip's finds, leading to small
+   treasures, hidden spots or a legendary fish.
+8. **Three kinds of animals, kept apart:** **pets** (home, comfort, little gifts), **sea companions**
+   (helpers in the caves) and **ranch animals** (produce). Each has its own tab and its own rules.
+9. **A calm screen:** one morning summary and one **Today** list in the Log gather everything; the
+   main screen shows only the ★ goal; at most 3 new things are offered per day.
+10. **Late money goals:** big harbor projects, rare decor, luxury Kettle customising, the Megalodon,
+    festival donations.
+
+**Not taken:** saving only at bedtime (autosave suits phones), losing items when you pass out in the
+caves, and romance.
+
 ### Watch throughout
 
 Phones first (one thumb, big targets, portrait and landscape); 60 fps with the near layer drawn twice
@@ -235,6 +309,7 @@ need to finish an act within its season.
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
+| The anchor-smith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
 | **Director Vale** (to confirm) | The Beacon Guild | Wants the beacons brighter because he is afraid; persuaded, not defeated | Chapter 3 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
 
@@ -860,10 +935,10 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0 | Next |
-| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the tidal cave | Planned |
-| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, tool upgrades from ores, the economy simulator | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, Farming skill, processing, chests | Planned |
-| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens | Planned |
+| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave | Planned |
+| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, Hum and the Tidefolk, songs, the seabed farm | Planned |
@@ -960,3 +1035,12 @@ chests and the animal list in Ranching; tools upgraded with cave ores. The roadm
 per version with the Deep Caves as 0.8 and 1.0 as the ending (to confirm), after an art pass (0.6.1).
 Cave monsters are the beacons' static given shape. Still to confirm: 1.0 = the ending, Wren's fate,
 and Director Vale.
+
+**8 December 2026, by the owner (all agreed):** upgrading and building follow one set of rules under
+Vision to 1.0: Tobi builds big things, a new anchor-smith upgrades tools, weapons and modules, the player
+crafts small things; one ladder of four cave materials; unlocks by chapter, cave depth, skill level and
+hearts; Tobi's job board, one job at a time; tools away for one night while upgraded (Stardew's way,
+Claude's recommendation, the owner can change it). Also agreed: the shipping crate carried by Penny,
+a festival every season, Collections, seasonal finds, deeper fishing, gift tables and more lines per
+person, Wren's secret notes, three kinds of animals kept apart, a calm screen with a Today list, and
+late money goals.
