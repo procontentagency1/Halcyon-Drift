@@ -86,7 +86,7 @@ function resize() {
   k = cv.height / VH;
 }
 function cabinZoom() {
-  return clamp(Math.min(1.95, (VH0 - 36) / 172, (VW - 250) / 236), 1, 1.95);
+  return Math.min(1.85, (VW - 96) / 242);
 }
 function view(c, s = 1) {
   c.setTransform(k * s, 0, 0, k * s, 0, k * oy * s);
@@ -103,15 +103,10 @@ const toPxY = y => (oy + fy + (y - fy) * zoom) * k;
    never a hitch. Everything that moves is still drawn live on top. */
 const SPC = new Map();
 let spBudget = 0,
-  spOff = false,
   PV = 0,
   LIQ = 0;
 const PSC = new Map();
 function cached(c, id, ver, x0, y0, w, h, paint, store = SPC, cap = 160) {
-  if (spOff) {
-    paint(c);
-    return;
-  }
   const m = c.getTransform(),
     q = Math.hypot(m.a, m.b);
   if (!q) return;

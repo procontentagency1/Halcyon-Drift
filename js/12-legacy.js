@@ -89,7 +89,8 @@ function plotStage(cl) {
   return cl.age >= d ? 3 : cl.age === 0 ? 0 : cl.age / d < 0.5 ? 1 : 2;
 }
 const ripe = cl => cl.st === 'crop' && cl.age >= cropDays(cl);
-const needsWater = cl => cl.st === 'crop' && !cl.wat && !ripe(cl);
+const needsWater = cl => cl.st === 'crop' && !cl.moss && !cl.wat && !ripe(cl);
+const readyToHarvest = cl => ripe(cl) && !cl.moss;
 const emptyCell = cl => Object.assign(cl, { st: 'empty', crop: null, age: 0, wat: 0, g: 0, m: 0 });
 function gardenDay() {
   const turned = S.day > 1 && (S.day - 1) % SEASON_LEN === 0;
@@ -182,19 +183,24 @@ function plotTap(g, i) {
 }
 const gardenGroups = () => ['pots'].concat(atHarbor() && still() ? ['raft'] : []);
 function cellInfo(cl) {
-  if (cl.st === 'dead') return ['Clear', 'cov'];
-  if (cl.st === 'cov') return ['Clear', 'cov'];
-  if (cl.moss) return ['Moss', 'cov'];
-  if (cl.st === 'empty') return [S.seeds[S.gd.sel] > 0 ? 'Plant' : 'Empty', 'emp'];
-  const d = cropDays(cl);
-  if (cl.age >= d) return ['Ready!', 'ripe'];
-  return [cl.wat ? `${cl.age}/${d} ✓` : 'Water', cl.wat ? '' : 'dry'];
+  if (cl.moss) return ['Clear moss', 'cov'];
+  if (cl.st === 'dead' || cl.st === 'cov') return ['Clear', 'cov'];
+  if (cl.st === 'empty') {
+    if (seasonOf(S.day) !== 0) return ['Out of season', 'emp'];
+    return [S.seeds[S.gd.sel] > 0 ? 'Plant' : 'Empty', 'emp'];
+  }
+  const days = cropDays(cl);
+  const progress = `${cl.age}/${days} days`;
+  if (readyToHarvest(cl)) return ['Harvest', 'ripe', progress];
+  return [cl.wat ? 'Watered' : 'Water', cl.wat ? '' : 'dry', progress];
 }
 const plotKey = cl =>
   [cl.st, cl.cov || '', cl.crop || '', plotStage(cl), cl.st === 'crop' && cl.wat ? 1 : 0, cl.moss ? 1 : 0].join('|');
 function cellHTML(g, i, cl) {
-  const [lab, cls] = cellInfo(cl);
-  return `<button class="plot ${cls}" data-g="${g}" data-i="${i}" aria-label="${esc((cl.crop ? CROPS[cl.crop].name + ': ' : '') + lab)}"><img src="${icon('plot', plotKey(cl))}" alt=""><span>${esc(lab)}</span></button>`;
+  const [label, style, progress] = cellInfo(cl);
+  const name = cl.crop ? CROPS[cl.crop].name : label === 'Plant' ? CROPS[S.gd.sel].name : '';
+  const description = [name, label, progress].filter(Boolean).join(' · ');
+  return `<button class="plot ${style}" data-g="${g}" data-i="${i}" aria-label="${esc(description)}"><img src="${icon('plot', plotKey(cl))}" alt=""><span>${esc(label)}</span>${progress ? `<span class="plot-progress">${esc(progress)}</span>` : ''}</button>`;
 }
 let gmsg = '';
 function openGarden(keep) {
@@ -208,15 +214,22 @@ function openGarden(keep) {
     cells = grp.flatMap(g => S.gd[g]);
   const own = Object.keys(CROPS).filter(id => S.seeds[id] > 0);
   if (own.length && !own.includes(S.gd.sel)) S.gd.sel = own[0];
-  let h = own.length
-    ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
-    : `<p class="note">No seeds in your Bag. Marisol sells them in her shop.</p>`;
+  const guide =
+    '<p class="note">Clear a spot, choose a seed and plant it. Water dry soil, then harvest when the crop is ready.</p>';
+  let h =
+    guide +
+    (own.length
+      ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
+      : `<p class="note">No seeds in your Bag. Marisol sells them in her shop.</p>`);
   const fz = [
     ['g', 'guano', 'Guano: grows a day faster'],
     ['m', 'moss', 'Sea moss: 50% chance of a bonus crop']
   ].filter(([, it]) => S.items[it] > 0);
   if (fz.length)
     h += `<div class="seedbar">${fz.map(([k, it, t]) => `<button data-fert="${k}" aria-pressed="${!!S.gd['use' + k.toUpperCase()]}">${t} · ×${S.items[it]}</button>`).join('')}</div>`;
+  const dry = cells.filter(needsWater).length,
+    rp = cells.filter(readyToHarvest).length;
+  h += `<div class="acts" style="justify-content:flex-start"><button class="btn" data-g="waterall" ${dry ? '' : 'disabled'}>Water all · ${dry} energy</button><button class="btn" data-g="harvall" ${rp ? '' : 'disabled'}>Harvest all · ${rp}</button></div>`;
   h += `<h3>Roof pots</h3><div class="plots pots">${S.gd.pots.map((cl, i) => cellHTML('pots', i, cl)).join('')}</div>`;
   h += `<h3>Grandpa's raft</h3>`;
   h += grp.includes('raft')
@@ -229,9 +242,6 @@ function openGarden(keep) {
         )
         .join('')}</div>`
     : `<p class="note">The raft is moored at Lantern Harbor, right beside where the Kettle docks. Stop the Kettle there to tend it.</p>`;
-  const dry = cells.filter(needsWater).length,
-    rp = cells.filter(ripe).length;
-  h += `<div class="acts" style="justify-content:flex-start"><button class="btn" data-g="waterall" ${dry ? '' : 'disabled'}>Water all · ${dry} energy</button><button class="btn" data-g="harvall" ${rp ? '' : 'disabled'}>Harvest all · ${rp}</button></div>`;
   const dl = daysLeft(S.day);
   h += `<p class="note">Energy ${Math.round(S.stamina)}/${maxSta()}. A crop grows one day for every day it's watered. Clearing a spot costs 2 energy, watering 1. ${seasonOf(S.day) === 0 ? (dl <= 3 ? `<b>Bloomtide ends in ${dl} day${dl > 1 ? 's' : ''}. Crops still in the ground then will wither into moss.</b>` : `Bloomtide has ${dl} days left.`) : 'Bloomtide seeds rest until next spring.'}</p>`;
   panel(gmsg ? `Garden · ${gmsg}` : 'Garden', h);
@@ -275,7 +285,7 @@ function openGarden(keep) {
     } else if (g === 'harvall') {
       let n = 0;
       for (const cl of gardenGroups().flatMap(x => S.gd[x]))
-        if (ripe(cl)) {
+        if (readyToHarvest(cl)) {
           harvest(cl);
           n++;
         }

@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.5.2 "Surprises"**.
+A personal side project by Ardy. Current version: **alpha 0.5.3 "Cabin and Garden"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
   The Claude artifact mirror is listed in `HANDOFF.md`.
@@ -37,11 +37,14 @@ separate from a save in the Claude artifact. Use **Menu → Export save** on the
 | Main action (Cast, Dock, Feed Pip, Sleep…) | big pink button | `Space`, `F` or `Enter` |
 | Second action in reach | small pink button above it | `G` |
 | Fishing: line up or down; reel | drag; hold the button | `W` `S` or ↑ ↓; hold `Space` |
-| Go inside / go out | Cabin button | `E` |
+| Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
 | Map, bag, log | buttons at the top | `M`, `B`, `L` |
 | Decorate (in the cabin) | Decorate button | `Q` |
 | Close a panel | ✕ | `Esc` |
 | Tend things, chat with friends | tap them | click them |
+
+Tap or press the action once to open the **Sleep** or **Dock** confirmation. In the garden, each
+plot shows its next action and growth progress. Clear moss before watering or harvesting a covered plot.
 
 ## Develop
 

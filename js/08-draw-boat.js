@@ -1,11 +1,11 @@
 'use strict';
 /* Halcyon Drift · 08-draw-boat.js
-   Drawing the Kettle (outside and the cut-away cabin) and people.
+   Drawing the Kettle, its interior scene, and people.
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= boat ================= */
 let boatPos = { x: 0, y: WL };
-function drawBoat(c, P, cut) {
+function drawBoat(c, P) {
   const bx = S.boatX - camX,
     by = WL + Math.sin(T * 1.3) * MO(1.2, 0.35);
   boatPos = { x: bx, y: by };
@@ -41,39 +41,25 @@ function drawBoat(c, P, cut) {
       );
       c.fill();
     }
-  if (cut) {
-    // the cut-away cabin is cached like the outside: everything that only changes when the player changes
-    // something (furniture, wallpaper, clutter, restoration, decorate mode) goes in the version string
-    const cv2 = `${LIQ}:${deco}:${L.tarp}${R.upper}${R.hull}${R.mast}${L.patched}:${S.gd.ver}:${S.deb.map(d => d.s + d.t).join()}:${L.clutter.join()}:${JSON.stringify(S.placed)}:${JSON.stringify(S.walls)}`;
-    cached(c, 'cabin', cv2, -126, -172, 270, 184, c => {
-      cabinBake = true;
-      boatBody(c, P, true, glass);
-      if (L.tarp) drawDebris(c, 1, 0, 0);
+  cached(
+    c,
+    'boat',
+    `${LIQ}:${L.tarp}${R.upper}${R.hull}${R.mast}${L.patched}:${S.gd.ver}:${S.deb.map(d => d.s + d.t).join()}:${L.clutter.includes(4)}`,
+    -126,
+    -172,
+    270,
+    184,
+    c => {
+      boatBody(c, P, glass);
+      if (L.tarp) drawDebris(c, 1, 0);
       drawNet(c);
-      cabinBake = false;
-    });
-    cabinLive(c, P);
-  } else {
-    cached(
-      c,
-      'boat',
-      `${LIQ}:${L.tarp}${R.upper}${R.hull}${R.mast}${L.patched}:${S.gd.ver}:${S.deb.map(d => d.s + d.t).join()}:${L.clutter.includes(4)}`,
-      -126,
-      -172,
-      270,
-      184,
-      c => {
-        boatBody(c, P, false, glass);
-        if (L.tarp) drawDebris(c, 1, 0);
-        drawNet(c);
-      }
-    );
-    if (L.tarp) {
-      drawDebris(c, 0, 1);
-      if (zoomT < 0.5) drawMailbox(c);
     }
+  );
+  if (L.tarp) {
+    drawDebris(c, 0, 1);
+    drawMailbox(c);
   }
-  if (scene !== 'cabin') drawPip(c, P, false); // on the roof; indoors he is drawn beside you (below)
+  drawPip(c, P, false);
   const fw = Math.sin(T * 4) * 2;
   c.fillStyle = R.mast ? '#f5c6e7' : '#a9a2b4';
   c.beginPath();
@@ -82,7 +68,7 @@ function drawBoat(c, P, cut) {
   c.quadraticCurveTo(120, -104 + fw, 111, -104);
   c.closePath();
   c.fill();
-  if (!cut && L.tarp) {
+  if (L.tarp) {
     for (let i = 0; i < 3; i++) {
       if (R.upper) pane(bx - 80 + i * 26, by - 123, 18, 14, 2);
       pane(bx - 92 + i * 28, by - 70, 20, 16, 2);
@@ -93,31 +79,10 @@ function drawBoat(c, P, cut) {
     pane(bx + 107, by - 120, 6, 5, 1.5);
     if (P.li > 0.1) glows.push({ x: bx + 110, y: by - 118, r: 30, c: [255, 220, 130], a: 0.7 * P.li });
   }
-  // player on deck (not in the cabin's reflection pass, where you're indoors)
-  if (!cut && zoomT <= 0.5) {
-    const fishing = scene === 'dive';
-    drawPerson(c, 92, -29, 1, STY.chr ? 0 : fishing ? 0 : B.v * 0.05, true, 0);
-    if (fishing) {
-      c.strokeStyle = '#5a3a2a';
-      c.lineWidth = 1.2;
-      c.beginPath();
-      c.moveTo(96, -42);
-      c.lineTo(132, -62);
-      c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,.8)';
-      c.lineWidth = 0.6;
-      c.beginPath();
-      c.moveTo(132, -62);
-      c.quadraticCurveTo(140, -30, 138, 8);
-      c.stroke();
-    }
-  } else if (scene === 'cabin') {
-    if (cut) drawPip(c, P, true);
-    drawPerson(c, CH.x, FLOORS[CH.f].y, CH.dir, CH.walk, false, CH.amt);
-  }
+  drawPerson(c, 92, -29, 1, STY.chr ? 0 : B.v * 0.05, true, 0);
   c.restore();
 }
-function boatBody(c, P, cut, glass) {
+function boatBody(c, P, glass) {
   const hull = '#f2ebd8',
     hullS = '#d9ccb0',
     trim = '#3b3458',
@@ -178,10 +143,7 @@ function boatBody(c, P, cut, glass) {
     for (let i = 0; i < 23; i++) c.fillRect(-90 + i * 5 + (i % 2) * 2, -135.5, 0.7, 3.5);
     c.fillRect(-93, -134, 116, 0.6);
   }
-  if (cut) {
-    if (S.leg.rest.upper) drawRoomUpper(c, P);
-    else drawBoardedUpper(c);
-  } else {
+  {
     c.fillStyle = wall;
     rr(c, -88, -131, 106, 43, 2);
     c.fill();
@@ -237,8 +199,7 @@ function boatBody(c, P, cut, glass) {
   }
   c.stroke();
   // lower floor
-  if (cut) drawRoomsLower(c, P);
-  else {
+  {
     c.fillStyle = wall;
     rr(c, -100, -83, 140, 57, 2);
     c.fill();
@@ -427,17 +388,7 @@ function boatBody(c, P, cut, glass) {
     c.lineTo(46 + i * 10.6, -29);
   }
   c.stroke();
-  // workbench on deck
-  c.fillStyle = wood;
-  rr(c, 54, -44, 26, 4, 1);
-  c.fill();
-  c.fillStyle = woodD;
-  c.fillRect(56, -40, 2.5, 11);
-  c.fillRect(76, -40, 2.5, 11);
-  c.fillStyle = '#8f98a8';
-  c.fillRect(60, -48, 7, 4);
-  c.fillStyle = '#c95b45';
-  c.fillRect(70, -47, 6, 3);
+  drawWorkbench(c);
   // mast + lantern + flag
   c.strokeStyle = woodD;
   c.lineWidth = 2.2;
@@ -883,7 +834,113 @@ function wallpaper(c, id, x, y, w, h) {
   c.fillRect(x, y, w, 4);
   c.restore();
 }
-/* The cabin sprite leaves out what moves; cabinLive draws it on top every frame (see drawBoat). */
+function drawWorkbench(c) {
+  c.fillStyle = '#9a6236';
+  rr(c, 54, -44, 26, 4, 1);
+  c.fill();
+  c.fillStyle = '#6d4428';
+  c.fillRect(56, -40, 2.5, 11);
+  c.fillRect(76, -40, 2.5, 11);
+  c.fillStyle = '#8f98a8';
+  c.fillRect(60, -48, 7, 4);
+  c.fillStyle = '#c95b45';
+  c.fillRect(70, -47, 6, 3);
+}
+
+// The cabin uses the boat's local floor coordinates with its own interior stage and lighting.
+function renderCabin(P) {
+  const c = ctx;
+  const cameraY = WL - 77;
+  camX = S.boatX + CABIN_CENTER - VW / 2;
+  boatPos = { x: S.boatX - camX, y: WL };
+  fx = VW / 2;
+  fy = cameraY;
+  glows = [];
+  panes = [];
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = '#2b233b';
+  c.fillRect(0, 0, cv.width, cv.height);
+  view(c);
+  c.save();
+  c.translate(boatPos.x, boatPos.y);
+  const upper = S.leg.rest.upper;
+  const version = `${PV}:${upper}:${deco}:${S.leg.clutter.join()}:${JSON.stringify(S.placed)}:${JSON.stringify(S.walls)}`;
+  cached(c, 'interior', version, -116, -142, 250, 136, c => {
+    cabinBake = true;
+    paintCabinInterior(c, P, upper);
+    cabinBake = false;
+  });
+  cabinLive(c, P);
+  drawPip(c, P, true);
+  drawPerson2(c, CH.x, FLOORS[CH.f].y, CH.dir, CH.walk, false, CH.amt);
+  c.restore();
+
+  c.globalCompositeOperation = 'lighter';
+  for (const g of glows) {
+    c.globalAlpha = g.a;
+    c.drawImage(glowDot(g.c), g.x - g.r, g.y - g.r, g.r * 2, g.r * 2);
+  }
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = 'source-over';
+}
+function paintCabinInterior(c, P, upper) {
+  c.fillStyle = '#201a32';
+  rr(c, -110, -90, 242, 84, 10);
+  c.fill();
+  c.fillStyle = '#52384a';
+  rr(c, -106, -87, 234, 65, 5);
+  c.fill();
+  c.fillStyle = '#52384a';
+  rr(c, -94, -137, 118, 53, 5);
+  c.fill();
+
+  wallpaper(c, 'pine', 39, -83, 83, 56);
+  drawRoomsLower(c, P);
+  if (upper) drawRoomUpper(c, P);
+  else drawBoardedUpper(c);
+
+  // Workshop boards, a broad window and the exit to the deck.
+  c.fillStyle = '#936144';
+  c.fillRect(-102, -28, 226, 4);
+  c.fillStyle = '#c08c61';
+  c.fillRect(-102, -28, 226, 1);
+  c.fillStyle = '#4d3545';
+  c.fillRect(-100, -23, 222, 8);
+  c.fillStyle = '#664650';
+  for (let x = -96; x < 122; x += 12) c.fillRect(x, -22, 8, 1);
+  c.fillStyle = '#6d493d';
+  rr(c, 50, -75, 43, 22, 3);
+  c.fill();
+  const sky = c.createLinearGradient(0, -72, 0, -56);
+  sky.addColorStop(0, rgba(P.sm));
+  sky.addColorStop(1, rgba(P.wt));
+  c.fillStyle = sky;
+  rr(c, 53, -72, 37, 16, 2);
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,.30)';
+  c.fillRect(56, -70, 1.5, 10);
+  c.fillRect(75, -70, 1.5, 10);
+  c.fillStyle = '#6d493d';
+  c.fillRect(70.5, -73, 2, 18);
+  c.fillRect(52, -63, 39, 1.5);
+  drawWorkbench(c);
+  drawNet(c);
+
+  const { x, y, w, h } = CABIN_EXIT;
+  c.fillStyle = '#523547';
+  rr(c, x - 2, y - 2, w + 4, h + 2, 3);
+  c.fill();
+  c.fillStyle = '#89b4ad';
+  rr(c, x, y, w, h, 2);
+  c.fill();
+  c.fillStyle = '#688787';
+  c.fillRect(x + 4, y + 5, w - 8, h - 10);
+  c.fillStyle = '#ffe0a6';
+  circ(c, x + w - 4, y + h / 2, 1.5);
+  c.fill();
+}
+
+/* The cabin sprite leaves out animated details, which cabinLive draws on top. */
 let cabinBake = false;
 function stoveFlame(c) {
   const fl = 0.7 + 0.3 * Math.sin(T * 9);

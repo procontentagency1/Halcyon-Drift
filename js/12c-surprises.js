@@ -19,7 +19,7 @@ const biteWeather = () => (raining() ? RAIN_BITE : 1);
 function rainWaterGarden() {
   let changed = false;
   for (const plot of [...S.gd.pots, ...S.gd.raft]) {
-    if (needsWater(plot) && !plot.moss) {
+    if (needsWater(plot)) {
       plot.wat = 1;
       changed = true;
     }

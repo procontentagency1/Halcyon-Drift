@@ -458,7 +458,14 @@ const AU = (() => {
     if ((lapT -= dt) <= 0) {
       lapT = 1.2 + R() * 2.8;
       if (scene !== 'dive')
-        burst(aF, t, { f: 380 + R() * 420, q: 1.4, a: 0.09, dec: 0.45 + R() * 0.4, g: 0.16 + R() * 0.12, f2: 260 });
+        burst(aF, t, {
+          f: 380 + R() * 420,
+          q: 1.4,
+          a: 0.09,
+          dec: 0.45 + R() * 0.4,
+          g: (0.16 + R() * 0.12) * (sea ? 1 : 0.35),
+          f2: 260
+        });
     }
     // night crickets / day birds
     if ((crT -= dt) <= 0) {

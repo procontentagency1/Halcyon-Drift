@@ -5,9 +5,9 @@ artifact as the place where decisions live; the artifact is a picture book of th
 Change a decision here only with the owner's agreement, and note the date. Status of what is built is in
 `HANDOFF.md`, every shipped change in `CHANGELOG.md`, how the code works in `AGENTS.md`.
 
-**Last updated: 8 December 2026.** Moved here from the illustrated design artifact, with the decisions
-of 8 December 2026 applied (see the Decision log at the end). When you change this file, update the date
-and add a line to the Decision log for every decision.
+**Last updated: 8 December 2026.** Includes the exploration and sailing proposals recorded in the
+Decision log. When you change this file, update the date and add a line to the Decision log for every
+decision.
 
 Names, numbers and characters are proposals to try and tune by playing, unless marked **Decided**.
 When a number here differs from the code, the code is what players have; fix whichever is wrong, with
@@ -236,6 +236,10 @@ the moon instead of named days.
   holds the Lantern Festival, as Marisol hoped in her 4-heart scene ("maybe we could have a little
   festival, just the harbor, to start"); each lit beacon makes it brighter. **Decided** 8 Dec 2026: the
   main story advances in this version so players are not stuck at "next update" for long.
+- **Exploration prototype (proposed).** Extend the route past Moonglass Flats toward Beacon Two.
+  Try one optional sea cave and trial full throttle on the new stretch. See
+  [Exploration and repeat visits](#exploration-and-repeat-visits) and [Sailing speed](#sailing-speed).
+  The cave is optional for the main story. Keep the festival and Beacon Two milestones in scope.
 
 ## Story steps in later versions
 
@@ -263,6 +267,11 @@ pays about twice Stardew's because there are fewer plots to tap on a phone.
 Balance principles: always almost enough money for the next purchase; small losses, never fatal (an
 unwatered crop skips a day; an unfed animal makes nothing tomorrow; nothing dies or runs away);
 processing pays more but slower; the sea still matters (smoker, feed from kelp, friends ask for fish).
+
+**Garden interaction (first polish in 0.5.3).** The clear, plant, water, harvest loop comes before
+more crops and processing. Keep each plot's next action visible and show progress toward harvest
+even when the plant is dry. Playtest the first radish harvest on a phone, then try ways to give
+players different reasons to grow a crop, such as a meal, a village request, or saving for an upgrade.
 
 ### Land (decided)
 
@@ -432,10 +441,25 @@ gets a phone mock-up, upright and sideways, before it is built.
 Upgrade tracks: engine (patched, then the Tidal engine; a wind sail later), rod and line, lamp (night
 fishing), sonar, crane and dive bell, nets and anchor (catch while idle), hull plating, bag space.
 
+### Sailing speed
+
+The engine patch already opens the waters past the Shallows. The Tidal engine already raises base
+top speed by 35%. Lit Lantern Routes already boost speed and save fuel.
+
+**Proposed for the 0.7 route playtest.** Give the Tidal engine a player-controlled full-throttle mode
+for open crossings, with extra fuel cost. Cruise is the comfortable pace for spotting finds and
+lining up for docks. Keep the dock prompt easy to catch when approaching at speed, support touch
+and keyboard, and keep the same braking and control feedback with Reduce motion enabled. Running
+low on fuel follows the existing sailing rules.
+
+Measure the same crossing with the patched engine, the Tidal engine at cruise and full throttle,
+and a lit route. Include time, fuel used, missed landmarks, and whether the player can dock on
+the first approach. Tune the speed gain, fuel cost, and control placement after the phone playtest.
+
 ## Rooms and decor
 
-The cut-away cabin shows every room; you walk between floors, cook, sleep and arrange furniture on a
-side-view grid. Rooms have purposes (galley, bedroom, living room, study, aquarium). Customise
+Going through the cabin door opens a dedicated interior view. The view shows both floors of the
+Kettle; you walk between them, cook, sleep and arrange furniture on a side-view grid. Rooms have purposes (galley, bedroom, living room, study, aquarium). Customise
 wallpaper, floor, windows, lighting, and later the outside: paint, trim, flag, lamps, terrace pots.
 
 In the game now (`tier()` in `js/11-cabin.js`):
@@ -449,10 +473,17 @@ In the game now (`tier()` in `js/11-cabin.js`):
 
 *Later:* a Legendary tier where friends visit for tea, room purposes that matter, and a set bonus (4 matching pieces from one town style double their points).
 
+**Interior presentation (0.5.3).** The door switches to an interior camera, with warm lighting,
+quieter waves, and the view outside contained within windows. The bedroom, galley, and workshop
+keep their relative positions so the ladder and decoration slots stay easy to locate. The door in
+the workshop leads outside, alongside the Go out button. Reduce motion removes the door fade.
+Playtest how easily people find the exit, bed, and ladder on a small phone before trying a tighter
+room-by-room camera.
+
 ## The sea
 
-Two tides a day and the 7-day moon cycle (in the game: the moon phase shows in the HUD) shape what you
-can reach and catch. Tides come later.
+The 7-day moon cycle already shapes catches and appears in the HUD. The broader tide system is
+planned for later. The sea cave is a proposal for testing tidal access at one location first.
 
 | Zone | Opens with | Tide and moon | Signature finds |
 |---|---|---|---|
@@ -464,6 +495,35 @@ can reach and catch. Tides come later.
 | Kelp Cathedral | Dive bell | Dark below | Lantern eels, song-pearls |
 | Spireback Atolls | Beacon 5 | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
+
+### Exploration and repeat visits
+
+The goal is the familiar daily rhythm that makes Stardew's map satisfying. Let players learn a
+place, make their own plans around it, and find a reason to return. Each stop should have a
+recognisable landmark from the water, an activity worth the detour, and something that can vary
+with time, tide, season, or the people there. Make clues available through existing systems such as
+Wren's letters and dockside chatter. Record discovered stops on Wren's chart.
+
+**Proposed rollout**
+
+| Version | Exploration scope |
+|---|---|
+| 0.6 | Use Auntie Ondo's travelling boat as a changing stop within the existing waters. |
+| 0.7 | Add one crossing beyond Moonglass Flats and prototype one optional sea cave on the way to Beacon Two. |
+| 0.8 | Reuse docking and discovery for Fernwick Floats. Try broader tidal variety at Fernwick Reeds once the cave's access rule feels clear. |
+| 0.9–1.0 | Expand through the existing Beacon Three and Coralcourt milestones. Give new stops their own activities, such as ranch supplies and glasswork. |
+
+**First cave playtest.** A letter from Wren hints at a visible cave mouth. At low tide the player can
+dock and visit one chamber, find shells or a note, and discover a reason to come back. At high tide
+the outer cove stays available for fishing. Any visit already started keeps a safe exit, and missing
+the tide costs nothing. Keep the clue optional for Beacon Two. Start with a dock interaction and
+one small visit area, in line with the panel-first approach to settlements.
+
+Check on a small phone in portrait and landscape, and on keyboard. Can a player spot the entrance
+from the boat, understand when it opens, dock without overshooting, and find a useful alternative at
+high tide? Test a reload near the cave, a tide change during a visit, and Beacon Two progression
+without entering the cave. The exact location, tide window, finds, and presentation are playtest
+choices. Other between-town stops can grow from the same pattern after the first crossing works.
 
 ## Fishing
 
@@ -520,8 +580,9 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.4 | Legacy: Grandpa Wren's Kettle | Done |
 | 0.5.1 | Lively Harbor part 1: pacing, cards, life | Done |
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
+| 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6 | Friends and pets | Planned |
-| 0.7 | Festivals and Beacon Two | Planned |
+| 0.7 | Festivals and Beacon Two, with a proposed route and sea-cave prototype | Planned |
 | 0.8 | Garden and Fernwick | Planned |
 | 0.9 | Ranch and Beacon Three | Planned |
 | 1.0 | Floating homestead and Coralcourt | Planned |
@@ -565,3 +626,13 @@ owner can overturn any of them:
 **8 December 2026, approved by the owner:** unread letters accumulate in Penny's mailbox so the player
 can read them in delivery order later. The initial delivery sequence interleaves four unique Wren
 letters with notes from the harbor. The Log keeps the letters available after reading.
+
+**8 December 2026, exploration proposal recorded with the owner:** expand by beacon routes and give
+stops distinct reasons to revisit. Use 0.6's travelling trader in the present waters, then prototype
+one optional tidal cave and a Tidal engine full-throttle mode on the 0.7 crossing to Beacon Two.
+The amount of extra map space, tide timing, and speed and fuel balance are open until playtested.
+
+**8 December 2026, interaction feedback:** test a cabin presentation that feels like entering a
+room and make the basic garden loop clearer before adding farming depth. For 0.5.3, the dedicated
+interior retains both floors in view, the garden shows the next action and progress, and everyday
+confirmations use taps or clicks. Sustained input remains useful for steering and reeling.

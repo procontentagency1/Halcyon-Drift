@@ -29,7 +29,7 @@ module.exports = async (t, H) => {
     // before warming their caches, even when browser scheduling makes the transition take longer.
     await p.waitForFunction(({ cabin, dive }) => {
       const expected = cabin ? 'cabin' : dive ? 'dive' : 'sea';
-      const target = cabin ? HD.S.boatX - 28 - VW / 2 : clamp(HD.S.boatX - VW * 0.4, 0, WORLD - VW);
+      const target = cabin ? HD.S.boatX + CABIN_CENTER - VW / 2 : clamp(HD.S.boatX - VW * 0.4, 0, WORLD - VW);
       return HD.scene === expected && !fadeTo && Math.abs(zoomT - (cabin ? 1 : 0)) < 0.01 &&
         Math.abs(camX - target) < 2;
     }, sc);

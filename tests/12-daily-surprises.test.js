@@ -59,6 +59,7 @@ module.exports = async (t, H) => {
   await p.reload();
   await p.waitForFunction(() => !document.querySelector('#loading'));
   await p.locator('#bAct').click();
+  await p.locator('#pB [data-act=dock]').click();
   t.eq(await p.evaluate(() => [HD.S.coins, HD.S.fr.marisol.p, HD.S.ev.passenger]),
     [rewardBase[0] + 90, rewardBase[1] + 20, false], 'docking at Lantern Harbor brings the fisher home once after reload');
   await H.closePanels(p);

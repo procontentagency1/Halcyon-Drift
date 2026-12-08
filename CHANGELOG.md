@@ -11,6 +11,25 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+## 0.5.3 Cabin and Garden (December 2026)
+
+### Changed
+
+- The Kettle now has a dedicated interior view with separate lighting, windows, and quieter waves.
+  Enter with Cabin or E, and leave from the workshop door or with Go out. Reduce motion removes
+  the door fade.
+
+- The main action button responds to a tap or click for everyday actions. Dock and Visit Pell open
+  a destination confirmation, and Sleep opens its morning confirmation. Fishing still uses hold
+  to reel.
+- The garden shows each plot's next action and the crop's progress together. Plot buttons are wider
+  on small screens, the panel explains the basic planting loop, and bulk actions sit above the plots.
+
+### Fixed
+
+- Water all and Harvest all could act on crops covered by moss even though a single plot tap made
+  the player clear the moss first. Bulk actions now follow the same rule as individual plots.
+
 ## 0.5.2 Surprises (December 2026)
 
 ### Added

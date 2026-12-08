@@ -405,17 +405,28 @@ function helpHTML() {
   <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
   <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
   <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
-  <h3>Home</h3><p>Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> to leave. Tap the bed to sleep and save, the stove to cook, and the workbench on the deck to craft. Press <b>Decorate</b> to place furniture and change wallpaper. Comfort raises your max energy.</p>
+  <h3>Home</h3><p>Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave. Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. Press <b>Decorate</b> to place furniture and change wallpaper. Comfort raises your max energy.</p>
   <h3>Days</h3><p>A day runs from 6 AM to 2 AM. Sleep before 2 AM or you'll be towed home. Different fish appear by zone, depth, time and moon.</p>`;
+}
+function openDockConfirm(destination) {
+  const name = destination.id === 'beacon' ? 'Beacon One' : 'Lantern Harbor';
+  panel(
+    `Dock at ${name}?`,
+    '<div class="acts"><button class="btn alt big" data-close>Keep sailing</button><button class="btn big" data-act="dock">Dock</button></div>'
+  );
+  pB.querySelector('[data-close]').focus({ preventScroll: true });
+  pB.onclick = e => {
+    if (e.target.closest('[data-act="dock"]')) dock(destination);
+  };
 }
 function openSleep() {
   panel(
     'Sleep until morning?',
     `<p>The game saves when you sleep. You'll wake at 6 AM with full energy (${maxSta()}).</p><div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="sleep">Sleep</button><button class="btn alt big" data-close>Not yet</button></div>`
   );
+  pB.querySelector('[data-close]').focus({ preventScroll: true });
   pB.onclick = e => {
-    const b = e.target.closest('[data-act]');
-    if (!b) return;
+    if (!e.target.closest('[data-act="sleep"]')) return;
     closePanel();
     const td = S.td,
       d0 = S.day;
@@ -568,7 +579,7 @@ function confirmSaveImport(data, code) {
 function openMenu() {
   panel(
     'Menu',
-    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Save transfer</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}${PLAYTEST ? '<h3>Playtest</h3><button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.5.2 · a personal side project. Your progress is saved in this browser.</p>`
+    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Save transfer</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}${PLAYTEST ? '<h3>Playtest</h3><button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.5.3 · a personal side project. Your progress is saved in this browser.</p>`
   );
   pB.oninput = e => {
     const r = e.target.closest('[data-vol]');

@@ -18,9 +18,8 @@ function update(dt) {
       f();
     }
   }
-  zoomT = lerp(zoomT, scene === 'cabin' ? 1 : 0, 1 - Math.exp(-dt * 5));
-  if (Math.abs(zoomT - (scene === 'cabin' ? 1 : 0)) < 0.002) zoomT = scene === 'cabin' ? 1 : 0;
-  zoom = lerp(1, cabinZoom(), zoomT);
+  zoomT = scene === 'cabin' ? 1 : 0;
+  zoom = zoomT ? cabinZoom() : 1;
   updateFX(dt);
   AU.update(dt);
   if (lastCoinsT !== null && S.coins > lastCoinsT) S.td.coins += S.coins - lastCoinsT;
@@ -36,7 +35,7 @@ function update(dt) {
   if (scene === 'sea') updateSea(dt);
   else if (scene === 'dive') updateDive(dt);
   else updateCabin(dt);
-  const tgt = scene === 'cabin' ? S.boatX - 28 - VW / 2 : clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  const tgt = scene === 'cabin' ? S.boatX + CABIN_CENTER - VW / 2 : clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
   camX = lerp(camX, tgt, 1 - Math.exp(-dt * MO(4, 2.4)));
   fx = S.boatX - camX - 28;
   fy = WL - 76;
@@ -147,7 +146,7 @@ function actions() {
     if (!S.leg.tarp) return [{ label: 'Uncover', run: uncover }];
     const dk = nearDock(),
       l = [{ label: 'Cast', run: startDive }];
-    if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: dock });
+    if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: () => openDockConfirm(dk) });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
     if ((S.pip.find || pipHungry()) && Math.abs(B.v) < 40)
       l.push({ label: S.pip.find ? "Pip's find" : 'Feed Pip', run: pipTap });
@@ -178,8 +177,7 @@ function onAction(second) {
   const a = actions()[second ? 1 : 0];
   if (a) a.run();
 }
-function dock() {
-  const d = nearDock() || DOCKS[0];
+function dock(d = nearDock() || DOCKS[0]) {
   AU.sfx('dock');
   B.v = 0;
   B.docked = true;
@@ -251,8 +249,8 @@ function render() {
   PV = Math.floor(S.time / 3);
   LIQ = Math.round(P.li * 24);
   spBudget = 3;
-  spOff = zoomT > 0.002 && zoomT < 0.998;
   if (scene === 'dive') renderDive(P);
+  else if (scene === 'cabin') renderCabin(P);
   else renderSea(P);
   if (fade > 0) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);

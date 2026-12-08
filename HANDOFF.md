@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 8 December 2026** (0.5.2 Surprises release). Update this date and
+**Last updated: 8 December 2026** (0.5.3 Cabin and Garden release). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -121,8 +121,10 @@ Full details, including every fixed bug, are in `CHANGELOG.md`. In short:
   Numbers: skill levels need 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and 10,000 XP; hearts need
   30, 70, 120, 180, 250, 340, 450, 580, 730 and 900 points (tables `XPT`, `FR_AT`, `FR_GAIN` in
   `02-data.js`).
-- **0.5.2 Surprises (current)** Weather, one daily surprise, Penny and Grandpa Wren’s letters, Rusty,
+- **0.5.2 Surprises** Weather, one daily surprise, Penny and Grandpa Wren’s letters, Rusty,
   save export/import, and the hidden playtest tools.
+- **0.5.3 Cabin and Garden (current)** Dedicated interior camera and quieter waves, a workshop
+  exit, clearer garden tiles and bulk actions, and tap-to-confirm Sleep and Dock.
 
 ## What comes next
 
@@ -157,6 +159,22 @@ preview also passed a Clipboard API transfer between two separate HTTP origins u
 
 **Next build:** 0.6 Friends and pets. The Claude artifact mirror is updated separately by the owner’s
 Claude session.
+
+**Exploration plan.** In 0.6, Auntie Ondo is a changing stop within the existing waters. For 0.7,
+plan a short crossing toward Beacon Two with one optional tidal cave and a Tidal engine
+full-throttle prototype. Keep the cave optional for story progress and check on a phone that the
+landmark, dock, and safe high-tide alternative are easy to understand. Tune travel time, fuel use,
+tide timing and controls in playtest, then apply the approach to Fernwick in 0.8. The full proposal
+and playtest questions are in `docs/DESIGN.md` under Exploration and repeat visits and Sailing speed.
+
+**Interaction pass in 0.5.3.** Sleep and Dock use a tap or click followed by confirmation.
+The garden displays the next action and crop progress and treats moss consistently in bulk and
+individual actions. The cabin is rendered as a separate interior using the existing room layout.
+Watch whether players find the bed, ladder, and workshop door on a phone. The 0.8 farming work
+can build on this loop with more crop choices, requests, recipes, and processing.
+The full 0.5.3 suite passed 283 checks across all 14 suites. Screenshots were checked on PC,
+portrait phone, and small landscape phone layouts, including the furnished interior and workshop
+door. The full-suite benchmark measured about 58 canvas calls per frame inside the cabin.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events

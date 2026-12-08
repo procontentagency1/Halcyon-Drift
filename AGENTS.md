@@ -71,7 +71,7 @@ js/                   the game, split by topic; loaded in file-name order
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
   07-draw-world.js    sky, sea, islands, harbor, beacon, buoys, pickups
-  08-draw-boat.js     the Kettle (outside and cut-away), and people
+  08-draw-boat.js     the Kettle, its separate cabin view, and people
   09-draw-sea.js      fish art, composing the sea scene, ambient life
   10-dive.js          the fishing mini-game
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
@@ -203,8 +203,9 @@ The code uses some very short names for things used on almost every line:
   Boat art is drawn in **boat-local** units: the hull spans x −120 to 140, the deck is at y −28, the lower
   floor at y −88 to −28, the upper floor at −131 to −88, the roof at −138, the mast at x 110.
   `HD.toScreen(x, y)` and `HD.toLocal(px, py)` convert boat-local units to screen pixels and back.
-- **Scenes.** `scene` is `'sea'`, `'dive'` or `'cabin'`. The cabin is the same boat drawn zoomed in with
-  the walls cut away (`cut = true`).
+- **Scenes.** `scene` is `'sea'`, `'dive'` or `'cabin'`. `renderCabin()` gives the interior its own
+  camera and cached room art while keeping the boat-local coordinates for furniture and clutter.
+  The sea and its reflections are drawn only in the sea view.
 - **Panels.** `panel(title, html, onClose)` opens the modal and pauses the game. Buttons inside use
   `data-act` / `data-id` attributes and one delegated `pB.onclick` handler per panel. Re-render a panel by
   calling its open function again (keep the scroll position if the list is long, as `openGarden` does).
@@ -212,7 +213,8 @@ The code uses some very short names for things used on almost every line:
 - **Controls.** The action buttons come from `actions()` (`13-loop.js`): a list of `{ label, run }` for what
   is in reach, best first. The big button runs `[0]`, the small one `[1]`. Add a new action there, not as a
   special case in `onAction` or the HUD. Everything else is a tap: `cabinTap`, `seaTap` and `friendTap`.
-  The Kettle's own things win a tap over a friend standing behind her.
+  Sleep and Dock confirm after a normal click or tap. The fishing button handles the press and
+  release separately while hooking or reeling.
 - **Friends.** Hearts come from points (`FR_AT`), skills from XP (`XPT`), both in `02-data.js`; what a chat
   or gift gives is `FR_GAIN`. Show a friend with `npcCard(id)` (short, at their place) or `npcHTML(id)`
   (full, Friends tab), never a new card. A new friend needs: `NPCS` and `S.fr` entries, a `ROUTINE` and
@@ -281,7 +283,7 @@ npm run format           # format js/ with Prettier
   (`H.tapLocal`, button clicks), and use `HD` only to set up state or read results.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run on the 0.5.2 Surprises build was **269 passed, 0 failed**.
+- The last full run on the 0.5.3 Cabin and Garden build was **283 passed, 0 failed**.
 - Performance at 0.5.1, canvas calls per frame: harbor about 1,980, sea about 1,770, cabin about 1,680.
   Budgets: harbor 2,400, sea 2,200, mesas 2,500, flats 2,500, cabin 3,800, dive 1,200.
 

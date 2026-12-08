@@ -155,7 +155,7 @@ function paintNear(x, cvs, s, P) {
   drawBeacon(x, P);
   drawBuoys(x, P);
   drawPickups(x, P);
-  drawBoat(x, P, zoomT > 0.5 && s === 1);
+  drawBoat(x, P);
   drawGulls(x);
   if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
   if (s === 1) drawSaying(x);

@@ -4,18 +4,22 @@
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= cabin ================= */
+const CABIN_CENTER = 8;
+const CABIN_EXIT = { x: 103, y: -70, w: 16, h: 42 };
 function enterCabin() {
-  if (scene !== 'sea') return;
+  if (scene !== 'sea' || fadeTo) return;
   if (!S.leg.tarp) {
     toast('Pull the tarp off the Kettle first. Tap her, or press Uncover.');
     return;
   }
   AU.sfx('door');
   scene = 'cabin';
-  pipIndoors();
+  fade = MO(0.5, 0);
   CH.f = 0;
   CH.x = 30;
-  CH.tx = null;
+  pipIndoors();
+  CH.tx = CH.after = null;
+  CH.v = CH.amt = 0;
   deco = false;
   B.v = 0;
   if (!S.seenCabin) {
@@ -24,8 +28,12 @@ function enterCabin() {
   }
 }
 function leaveCabin() {
-  if (scene === 'cabin') AU.sfx('door');
+  if (scene !== 'cabin' || fadeTo) return;
+  AU.sfx('door');
   scene = 'sea';
+  CH.tx = CH.after = null;
+  camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  fade = MO(0.5, 0);
   deco = false;
 }
 function screenToLocal(px, py) {
@@ -64,18 +72,21 @@ function cabinTap(px, py) {
       }
     return;
   }
+  const exit = CABIN_EXIT;
+  if (p.x >= exit.x && p.x <= exit.x + exit.w && p.y >= exit.y && p.y < exit.y + exit.h) {
+    walkTo(0, exit.x + exit.w / 2, leaveCabin);
+    return;
+  }
   const f = p.y < -86 ? 1 : 0,
     inBoat = p.x > -126 && p.x < 144 && p.y > -140 && p.y < 10,
     ck = f === 0 && inBoat ? nearClutter(p.x) : null,
     target = inBoat ? INTER.find(o => o.f === f && Math.abs(o.x - p.x) < 12 && o.id !== 'ladder') : null;
-  // junk and furniture first (they stay put; Pip wanders onto them), then Pip, then friends outside
+  // Clutter and furniture go first because Pip wanders in front of them.
   if (ck === null && !target && inBoat && pipHit(p)) {
     walkTo(PIP.f, clamp(PIP.x, FLOORS[PIP.f].x0, FLOORS[PIP.f].x1), pipTap);
     return;
   }
-  // the Kettle's own things win over a friend standing behind her; anything else may be a friend
-  if (ck === null && !target && friendTap(px, py)) return;
-  if (p.y < -140 || p.y > 10) return;
+  if (!inBoat || p.x < -106 || p.x > 128 || p.y > -23) return;
   if (f === 1 && !S.leg.rest.upper) {
     askTobi();
     return;

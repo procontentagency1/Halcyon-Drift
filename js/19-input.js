@@ -25,7 +25,10 @@ function hold(btn, key) {
 }
 hold(el.L, 'l');
 hold(el.R, 'r');
+let fishingPress = false;
 el.act.addEventListener('pointerdown', e => {
+  fishingPress = scene === 'dive' && (D.state === 'bite' || D.state === 'reel');
+  if (!fishingPress) return;
   e.preventDefault();
   I.act = 1;
   el.act.classList.add('on');
@@ -38,6 +41,11 @@ const actOff = () => {
   I.act = 0;
   el.act.classList.remove('on');
 };
+el.act.addEventListener('click', e => {
+  // Hooking and reeling already handled this pointer press. Other actions use a regular tap.
+  if (!fishingPress || e.detail === 0) onAction();
+  fishingPress = false;
+});
 el.act.addEventListener('pointerup', actOff);
 el.act.addEventListener('pointercancel', actOff);
 el.act.addEventListener('lostpointercapture', actOff);
