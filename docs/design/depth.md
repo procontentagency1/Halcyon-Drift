@@ -61,7 +61,7 @@ restored. **Rules:**
 | Crafting recipes | 5 | about 130 | 80 | every version |
 | Processing machines | 0 | about 15 | 10 | 0.9, 0.10 |
 | Ranch animals | 0 | about 10 | 7 | 0.10 |
-| Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.12 |
+| Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.10, 0.12 |
 | Cave creatures, weapons, rings | 0, 0, 0 | 40+, 50+, 30 | 24, 15, 16 | 0.8 on |
 | Festivals a year | 0 (weekly moon events) | about 10 | 8 (2 a season) and the weekly moon events | 0.7 on |
 | Logbook pages (like bundles) | Beacon One's 3 sets | 30 bundles | 30 pages | 0.7 on |
@@ -129,7 +129,7 @@ items beats filler, and the owner can move a number.
 Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
 - **Animals and machines:** 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
-- **Caves:** creatures, weapons and rings come in 0.8, 0.12 and 0.14, reaching 24, 15 and 16.
+- **Caves:** creatures, weapons and rings come in 0.8, 0.10, 0.12 and 0.14, reaching 24, 15 and 16.
 - **Lines:** each person reaches about half their `docs/WRITING.md` target in the version they arrive,
   and the full target by 0.15.
 

@@ -112,7 +112,7 @@ version table is its Build plan. In short:
 | 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
-| 0.10 | 3: the Ranch | The underwater layer and sea animals |
+| 0.10 | 3: the Ranch | The underwater layer and sea animals, cave floors 11–20 (Glimmer iron) |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
@@ -154,12 +154,8 @@ and letters work in every season. Play each version yourself before calling it f
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/DESIGN.md`). Offline install (PWA) comes later, at the owner's
-wish. Save slots and a settings menu go in 0.7.1 (decided 8 December 2026). Still open:
-
-1. **When do cave floors 11–20 (Glimmer iron) open?** The plan has floors 1–10 in 0.8 and floors 21–30
-   with Saltmarrow in 0.12, but no version for 11–20, which Glimmer iron tools, the Gale engine and the
-   Kettle's Glimmer iron fittings need. Claude's suggestion: with 0.9 or 0.10, so the metals come one
-   per stage. Ask before the 0.8 spec.
+wish. Save slots and a settings menu go in 0.7.1, and cave floors 11–20 with Glimmer iron in 0.10
+(both decided 8 December 2026). No question is open now.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.

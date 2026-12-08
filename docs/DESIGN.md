@@ -15,11 +15,11 @@ decision.
 | File | Sections |
 |---|---|
 | `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, **Decision log** |
-| `docs/design/world.md` | World and story, Seasons and acts, People, Every place worth returning to, Story steps in later versions, Faith and kindness |
+| `docs/design/world.md` | World and story, Seasons and acts, People, Every place worth returning to, Wren's writings, Story steps in later versions, Faith and kindness |
 | `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
-| `docs/design/sea.md` | The sea, The chart (routes and navigation), What opens when, Exploration, the Deep Caves, Sailing speed (engines and boosts), Fishing |
+| `docs/design/sea.md` | The sea, The chart (routes and navigation), What opens when, Exploration, the Deep Caves, Where every material comes from, Sailing speed (engines and boosts), Fishing |
 | `docs/design/depth.md` | Depth plan: the item web, counts against Stardew, what each system needs, order of work |
 | `docs/WRITING.md` | How to write people, lines, letters and scenes |
 
@@ -355,14 +355,14 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size) | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places | Planned |
 | 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
-| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show; cave floors 11–20 and Glimmer iron | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, songs, the seabed farm | Planned |
@@ -591,3 +591,10 @@ a visible change; the Kettle gets more beautiful and more advanced (warm and han
 inside and out with each metal of the material ladder, through a fittings job with one small gain;
 the garden, the animal buildings and the underwater layer each have a visible ladder; every animal
 owned is drawn; the harbor and the lit routes change too; the view at anchor and the Kettle album in 0.7.5.
+
+**8 December 2026, by the owner:** every basic material has four ways in (a main source with a tool,
+random finds, a shop fallback, automation later) and every area a signature material (`docs/design/sea.md`,
+Where every material comes from). Wren's writings are of three kinds, each placed on purpose: the
+journal in fixed places per chapter, about 20 secret notes per open route with a weekly guarantee, and
+logbook pages that show where each item comes from (`docs/design/world.md`). Cave floors 11–20 and
+Glimmer iron come in 0.10, so the metals arrive one every two versions (0.8, 0.10, 0.12, 0.13 to 0.14).

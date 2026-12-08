@@ -43,6 +43,9 @@ and 0.11); a 0.15 Polish version; every spec covers content targets, music and s
 side places; a table of content targets per version; save slots and a settings menu in 0.7.1.
 Visible progress: the Kettle, the garden, the animal buildings, the underwater layer, the harbor and
 the routes each get a ladder of visible stages; every version must show a visible change.
+Where every material comes from (a main source with a tool, random finds, a shop fallback, automation
+later); Wren's writings placed on purpose (journal, secret notes, logbook pages); cave floors 11–20 and
+Glimmer iron in 0.10.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

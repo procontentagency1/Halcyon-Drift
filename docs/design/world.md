@@ -1,7 +1,7 @@
 # Halcyon Drift design: World, story and people
 
 Part of the design; the index, the Vision, the Build plan and the Decision log are in `docs/DESIGN.md`.
-The world, its story, every person, every place and the values the game carries (Faith and kindness). The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
+The world, its story, every person, every place, Wren's writings and the values the game carries (Faith and kindness). The rules of `docs/DESIGN.md` apply here: change a decision only with the owner, note the
 date, and add a line to the Decision log.
 
 ## World and story
@@ -105,6 +105,29 @@ chapter.
   widened (1.1 Fernwick, 1.2 Coralcourt, …). Town panels keep an illustration with the people in it.
 - **Missions are spread on purpose:** a new chapter adds its town's mission source, so the harbor never
   holds every goal.
+
+### Wren's writings (decided 8 December 2026)
+
+Until 0.6.0 Wren's seven journal notes came from bottles at random (a 70% chance each, in order), so
+they could all be found in the first week, anywhere, tied to nothing. From 0.7.4 his writings are of
+three kinds, each placed on purpose:
+
+1. **Wren's journal (story).** Placed by hand in one place each: under a floorboard during the
+   restoration, in a drawer at Beacon One, left with Pell, one at every beacon. Each sets up the next
+   chapter and pays off in it (the story's setups and payoffs). Locked to its chapter, so it never spoils
+   the story, and never from a random bottle. The seven notes in the game move to fixed places.
+2. **Secret notes (treasure hunts, about 20 by 1.0).** Two or three per route plus the harbor. Each is a
+   riddle pointing to a real landmark ("at full moon, behind the Mesas' twin rocks") and leads to
+   something real: a treasure, a hidden spot, a hint for a legendary fish. Found in bottles, Pip's finds,
+   fishing junk and cave chests, **only for routes already open**, and at least one a week until the
+   open ones are found, so luck never starves the player.
+3. **Logbook pages (bundles, 3 to 5 per chapter).** Each page mixes the chapter's new system with things
+   from the last one or two chapters, so it also guides the player back through what they know. Every
+   wanted item shows where it comes from ("Sunsnapper · Mesas, dawn"); a finished page visibly restores
+   something (Vision to 1.0, What ties every system together).
+
+**When:** 0.7.4 secret notes on the first routes and the journal moved to fixed places; 0.7.5 the
+logbook pages with their source hints.
 
 ## Story steps in later versions
 

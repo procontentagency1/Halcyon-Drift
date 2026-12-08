@@ -22,9 +22,9 @@ The first roof drip coil stays Tobi's job as a story moment (0.6); later drip co
 | Tier | Material | From | Name on tools and weapons |
 |---|---|---|---|
 | Basic | Driftwood, scrap, glass, kelp, shells | The sea and the harbor | Plain |
-| 1 | Reefcopper | Deep Caves floors 1–10 | Reef |
-| 2 | Glimmer iron | Floors 11–20 | Glimmer |
-| 3 | Moonsilver | Floors 21–30 (Saltmarrow) | Moonsilver |
+| 1 | Reefcopper | Deep Caves floors 1–10 (0.8) | Reef |
+| 2 | Glimmer iron | Floors 11–20 (0.10) | Glimmer |
+| 3 | Moonsilver | Floors 21–30 (Saltmarrow, 0.12) | Moonsilver |
 | 4 | Songsteel | Bosses and the Tidefolk | Song |
 
 No other currencies: TM, the basic materials, the four tiers, and song-shards for the beacons only.
@@ -148,7 +148,7 @@ it going to the end.
 | Restored | Fresh paint, mast lamps lit, roof garden alive | Clean and warm, oil lamps | In the game |
 | Reefcopper fittings | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
 | Stern deck (Build catalogue) | A longer stern; the engine turning in view | An outdoor workbench and the smoker | 0.9 |
-| Glimmer iron fittings | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | When floors 11–20 open |
+| Glimmer iron fittings | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | 0.10 (floors 11–20) |
 | Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11 |
 | Moonsilver fittings | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
 | Songsteel fittings | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
