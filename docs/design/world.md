@@ -54,18 +54,24 @@ need to finish an act within its season.
 | **Rusty**, Tobi's dog | Tobi's shed | Dozes by the shed; later has puppies | 0.5.2 |
 | **Penny**, the gull postie | Lantern Harbor | Brings a letter to the Kettle's mailbox each morning | 0.5.2 |
 | **Auntie Ondo** | At sea | Travelling trader boat twice a moon cycle: recipes, rare seeds, furniture, barter | 0.6 |
-| **Kiki and Bas** | Lantern Harbor | Twins with dock challenges, prizes of stickers and boat decorations; now and then mischievous | 0.6 |
-| **Mira** | Lantern Harbor | Cheerful animal lover; runs the adoption house | 0.6 |
+| **Kiki and Bas** | Lantern Harbor | Twins with dock challenges, prizes of stickers and boat decorations; now and then mischievous; they host the festival games, and their sticker album becomes the Collections book | 0.6 |
+| **Mira** | Lantern Harbor | Cheerful animal lover; runs the adoption house; every animal comes through her: pets, sea companions (0.8) and ranch animals (0.10), like Marnie | 0.6 |
 | **Nell** | Fernwick Floats | Botanist on the farm rafts: seeds for every season, garden tips, fabric | Chapter 3 |
-| **Sora and Ilo** | Coralcourt | Twin glassmakers: windows, lamps, the aquarium | Chapter 4 |
+| **Sora and Ilo** | Coralcourt | Glassmakers, an old master and her young apprentice (not twins: the harbor already has Kiki and Bas): windows, lamps, the aquarium | Chapter 4 |
 | **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Chapter 5 |
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
-| The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
-| The blacksmith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
-| **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends | Chapter 3 |
+| The blacksmith (to design in the 0.8 spec) | Lantern Harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
+| The keeper of the library and museum (to design) | Lantern Harbor | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
+| The night cook (to design) | Lantern Harbor | A noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
+| **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
+
+**Every person has a purpose (decided 8 December 2026).** No one is "only a friend". Each person has at
+least three of five roles: (1) a service (a shop, teaching, building), (2) a source of missions or
+requests, (3) an arc tied to the main story, (4) a part in a festival, (5) something they open in the
+game's systems (recipes, items, places). A character sheet (`docs/WRITING.md`) names which.
 
 Target by the ending: about 22 to 26 people. Lantern Harbor grows to 8 to 10 (two or three new
 residents over the chapters), and each new town gets 3 or 4. Every person gets a distinct look
@@ -83,18 +89,18 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 
 | Place | People by 1.0 | Own missions and weekly reason | Chapter |
 |---|---|---|---|
-| Lantern Harbor | 9: Marisol, Tobi, Mira, Kiki and Bas, the aquarium keeper, the blacksmith, two more | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
+| Lantern Harbor | 8: Marisol, Tobi, Mira, Kiki and Bas, the blacksmith, the keeper of the library and museum, the night cook | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
 | Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
-| Hush Atoll | 2: Anwen and one more (to design) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
-| Fernwick Floats | 3: Nell and two more (to design); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
-| Coralcourt | 3: Sora, Ilo and one more (to design) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
-| Saltmarrow | 3: Juno and two more (to design) | Juno's salvage contracts; wreck relics for Collections | 5 |
-| Kelp Cathedral | 2: Hum and one more Tidefolk (to design) | Song barter with the Tidefolk; song-pearls | 6 |
-| Spireback Atolls | 2: the last keeper and one more (to design) | Big catches on rough-sea days; storm glass | 7 |
+| Hush Atoll | 2: Anwen and the radio operator (weather and tide forecasts, radio shows with recipes, like Stardew's TV) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
+| Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
+| Coralcourt | 3: Sora, Ilo and the painter (wallpaper, the furniture catalogue, paint for buildings) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
+| Saltmarrow | 3: Juno, the engine mechanic (parts, help with Refits) and an old salvage captain (wreck relics, the story of Wren's first boat) | Juno's salvage contracts; wreck relics for Collections | 5 |
+| Kelp Cathedral | 2: Hum and a Tidefolk song teacher (the songs) | Song barter with the Tidefolk; song-pearls | 6 |
+| Spireback Atolls | 2: the last keeper and a storm fisher (legendary fish hints, a rough-sea contest) | Big catches on rough-sea days; storm glass | 7 |
 | At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |
 
-That is about 26 people, inside the 22 to 26 target; about ten are still to design, two or three per
-chapter.
+That is 25 people and Director Vale, inside the target. About ten still need a character sheet, two or
+three per chapter, but each already has a role; their names and natures are written in the chapter's spec.
 
 - **Life at sea too:** each route has its own encounters (other fishers, a boat in trouble to help,
   which ties to Faith and kindness) and daily surprises of its own, so the crossing feels inhabited.

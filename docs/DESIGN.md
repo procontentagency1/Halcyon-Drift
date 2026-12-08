@@ -16,7 +16,7 @@ decision.
 |---|---|
 | `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, **Decision log** |
 | `docs/design/world.md` | World and story, Seasons and acts, People, Every place worth returning to, Wren's writings, Story steps in later versions, Faith and kindness |
-| `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, A day, Resources |
+| `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, Shops and convenience, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
 | `docs/design/sea.md` | The sea, The chart (routes and navigation), What opens when, Exploration, the Deep Caves, Where every material comes from, Sailing speed (engines and boosts), Fishing |
@@ -193,7 +193,7 @@ the player's work feel wrong. Lighting a beacon is now **always good**.
 |---|---|---|---|---|
 | Prologue (built; 0.6.1 polishes it) | Beacon One, Lantern Harbor | Marisol, Tobi, Pell | Restore the Kettle, light Beacon One | Fishing, garden, friends, pets |
 | 1 | Beacon Two, past Moonglass Flats | Dr. Anwen Ka | **The calf** in a hidden cove with Wren's note; Anwen helps her grow strong | Festivals, calendar, Wren's logbook pages, the calf, tidal cave |
-| 2 | The Deep Caves under the harbor | Tobi, the aquarium keeper | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the calf senses song-stones and guides it; dark-touched creatures | Submarine combat, sea companions, tool upgrades |
+| 2 | The Deep Caves under the harbor | Tobi, the blacksmith | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the calf senses song-stones and guides it; dark-touched creatures | Submarine combat, sea companions, tool upgrades |
 | 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | The Guild arrives, kind and cautious; Fernwick says Wren left his family; Tobi admits his resentment; the calf tows the raft | The homestead aboard, coral trees, processing, ranch |
 | 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for the beacon's lens; a frightened Tidefolk child; the calf finds a hidden route | The Kettle's third floor, free decorating, customising |
 | 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | Wren's first boat and journal: the mother's rescue and Wren's promise; the calf sings her mother's song | Crane, dive bell, deeper caves |
@@ -355,10 +355,10 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026) | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle | Planned |
-| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop and "Buy what's missing" | Planned |
+| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue | Planned |
 | 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks | Planned |
@@ -620,3 +620,13 @@ Tools: five at the blacksmith, five tiers each (watering can, boat hook, kelp si
 pail); the seed basket is dropped for swiping a row; the rod is gear and the drill a module. What is
 fixed to the Kettle is Tobi's, what you carry comes from a shop or the blacksmith. Gear in year one
 (0.7.1, 0.7.3, 0.7.4). A Machines family in crafting; make 1, 5 or 10 at once.
+
+**8 December 2026, by the owner:** every person has a purpose: at least three of five roles (a service,
+missions, a story arc, a festival part, something they open). Roles tidied: Mira handles every animal
+(the aquarium keeper is dropped), the blacksmith gives the cave hunting goals, Sora and Ilo are master
+and apprentice instead of twins, Kiki and Bas host festival games and their album is the Collections
+book, Vale runs the harbor orders board. Every open slot has a role (Lantern Harbor's library and museum
+keeper and night cook; Hush Atoll's radio operator; Fernwick's tailor and miller; Coralcourt's painter;
+Saltmarrow's mechanic and salvage captain; a Tidefolk song teacher; a storm fisher), 25 people and Vale
+by 1.0. Shops and convenience: no supermarket villain; Marisol as the one stop, "Buy what's missing",
+Penny's catalogue by mail, open or closed on the map.

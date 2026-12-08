@@ -93,7 +93,7 @@ restored. **Rules:**
 - **Deep Caves:** the way down is found by breaking rocks and coral (sometimes hidden); a stop every
   5 floors; treasure floors and swarm floors; ore nodes for the material ladder; **cave nodules** opened
   at the blacksmith for minerals and Collections; cave-only fish in pools; three bands with their own
-  look, creatures and ore; a boss every 10 floors; **hunting goals** from the aquarium keeper (defeat
+  look, creatures and ore; a boss every 10 floors; **hunting goals** from the blacksmith (defeat
   so many of a creature for a reward, like Stardew's guild); rings found and crafted.
 - **Friends:** five heart scenes for core people, birthdays, gift tables, lines for every season,
   weather and heart band, a web of ties between people (`docs/WRITING.md`).
@@ -125,8 +125,8 @@ items beats filler, and the owner can move a number.
 | 0.11 | 19 | 36 | 40 | 65 | 115 | 8 |
 | 0.12 | 22 | 40 | 43 | 70 | 125 | 8 |
 | 0.13 | 24 | 44 | 46 | 74 | 135 | 8 |
-| 0.14 | 27 (26 and Vale) | 48 | 48 | 77 | 142 | 8 |
-| 0.15 | 27 | 50 | 50 | 80 | 150 | 8 |
+| 0.14 | 26 (25 and Vale) | 48 | 48 | 77 | 142 | 8 |
+| 0.15 | 26 | 50 | 50 | 80 | 150 | 8 |
 
 Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.

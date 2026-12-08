@@ -228,6 +228,35 @@ the moon instead of named days.
   [Exploration and repeat visits](sea.md#exploration-and-repeat-visits) and [Sailing speed](sea.md#sailing-speed).
   The cave is optional for the main story. Keep the festival and Beacon Two milestones in scope.
 
+## Shops and convenience (decided 8 December 2026)
+
+The four places to upgrade (`docs/design/building.md`) are only for upgrades; ordinary shops stay many,
+one per trade, like Stardew's. What Stardew's supermarket gives (one stop for everything) is taken
+without its corporate villain, which would fight the cozy tone and the story:
+
+1. **Marisol's general store** is the one stop at the harbor: this season's seeds, basic materials at
+   the fallback price, fuel, bait and simple food (0.7.1).
+2. **"Buy what's missing":** when a recipe or an upgrade lacks something a shop sells, one tap buys all
+   of it (0.7.1). Made for phones.
+3. **Penny's catalogue:** basic goods of any shop you have visited can be ordered from the Kettle by mail,
+   about 15% dearer, delivered the next morning (0.7.4, when a second town opens). Rare and weekly goods
+   are bought in person only, so every town keeps its reason to visit.
+4. **Open or closed on the map**, so no one sails to a shut door (0.7.2, with the boardwalk).
+
+| Trade (Stardew) | Halcyon Drift |
+|---|---|
+| General store and seeds (Pierre) | Marisol; Nell's rare seeds; Ondo |
+| Builder (Robin) | Tobi |
+| Blacksmith (Clint) | The blacksmith (0.8) |
+| Fish shop (Willy) | Marisol (the rod moves there in 0.7.1) |
+| Animals (Marnie) | Mira |
+| Travelling cart | Ondo |
+| Saloon | The night cook (0.7.2) |
+| Clothes | The tailor at Fernwick (0.11) |
+| Furniture | Marisol, then the painter at Coralcourt (0.11) |
+| Secret shop (Krobus) | Tidefolk barter |
+| Night market | The Moon Market, every full moon |
+
 ## A day
 
 One day runs **12 real minutes**, from 6:00 to 2:00 (`S.time += dt / 0.6`). **Decided** 8 Dec 2026:
