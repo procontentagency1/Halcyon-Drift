@@ -22,9 +22,10 @@ them. If you cannot reach them, work in the repository and tell the owner.
 
 ## Starting a new conversation
 
-1. Read `AGENTS.md`, then this file to the end. Claude Code loads both through `CLAUDE.md`.
+1. Read `AGENTS.md`, then this file to the end (Claude Code loads both through `CLAUDE.md`), then the
+   top of `CHANGELOG.md` (Unreleased and the latest version).
 2. Check the repository is clean and current: `git status`, `git log --oneline -5`.
-3. Run the tests once before changing anything (`node tests/run.js`, about 3 minutes; see AGENTS.md for
+3. Run the tests once before changing anything (`node tests/run.js`, about 4 minutes; see AGENTS.md for
    cloud sessions). They should all pass. If not, tell the owner before building on top.
 4. Ask nothing the documents already answer. If the owner's request touches an open question below,
    ask that question first.
@@ -53,6 +54,15 @@ A prompt the owner can paste to start a new conversation:
   test (see `tests/06-small-phone` and `07-controls`).
 - Stardew Valley is the reference for pacing and feel; Spiritfarer, Dredge and Orion Blue for other parts
   (see the design document). Never copy another game's names, characters, art or music.
+- **The owner's taste**, learned from feedback so far:
+  - Art: soft pastel with a light texture, not plastic-smooth and not chunky pixels; characters with
+    some detail. Beauty is never traded for speed.
+  - Motion: calm and natural. Floppy walking and fast bobbing made the owner dizzy; walking was tuned
+    faster twice. Always offer Reduce motion.
+  - Game design: fun and "addictive" in the cozy, Stardew way; always a clear goal; engaging but never
+    a burden; pacing quick at first and slower in the middle.
+  - Simple to use but not too simple: controls should never block each other.
+  - This is a personal side project, not for sale.
 - Git: push only when asked. A push to `main` goes live on GitHub Pages, and the game artifact is public,
   so both get only finished, tested work.
 
@@ -82,66 +92,19 @@ Useful for writing letters, lines and events that fit the story.
 
 ## Version history
 
-- **0.1–0.3** The sea in three zones, sailing, the fishing mini-game, the harbor (Marisol's shop,
-  Tobi's slipway), the cabin with cooking, crafting and decorating, friends (Marisol, Tobi, Old Pell),
-  skills, Beacon One and its lighting, map, logbook, day summary, requests, generative music,
-  the first-voyage guide, reduced motion, phone layout.
-- **0.3.1** Performance: sprite cache, cached people poses, half-size reflections, adaptive quality.
-  About 10× fewer canvas calls per frame with the same look.
-- **0.4 Legacy** The game now starts with Grandpa Wren's letter and a wrecked Kettle:
-  - Opening: letter, Marisol's welcome scene, tarp over the boat, five piles of clutter in the cabin
-    (each gives something), a boarded-up upper floor.
-  - Restoration at Tobi's slipway, one job at a time, finished overnight: open the galley (needed to cook),
-    patch the engine (until then the Kettle cannot leave the Shallows), re-plank the hull (until then
-    repairs stop at 70), rewire the mast lamps.
-  - Upkeep: barnacles, moss, snagged driftwood and guano appear on the boat, 2–3 per night, at most 8.
-    Tap to scrape (2 energy); each gives a material. Many barnacles slow the boat a little.
-    Self-patch the hull with 2 driftwood (+10, up to 80) from the logbook's Kettle tab; Tobi repairs to 100.
-    The scraper can be upgraded twice (Copper, Brass).
-  - Garden: 4 roof pots (tend anywhere) and a 24-spot raft beside the harbor dock (tend when stopped at
-    the harbor). Five Bloomtide crops, seeds at Marisol's with a "won't ripen in time" warning.
-    A crop grows one day per watered day. Guano fertilizer: one day faster. Moss compost: 50% chance of one extra crop at harvest.
-    Season turn: crops still in the ground wither into sea moss, with a 3-day warning.
-  - Old saves load as a fully restored Kettle and get the pots, the raft and 10 radish seeds as a gift.
-  - Tests moved into `tests/` with one runner; `AGENTS.md` and this file added.
-  - Code split from one `game.js` into 20 files in `js/`, formatted with Prettier; no change for players.
-  - Fixes from playing on a phone: the net on the deck could not be cleared on small screens, and the
-    screen flickered when auto quality changed resolution (tests in `tests/06-small-phone.test.js`).
-  - On phones held upright, the tip card now sits low on the screen so it never covers the boat.
-  - Cabin speed: the cut-away cabin is drawn once into the sprite cache and only what moves (stove flame,
-    tank fish, lamp glows) is drawn each frame: about 45% fewer canvas calls. Below 20 fps the game now
-    takes two small steps per frame, so a slow phone no longer plays in slow motion. Deck debris is no
-    longer drawn on the cabin floors (it could not be scraped from inside).
-  - Controls reworked (tests in `tests/07-controls.test.js`):
-    - `actions()` in `13-loop.js` lists what is in reach, nearest first. The big button runs the first;
-      a small pink button above it runs the second (`G` on a keyboard). So Dock no longer hides Cast near
-      the harbor, and Clear no longer hides Sleep at the buried bed.
-    - In the cabin the Cabin button reads Go out. The big button hides when nothing is in reach, so it can
-      no longer throw you outside by accident.
-    - Friends are tappable (`friendTap` in `16-friends-days.js`): Marisol opens Friends, Tobi or his shed
-      opens the Slipway (now with his chat and gift card on top), Old Pell opens his tab. A speech bubble
-      shows over friends who have not been chatted with today. Tapping the boarded-up galley asks Tobi.
-    - Tap order: the Kettle's own things (junk, furniture, debris) first, then friends, then the rest.
-- **0.5.1 Lively Harbor, part 1 (current)**
-  - Pacing like other farming games (tables in `02-data.js`): skill levels need 100, 300, 650, 1,150,
-    1,900, 3,000, 4,600, 6,900 and 10,000 XP in total, so level 5 comes around day 5 of steady fishing and
-    level 10 after about two seasons. Hearts need 30, 70, 120, 180, 250, 340, 450, 580, 730 and 900 points.
-    A chat gives 10, gifts 40 / 20 / 8 / −10 (loved / liked / other / disliked), at most one gift a day and
-    two a week per friend. A friend not chatted with for 3 days drifts 4 points a night, never below the
-    hearts earned. Sailing XP: 1 per 50 units and 2 per pickup. Older saves keep every level and heart
-    (converted once; `S.pace`).
-  - One friend card for everyone (`npcCard` in `16-friends-days.js`): a short card at each friend's place
-    (Marisol on Sell, Tobi on the Slipway, Pell on the beacon tab), the full card in the Friends tab.
-    Panels opened from a tap scroll to and highlight what was tapped (`focusIn`); the boarded-up galley
-    goes straight to "Open up the galley". New panels open at the top.
-  - Life (`12b-life.js`, data in `03b-life-data.js`): friends follow a daily routine (Marisol sweeps the
-    dock at midday, Tobi hammers at the slipway and takes lunch at Marisol's fish tank, Pell fishes at
-    dusk) and say short lines out loud that notice what you have done. Pip the lantern crab wants
-    breakfast each morning (kelp, or the cheapest fish), sometimes finds something the morning after,
-    follows you indoors, sleeps by the bed at night and dances after a great catch. Gulls perch on the
-    harbor lamp and the mast and fly off when the Kettle rushes past. The harbor cat naps on the crates
-    (the start of the cat's story in 0.6).
-  - Tests: `08-pace-and-cards`, `09-life`.
+Full details, including every fixed bug, are in `CHANGELOG.md`. In short:
+
+- **0.1–0.3** Sailing, fishing, the harbor, the cabin with cooking, crafting and decorating; the textured
+  art style, music, Reduce motion and the first-voyage guide; the beacon goal, friends, skills, map,
+  logbook, hotspots, requests and the morning summary.
+- **0.3.1** About 10× fewer canvas calls per frame with the same look.
+- **0.4 Legacy** Grandpa Wren's wrecked Kettle: the opening, restoration at Tobi's, upkeep, roof pots and
+  the raft garden; the code split into `js/`; the two-button controls; phone fixes.
+- **0.5.1 Lively Harbor, part 1 (current, live)** Stardew-like pacing for skills and friendship, one friend
+  card for everyone, friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat.
+  Numbers: skill levels need 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and 10,000 XP; hearts need
+  30, 70, 120, 180, 250, 340, 450, 580, 730 and 900 points (tables `XPT`, `FR_AT`, `FR_GAIN` in
+  `02-data.js`).
 
 ## What comes next
 
@@ -258,6 +221,8 @@ Ask these before building the part they affect. Do not decide them alone.
    confirmed. Ask before 0.7.
 
 ## Known issues and limits
+
+Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
 - Only Bloomtide crops exist. In the other seasons the seed stall says seeds arrive with the next update.
 - On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests

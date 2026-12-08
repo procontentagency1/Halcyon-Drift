@@ -46,7 +46,7 @@ separate from a save in the Claude artifact.
 ```
 npm install                      # dev tools only: Playwright, Prettier, acorn
 npx playwright install chromium  # once per machine
-npm test                         # every browser test (a few minutes)
+npm test                         # every browser test (about 4 minutes)
 node tests/run.js life           # only test files whose name contains "life"
 npm run test:perf                # canvas calls per frame against a budget
 npm run format                   # Prettier on js/

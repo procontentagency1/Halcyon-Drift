@@ -74,6 +74,7 @@ tests/                browser tests (Playwright); run with `npm test`
   09-life             routines, chatter, Pip, the harbor cat
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
+CHANGELOG.md          every feature, change and fixed bug, per version; add to it with every change
 HANDOFF.md            status, what's next, open questions, known issues, decisions, how the owner works
 README.md             for people: what the game is, how to run, host and test it
 CLAUDE.md             entry point for Claude Code; loads this file and HANDOFF.md
@@ -213,12 +214,23 @@ frame to about 1,700–3,000 without changing the look. Keep it there:
   not new code paths.
 - Do not add a framework, bundler or runtime dependency without asking.
 
+## When the owner reports a bug
+
+1. Reproduce it in a test first (usually in the matching test file, or `06-small-phone` for phone layout).
+   Look at the owner's screenshot carefully: note the device shape (portrait or landscape) and what is on
+   screen.
+2. Find the cause before changing anything, and explain it to the owner in plain Indonesian.
+3. Fix it, run the full tests, check screenshots, and add an entry under **Fixed** in `CHANGELOG.md`:
+   what the player saw, the cause, the fix. If it teaches something general, add a line to "Lessons from
+   past bugs" below.
+4. A bug you cannot fix now goes to Known issues in `HANDOFF.md`.
+
 ## Testing
 
 ```
 npm install              # once; installs Playwright, Prettier and acorn (dev only)
 npx playwright install chromium   # once, on a new machine
-npm test                 # all tests, about 2.5 minutes
+npm test                 # all tests, about 4 minutes
 node tests/run.js save   # only files whose name contains "save"
 npm run format           # format js/ with Prettier
 ```
@@ -246,14 +258,42 @@ the preinstalled Playwright cannot use), and you do not need `npm install` to ru
 
 Screenshots for your own checks belong in `tests/out/` or a scratch folder, never in the repository root.
 
+## Lessons from past bugs
+
+Each of these cost a round trip with the owner. Details per bug are in `CHANGELOG.md`.
+
+- **Phones first.** Most bugs were found on a small phone: a button covering a world object, a tap target
+  too small, a reach distance too short. Check every new tappable thing in `06-small-phone` sizes, in
+  landscape and portrait, and with the HUD buttons that can appear at the same time.
+- **One tap, one meaning.** Taps are resolved in a fixed order: the Kettle's clutter and furniture, then
+  Pip, then friends and the cat, then the rest. A new tappable thing gets a place in that order and a
+  test where it overlaps something else. Actions go through `actions()`, never a special case.
+- **A second action button can appear** (for example a hungry Pip adds "Feed Pip"). Tests that count
+  buttons must set up state for it (`H.restoredKettle` feeds Pip).
+- **Hidden elements cannot be changed visibly.** Resetting the scroll of a panel that is already hidden
+  did nothing; do it when the panel opens.
+- **Canvas resizes clear the canvas.** Change the resolution before drawing a frame, never after
+  (this caused the cabin flicker).
+- **The near layer is drawn twice** (full size and the half-size reflection, with the global `nearS`).
+  Live drawing there costs double, and text (speech bubbles) must be skipped in the reflection.
+- **Draw words last.** Speech bubbles are drawn after everything else (`drawSaying`) and clamped to the
+  view at the current zoom, or the cabin cuts them off.
+- **People move; check where they stand at every hour.** A routine spot can hide a friend behind the
+  boat or put two people on top of each other. Look at screenshots at morning, midday, dusk and night.
+- **Do not draw what cannot be used.** Deck debris drawn inside the cabin glowed but could not be
+  scraped, and confused the owner.
+- **Cheaper art must not look worse.** Two speed-ups were reverted because they looked worse (silhouette
+  reflections, a lighter grain). Compare screenshots before and after any performance change.
+- **Slow phones must not play in slow motion.** Below 20 fps the loop takes two steps per frame; keep that.
+
 ## Releasing
 
 1. `npm test` must pass, and check the screenshots.
 2. Bump the version shown in the menu ("Halcyon Drift alpha 0.x") and in `package.json`.
 3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`
    for the slug and the public-sharing arguments). Call the artifact's `list_files` first.
-4. Update `HANDOFF.md` (version history, what comes next), the progress and build order in the design
-   document.
+4. Update `CHANGELOG.md` (rename **Unreleased** to the version and date), `HANDOFF.md` (version history,
+   what comes next, known issues), and the progress and build order in the design document.
 5. Git: the code lives at https://github.com/procontentagency1/Halcyon-Drift (branch `main`). Commit and
    push only when the owner asks. Never commit screenshots, `node_modules` or `tests/out`. Do not deploy
    anywhere else unless asked.

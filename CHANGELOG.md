@@ -1,0 +1,147 @@
+# Changelog
+
+Every change that a player could notice goes here: new features, changes, and fixed bugs.
+Newest first. Write the entry in the same commit as the change, under **Unreleased**; when a version is
+released, rename that heading to the version and date. Bugs that are still open live in `HANDOFF.md`
+(Known issues); when one is fixed, move it here under **Fixed** and add a regression test.
+
+Each fixed bug says what the player saw, the cause, and the fix, so the same mistake is not made twice.
+`AGENTS.md` (Lessons from past bugs) keeps the general lessons.
+
+## Unreleased
+
+- Docs: `README.md`, `CLAUDE.md`, this changelog; `HANDOFF.md` and `AGENTS.md` rewritten for handing
+  the project to a new conversation; GitHub Pages set up (`.nojekyll`). No change to the game.
+
+## 0.5.1 Lively Harbor, part 1 (December 2026)
+
+### Added
+- Friends keep a daily routine (`ROUTINE` in `03b-life-data.js`): Marisol sweeps the dock at midday,
+  Tobi hammers at the slipway (with sparks) and lunches at Marisol's fish tank, Pell fishes at dusk;
+  everyone goes home at night.
+- Friends say short lines out loud in speech bubbles (`CHATTER`), some of them about what the player has
+  done (for example the boarded-up galley).
+- Pip the lantern crab: wants breakfast each morning (a fish bubble shows; feed kelp or the cheapest fish
+  by tapping him or the "Feed Pip" action), sometimes brings a find the next morning, follows the player
+  indoors, sleeps by the bed at night, dances after a great catch.
+- Gulls perch on the harbor lamp and the mast and fly off when the Kettle rushes past.
+- The harbor cat naps on the crates and can be tapped (its story continues in 0.6).
+- One friend card for everyone (`npcCard`): short at the friend's place (Marisol on Sell, Tobi on the
+  Slipway, Pell on the beacon tab), full in the Friends tab.
+- Panels opened from a tap scroll to what was tapped and make it glow (`focusIn`).
+
+### Changed
+- Skill pacing like Stardew: levels need 100, 300, 650, 1,150, 1,900, 3,000, 4,600, 6,900 and 10,000 XP
+  in total (was `60 × (L−1)^1.6`, which reached level 10 in about 6 days). Sailing XP: 1 per 50 units
+  and 2 per pickup (was 1 per 30 and 3).
+- Friendship pacing: hearts need 30 … 900 points (was 20 per heart); a chat gives 10, gifts 40 / 20 / 8
+  / −10; at most one gift a day and two a week per friend; 3 days without a chat drifts 4 points a
+  night, never below hearts already earned. 10 hearts take about two seasons (was about 7 days).
+- Old saves keep every level and heart, converted once (`S.pace`).
+- A newly opened panel starts at the top.
+
+### Fixed
+- **Confusing Slipway on phones** (owner could not find how to open the boarded-up floor): Tobi's card
+  pushed the restoration list off screen. Now his card is one short row, and tapping "Boarded up" goes
+  straight to "Open up the galley" and highlights it.
+- **Panel kept the old scroll position** when opened again. Resetting it in `closePanel()` did nothing
+  because the panel was already hidden; it is now reset in `panel()` when a panel opens fresh.
+- **Small phone: the net on the deck could not be tapped again.** The stack of small buttons grew and
+  covered it; they now sit in a row (a column again in portrait). Pip standing in front of it could
+  catch the tap; taps now go to the Kettle's clutter and furniture first, then Pip, then friends.
+- **Phone held upright: the hint covered the second action button.** The hint and the guide card moved up.
+- **Tobi disappeared at lunch** (stood behind the boat, then in Marisol's sweeping path). His lunch spot
+  is now Marisol's fish tank.
+- **Speech bubbles** were too small to read (now 9 px text), were cut off in the zoomed cabin (now kept
+  inside the view at any zoom), and could be covered by other art (now drawn last, `drawSaying`).
+
+## 0.4 Legacy (December 2026)
+
+### Added
+- A new opening: Grandpa Wren's letter, Marisol's welcome scene, the Kettle under a tarp, five piles of
+  clutter in the cabin (each gives something), a boarded-up upper floor.
+- Restoration at Tobi's slipway, one job a night: open the galley (needed to cook), patch the engine
+  (until then the Kettle cannot leave the Shallows), re-plank the hull (until then repairs stop at 70),
+  rewire the mast lamps.
+- Upkeep: barnacles, moss, snagged driftwood and guano grow on the boat, 2–3 a night, at most 8; tap to
+  scrape for materials (2 energy). Self-patch the hull with driftwood. Scraper upgrades (Copper, Brass).
+- Garden: 4 roof pots and a 24-spot raft at the harbor, five Bloomtide crops, Marisol's seed stall with a
+  "won't ripen in time" warning, guano fertilizer, moss compost, withering at the season turn with a
+  3-day warning.
+- Old saves load as a restored Kettle and get the pots, the raft and 10 radish seeds.
+- Controls: `actions()` lists what is in reach; the big button runs the first, a small pink button the
+  second (`G`). Friends can be tapped. A bubble shows over friends not yet chatted with today.
+
+### Changed
+- The code was split from one `game.js` into 20 files in `js/` and formatted with Prettier. Proven
+  pixel-identical at 51 checkpoints. Tests moved into `tests/` with one runner.
+- In the cabin the Cabin button reads "Go out", and the big button hides when nothing is in reach.
+- On phones held upright, the tip card sits low on the screen so it never covers the boat.
+
+### Fixed
+- **The fifth clutter pile, the net on the deck, could not be cleared even when standing next to it**:
+  on small phones it sat right under the "Go out" button, so taps hit the button; and walking right
+  stopped the character just past the net, outside the reach distance. The net moved a little left,
+  reach distances were loosened, and the end of the deck counts as near the net. Checked on 5 screen
+  sizes; regression test in `06-small-phone`.
+- **The screen flickered in the cabin**: adaptive quality resized the canvas after a frame was drawn, so
+  one frame showed black, and the resolution kept going down and up. Fixed, with a test in
+  `06-small-phone`.
+- **The cabin lagged and played in slow motion** on a phone: the cut-away cabin was redrawn every frame.
+  It is now cached, and only moving parts (stove flame, tank fish, lamp glows) are drawn live: about
+  45% fewer canvas calls. Below 20 fps the game takes two small steps per frame instead of slowing down.
+- **A glowing thing in the middle of the cabin could not be used**: deck debris was also drawn on the
+  cabin floors, where it could not be scraped. It is no longer drawn indoors.
+- **"Boarded up · ask Tobi" did nothing when tapped**: it now opens Tobi's Slipway.
+- **Tobi could not be talked to**: friends are now tappable, and Tobi or his shed opens the Slipway with
+  his chat and gift card.
+- **Tapping the net hit Tobi standing behind it** once friends became tappable: things on the boat now
+  win a tap over people behind them, at sea and in the cabin.
+- **Dock hid Cast near the harbor, and Clear hid Sleep at the buried bed**: one button could only show
+  one action. The second action now has its own button.
+- **The action button threw the player out of the cabin** when nothing else was in reach: it now hides.
+
+## 0.3.1 Performance
+
+### Changed
+- About 10× fewer canvas calls per frame (harbor 16,434 → 1,734; sea 16,075 → 1,572; cabin 17,496 →
+  2,918) with the same look: static art is drawn once into sprites (`cached()`), idle people are cached
+  in 16 poses, reflections and ripples are drawn at half size, lamp glows are pre-made, adaptive quality
+  lowers the resolution to at most 70% on a slow device, and the HUD lost its background blur.
+- Two cheaper ideas were tried and rejected because they looked worse: a plain silhouette for
+  reflections (Marisol vanished) and a lighter grain texture (colours went pale).
+
+The entries for 0.1 to 0.3 were written afterwards from the design document and the chat history, so
+they are less detailed than the later ones.
+
+## 0.3
+
+### Added
+- A main goal: relight the beacons of the Lantern Routes, starting with Old Pell's Beacon One (bundles
+  of fish, materials and coin), with the ★ objective line always showing the next step.
+- Friends with hearts, gifts, requests, perks at 3 and 6 hearts and scenes at 2 and 4: Marisol, Tobi,
+  Old Pell. Fishing and Sailing skills with perks at levels 5 and 8.
+- Wren's chart (map), the logbook, three fishing hotspots a day, a daily request, a morning summary.
+- Towns are panels (menus) for now.
+
+## 0.2 Look, sound and comfort
+
+### Added
+- The textured art style (light grain instead of plastic-smooth shapes) and a more detailed character.
+- Gentle animation everywhere, generative relaxing music, ambience and sound effects.
+- A short first-voyage guide with the key mechanics, not overwhelming.
+- "Reduce motion" in the menu.
+
+### Fixed
+- **Walking looked floppy and made the owner dizzy**: feet slid without stepping, arms swung too wide,
+  the head bobbed fast in the zoomed cabin, and starts and stops were sudden. Now a real walk cycle
+  with smaller, smoother bobbing, easing in and out, and a scarf that follows gently. Walking was then
+  made a bit faster, and 15% faster again at the owner's request.
+
+## 0.1 First alpha
+
+### Added
+- Sailing a side-view sea, the fishing mini-game (depth bands, tension reel) and the first fish, the
+  Kettle with its cut-away cabin, day and night, phone and PC controls, saving in the browser. By 0.3
+  this had grown to three zones, 13 fish, Lantern Harbor (Marisol's shop, Tobi's slipway), and cooking,
+  crafting and decorating in the cabin.
