@@ -12,8 +12,8 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
    versions only when you hunt a bug that may have happened before.
-4. `docs/DESIGN.md` (about 16k tokens): not the whole file. Start with **Vision to 1.0** (the big
-   picture, about 3.5k tokens); then list its headings
+4. `docs/DESIGN.md` (about 19k tokens): not the whole file. Start with **Vision to 1.0** (the big
+   picture, about 5k tokens); then list its headings
    (`grep -n "^#" docs/DESIGN.md`) and read only the sections for the version or system you work on, plus the
    **Decision log** at the end. Read it whole only for big design work.
 5. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).

@@ -94,8 +94,8 @@ version table is its Build plan. In short:
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0 |
-| 0.7 | 1: Festivals and Beacon Two | Festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave |
+| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" |
+| 0.7 | 1: Festivals and Beacon Two | Festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave, the Sharing Moon and Memories |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, chests |
 | 0.10 | 3: the Ranch | The underwater layer and sea animals |
@@ -172,7 +172,8 @@ All decisions are in the Decision log at the end of `docs/DESIGN.md`. The ones c
 friendship only, no romance; cozy, no fail states; Grandpa Wren is the grandfather; original creatures;
 the farm and ranch travel aboard the Kettle (from 0.9); at most 3 floors; towns as panels; one friend card for everyone; Stardew-like pacing;
 only energy, fuel and hull as pressures; weekly events follow the moon (no weekdays); a day is 12 minutes;
-GitHub Pages is the only home (the Claude artifacts are retired).
+GitHub Pages is the only home (the Claude artifacts are retired); Islamic values woven in quietly,
+never as a core mechanic, with people of more than one faith (Faith and kindness in `docs/DESIGN.md`).
 
 ## Backups and rollback
 

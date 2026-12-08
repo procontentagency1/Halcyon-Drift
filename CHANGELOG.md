@@ -21,6 +21,8 @@ motivation, skills and building, the farm and ranch aboard the Kettle, sea anima
 and a roadmap of one chapter per version.
 Upgrading and building rules (who makes what, one material ladder, unlock rules, Tobi's job board) and
 ten more agreed ideas, from the shipping crate to a calm screen, added to Vision to 1.0.
+Faith and kindness added to Vision to 1.0: Islamic values woven in quietly, people of more than one
+faith, kindness with real effects, the Sharing Moon and Memories; charms renamed rings in the plan.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

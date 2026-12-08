@@ -155,7 +155,7 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
   (salvage and cooking), each 1 to 10 on the existing XP table.
 - **Choose a branch at levels 5 and 10** for every skill (Farming's choices are below as the model).
   Fishing and Sailing keep the level 5 and 8 abilities they already have; the choices come on top.
-- **Gear:** submarine modules (weapon, hull, lamp, engine) and **sea-glass charms** found in the caves,
+- **Gear:** submarine modules (weapon, hull, lamp, engine) and **sea-glass rings** crafted from what you find in the caves,
   in a few limited slots, so players pick a combination.
 - **Meals give buffs**, so cooking is preparing for a voyage or a dive.
 - **Character customising** at the start (hair, colours, clothes, name) and new clothes from Ondo and
@@ -180,7 +180,7 @@ the player can predict.
 | Who | Makes | Like |
 |---|---|---|
 | **Tobi**, shipwright | Big builds: the Kettle's floors and rooms, raft sections, coops and pens, the Teacup | The builder |
-| **The anchor-smith** (a new harbor resident, to design) | Tool, weapon and submarine-module upgrades, charms | The blacksmith |
+| **The anchor-smith** (a new harbor resident, to design) | Tool, weapon and submarine-module upgrades, rings | The blacksmith |
 | **You**, at the workbench | Small things from recipes: chests, processing machines, drip coils, gull scarecrows, bait, furniture | Crafting |
 
 The first roof drip coil stays Tobi's job as a story moment (0.6); later drip coils are crafted.
@@ -212,7 +212,7 @@ goods and keepsakes by **hearts**.
 3. **Crafting** at the workbench, from all chests aboard.
 4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
    richer, the Kettle gets prettier.
-5. **Slots stay few:** 4 submarine modules, 2 charms, 6 processing machines.
+5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines.
 
 Moving the existing 0.4 restoration jobs, the Pet Corner and the drip coil onto the job board needs a
 careful save migration and a test.
@@ -245,6 +245,76 @@ careful save migration and a test.
 
 **Not taken:** saving only at bedtime (autosave suits phones), losing items when you pass out in the
 caves, and romance.
+
+### Faith and kindness (agreed with the owner, 8 December 2026)
+
+Halcyon Drift carries Islamic values, and it carries them **quietly**: through what people do, not
+through rules, screens or sermons. The values belong to everyone (sharing, honesty, patience,
+gratitude, caring for neighbours, not wasting, the sea held in trust), so any player feels at home.
+Faith is **seasoning, not the meal**: the fun stays fishing, farming, sailing, the caves and friends.
+A player who never notices the meaning still enjoys every mechanic below for its own sake.
+
+**What is not in the game:** no prayer button or prayer mechanic, no religious points or streaks, no
+lectures, no choice that forces belief, nothing that rewards worship with luck, drops or money.
+
+**People of more than one faith, living well together.** Some harbor people are Muslim (a few wear a
+hijab), some are Christian, and some never mention religion. All are equally kind and equally flawed;
+no faith is ever the butt of a joke or the villain. The harbor has a small **musholla** and a small
+**chapel** as part of town life: people walk there on their routines, as they walk to the market. The
+player can greet them and get to know them but never worships or makes offerings. Tolerance is shown in
+deeds: neighbours help prepare each other's gatherings.
+
+**Kindness with real effects**, paid back through the world and its people, never as a trade:
+
+| Kindness | What it changes |
+|---|---|
+| **Harbor giving projects** (a giving box at the harbor) | Named projects with a clear target, like Stardew's bundles: "Dock lamps for the night fishers", "A new boat for a family". Finished projects appear in the world and people use them. A goal, never a bottomless money sink. |
+| **Quiet kindness** (food left at a door, a neighbour's boat mended) | No reaction at the time. Days later, an unexpected thank-you arrives with Penny: a family recipe, a rare seed, handmade furniture. Not every time, never predictable. |
+| **Helping someone in need** | Opens scenes and quests, and that person helps back later (Tobi mends for free in an emergency, a fisher shares where a rare fish bites). |
+| **Sharing a harvest** instead of letting it spoil | Hearts with several people at once; now and then seeds come back as a better crop. |
+| **Releasing small fish** (an optional choice on a small catch) | Days later bigger fish, or more rare fish, at that spot. The sea held in trust, taught by a reward, never a scolding. |
+| **Lost things** (a wallet, a ring, a letter found now and then) | Return it to its owner, who thanks you later through Penny. Lost things cannot be sold, so the game never tempts. |
+| **Visiting a lonely or sick neighbour** | Bringing a meal opens that person's story. |
+| **The Sharing Moon** (one moon cycle each Driftfall) | Suppers at sunset at the harbor, open to everyone; each family brings a dish from its own tradition. Recipes are swapped, everyone grows a little closer, and a community lantern is added to the Lantern Festival. |
+
+**How the game answers.** A direct kindness gets a warm word and a small smile or heart from the person
+helped ("Thank you, dear. May your nets be full."), never "+10" or any number. **Memories**, a page in
+the Log, keeps thank-you letters and short stories told from the helped person's side: no count, no
+percentage, no reward for filling it. Quiet kindness reaches Memories only later, by letter. **At the
+ending**, the people in Memories come to the Moonwell and help; there is no bad ending, and repeating a
+kindness never stacks (each person has one meaningful moment), so kindness cannot be farmed.
+
+**Values in the right moment.** Rare, one or two lines at most, only when the moment fits, and never
+stopping the player:
+
+- A Muslim fisher says "Bismillah" softly when hauling nets, and "Alhamdulillah" at a good catch; it is
+  simply his habit, never explained.
+- After a storm wrecks a crop, an old neighbour remembers how the harbor shared through hard years
+  (patience and gratitude).
+- A letter from Wren: "A smile and a helping hand are charity too."
+- The keeper or Anwen, when the player releases a fish: the sea is given to us in trust; take what you
+  need. This ties into the theme of listening (the beacons' static is what happens when no one
+  listens to the sea).
+- A prayer mat is ordinary cabin furniture with the same Comfort as any other piece, and no bonus.
+
+**Rules for writing:**
+
+1. Show values through behaviour; never preach.
+2. Lines that sound like a saying are a character's own words, not quotations. No verse of the Quran
+   becomes an item, is sold or thrown away. **The owner reviews every line touching any faith** before a
+   release.
+3. Muslim characters have varied jobs (a doctor, a boatbuilder, a shopkeeper, a researcher), not only
+   fishers and grandmothers.
+4. **No amulets, offerings or worshipped creatures.** Gear gives bonuses through its materials and
+   craft, never through luck or protection; the in-game word "offering" goes (Beacon One's
+   "offerings" become "supplies" in 0.6.1); the great creatures (Hum, the Wayfin, the sea itself) are
+   created beings, never gods.
+5. The game has no alcohol, pork or gambling (checked 8 December 2026); keep it so.
+
+**Rollout:** one small piece per version, never a big system of its own: 0.6.1 the word "offering"
+replaced; 0.7 the Sharing Moon among the festivals, warm thanks and Memories; 0.8 lost things; 0.9 the
+harbor giving projects with Tobi's job board; 0.10 releasing small fish with deeper fishing; neighbours'
+stories and quiet kindness grow chapter by chapter, and the ending gathers them.
 
 ### Watch throughout
 
@@ -316,7 +386,8 @@ need to finish an act within its season.
 Target by the ending: about 22 to 26 people. Lantern Harbor grows to 8 to 10 (two or three new
 residents over the chapters), and each new town gets 3 or 4. Every person gets a distinct look
 (silhouette, palette, clothes, hair, age, a prop from their work), a flaw and an arc. Fewer, deeper
-people beat many shallow ones.
+people beat many shallow ones. People are of more than one faith, living well together (see Faith and
+kindness).
 
 ## The first season: Grandpa Wren's Kettle (built in 0.4)
 
@@ -488,6 +559,8 @@ the moon instead of named days.
   (pearlberry). **Decided** 8 Dec 2026: this merges the older "Bloom Market on day 8" into one spring
   festival.
 - **A calendar** in the Log: festivals, markets, contests and friends' birthdays.
+- **The Sharing Moon** in Driftfall, warm thanks for kindness, and the **Memories** page in the Log (see
+  Faith and kindness under Vision to 1.0).
 - Birthdays and 10-heart scenes with keepsakes.
 - **Beacon Two** and the first **Lantern Festival**. Penny's letters from Grandpa Wren lead the way past
   Moonglass Flats; lighting Beacon Two opens a second Lantern Route. At the end of Stillwater the harbor
@@ -934,8 +1007,8 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0 | Next |
-| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave | Planned |
+| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
+| 0.7 | Chapter 1, Festivals and Beacon Two: festivals, calendar, birthdays, 10-heart scenes, Wren's logbook pages, skill branches, the shipping crate, the Today list, the tidal cave, the Sharing Moon and Memories | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder, the economy simulator | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: the raft lashed to the Kettle and walkable, tides and anchorages, all-season crops, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show | Planned |
@@ -1044,3 +1117,11 @@ Claude's recommendation, the owner can change it). Also agreed: the shipping cra
 a festival every season, Collections, seasonal finds, deeper fishing, gift tables and more lines per
 person, Wren's secret notes, three kinds of animals kept apart, a calm screen with a Today list, and
 late money goals.
+
+**8 December 2026, by the owner:** **Faith and kindness** under Vision to 1.0. Islamic values are woven
+in quietly, through people and the world, never as a core mechanic, a prayer button or preaching;
+people of more than one faith live well together (a musholla and a chapel only); kindness has real
+effects paid back through the world (giving projects, quiet kindness, releasing small fish, lost
+things, the Sharing Moon), warm thanks without numbers, a Memories page without counts, and the
+people helped return at the ending. Sea-glass charms become sea-glass rings (same mechanic, bonuses
+from material and craft); Beacon One's "offerings" become "supplies" in 0.6.1.
