@@ -48,6 +48,9 @@ later); Wren's writings placed on purpose (journal, secret notes, logbook pages)
 Glimmer iron in 0.10.
 Upgrades folded into four places (Tobi with a Refit of the Kettle per metal, the anchor-smith, shops,
 the workbench with a Kiln), at most one new upgrade track per version; uses for sea moss and guano.
+Clearer names in the design (Spring to Winter, Copper to Gold, coins, blacksmith, sprinkler, sea glass
+and more; the game's own text follows in 0.6.1); five tools at the blacksmith with the new boat hook;
+gear to save for in year one; crafting 1, 5 or 10 at once.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

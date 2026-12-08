@@ -8,7 +8,7 @@ date, and add a line to the Decision log.
 
 **Lumora** is an ocean planet with a giant pale moon, **Ama**. Settlers built floating towns joined by
 the **Lantern Routes**: glowing currents kept bright by seven beacons. Forty years ago the beacons went
-dark in **the Quiet**; towns drifted apart and trade dried up. The coin is the Tidemark (**TM**).
+dark in **the Quiet**; towns drifted apart and trade dried up. The money is plain coins.
 
 **You** arrive to claim what your grandfather **Wren** left you: the Kettle and the garden raft. Grandpa
 Wren (he/him) was a beacon keeper who never stopped trying. The Kettle has sat under a tarp for years.
@@ -18,7 +18,7 @@ His logbook has blank pages and a chart with seven circles.
 the towns can visit again. Each beacon brings a town within reach. No deadline, no way to fail. A lit
 route is a current that makes the boat faster and uses no fuel.
 
-**The Lantern Festival** is held at the end of each year (end of Stillwater), and every beacon you have
+**The Lantern Festival** is held at the end of each year (end of Winter), and every beacon you have
 lit makes it brighter.
 
 **The story** is "Love lets go" in Vision to 1.0 (`docs/DESIGN.md`): the **Wayfins**, huge gentle whales
@@ -34,10 +34,10 @@ Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
 
 | Season | Act |
 |---|---|
-| Bloomtide | Patch the Kettle, learn to fish, meet Lantern Harbor, relight Beacon One |
-| Glimmertide | Lantern Routes: beacons 2 to 4 open Fernwick and Coralcourt, the first trade runs |
-| Driftfall | Salt and wrecks: dive the wrecks at Saltmarrow, find Wren's first boat and his journal |
-| Stillwater | The festival: beacons 5 to 7, the voyage to the Moonwell, every town on the water at once |
+| Spring | Patch the Kettle, learn to fish, meet Lantern Harbor, relight Beacon One |
+| Summer | Lantern Routes: beacons 2 to 4 open Fernwick and Coralcourt, the first trade runs |
+| Autumn | Salt and wrecks: dive the wrecks at Saltmarrow, find Wren's first boat and his journal |
+| Winter | The festival: beacons 5 to 7, the voyage to the Moonwell, every town on the water at once |
 
 These acts describe the full game. The builds reach them gradually (see Build plan); a player does not
 need to finish an act within its season.
@@ -62,7 +62,7 @@ need to finish an act within its season.
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The aquarium keeper (to design) | Lantern Harbor | Sells sea companions; runs the creature collection | Chapter 2 |
-| The anchor-smith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
+| The blacksmith (to design) | Lantern Harbor | Upgrades tools, weapons and submarine modules with cave ores | Chapter 2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
@@ -83,7 +83,7 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 
 | Place | People by 1.0 | Own missions and weekly reason | Chapter |
 |---|---|---|---|
-| Lantern Harbor | 9: Marisol, Tobi, Mira, Kiki and Bas, the aquarium keeper, the anchor-smith, two more | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
+| Lantern Harbor | 9: Marisol, Tobi, Mira, Kiki and Bas, the aquarium keeper, the blacksmith, two more | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
 | Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
 | Hush Atoll | 2: Anwen and one more (to design) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
 | Fernwick Floats | 3: Nell and two more (to design); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
@@ -163,7 +163,7 @@ deeds: neighbours help prepare each other's gatherings.
 | **Releasing small fish** (an optional choice on a small catch) | Days later bigger fish, or more rare fish, at that spot. The sea held in trust, taught by a reward, never a scolding. |
 | **Lost things** (a wallet, a ring, a letter found now and then) | Return it to its owner, who thanks you later through Penny. Lost things cannot be sold, so the game never tempts. |
 | **Visiting a lonely or sick neighbour** | Bringing a meal opens that person's story. |
-| **The Sharing Moon** (one moon cycle each Driftfall) | Suppers at sunset at the harbor, open to everyone; each family brings a dish from its own tradition. Recipes are swapped, everyone grows a little closer, and a community lantern is added to the Lantern Festival. |
+| **The Sharing Moon** (one moon cycle each Autumn) | Suppers at sunset at the harbor, open to everyone; each family brings a dish from its own tradition. Recipes are swapped, everyone grows a little closer, and a community lantern is added to the Lantern Festival. |
 
 **How the game answers.** A direct kindness gets a warm word and a small smile or heart from the person
 helped ("Thank you, dear. May your nets be full."), never "+10" or any number. **Memories**, a page in

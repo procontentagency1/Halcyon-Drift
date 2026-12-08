@@ -8,7 +8,7 @@ date, and add a line to the Decision log.
 
 Goal: the same "one more day" pull as Stardew, from crops that grow while you sleep, goods you process
 for more, and money you put back in. A day here is 12 minutes (Stardew about 14); seasons are 21 days
-instead of 28, so milestones move about 0.75 times as many days. Roughly 1 TM ≈ 0.6 g, and each plot
+instead of 28, so milestones move about 0.75 times as many days. Roughly 1 coins ≈ 0.6 g, and each plot
 pays about twice Stardew's because there are fewer plots to tap on a phone.
 
 Balance principles: always almost enough money for the next purchase; small losses, never fatal (an
@@ -48,7 +48,7 @@ in the game today, and the roof pots stay the first little garden.
   Fernwick Reeds (rich mud at low tide: bigger harvests, happier animals).
 - **The sea in the garden:** high tide waters the lowest row, low tide uncovers rock pools with shells
   and rare seeds, rain waters everything, the full moon speeds glowing crops, fog lifts quality.
-- **Layout puzzle:** drip coils with patterns (a row, then 3×3), gull scarecrows with a reach (the gulls
+- **Layout puzzle:** sprinklers with patterns (a row, then 3×3), scarecrows with a reach (the gulls
   already in the game nibble crops now and then), section shapes.
 - **No penalty for size:** a bigger homestead does not slow the Kettle or burn more fuel. The camera
   pulls back a little as she grows; at sea the homestead is one cached picture, drawn simpler when far.
@@ -58,7 +58,7 @@ in the game today, and the roof pots stay the first little garden.
 
 ### Crops
 
-Bloomtide. The first five are in the game since 0.4 (`CROPS` in `js/03-legacy-data.js`); pearlberry
+Spring. The first five are in the game since 0.4 (`CROPS` in `js/03-legacy-data.js`); pearlberry
 comes with the Flower Festival in 0.7:
 
 | Crop | Seed | Grows | Sells | Profit per plot per day | Role |
@@ -71,16 +71,16 @@ comes with the Flower Festival in 0.7:
 | Pearlberry | 90 | 7 days, then every 4 | 55 | 6.5 in year two | Only at the Flower Festival's seed stall; an investment |
 
 **Crops for every season (decided 8 December 2026; they come in 0.7.1, numbers set by the simulator).**
-Eight outdoor crops in each of three seasons, as in Stardew; Stillwater has forage, the underwater
+Eight outdoor crops in each of three seasons, as in Stardew; Winter has forage, the underwater
 crops and, from year two, the Glasshouse.
 
 | Season | Crops |
 |---|---|
-| Bloomtide | The six above, plus **Sea pea** (regrows on a trellis net) and **Mist tulip** (a flower) |
-| Glimmertide | **Sunmelon** (big), **Bramble berry** (regrows), **Glass tomato** (regrows), **Ember pepper** (regrows), **Tidecorn** (Glimmertide and Driftfall), **Saltwheat** (Glimmertide and Driftfall; flour for bread), **Starflower** (flower; flavours sea honey), **Lantern gourd** (festival lanterns) |
-| Driftfall | **Moonpumpkin** (big), **Cran-kelp** (regrows), **Duskgrape** (regrows; cordial and jam), **Honey tuber**, **Copper beet**, **Ink aubergine** (regrows), **Pearl artichoke** (rare, from Ondo), and Tidecorn and Saltwheat carried over |
+| Spring | The six above, plus **Sea pea** (regrows on a trellis net) and **Mist tulip** (a flower) |
+| Summer | **Sunmelon** (big), **Bramble berry** (regrows), **Glass tomato** (regrows), **Ember pepper** (regrows), **Sea corn** (Summer and Autumn), **Sea wheat** (Summer and Autumn; flour for bread), **Starflower** (flower; flavours sea honey), **Lantern gourd** (festival lanterns) |
+| Autumn | **Moon pumpkin** (big), **Kelp berry** (regrows), **Dusk grape** (regrows; juice and jam), **Sweet potato**, **Red beet**, **Ink eggplant** (regrows), **Pearl artichoke** (rare, from Ondo), and Sea corn and Sea wheat carried over |
 | Underwater (from 0.10) | Oyster cages (pearls), kelp lines (feed), sea grapes, a sponge garden (crafting), coral cuttings (decor and gifts), all year |
-| Coral trees (from 0.9) | **Blushfruit**, **Lanternplum**, **Saltlime**, **Pearlfig**: planted once, they fruit in their season for years, like Stardew's fruit trees |
+| Coral trees (from 0.9) | **Sea peach**, **Lantern plum**, **Sea lime**, **Pearl fig**: planted once, they fruit in their season for years, like Stardew's fruit trees |
 
 Watering costs 1 energy per plot. Crops have star quality like fish; Farming level raises the odds.
 
@@ -97,7 +97,7 @@ compost.
 | Pickle jar | Farming 4 | 2× price + 30 | 2.5 days |
 | Cheese press | Farming 6 | Milk to cheese, about 1.9× | 3 hours |
 | Loom | Farming 7 | Fluff to cloth | 4 hours |
-| Cordial press | Farming 8 | Fruit to cordial 3×, vegetables to juice 2.25× (no alcohol) | 4 to 6 days |
+| Juice press | Farming 8 | Fruit juice 3×, vegetable juice 2.25× (no alcohol) | 4 to 6 days |
 | Composter | Farming 1 | Kelp and scraps to compost (three grades) | 1 day |
 | Dryer | Farming 3 | Fruit, mushrooms and fish dried, 1.5× and keeps | 1 day |
 | Seed maker | Farming 5 | Any crop back to seeds | Overnight |
@@ -108,18 +108,18 @@ compost.
 
 Animals live on the homestead, some on deck and some in the water under it. They can be named, have a
 nature (cuddly, shy, greedy), have young, swim out on sunny days, and never die or run away; an unfed
-animal only makes nothing tomorrow. A short daily touch each (pet a Puffhen, brush a Fluffray, fill
+animal only makes nothing tomorrow. A short daily touch each (pet a Puffhen, brush a Wool ray, fill
 the feeder) raises hearts and product quality.
 
 | Animal | Lives in | Gives | Familiar role |
 |---|---|---|---|
 | Puffhen | Shell Coop (deck) | Puff egg | Chicken |
-| Cloudhen (rare) | Shell Coop, upgraded | Cloud egg, very valuable | Rare chicken |
+| Golden puffhen (rare) | Shell Coop, upgraded | Cloud egg, very valuable | Rare chicken |
 | Milk snail | Kelp Barn (deck, on the raft posts) | Snail milk | Cow |
-| Fluffray | Ray pen (underwater) | Fluff for the loom | Sheep |
-| Honeyjelly | Jelly bell (underwater) | Sea honey | Bees |
-| Snoutseal | Seal pool (underwater) | Sea truffles and pearls dug from the seabed on fair days | Truffle pig |
-| Lullatee (late) | Lagoon pen (underwater) | Sea cream | Large cow |
+| Wool ray | Ray pen (underwater) | Fluff for the loom | Sheep |
+| Honey jellyfish | Jelly bell (underwater) | Sea honey | Bees |
+| Truffle seal | Seal pool (underwater) | Sea truffles and pearls dug from the seabed on fair days | Truffle pig |
+| Moon manatee (late) | Lagoon pen (underwater) | Sea cream | Large cow |
 
 Oyster cages and kelp lines are underwater crops, not animals.
 
@@ -131,70 +131,75 @@ churns to butter, fluff goes to the loom for cloth that Ondo turns into clothes.
 
 | Building | Upgrades |
 |---|---|
-| Shell Coop | Small (Puffhen), big, deluxe (Cloudhen, incubator, auto-feeder) |
+| Shell Coop | Small (Puffhen), big, deluxe (Golden puffhen, incubator, auto-feeder) |
 | Kelp Barn | Small (Milk snail), big, deluxe |
 | Ray pen, seal pool, lagoon pen | Each in two or three sizes |
 | Jelly bell | One per section |
 | Kelp feeder | Turns the kelp lines into feed automatically (like a silo) |
 
-Earlier numbers to start from: Shell Coop 2,400 TM, 20 driftwood, 6 scrap; Kelp Barn 3,600 TM, 30
-driftwood, 10 scrap, 2 glass; Puffhen 450 TM, grown in 3 days, then a Puff egg (28 TM) a day; Milk
-snail 900 TM, grown in 5 days, then snail milk (70 TM) a day; at 5 hearts large products; 1 feed a day
-from free kelp lines or 12 TM at Marisol's; a coop with four hens costs about 4,200 TM and pays back in
+Earlier numbers to start from: Shell Coop 2,400 coins, 20 driftwood, 6 scrap; Kelp Barn 3,600 coins, 30
+driftwood, 10 scrap, 2 glass; Puffhen 450 coins, grown in 3 days, then a Puff egg (28 coins) a day; Milk
+snail 900 coins, grown in 5 days, then snail milk (70 coins) a day; at 5 hearts large products; 1 feed a day
+from free kelp lines or 12 coins at Marisol's; a coop with four hens costs about 4,200 coins and pays back in
 about 20 days when the eggs become custard. The simulator tunes them.
 
-### Tools (upgraded at the anchor-smith's with cave ores, away one night)
+### Tools (upgraded at the blacksmith's with cave ores, away one night)
 
-Five tiers, as in Stardew: **basic, Reefcopper, Glimmer iron, Moonsilver, Songsteel** (the material
-ladder in `building.md`). From Reefcopper on, a tool can be **held to charge** and reach a bigger
+Five tiers, as in Stardew: **basic, Copper, Iron, Silver, Gold** (the material
+ladder in `building.md`). From Copper on, a tool can be **held to charge** and reach a bigger
 area, and every tier costs less energy per use. Each tier looks different.
 
-| Tool | Basic | Up to Songsteel |
+| Tool | Basic | Up to Gold |
 |---|---|---|
 | Watering can | 1 plot | 3 plots, 5, a 3×3 square, a 5×5 square; refilled from the sea at the raft's edge |
-| Seed basket | 1 plot | A whole row at once |
+| Boat hook (new, 0.7.1) | Pulls driftwood from a log jam, one piece a pull | More per pull, then whole jams, then wrecks for scrap (like Stardew's axe) |
 | Kelp sickle (new) | Cuts one kelp line or weed | A wide sweep; harvests kelp lines and grass for feed |
-| Scraper (already upgrades twice) | Debris | Coral and wreckage on new sections, faster |
+| Scraper (two tiers in the game, at Tobi's until the blacksmith opens in 0.8) | Debris | Coral and wreckage on new sections, faster |
 | Brush and pail | One animal at a time | Faster, more hearts |
-| Rod (already in the game) | Driftwood rod | Takes bait, then one tackle slot, then two |
-| Submarine drill (a module, 0.8) | Soft coral and rock | Every ore band in the caves |
+
+Five tools, five tiers each, all at the blacksmith (decided 8 December 2026). Planting needs no tool:
+swipe along a row to sow it, as with watering. **Not tools:** the rod is gear from Marisol's shop (old
+rod, reinforced, deepline; tackle is crafted: no slot, then one, then two), and the submarine drill is a
+module built by Tobi (soft coral and rock, then every ore band).
 
 ### Crafting recipes (target about 80 by 1.0, decided 8 December 2026)
 
 Recipes come from skill levels (two or three per level), friends' letters, the logbook and Ondo. The
-workbench takes materials from every chest aboard.
+workbench takes materials from every chest aboard, and can make 1, 5 or 10 at once (no tapping one by
+one on a phone).
 
 | Family | Examples |
 |---|---|
 | Storage | Chest, big chest, the galley icebox, seed box |
-| Garden | Drip coil in three tiers (like sprinklers), compost in three grades, gull scarecrow and its deluxe kind, trellis net |
+| Garden | Sprinkler in three tiers (like sprinklers), compost in three grades, scarecrow and its deluxe kind, trellis net |
 | Fishing | Bait, scent bait (draws one kind of fish), magnet bait (draws treasure), tackle (spinner, steady float, treasure hook), crab trap, fish pen |
 | Caves | Blast charge (small, big), Hull repair kit, flare and torpedo ammunition, sonar buoy (shows the way down) |
 | Travel | Beacon flare (sail straight to a lit beacon), fuel cell from kelp oil |
 | Homestead | Paths, fences, lamps, bridges, signs |
 | Rings | 16 sea-glass and metal rings: wider pick-up reach, a stronger Hull, light in the caves and more; bonuses come from material and craft |
 | Food for the road | Sailor's biscuit and other field snacks |
+| Machines | The processing machines (Processing, above) and the Furnace |
 
 ### Farming skill (crops and animals together)
 
 XP per harvest is about 1 + sell price ÷ 25. Level 1 kelp compost; 2 expanded irrigation and
 custard churn; 3 tide feed; 4 pickle jar; **5 choose Tiller (+10% crop prices) or Rancher (+20% animal
-goods)**; 6 large drip coil (a whole shelf) and cheese press; 8 cordial press; **10 a second choice**:
+goods)**; 6 large sprinkler (a whole shelf) and cheese press; 8 juice press; **10 a second choice**:
 Tiller splits into Preserver (+30% processed goods) or Green Hand (crops grow 10% faster), Rancher into
 Coop Keeper (animals warm up faster) or Sea Shepherd (chance of double goods). **Decided:** a choice can
-be changed at Beacon One with Old Pell for about 1,500 TM.
+be changed at Beacon One with Old Pell for about 1,500 coins.
 
 ### Making farming and ranching feel like Stardew (decided 8 December 2026)
 
-Today the garden is played through a panel (4 roof pots, 24 raft spots, 5 Bloomtide crops, watering,
-rain, withering, the drip coil); there is no quality, compost, giant crop or pest yet, and no ranch.
+Today the garden is played through a panel (4 roof pots, 24 raft spots, 5 Spring crops, watering,
+rain, withering, the sprinkler); there is no quality, compost, giant crop or pest yet, and no ranch.
 What makes Stardew's farm fun, and how ours gets it:
 
 **Farming**
 
 1. **Physical from 0.9:** walk the raft, tap a plot, hold the watering can to charge a wider area. The
    big-button panel stays as a choice on phones.
-2. **A layout puzzle:** drip coils water 3×3, then 5×5; gull scarecrows cover a radius; trellis nets
+2. **A layout puzzle:** sprinklers water 3×3, then 5×5; scarecrows cover a radius; trellis nets
    block the path.
 3. **Three kinds of compost:** quality compost (better with shell lime), tide feed (faster growth), moss
    mulch (keeps the water).
@@ -213,7 +218,7 @@ What makes Stardew's farm fun, and how ours gets it:
 9. **A physical routine:** walk into the coop, pet each animal, fill the feeder, pick up eggs and milk
    by hand.
 10. **Small events:** a birth in the night (the player names the young), animals swimming out on fair
-    days, the Snoutseal digging up sea truffles.
+    days, the Truffle seal digging up sea truffles.
 11. **Automation in steps:** the auto-feeder in deluxe buildings, a collecting net (like the
     auto-grabber), then the crab helpers' hut; the daily work starts full and grows lighter, as in
     Stardew.
@@ -222,19 +227,19 @@ What makes Stardew's farm fun, and how ours gets it:
 
 | Our day | What happens | Stardew equivalent |
 |---|---|---|
-| Bloomtide 1 | Arrive, clear the cabin, sleep | Spring 1 |
-| Bloomtide 2 | Roof pots and the first raft plots, 10 radish seeds | Spring 1, 15 parsnips |
-| Bloomtide 5–7 | First harvest; engine patched | Spring 5 |
-| Bloomtide 6–10 | Clearing the raft; Save for the first roof drip coil | Spring 8–13 |
-| Bloomtide 10–15 | Beacon One usually lit | |
-| Bloomtide 14 | Flower Festival, pearlberry seeds | Egg Festival |
-| Bloomtide 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
-| Glimmertide | Summer crops, Kelp Barn, Farming 6 | Summer |
-| Driftfall | Farming 8, cordial presses, second raft extension; money flows | Fall |
-| Stillwater | Crops rest; animals, fishing, the Lantern Festival | Winter |
+| Spring 1 | Arrive, clear the cabin, sleep | Spring 1 |
+| Spring 2 | Roof pots and the first raft plots, 10 radish seeds | Spring 1, 15 parsnips |
+| Spring 5–7 | First harvest; engine patched | Spring 5 |
+| Spring 6–10 | Clearing the raft; Save for the first roof sprinkler | Spring 8–13 |
+| Spring 10–15 | Beacon One usually lit | |
+| Spring 14 | Flower Festival, pearlberry seeds | Egg Festival |
+| Spring 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
+| Summer | Summer crops, Kelp Barn, Farming 6 | Summer |
+| Autumn | Farming 8, juice presses, second raft extension; money flows | Fall |
+| Winter | Crops rest; animals, fishing, the Lantern Festival | Winter |
 
-Daily income targets: about 150 TM in week one, 600 in week three, 1,400 in Glimmertide, 2,600 in
-Driftfall; the farm's share grows from about 20% to about 60%.
+Daily income targets: about 150 coins in week one, 600 in week three, 1,400 in Summer, 2,600 in
+Autumn; the farm's share grows from about 20% to about 60%.
 
 ### How we keep it balanced
 

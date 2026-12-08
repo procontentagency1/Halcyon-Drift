@@ -215,7 +215,7 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
 
 | Gives | Feeds |
 |---|---|
-| Fishing: TM, specimens for Anwen's research, cooking | Meals, logbook pages, the smoker |
+| Fishing: coins, specimens for Anwen's research, cooking | Meals, logbook pages, the smoker |
 | Garden and ranch: produce and goods | Sales, gifts, meals, pet food, processing, logbook pages |
 | Deep Caves: ores, salvage, song-shards (pieces of the Wayfin song) | Tool, Kettle and submarine upgrades; logbook pages; beacons |
 | Cooking: meals with buffs | Energy, better bites, cave strength, a tougher hull |
@@ -264,16 +264,16 @@ Who makes what, the material ladder, unlock rules and Tobi's job board: `docs/de
 ### More taken from Stardew, our way
 
 1. **Shipping crate:** a crate on the Kettle's deck. Put things in any time; at dawn **Penny** flies it
-   to the harbor and the morning summary shows "Penny sold: …, +840 TM". Selling at Marisol's still pays
+   to the harbor and the morning summary shows "Penny sold: …, +840 coins". Selling at Marisol's still pays
    the same day.
-2. **A festival every season,** on top of the moon events: Bloomtide's Flower Festival (day 14), a
-   Glimmertide regatta of decorated boats along a Lantern Route, a Driftfall harvest and catch show
-   (judged), and the Lantern Festival closing Stillwater.
+2. **A festival every season,** on top of the moon events: Spring's Flower Festival (day 14), a
+   Summer regatta of decorated boats along a Lantern Route, a Autumn harvest and catch show
+   (judged), and the Lantern Festival closing Winter.
 3. **Collections** in one tab of the Log (fish for Anwen's research, cave creatures, shells and pearls,
    recipes, sea companions, Wren's letters), with a reward at each milestone; an aquarium aboard shows
    live fish you caught.
 4. **Seasonal finds:** floating finds and low-tide rock pools change by season (sea blossoms in
-   Bloomtide, sweet kelp fruit in Glimmertide…), for meals, gifts and logbook pages.
+   Spring, sweet kelp fruit in Summer…), for meals, gifts and logbook pages.
 5. **Fishing, deeper:** bait and tackle, seasonal fish, crab traps on the raft's edge, fish pens in the
    underwater layer that breed fish and give roe or pearls.
 6. **Gifts and words:** a gift-taste table per person (loved, liked, neutral, disliked) plus a few
@@ -354,15 +354,15 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.5.2 | Surprises: weather, daily events, Penny, Rusty, save export, playtest tools | Done |
 | 0.5.3 | Cabin and Garden: separate interior, clearer plots, Sleep and Dock confirmations | Done |
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
-| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies" | Next |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks | Planned |
+| 0.6.1 | Art pass: distinct people and more beautiful new buildings; fixes from the owner's phone playtest of 0.6.0; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler; Decision log, 8 December 2026) | Next |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; save slots and a settings menu (volume, Reduce motion, text size); every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help | Planned |
-| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places | Planned |
+| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll | Planned |
 | 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album | Planned |
-| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the anchor-smith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Reefcopper), the Kiln, the economy simulator | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Glimmertide regatta; pet bonds and tricks | Planned |
-| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Driftfall show; cave floors 11–20 and Glimmer iron | Planned |
+| 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, songs, the seabed farm | Planned |
@@ -429,7 +429,7 @@ owner can overturn any of them:
 7. Birthdays with triple gift points, in 0.7 with the calendar.
 8. One spring festival: the Flower Festival on day 14 includes the old Bloom Market's seed stall.
 9. Weekly events follow the moon: the Moon Market on each full moon, the fishing contest on each new moon.
-10. The Lantern Festival closes each year (end of Stillwater), first held in 0.7 with Beacon Two.
+10. The Lantern Festival closes each year (end of Winter), first held in 0.7 with Beacon Two.
 11. One story step per version from 0.7 on (table above).
 12. A day stays 12 minutes.
 13. GitHub Pages is the main home; save export and import in 0.5.2; the artifact is a mirror
@@ -466,7 +466,7 @@ later versions.
 
 **8 December 2026, by the owner:** finish the remaining 0.6 content and the early garden and income
 improvements in one playtest build. Lead with growing and selling crops, keep fishing as same-day
-income, and bring a basic four-pot drip coil forward to give the first harvests a savings goal.
+income, and bring a basic four-pot sprinkler forward to give the first harvests a savings goal.
 
 **8 December 2026, by the owner:** cozy does not mean no challenge. Optional combat in which creatures
 are defeated is allowed, as long as there is no game over and nothing is lost for good (pillar 2). The
@@ -492,7 +492,7 @@ Cave monsters are the beacons' static given shape. Still to confirm: 1.0 = the e
 and Director Vale.
 
 **8 December 2026, by the owner (all agreed):** upgrading and building follow one set of rules under
-Vision to 1.0: Tobi builds big things, a new anchor-smith upgrades tools, weapons and modules, the player
+Vision to 1.0: Tobi builds big things, a new blacksmith upgrades tools, weapons and modules, the player
 crafts small things; one ladder of four cave materials; unlocks by chapter, cave depth, skill level and
 hearts; Tobi's job board, one job at a time; tools away for one night while upgraded (Stardew's way,
 Claude's recommendation, the owner can change it). Also agreed: the shipping crate carried by Penny,
@@ -521,7 +521,7 @@ the boardwalk in 0.7.2, interiors in 0.11. Engines follow the material ladder up
 (2.4×), with full throttle, a kelp-oil boost, current lanes, sails on windy days and beacon flares
 (Sailing speed). Item lists for crops (8 in each
 of three seasons, underwater crops, coral trees), ranch products, processing machines, five tool tiers
-and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **cordial press**
+and about 80 crafting recipes are written into Homestead. The ferment cask becomes a **juice press**
 (no alcohol in the game).
 
 **8 December 2026, by the owner:** the world becomes a network of short routes joined at junctions
@@ -597,10 +597,26 @@ random finds, a shop fallback, automation later) and every area a signature mate
 Where every material comes from). Wren's writings are of three kinds, each placed on purpose: the
 journal in fixed places per chapter, about 20 secret notes per open route with a weekly guarantee, and
 logbook pages that show where each item comes from (`docs/design/world.md`). Cave floors 11–20 and
-Glimmer iron come in 0.10, so the metals arrive one every two versions (0.8, 0.10, 0.12, 0.13 to 0.14).
+Iron come in 0.10, so the metals arrive one every two versions (0.8, 0.10, 0.12, 0.13 to 0.14).
 
 **8 December 2026, by the owner:** four places to upgrade, no more: Tobi (everything built, including
-a **Refit** of the Kettle per metal: engine, hull, look and one small gain together), the anchor-smith
+a **Refit** of the Kettle per metal: engine, hull, look and one small gain together), the blacksmith
 (tools and weapons), shops (gear in three tiers: rod, lamp, bag, sonar) and the workbench (crafts, the
-**Kiln** to smelt aboard from 0.8). At most one new upgrade track per version. Sea moss and guano get
+**Furnace** to smelt aboard from 0.8). At most one new upgrade track per version. Sea moss and guano get
 real uses. The goal stays fun and addictive: fewer, bigger upgrade moments, always clear where to go.
+
+**8 December 2026, by the owner:** clearer, common names everywhere. Seasons: Bloomtide, Glimmertide,
+Driftfall, Stillwater become **Spring, Summer, Autumn, Winter**. Metals: Reefcopper, Glimmer iron,
+Moonsilver, Songsteel become **Copper, Iron, Silver, Gold**. The Tidemark (TM) becomes **coins**; the
+anchor-smith the **blacksmith**; the kiln the **Furnace**; drip coils **sprinklers**; gull scarecrows
+**scarecrows**; the moonglass shard **sea glass**; salvage bars **scrap bars**; the cordial press the
+**juice press**. Animals: Lullatee, Snoutseal, Fluffray, Cloudhen, Honeyjelly become Moon manatee, Truffle
+seal, Wool ray, Golden puffhen, Honey jellyfish. Crops: Cran-kelp, Ink aubergine, Honey tuber, Copper
+beet, Saltwheat, Tidecorn, Blushfruit, Saltlime become Kelp berry, Ink eggplant, Sweet potato, Red beet,
+Sea wheat, Sea corn, Sea peach, Sea lime, and run-together names get a space (Moon pumpkin, Dusk grape,
+Lantern plum, Pearl fig). Places, people, fish, the Wayfins, the Kettle and the Teacup keep their names.
+The game still shows the old names until 0.6.1 changes its text (only text: saves keep working).
+Tools: five at the blacksmith, five tiers each (watering can, boat hook, kelp sickle, scraper, brush and
+pail); the seed basket is dropped for swiping a row; the rod is gear and the drill a module. What is
+fixed to the Kettle is Tobi's, what you carry comes from a shop or the blacksmith. Gear in year one
+(0.7.1, 0.7.3, 0.7.4). A Machines family in crafting; make 1, 5 or 10 at once.

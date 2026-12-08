@@ -104,15 +104,15 @@ version table is its Build plan. In short:
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" |
+| **0.6.1 (next)** | Art pass | Distinct people, more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, save slots and a settings menu |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
 | 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
-| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the anchor-smith and material ladder, economy simulator |
+| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
-| 0.10 | 3: the Ranch | The underwater layer and sea animals, cave floors 11–20 (Glimmer iron) |
+| 0.10 | 3: the Ranch | The underwater layer and sea animals, cave floors 11–20 (Iron) |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
@@ -154,7 +154,7 @@ and letters work in every season. Play each version yourself before calling it f
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/DESIGN.md`). Offline install (PWA) comes later, at the owner's
-wish. Save slots and a settings menu go in 0.7.1, and cave floors 11–20 with Glimmer iron in 0.10
+wish. Save slots and a settings menu go in 0.7.1, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026). No question is open now.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the

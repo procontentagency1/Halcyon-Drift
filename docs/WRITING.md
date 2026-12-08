@@ -81,7 +81,7 @@ conditions: `season`, `wx` (weather), `hearts: [min, max]`, `moon`, `place`, `fl
 flag), `once` (shown one time only) and `year`. The chooser:
 
 1. Takes every line whose conditions all hold.
-2. Prefers the most specific (more conditions met wins), so a "rainy day at 6 hearts in Driftfall" line
+2. Prefers the most specific (more conditions met wins), so a "rainy day at 6 hearts in Autumn" line
    beats a generic one.
 3. Skips lines shown in the last 7 days; `once` lines never repeat.
 4. Falls back to the general pool, so a person is never silent.
@@ -131,7 +131,7 @@ Lines live in the data files, one per line of code, so any agent can add more wi
 
 ## Example: one moment, one voice each
 
-Rain in Driftfall, 6 hearts:
+Rain in Autumn, 6 hearts:
 
 - **Marisol:** "Rain again. I put the coffee on twice already. Don't tell Tobi."
 - **Tobi:** "Good. Rain shows me every leak you've been hiding from me."

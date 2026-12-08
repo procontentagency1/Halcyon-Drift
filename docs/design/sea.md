@@ -73,7 +73,7 @@ tools and upgrades, so an upgrade is rewarded with somewhere new.
 | Kelp Cathedral | Chapter 6, with the dive bell |
 | Spireback Atolls | Chapter 7, after Beacon Five is lit |
 | The Moonwell | The ending, only at the year's end |
-| Side places (one or two per new route, designed in each chapter's spec) | Tools and upgrades: a reef gap for the Reefcopper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
+| Side places (one or two per new route, designed in each chapter's spec) | Tools and upgrades: a reef gap for the Copper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
 
 **Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
 lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).
@@ -141,7 +141,7 @@ is a calm stop on the surface route.
   shot, the first weapon), Bubble blaster (spread, for swarms), Sonar pulse (a ring that stuns),
   Flare (lights dark caves, scares light-shy creatures), Torpedo (very strong, ammo crafted from cave
   materials).
-- **Submarine upgrades:** stronger Hull, faster engine, brighter lamps, more cargo. Paid with TM and
+- **Submarine upgrades:** stronger Hull, faster engine, brighter lamps, more cargo. Paid with coins and
   cave materials, at Tobi's or a new submarine dock. The loop: go deeper, better materials, a stronger
   submarine and weapons.
 - **Sea companions, bought** at an aquarium shop (a new person to design), and they level up as they
@@ -162,8 +162,8 @@ is a calm stop on the surface route.
   toward more floors, weapons, companions and the Megalodon.
 - **Watch:** canvas budget underwater (cache cave tiles and creature poses), Reduce motion for
   shakes and flashes, tap targets and buttons on a small phone, readable telegraphs before attacks.
-- **When:** 0.8, chapter 2 (the Teacup), floors 1–10 (Reefcopper). Floors 11–20 (Glimmer iron) come
-  with 0.10 (decided 8 December 2026), floors 21–30 (Moonsilver) with Saltmarrow in 0.12, and endless
+- **When:** 0.8, chapter 2 (the Teacup), floors 1–10 (Copper). Floors 11–20 (Iron) come
+  with 0.10 (decided 8 December 2026), floors 21–30 (Silver) with Saltmarrow in 0.12, and endless
   floors after the ending.
 - **Where (decided 8 December 2026):** under the old breakwater cliffs between Lantern Harbor and Beacon
   One, closed by rubble since the Quiet; the mouth opens in chapter 2 when Tobi finishes the Teacup.
@@ -188,8 +188,8 @@ material here came from one place: 30 random floating finds a day. From 0.7.1 ev
 | Material | Main source (tool) | Random finds | Shop fallback | Automation |
 |---|---|---|---|---|
 | Driftwood | Log jams on island shores, pulled free with the boat hook; they come back every few days | Floating; many more the morning after a storm | Tobi | An anchor net while anchored (0.9) |
-| Scrap | Wrecks at route edges, worked with the hook, later the crane | Floating, cave chests | Saltmarrow | A salvage crew (late); the Kiln turns it into salvage bars (0.8) |
-| Moonglass shard (glass) | Shards in rock pools at low tide, richest on the Flats | Bottles | Coralcourt | A glass-bloom pot from the Flats that grows a shard every few nights (0.9) |
+| Scrap | Wrecks at route edges, worked with the hook, later the crane | Floating, cave chests | Saltmarrow | A salvage crew (late); the Furnace turns it into scrap bars (0.8) |
+| Sea glass | Shards in rock pools at low tide, richest on the Flats | Bottles | Coralcourt | A glass-bloom pot from the Flats that grows a shard every few nights (0.9) |
 | Kelp | Kelp beds cut with the kelp sickle | Floating | Marisol | Kelp lines under the homestead (0.10) |
 | Shells | Barnacles scraped off the hull, rock pools | Floating | Not sold: always found | Oyster cages (0.10) |
 | Sea moss, guano | Upkeep on the Kettle (deck and roof) | The turtle's finds | Not sold | None needed: by-products |
@@ -199,7 +199,7 @@ material here came from one place: 30 random floating finds a day. From 0.7.1 ev
 - **Weather and tide matter**, like rain in Stardew: a storm washes driftwood up, low tide opens rock
   pools, fog brings more bottles.
 - **Better tools give more**, as the Copper scraper already does.
-- **No stone:** driftwood and salvage bars do stone's job in building (Build catalogue); no new basic
+- **No stone:** driftwood and scrap bars do stone's job in building (Build catalogue); no new basic
   material is added for it. Cave metals follow the material ladder (`docs/design/building.md`).
 - Numbers (how many per log jam, how fast they return, shop prices) are set in each version's spec and
   tuned by the economy simulator (0.8).
@@ -225,10 +225,10 @@ low on fuel follows the existing sailing rules.
 |---|---|---|
 | Sputter engine | 1× | The start |
 | Tidal engine | 1.35×, uses less fuel | In the game |
-| Current engine | 1.6× | Reefcopper Refit (0.8) |
-| Gale engine | 1.85× | Glimmer iron Refit (0.10) |
-| Moon engine | 2.1× | Moonsilver Refit (0.12) |
-| Song engine | 2.4×, rides the beacons' light | Songsteel Refit (0.13 to 0.14) |
+| Current engine | 1.6× | Copper Refit (0.8) |
+| Gale engine | 1.85× | Iron Refit (0.10) |
+| Moon engine | 2.1× | Silver Refit (0.12) |
+| Song engine | 2.4×, rides the beacons' light | Gold Refit (0.13 to 0.14) |
 
 - **Full throttle:** hold to go faster for more fuel (the proposal above, from 0.7.4).
 - **Kelp-oil boost:** a crafted fuel cell gives 5 to 10 seconds of turbo.

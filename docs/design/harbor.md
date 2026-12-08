@@ -29,10 +29,10 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
 | Cabin | Dirty and cluttered | Sleep, cooking and decorating | Day 1 |
 | Roof pots | Grandpa's dead garden | Planting begins | Day 2 |
 | Garden raft | Half covered in barnacles and driftwood | Plots cleared over time | Days 2 to 10 |
-| Upper floor | Boarded up | Galley and a second room | Bloomtide |
+| Upper floor | Boarded up | Galley and a second room | Spring |
 | Engine | Coughing, home waters only | Patched, farther seas open | Days 5 to 7 |
-| Hull | Leaky, capped at 70 | Hull 100 | Mid Bloomtide |
-| Mast and lamps | Dark | The Kettle glows at night; ties into Beacon One | End of Bloomtide |
+| Hull | Leaky, capped at 70 | Hull 100 | Mid Spring |
+| Mast and lamps | Dark | The Kettle glows at night; ties into Beacon One | End of Spring |
 
 ## Progression
 
@@ -66,7 +66,7 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
 Rules: every daily chore is optional and never punished; a few events done well beat many flat ones;
 every tap gives something back (an item, a line, a laugh, a bit of story); new art goes through the
 sprite cache and the performance budgets hold; events and letters work in every season, not only
-Bloomtide.
+Spring.
 
 ### 0.5.1 Life (built)
 
@@ -95,7 +95,7 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
   0.6 has a mother players already know.
 - **Save export and import** in the menu: copy a save code and paste it on another device or site.
   **Decided** 8 Dec 2026 (see Where the game lives).
-- **Hidden playtest tools** behind `?debug=1`: skip to the next day, add TM, set the weather. For the
+- **Hidden playtest tools** behind `?debug=1`: skip to the next day, add coins, set the weather. For the
   owner's phone playtests; never visible otherwise.
 
 ### 0.6 Friends and pets
@@ -134,7 +134,7 @@ and shared spaces as the harbor grows into a floating village.
     days and it moves aboard; small morning gifts; sleeps on the bed), one of Rusty's puppies (offered by
     Tobi after his six-heart scene; rides on the deck, barks at floating finds and fishing hotspots), a sea
     turtle rescued from a net in a daily event from day 9 onward (lazes in the roof garden, keeps roof moss off, finds shells).
-  - Mira's adoption house at Lantern Harbor: "adopt", not "buy", with a small donation in TM. Pick kind
+  - Mira's adoption house at Lantern Harbor: "adopt", not "buy", with a small donation in coins. Pick kind
     and colour: cats (orange, tabby, black, calico), dogs (small, fluffy, spotted), turtles (green,
     brown); later rabbits, a parrot, harbor chickens. Residents change each moon cycle. Small general
     bonuses (energy, comfort); special traits stay with story pets. Auntie Ondo sometimes brings a rare
@@ -142,22 +142,22 @@ and shared spaces as the harbor grows into a floating village.
   - Pets never die and never run away; a hungry pet only sulks. You name them, pet, feed and play.
     Pet beds, kennels and a small pond are furniture.
   - **Space, decided 8 Dec 2026:** 2 pets aboard at first; Tobi can build a **pet corner** (a
-    restoration-style job: 450 TM before friendship discounts, 8 driftwood and 3 kelp, after a galley
+    restoration-style job: 450 coins before friendship discounts, 8 driftwood and 3 kelp, after a galley
     repair and four hearts, done overnight) for a 3rd. More space only when the Kettle
     grows (third floor, 0.11). Extra pets stay with Mira and come back any time. Pip does not count.
   - Pets are separate from the ranch animals (0.10), which stay original sea creatures.
 
 **Early income and garden.** Garden sales are the dependable first income loop. Marisol gives ten
 Bubble radish seeds, the cleared roof offers four pots, and the raft starts with six open plots.
-A baseline ten-radish harvest sells for 320 TM after four watering days. Another ten seeds cost
-150 TM, leaving 170 TM from the sale. Fishing and harbor requests can earn money the same day.
+A baseline ten-radish harvest sells for 320 coins after four watering days. Another ten seeds cost
+150 coins, leaving 170 coins from the sale. Fishing and harbor requests can earn money the same day.
 Show seed cost, watering days and crop sale price at the shop, and link from the Garden to the
 produce sale. Each bed has a tab, available actions appear ahead of the plots, covered raft
 sections can expand, and fertilizer goes in a collapsed section. New games opt in to fertilizer.
 
-After the first produce sale, Tobi offers a roof drip coil for 320 TM before friendship discounts
+After the first produce sale, Tobi offers a roof sprinkler for 320 coins before friendship discounts
 and two driftwood. It is an overnight job and waters four roof pots at dawn, with no raft effect.
-Price, savings after early expenses, and a 20 TM recovery path are first-build playtest cases.
+Price, savings after early expenses, and a 20 coins recovery path are first-build playtest cases.
 Larger irrigation, farming skills, processing and seasonal crops are planned for 0.9 (Homestead).
 Ranching is planned for 0.10.
 
@@ -210,16 +210,16 @@ the moon instead of named days.
   friend there, rare goods, and it buys anything at a fair price.
 - **The New Moon Fishing Contest**: on each new moon, the heaviest fish caught before noon wins a trophy
   for the cabin.
-- **The Bloomtide Flower Festival on day 14**: the harbor decorated, a boat beauty contest judged on the
+- **The Spring Flower Festival on day 14**: the harbor decorated, a boat beauty contest judged on the
   roof pots and decorations, a petal-catching mini-game, exclusive furniture, and the rare seed stall
   (pearlberry). **Decided** 8 Dec 2026: this merges the older "Bloom Market on day 8" into one spring
   festival.
 - **A calendar** in the Log: festivals, markets, contests and friends' birthdays.
-- **The Sharing Moon** in Driftfall, warm thanks for kindness, and the **Memories** page in the Log (see
+- **The Sharing Moon** in Autumn, warm thanks for kindness, and the **Memories** page in the Log (see
   Faith and kindness in `world.md`).
 - Birthdays and 10-heart scenes with keepsakes.
 - **Beacon Two** and the first **Lantern Festival**. Penny's letters from Grandpa Wren lead the way past
-  Moonglass Flats; lighting Beacon Two opens a second Lantern Route. At the end of Stillwater the harbor
+  Moonglass Flats; lighting Beacon Two opens a second Lantern Route. At the end of Winter the harbor
   holds the Lantern Festival, as Marisol hoped in her 4-heart scene ("maybe we could have a little
   festival, just the harbor, to start"); each lit beacon makes it brighter. **Decided** 8 Dec 2026: the
   main story advances in this version so players are not stuck at "next update" for long.
