@@ -966,6 +966,54 @@ Driftfall; the farm's share grows from about 20% to about 60%.
 3. Hidden playtest tools (0.5.2).
 4. The owner's playtests: "too slow" or "too easy" and the numbers get tuned.
 
+## Build catalogue (decided 8 December 2026)
+
+Every building, every tier, what it adds, what it costs and when it opens, in one place, like Robin's
+shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgrading and building).
+Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.8) sets the
+real ones. "Bars" are salvage bars (smelted scrap) or the cave metals of the material ladder.
+
+**The Kettle** (each stage opens something to do, not only a new look):
+
+| Build | Adds | Cost (start) | Days | Opens |
+|---|---|---|---|---|
+| Restoration jobs | Galley, engine, hull, mast lamps, roof drip coil, Pet Corner | In the game | 1 | In the game |
+| Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 TM, 60 driftwood, 20 salvage bars | 2 | 0.9 |
+| Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 TM, 120 driftwood, 30 salvage bars, 10 moonglass | 3 | 0.11 |
+| Pantry cellar (in the hull) | Ages cheese and cordials for higher quality (no alcohol) | 40,000 TM, 20 Glimmer iron bars | 3 | Year two |
+| Roof glasshouse | 12 pots safe from the season | A logbook reward, like Stardew's greenhouse | 2 | Year two |
+| A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 TM to build; changing a purpose later 500 TM | 1 | 0.11 |
+
+**Rooms and their effects:** workshop (crafting uses a little less material), aquarium (live fish you
+caught on show, Comfort), pet room (one more pet place), small glasshouse (pots safe from the season),
+study (a little faster XP from reading Wren's notes).
+
+**The homestead:**
+
+| Build | Tiers and what they add | Cost (start) | Days | Opens |
+|---|---|---|---|---|
+| Grandpa's raft | 24 spots; lashed to the Kettle in the story | Free | 0 | 0.9 |
+| Raft section | More room; 4 or 5 sections at most | 5,000, then 10,000, then 20,000 TM, with driftwood and salvage bars | 2 | 0.9 |
+| Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
+| Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Cloudhen, auto-feeder) | 2,400 → 6,000 → 12,000 TM, with driftwood and bars | 2 | 0.10 |
+| Kelp Barn | Small (Milk snail) → big → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 TM | 2 | 0.10 |
+| Ray pen | Two sizes (Fluffray) | 5,000 → 11,000 TM | 2 | 0.10 |
+| Seal pool | Two sizes (Snoutseal) | 6,000 → 12,000 TM | 2 | 0.10 |
+| Lagoon pen | Two sizes (Lullatee) | 9,000 → 18,000 TM | 2 | Late, 0.10 |
+| Fish pen | Holds 3 fish, then 7, then 10, each step after the fish ask for an item (like Stardew's ponds) | 3,000 TM | 1 | 0.10 |
+| Kelp feeder | Turns kelp lines into stored feed (like a silo) | 300 TM, 20 driftwood | 1 | 0.10 |
+| Storage barge | Room for machines and chests (like a shed), then a big one | 9,000 → 18,000 TM | 2 | 0.9 |
+| Crab helpers' hut | Pip's cousins harvest nearby crops and fill a chest (like junimo huts) | 20,000 TM, 20 Moonsilver bars | 2 | After the ending |
+
+Crafted at the workbench, not built: the jelly bell (Honeyjelly), rain barrel (refills the watering
+can), drip coils, chests, machines.
+
+**Tools at the anchor-smith** (away one night): Reefcopper 1,200 TM, Glimmer iron 3,000, Moonsilver
+6,000, Songsteel 15,000, each with 5 bars of that metal (Stardew: 2,000, 5,000, 10,000, 25,000).
+
+**Rules:** buildings on the homestead **move freely at no cost**, can be **painted** in a few palettes
+once built, and every tier looks different; build costs rise per section so growth is a choice.
+
 ## Boat upkeep (built in 0.4)
 
 A few small things grow on the Kettle overnight. Clearing them takes a tap each and gives materials;
@@ -1030,7 +1078,8 @@ gets a phone mock-up, upright and sideways, before it is built.
 | Restored | Floor two open, roof garden alive, mast lamps lit | Bloomtide |
 | Stern deck | A little longer: room for the smoker and an outdoor workbench | Glimmertide |
 | Loft (floor three) | A small loft or wheelhouse plus a terrace of pots | Late Driftfall |
-| Roof glasshouse | A few pots safe from season change | Year two |
+| Pantry cellar | Ages cheese and cordials for quality | Year two |
+| Roof glasshouse | 12 pots safe from season change | Year two |
 
 Upgrade tracks: engine (patched, then the Tidal engine; a wind sail later), rod and line, lamp (night
 fishing), sonar, crane and dive bell, nets and anchor (catch while idle), hull plating, bag space.
@@ -1085,7 +1134,11 @@ In the game now (`tier()` in `js/11-cabin.js`):
 | Homey | 20–34 | +20 max energy |
 | Lovely | 35+ | +30 max energy |
 
-*Later:* a Legendary tier where friends visit for tea, room purposes that matter, and a set bonus (4 matching pieces from one town style double their points).
+*Later (decided 8 December 2026):* a Legendary tier where friends visit for tea; room purposes with
+effects (Build catalogue); a set bonus (4 matching pieces of one town's style double their points).
+**Where furniture comes from:** Marisol's stock of four pieces that changes daily (like Robin's), each
+town's own style (Coralcourt glass, Fernwick cloth), festivals, gifts and rewards, and crafting; about
+150 pieces by 1.0 (Depth plan).
 
 **Interior presentation (0.5.3).** The door switches to an interior camera, with warm lighting,
 quieter waves, and the view outside contained within windows. The bedroom, galley, and workshop
@@ -1474,3 +1527,9 @@ street, and after 1.0 one town per update is widened.
 
 **8 December 2026, by the owner:** the item web (Depth plan): every item has at least three uses and a
 late use, checked by a test; cooking with crops comes in 0.7.1.
+
+**8 December 2026, by the owner:** the Build catalogue (every building, tier, cost, time and version in
+one table, starting numbers about 0.6× Stardew's); every Kettle stage opens a function (stern deck,
+loft, a pantry cellar for ageing without alcohol, roof glasshouse); room effects; Marisol's daily
+furniture stock and town styles; homestead buildings move free and can be painted; utilities (kelp
+feeder, rain barrel, storage barge, fish pen tiers, crab helpers' hut).
