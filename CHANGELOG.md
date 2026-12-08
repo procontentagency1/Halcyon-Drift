@@ -11,6 +11,9 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+No change to the game. Documentation: current test and performance numbers in `AGENTS.md`;
+`HANDOFF.md` notes shortened and brought up to 0.6.0.
+
 ## 0.6.0 Friends and Pets (December 2026)
 
 ### Added
@@ -46,8 +49,10 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ### Fixed
 
-- Tapping Tobi could select the harbor cat where their tap areas overlap. The closer character
-  now gets the tap, so both the slipway and the cat's story are accessible on small screens.
+- Tapping Tobi could select the harbor cat where their tap areas overlap. Cause: Tobi stands beside
+  the cat's crate, and the friend tap and the cat tap were checked one after the other without
+  comparing distance. Fix: when a tap hits both, the closer one wins (`friendTap` in
+  `16-friends-days.js`), so both the slipway and the cat's story are accessible on small screens.
 
 ## 0.5.3 Cabin and Garden (December 2026)
 

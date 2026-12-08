@@ -55,7 +55,8 @@ A prompt the owner can paste into any AI to start a new conversation:
 - **Plans first, then parts.** Big ideas get a short plan with options, pros and risks, and a
   recommendation. Once agreed, each version is built in parts; each part is tested, published and
   played by the owner on a phone before the next. Merging two small parts is fine with internal
-  checkpoints (tests green before the next part), as 0.5.1 did.
+  checkpoints (tests green before the next part), as 0.5.1 did. Sometimes the owner asks for one
+  large release on purpose (0.6.0): that is the owner's call; name the risk once, then do it well.
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
   test (see `tests/06-small-phone` and `07-controls`).
 - Stardew Valley is the reference for pacing and feel; Spiritfarer, Dredge and Orion Blue for other parts
@@ -84,7 +85,7 @@ the game (`intro` in `js/17-guide.js`).
 
 **0.6.0 Friends and Pets**, live on Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
-`js/03c-surprises-data.js`).
+`js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
 
@@ -97,40 +98,29 @@ The full plan for each version is in `docs/DESIGN.md` (Lively Harbor, Story step
 | 0.9 | Ranch and Beacon Three | Puffhens, Milk snails, Fluffrays, coops and barns on the raft |
 | 1.0 | Floating homestead and Coralcourt | The Kettle's third floor, free raft layout, Glasshouse, exterior customising |
 
-**Notes from 0.5.2 and 0.5.3 for the next session** (what shipped is in `CHANGELOG.md`):
+**Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
-- **Saved fields added in 0.5.2:** weather `S.wx`, the daily surprise `S.ev`, Penny's letters `S.mail`
-  (delivery order, four unique Wren letters). Save transfer uses an `HD1:` code from Menu → Export save
-  / Import save and runs the normal migrations. `?debug=1` shows the playtest tools in the Menu.
-- **Watch in playtests:** whether players find the bed, ladder and workshop door on a phone in the new
-  interior (0.5.3); the garden's next-action hints; tap-to-confirm Sleep and Dock.
-- **Last full run:** 283 checks across 14 suites (0.5.3). Rain at the harbor is the tightest
-  performance budget (about 2,313 of 2,400 canvas calls per frame); fog at sea about 1,615 of 2,200;
-  the cabin interior about 58. Save transfer was also checked by hand with the Clipboard API between
-  two separate HTTP origins, using a simulated save (not the owner's real one).
+- **Saved fields by version:** 0.5.2 weather `S.wx`, the daily surprise `S.ev`, Penny's letters
+  `S.mail`; 0.6.0 pets `S.pets` (companions, the cat's and turtle's story), the twins `S.twins`,
+  `S.pip.follow`. Each is checked and filled in by `load()` and by save import (`readSaveCode()`).
+- **Save transfer:** Menu → Export save / Import save with an `HD1:` code; `?debug=1` shows the
+  playtest tools in the Menu.
+- **Pets (0.6.0):** two places aboard, a third from Tobi's Pet Corner; Mira's adoptions, the harbor
+  cat, Rusty's puppy and the rescued turtle share them. Pip has his own place and follows on request.
+- **Economy to tune by playing on a phone:** Bubble radish seed 15 TM, sells for 32 TM, four watering
+  days; Tobi's roof drip coil 320 TM and two driftwood after the first sale; adoption 250 TM after the
+  galley repair. Check that these goals fit around hull repairs and fuel.
+- **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
+  garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
+  people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
+- **0.6.0 was one large release at the owner's request**, including some of the owner's own garden
+  and income ideas (Decision log, 8 December 2026). Nothing in it has been played on a real phone yet,
+  so expect feedback on it before 0.7.
 
-**0.6.0 release:** this release includes companions, the Garden interface and the early income loop. Mira's adoption and boarding share the
-same capacity with the harbor cat, Rusty's puppy, and the rescued turtle. Two places are available
-at first, with one more from Tobi's Pet Corner. Pip has his own place and follows only on request.
-Ondo's ship trades in the Shallows on moon-cycle days 3 and 6. Kiki and Bas have a buoy run,
-a blue-fish challenge and a hidden sticker. Marisol, Tobi and Pell have six- and eight-heart scenes.
-
-**Economy tuning to watch on a phone:** Bubble radish seed is 15 TM, produce sells for 32 TM, and one crop
-takes four watering days without fertilizer. After a sale Tobi can fit the roof coil for 320 TM and
-two driftwood before the friendship discount. The basic adoption donation is 250 TM after the
-galley repair. Confirm how these goals fit around reinvestment, hull repairs and fuel on a phone.
-
-The final full run passed 340 checks across 17 suites. The dedicated performance run passed all
-11 checks. Rain at the harbor measured 2,311 of 2,400
-canvas calls per frame, and Ondo at sea with three pets measured 2,073 of 2,200. The mobile portrait
-and landscape garden shots and the cabin with three pets were reviewed. Physical-phone feedback
-on controls and the pace of saving and adoption is still welcome.
-
-**Exploration plan.** In 0.6, Auntie Ondo is a changing stop within the existing waters. For 0.7,
-plan a short crossing toward Beacon Two with one optional tidal cave and a Tidal engine
-full-throttle prototype. Keep the cave optional for story progress and check on a phone that the
-landmark, dock, and safe high-tide alternative are easy to understand. Tune travel time, fuel use,
-tide timing and controls in playtest, then apply the approach to Fernwick in 0.8. The full proposal
+**Exploration plan.** For 0.7, plan a short crossing toward Beacon Two with one optional tidal cave and
+a Tidal engine full-throttle prototype. Keep the cave optional for story progress and check on a phone
+that the landmark, dock, and safe high-tide alternative are easy to understand. Tune travel time, fuel
+use, tide timing and controls in playtest, then apply the approach to Fernwick in 0.8. The full proposal
 and playtest questions are in `docs/DESIGN.md` under Exploration and repeat visits and Sailing speed.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done

@@ -322,9 +322,12 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run on the 0.5.3 Cabin and Garden build was **283 passed, 0 failed**.
-- Performance at 0.5.1, canvas calls per frame: harbor about 1,980, sea about 1,770, cabin about 1,680.
-  Budgets: harbor 2,400, sea 2,200, mesas 2,500, flats 2,500, cabin 3,800, dive 1,200.
+- The last full run (0.6.0) was **340 passed, 0 failed** across 17 files. A new version should only
+  add to that number.
+- Performance at 0.6.0, canvas calls per frame: harbor about 1,980, sea about 1,780, cabin about 60
+  (its own interior view since 0.5.3). The tightest scenes: rain at the harbor about 2,311 of 2,400,
+  Ondo at sea with three pets about 2,073 of 2,200. Budgets: harbor 2,400, sea 2,200, mesas 2,500,
+  flats 2,500, cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
 
 **In a Claude Code cloud session** (claude.ai/code), the container already has Chromium and Playwright:
 `require('playwright')` works from anywhere. **Do not run `npx playwright install`** (it fetches a browser
