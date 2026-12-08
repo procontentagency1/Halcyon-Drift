@@ -27,6 +27,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ### Fixed
 
+- Versioned script URLs help phones load the current cabin and controls when refreshing after an update.
 - Water all and Harvest all could act on crops covered by moss even though a single plot tap made
   the player clear the moss first. Bulk actions now follow the same rule as individual plots.
 

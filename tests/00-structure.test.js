@@ -11,7 +11,7 @@ module.exports = async t => {
   const root = path.resolve(__dirname, '..');
   const files = fs.readdirSync(path.join(root, 'js')).filter(f => f.endsWith('.js')).sort();
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const tags = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map(m => m[1]);
+  const tags = [...html.matchAll(/<script src="js\/([^"]+)"><\/script>/g)].map(m => m[1].split("?")[0]);
   t.eq(tags, files, 'index.html loads every js/ file once, in name order');
   t.ok(!/<script src="(?!js\/)/.test(html), 'no other script files are loaded');
 
