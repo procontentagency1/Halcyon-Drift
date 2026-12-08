@@ -235,6 +235,34 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
   arrives, a festival in two days, a letter from Penny). That is the "one more day".
 - **Never a burden:** every side goal is optional and never timed against the player.
 
+**Goals that pull you in without overwhelming you (decided 8 December 2026).** The plan above matches
+Stardew's (logbook pages for bundles, the request board for Help Wanted, harbor orders for Special
+Orders, heart quests, Collections for the museum). The risks are goals scattered over too many screens
+and too many at once. The rules, with **addictive, intuitive and never overwhelming** as the test:
+
+1. **One Journal, four tabs: Today, Goals, Collections, Legends** (0.7.5). Every kind of goal lives
+   there, the Log included. A tab appears only once it has something in it, with a one-line tip the
+   first time.
+2. **On screen: one ★ and at most three ☆.** The ★ is the main step; the ☆ are suggestions from Today.
+   The Today tab holds at most five lines. Every goal shows its reward, where to go and its progress;
+   tapping it marks the place on the chart.
+3. **New kinds of goals arrive one at a time**, each with its version, never several in the first days:
+   the ★ and the daily request first, the logbook pages in 0.7.5, harbor orders and Collections later.
+4. **Daily requests of five kinds** (0.7.1): a fish, a crop, a meal, a craft, or "take this to someone".
+   One a day from the board, never more than two open.
+5. **A chapter goal is a short checklist** of three to five steps with a count ("supplies 2/3"), never a
+   vague task (0.7.4).
+6. **At least one logbook page a chapter opens something useful** (a current shortcut, a new dock, a
+   ferry), not only decoration, like Stardew's minecarts and greenhouse.
+7. **Lanterns at year's end** (0.7.3): at the Winter festival the harbor lights one lantern for each thing
+   you reached that year (friends, Collections, the Kettle, beacons, the garden), with gifts at 4 and 8
+   lanterns. Never a score to fail, and no ghost: it is the harbor thanking you.
+8. **Every milestone gets a small celebration:** a short fanfare and a stamp in the day summary.
+9. **The ★ never says "wait":** while the main step waits (a crop growing) or a version's story ends,
+   the ★ points to an open side goal instead of "next update" (0.7.1).
+10. **No pile of red dots:** at most one marker on the Journal button, never one per item; nothing is
+   lost by ignoring any side goal.
+
 ### Growing your character (RPG)
 
 - **Skills:** Fishing, Sailing, Farming (crops and animals), Diving (caves and combat) and Crafting
@@ -379,11 +407,11 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: fixes from the owner's phone playtest of 0.6.0; the body kit for people (height, build, age, hair, clothes, prop, idle action) and the silhouette test, redrawing the seven people in the game; more beautiful new buildings; Beacon One's "offerings" renamed "supplies"; the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler) | Next |
 | 0.6.2 | Interface: the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts clear of the meters), after a phone mock-up; save slots and a settings menu (volume, Reduce motion, text size); "Buy what's missing" | Planned |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop; daily requests of five kinds; the ★ never says "wait" | Planned |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map | Planned |
-| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue | Planned |
-| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary | Planned |
+| 0.7.3 | Year one complete, part 3: festivals (two a season), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
+| 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue; chapter goals as short checklists | Planned |
+| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the Journal with four tabs (Today, Goals, Collections, Legends) | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |

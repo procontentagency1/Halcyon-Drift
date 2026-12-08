@@ -58,6 +58,8 @@ Legends of the Lantern Routes and richer surprises that never get in the way; th
 How people look: a body kit, a cast table for all 26 people, natural variety and a silhouette test.
 0.6.1 split into 0.6.1 Art pass and 0.6.2 Interface (16 versions to 1.0); the Decision log moved to
 `docs/design/decisions.md`.
+Goals that pull you in without overwhelming you: one Journal, one ★ and at most three ☆, new kinds of
+goals one version at a time, varied daily requests, chapter checklists, lanterns at year's end.
 Four kinds of animals with separate roles; pets become "who stays" and grow from 0.7.2 to 0.11.
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.

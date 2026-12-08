@@ -248,3 +248,9 @@ town, a silhouette test for every version that adds people, and a cast table for
 interface look, paper toasts, save slots and a settings menu, "Buy what's missing", moved from 0.7.1).
 16 versions to 1.0, about 19 playtests. The Decision log moves to `docs/design/decisions.md`.
 
+**8 December 2026, by the owner:** goals must be addictive, intuitive and never overwhelming: one Journal
+with four tabs, one ★ and at most three ☆ on screen, new kinds of goals arriving one version at a time,
+daily requests of five kinds (at most two open), chapter goals as checklists, a useful unlock in every
+chapter's logbook pages, lanterns at year's end instead of a judgement, a small celebration per
+milestone, a ★ that never says "wait", and no pile of red dots (Missions and motivation in
+`docs/DESIGN.md`).
