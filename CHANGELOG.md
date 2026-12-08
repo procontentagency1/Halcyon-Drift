@@ -11,6 +11,14 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+No change to the game. Documentation and tests:
+- Cheaper to pick up: agents read `AGENTS.md` and `HANDOFF.md` always and the rest only as needed
+  (DESIGN by section, code by `grep` and line ranges); `HANDOFF.md` no longer repeats the world and the
+  version history; no full test run at the start of a conversation.
+- Tests: `tests/run.js` prints one line per file and every failure (`-v` for every check, about 2k
+  tokens fewer per run); `H.until` waits for walks and panels instead of fixed sleeps (about 8 s faster).
+- The Claude artifacts are retired; GitHub is the only home (Decision log in `docs/DESIGN.md`).
+
 ## 0.5.3 Cabin and Garden (December 2026)
 
 ### Changed

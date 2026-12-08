@@ -27,12 +27,12 @@ module.exports = async (t, H) => {
   // --- cabin
   await p.keyboard.press('e'); await H.wait(p, 1500);
   t.eq(await ev(() => HD.scene), 'cabin', 'E opens the cabin');
-  await H.tapLocal(p, 66, -40); await H.wait(p, 2500);
+  await H.tapLocal(p, 66, -40); await H.until(p, H.PANEL);
   t.eq(await p.textContent('#pT'), 'Workbench', 'tap the workbench: walk there and open it');
   for (const id of ['lamp', 'kelprug', 'trophy']) await p.click(`#pB [data-id=${id}]`);
   t.ok(await ev(() => HD.S.furn.lamp && HD.S.furn.kelprug && HD.S.furn.trophy), 'crafted a lamp, a kelp rug and a trophy');
   await H.closePanels(p);
-  await H.tapLocal(p, -72, -96); await H.wait(p, 8000);
+  await H.tapLocal(p, -72, -96); await H.until(p, H.PANEL, null, 15000);
   t.eq(await p.textContent('#pT'), 'Galley stove', 'tap the stove: climb the ladder, walk there and open it');
   await p.click('#pB [data-id=soup]'); await H.wait(p, 200);
   t.ok(await ev(() => (HD.S.items.soup || 0) >= 1), 'cooked a soup');
@@ -56,7 +56,7 @@ module.exports = async (t, H) => {
   t.ok(await ev(() => ['rod2', 'cook', 'decor', 'homey'].every(g => HD.S.goals[g])), 'goals: rod2, cook, decor, homey');
   await ev(() => { HD.S.time = 20.5 * 60; }); await H.wait(p, 400);
   await H.shot(p, 'older-cabin-decorated');
-  await H.tapLocal(p, 8, -36); await H.wait(p, 6000);
+  await H.tapLocal(p, 8, -36); await H.until(p, H.PANEL, null, 12000);
   t.eq(await p.textContent('#pT'), 'Sleep until morning?', 'tap the bed: sleep prompt');
   await p.click('#pB [data-act=sleep]'); await H.wait(p, 800);
   t.eq(await ev(() => [HD.S.day, HD.S.time]), [2, 360], 'sleeping moves to 6:00 AM the next day');

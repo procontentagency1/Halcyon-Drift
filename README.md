@@ -7,7 +7,6 @@ friends, and relight the beacons of the Lantern Routes. Nothing can kill you and
 A personal side project by Ardy. Current version: **alpha 0.5.3 "Cabin and Garden"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
-  The Claude artifact mirror is listed in `HANDOFF.md`.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
 - **Status, next step and open questions:** `HANDOFF.md`
 - **How the code works and the rules for changing it:** `AGENTS.md`
@@ -25,9 +24,9 @@ generated with Web Audio, so there are no image or audio files.
   `/ (root)`; `.nojekyll` makes Pages serve the files as they are. Cloudflare Pages and Netlify work the
   same way with no build command.
 
-Progress is saved in the browser (`localStorage`), per device and per site: a save on GitHub Pages is
-separate from a save in the Claude artifact. Use **Menu → Export save** on the original copy and
-**Menu → Import save** on the destination to transfer progress.
+Progress is saved in the browser (`localStorage`), per device and per site: a save on the phone is
+separate from a save on the PC. Use **Menu → Export save** on one device and **Menu → Import save** on
+the other to move your progress.
 
 ## Controls
 
@@ -51,7 +50,7 @@ plot shows its next action and growth progress. Clear moss before watering or ha
 ```
 npm install                      # dev tools only: Playwright, Prettier, acorn
 npx playwright install chromium  # once per machine
-npm test                         # every browser test (about 4 minutes)
+npm test                         # every browser test (about 5 minutes)
 node tests/run.js life           # only test files whose name contains "life"
 npm run test:perf                # canvas calls per frame against a budget
 npm run format                   # Prettier on js/

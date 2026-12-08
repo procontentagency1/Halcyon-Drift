@@ -16,7 +16,7 @@ module.exports = async t => {
   t.ok(!/<script src="(?!js\/)/.test(html), 'no other script files are loaded');
 
   let acorn;
-  try { acorn = require('acorn'); } catch (e) { t.log('load-order check skipped: run `npm install` to get acorn'); return; }
+  try { acorn = require('acorn'); } catch (e) { console.log('  ! 00-structure: load-order check skipped (acorn not installed; see AGENTS.md, Testing)'); return; }
   const declaredIn = {}, asts = {};
   files.forEach((f, i) => {
     const src = fs.readFileSync(path.join(root, 'js', f), 'utf8');

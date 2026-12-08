@@ -22,7 +22,7 @@ module.exports = async (t, H) => {
   await p.evaluate(() => { HD.I.r = 1; }); await H.wait(p, 5000); await p.evaluate(() => { HD.I.r = 0; }); await H.wait(p, 300);
   t.eq(await p.textContent('#bAct'), 'Clear', 'walking to the end of the deck: the action button offers Clear');
   await p.evaluate(() => { HD.CH.x = -60; }); await H.wait(p, 200);
-  await p.touchscreen.tap(s.x, s.y); await H.wait(p, 5000);
+  await p.touchscreen.tap(s.x, s.y); await H.until(p, () => !HD.S.leg.clutter.length);
   t.eq(await p.evaluate(() => HD.S.leg.clutter), [], 'tapping the net walks there and clears it');
   await H.shot(p, 'small-phone-cabin');
 

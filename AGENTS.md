@@ -1,12 +1,21 @@
 # AGENTS.md: working on Halcyon Drift
 
 **Start here, whichever AI or tool you are.** This file is the entry point for every agent (Claude Code
-reaches it through `CLAUDE.md`). Before changing anything, read in this order:
+reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the owner's time are not free.
+
+**Always, at the start of a conversation** (about 10k tokens together):
 
 1. This file, to the end: how the code works, the rules, testing, releasing.
 2. `HANDOFF.md`: where the project stands, what to do next, how the owner works.
-3. The top of `CHANGELOG.md`: **Unreleased** and the latest version.
-4. `docs/DESIGN.md`: at least the sections for the version you are building, and its Decision log.
+
+**When the task needs it:**
+
+3. `CHANGELOG.md`: only **Unreleased** and the latest version (up to the second `## 0.` heading). Older
+   versions only when you hunt a bug that may have happened before.
+4. `docs/DESIGN.md` (about 10k tokens): not the whole file. List its headings
+   (`grep -n "^#" docs/DESIGN.md`) and read the sections for the version or system you work on, plus the
+   **Decision log** at the end. Read it whole only for big design work.
+5. The code: see "Reading the code cheaply" below. Never read all of `js/` (about 85k tokens).
 
 Then follow "Starting a new conversation" in `HANDOFF.md`.
 
@@ -87,8 +96,8 @@ js/                   the game, split by topic; loaded in file-name order
   19-input.js         keyboard, touch buttons, canvas taps
   20-boot.js          start-up, intro, window.HD, hot reload
 tests/                browser tests (Playwright); run with `npm test`
-  run.js              runs every *.test.js; `node tests/run.js garden` runs matching files only
-  helpers.js          open the game, close panels, tap in world units, screenshots
+  run.js              runs every *.test.js; `node tests/run.js garden` runs matching files only; -v for detail
+  helpers.js          open the game, close panels, tap in world units, wait until, screenshots
   00-structure        script list and load order (see below)
   01-new-game         the 0.4 opening, played through on PC and phone
   02-save-migration   pre-0.4 saves and 0.4 save round-trip
@@ -152,6 +161,16 @@ Other things to know:
 | Sound | 18 | `AU` |
 | Input and start | 19, 20 | `cvUp`, `start`, `window.HD` |
 
+### Reading the code cheaply
+
+The `js/` files are long (the drawing files are 23–36 KB each). To change something:
+
+1. Find the file in the table above, then the exact spot by name:
+   `grep -n "function openGarden\|S.gd" js/*.js`, or the section banners: `grep -n "/\* =====" js/12-legacy.js`.
+2. Read only that range (a few dozen lines around the hit), not the whole file.
+3. Look up data in the tables (`js/02-data.js`, `03-legacy-data.js`, `03b-life-data.js`) by key, the same way.
+4. Read a whole file only when you restructure it.
+
 ## Short names (glossary)
 
 The code uses some very short names for things used on almost every line:
@@ -186,7 +205,7 @@ The code uses some very short names for things used on almost every line:
 - **Save transfer.** The Menu exports the live `S` as an `HD1:` code with Base64-encoded UTF-8 JSON.
   `readSaveCode()` validates the code before confirmation. Only a successful write triggers a reload.
   On startup `load()` migrates the save and clears the one-time import marker. The saved `importId`
-  identifies the imported voyage so an earlier artifact snapshot cannot replace it on subsequent
+  identifies the imported voyage so an older exported snapshot cannot replace it on subsequent
   reloads. A snapshot of the same voyage may contain newer progress. Keep transfer validation and
   tests compatible with previous saves when you change the save schema.
 - **Adding a saved field.** Add it to `newState()`. `load()` does `Object.assign(newState(), saved)`,
@@ -272,15 +291,30 @@ frame to about 1,700–3,000 without changing the look. Keep it there:
 ```
 npm install              # once; installs Playwright, Prettier and acorn (dev only)
 npx playwright install chromium   # once, on a new machine
-npm test                 # all tests, about 4 minutes
-node tests/run.js save   # only files whose name contains "save"
+npm test                 # all tests, about 5 minutes
+node tests/run.js save   # only files whose name contains "save" (seconds to a minute)
+node tests/run.js -v     # also print every passing check (the default prints one line per file)
 npm run format           # format js/ with Prettier
 ```
+
+**When to run what** (the full suite costs about 5 minutes, so run it where it counts):
+
+| Moment | Run |
+|---|---|
+| Start of a conversation | Nothing, or `node tests/run.js structure` (under a second). `main` only gets green work; the exception is in `HANDOFF.md`, Starting a new conversation. |
+| While building a part | The files for what you touch (`node tests/run.js garden life`), plus your new test |
+| End of a part, before a merge to `main`, before a release | The full suite (`npm test`) |
+| After a visual change | `npm run test:perf` (prints canvas calls per scene), and look at the screenshots |
+
+The output is short on purpose: one line per test file, every failure in full, and the total. Add `-v`
+only to see which checks ran.
 
 - Every test fails on any page error or console error.
 - Screenshots of each step land in `tests/out/`. **Look at them** after a visual change, on PC and phone.
 - Write a test for every new system: play it through the real UI where possible
   (`H.tapLocal`, button clicks), and use `HD` only to set up state or read results.
+- Wait for something that takes a variable time (a walk, a panel opening) with
+  `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
 - The last full run on the 0.5.3 Cabin and Garden build was **283 passed, 0 failed**.
@@ -337,7 +371,7 @@ it (0.5.1, 0.5.2…). Every part is a release the owner can play. A fix-only rel
 
 **Where the version appears** (change all of them together):
 `js/15-panels.js` (the menu's "Halcyon Drift alpha 0.x.y" line), `package.json` (`version`),
-the `?v=` script URLs in `index.html` (to refresh cached scripts), `README.md` ("Current version"), `CHANGELOG.md` (the heading), `HANDOFF.md` (Version history), and
+the `?v=` script URLs in `index.html` (to refresh cached scripts), `README.md` ("Current version"), `CHANGELOG.md` (the heading), `HANDOFF.md` ("Current version"), and
 the subject of the release commit: `Release 0.x.y: Name`. That commit subject is how a release is found
 in the history (`git log --grep "^Release"`). A git tag `v0.x.y` is welcome where your environment can
 push tags (Claude Code cloud sessions cannot: the push is refused); the owner can also add one later
@@ -357,11 +391,9 @@ or secrets: the repository is public.
 1. Full tests pass (`npm test`), and you have looked at the screenshots on PC and phone.
 2. Bump the version everywhere listed above. In `CHANGELOG.md` rename **Unreleased** to
    `0.x.y Name (Month Year)` and start a new empty **Unreleased**.
-3. Update `HANDOFF.md` (date, version history, what comes next, known issues) and the Build plan
+3. Update `HANDOFF.md` (date, current version, what comes next, known issues) and the Build plan
    status in `docs/DESIGN.md`.
 4. With the owner's go: merge to `main` with the release commit `Release 0.x.y: Name`, and push.
 5. Open the Pages URL and check that the game starts without errors (a page with the right version in
    the menu, no errors in the console).
-6. **Only for Claude sessions in the owner's claude.ai account:** also republish the mirror artifact
-   (slug and rules in `HANDOFF.md`). Other agents skip this and tell the owner it was not done.
-7. Tell the owner, in Indonesian, what changed and what to try on the phone.
+6. Tell the owner, in Indonesian, what changed and what to try on the phone.

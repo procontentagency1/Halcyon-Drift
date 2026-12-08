@@ -58,4 +58,12 @@ async function tapLocal(page, x, y) {
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png') });
 const wait = (page, ms) => page.waitForTimeout(ms);
 
-module.exports = { GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait };
+// Wait until `fn(arg)` is true in the page, at most `max` ms. Use it for walks and animations whose
+// length varies: it is faster than a fixed wait on a quick machine and steadier on a slow one.
+// A timeout is not an error here; the assertion that follows reports what went wrong.
+const until = (page, fn, arg, max = 10000) =>
+  page.waitForFunction(fn, arg, { timeout: max, polling: 100 }).catch(() => {});
+// True in the page while a panel is open (same test as panelOpen, for use with until).
+const PANEL = () => { const x = document.getElementById('pX'); return !!(x && x.offsetParent); };
+
+module.exports = { GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait, until, PANEL };

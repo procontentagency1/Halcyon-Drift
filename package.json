@@ -5,7 +5,7 @@
   "description": "Halcyon Drift: a cozy houseboat life-sim for phone and PC. Static site, no build step.",
   "scripts": {
     "test": "node tests/run.js",
-    "test:perf": "node tests/run.js performance",
+    "test:perf": "node tests/run.js performance -v",
     "serve": "npx --yes http-server -p 8080 -c-1 .",
     "format": "prettier --write js",
     "format:check": "prettier --check js"
