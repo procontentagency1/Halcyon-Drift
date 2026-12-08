@@ -32,9 +32,10 @@ so the owner's progress there stays there; the owner starts fresh on Pages (deci
    (`AGENTS.md`, Testing).
 4. Ask nothing the documents already answer. If the owner's request touches an open question below,
    ask that question first.
-5. Before larger work, say the plan in a few lines (in Indonesian) and wait for a yes. Then build it in
-   small parts on a branch, test each part, look at the screenshots on PC and phone, and release it
-   following `AGENTS.md` when the owner says go.
+5. Before larger work, say the plan in a few lines (in Indonesian) and wait for a yes. **For a new
+   version, write its spec first** ("How a version is built", under Build plan in `docs/DESIGN.md`).
+   Then build it in small parts on a branch, test each part, look at the screenshots on PC and phone,
+   and release it following `AGENTS.md` when the owner says go.
 6. At the end of the session, update this file (date, status, next step, open questions, known issues).
 
 A prompt the owner can paste into any AI to start a new conversation:
@@ -43,6 +44,12 @@ A prompt the owner can paste into any AI to start a new conversation:
 > AGENTS.md dan HANDOFF.md dulu, lalu bagian lain hanya sesuai kebutuhan seperti yang dijelaskan di
 > AGENTS.md (jangan baca semua kode). Ringkas status, langkah berikutnya, dan rencanamu dalam bahasa
 > Indonesia sebelum mengubah apa pun.
+
+A prompt to build the next version:
+
+> Bangun versi berikutnya Halcyon Drift sesuai Build plan di docs/DESIGN.md. Baca AGENTS.md dan
+> HANDOFF.md dulu. Tulis spesifikasi versinya dulu (lihat "How a version is built"), ringkas dalam
+> bahasa Indonesia, dan tunggu persetujuan saya sebelum mulai membangun.
 
 ## How the owner works
 
@@ -77,7 +84,8 @@ A prompt the owner can paste into any AI to start a new conversation:
 ## The world in brief
 
 Lumora, an ocean planet; Lantern Harbor; Grandpa Wren's Kettle; seven dark beacons to relight; no
-deadline and no way to fail. Before writing letters, lines or events, read "World and story" and
+deadline and no way to fail. The story is "Love lets go": raise the Wayfin calf Wren left in your care
+and relight the beacons that guide her family home (Vision to 1.0 in `docs/DESIGN.md`). Before writing letters, lines or events, read "World and story" and
 "People" in `docs/design/world.md` (story, secret, every character, seasons), and Wren's opening letter in
 the game (`intro` in `js/17-guide.js`). Then follow `docs/WRITING.md`, which sets how deep the
 writing goes (Stardew as the close reference).
@@ -121,14 +129,18 @@ version table is its Build plan. In short:
 - **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
   garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
   people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
+- **Before 0.7.3** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
+  seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
+  story's conflicts in Vision to 1.0, and show the owner a sample.
 - **0.6.0 was one large release at the owner's request**, including some of the owner's own garden
   and income ideas (Decision log, 8 December 2026). Nothing in it has been played on a real phone yet,
   so expect feedback on it before 0.7.
 
-**Exploration plan.** For 0.7, plan a short crossing toward Beacon Two with one optional tidal cave and
-a Tidal engine full-throttle prototype. Keep the cave optional for story progress and check on a phone
-that the landmark, dock, and safe high-tide alternative are easy to understand. Tune travel time, fuel
-use, tide timing and controls in playtest, then apply the approach to Fernwick in 0.8. The full proposal
+**Exploration plan.** For 0.7.4, build the route network prototype (2 routes, 1 junction) with the
+crossing toward Beacon Two, one optional tidal cave and the full-throttle mode. Keep the cave optional for
+story progress and check on a phone that the route bar, the junction, the landmark, the dock and the
+safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls
+in playtest, then apply the same pattern to Fernwick in 0.9. The full proposal
 and playtest questions are in `docs/design/sea.md` under Exploration and repeat visits and Sailing speed.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
@@ -137,8 +149,12 @@ and letters work in every season. Play each version yourself before calling it f
 
 ## Open questions for the owner
 
-None at the moment. The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director
-Vale were decided on 8 December 2026 (Decision log in `docs/DESIGN.md`).
+The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
+December 2026 (Decision log in `docs/DESIGN.md`). Offline install (PWA) comes later, at the owner's
+wish. Still open:
+
+1. **Save slots and a settings menu** (volume, Reduce motion, text size): when? Claude suggested with the
+   0.7 parts, so testers can keep several voyages. Ask before the 0.7.1 spec.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log at the end of `docs/DESIGN.md`.

@@ -60,7 +60,13 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
   fuel means someone tows you home. Cozy is not the same as no challenge: optional combat is allowed
   (`docs/DESIGN.md`, pillar 2), but losing only sends you home with what you carried.
 - **Friendship only, no romance.** Co-op is planned for later; keep that in mind, but do not build it yet.
-- Grandpa Wren is the player's **grandfather** (he/him). He left the Kettle to the player.
+- Grandpa Wren is the player's **grandfather** (he/him). He left the Kettle to the player. He has died
+  peacefully; his letters are real things he wrote while alive, and no ghost or spirit ever appears.
+- **Progress always feels good.** A sad moment is allowed only as the spark for a happier one; nothing
+  the player cares for (pets, the Wayfin calf, animals) is ever a chore or is punished for neglect.
+- **Content and values** (`docs/design/world.md`, Faith and kindness): no alcohol, pork or gambling; no
+  amulets, offerings or worshipped creatures; faith shown through people's behaviour, never preached;
+  the owner reviews every line touching any faith.
 - Creatures and fish are original, not copies of another game's.
 - Phone and PC are equal. Every action works by tap and by keyboard. Tap targets on a phone are small
   in world space (about 0.8 px per world unit in portrait), so use generous hit radii and panels with big
@@ -68,7 +74,8 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
 - Keep the look: soft pastel, outlined shapes, film grain overlay, reflections on the water.
   Do not trade beauty for speed: make it faster with caching instead (see Performance rules).
 - Respect "Reduce motion" (the menu option; `CALM`, `MO(full, calm)`) for any new animation.
-- `docs/DESIGN.md` is the source of truth for design decisions. Ask the owner before changing a decision in it.
+- `docs/DESIGN.md` and `docs/design/` are the source of truth for design decisions. Ask the owner before
+  changing a decision in them.
 
 ## Files
 

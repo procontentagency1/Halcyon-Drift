@@ -368,8 +368,22 @@ lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull strip
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, Spireback's dock street, rough-sea days, the stranded Wayfin calf | Planned |
 | 1.0 | Finale, the Moonwell: the ending, Wren's last letter, the world after (After the ending: the Trench and the Megalodon, the keepers' challenges, completion, year two) | Planned |
 | After 1.0 | Online co-op; one town widened per update (1.1 Fernwick, 1.2 Coralcourt, …) | Ideas |
+| Later (owner, 8 December 2026) | Offline install on phones (PWA) | Later |
 
 Each version is playable and tested on its own, built in parts, and played by the owner on a phone.
+
+**How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
+the next versions; later ones are outlines, because playtests change them. Before building a version:
+
+1. Read its row here, its sections in the topic files, the Depth plan counts and the item web. Plans
+   for one version are spread over several files (for example kindness, pets and engines each list
+   their own versions), so also search for its number: `grep -rn "0\.8" docs/`.
+2. Write a **spec** for it in the topic file where it belongs (for example "0.7.1 spec" in
+   `docs/design/homestead.md`): every new item with its numbers, screens and controls on phone and PC,
+   saved fields and migration, the tests to add, and how it is split into parts. Ask the owner only what
+   the documents do not answer.
+3. Show the owner a short summary in Indonesian and wait for a yes; then build it part by part
+   (`AGENTS.md`, Versions, branches and releasing).
 
 ## Decision log
 
