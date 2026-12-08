@@ -1,0 +1,73 @@
+# Halcyon Drift
+
+A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked houseboat, the Kettle,
+at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
+friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
+
+A personal side project by Ardy. Current version: **alpha 0.5.1 "Lively Harbor, part 1"**.
+
+- **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
+  The same version is also a Claude artifact (link in `HANDOFF.md`).
+- **Status, roadmap and open questions:** `HANDOFF.md`
+- **How the code works and the rules for changing it:** `AGENTS.md`
+- **Design (the full game plan):** the owner's private design document; `HANDOFF.md` summarizes what
+  the code needs from it (roadmap, decisions, open questions)
+
+## Run it
+
+No build step and no runtime dependencies. Art is drawn in code on a canvas, and music and sound are
+generated with Web Audio, so there are no image or audio files.
+
+- **Quickest:** double-click `index.html`. It runs straight from disk.
+- **Local server** (optional): `npm run serve`, then open http://localhost:8080.
+- **Host it:** any static host works. This repository is served by GitHub Pages from `main`, folder
+  `/ (root)`; `.nojekyll` makes Pages serve the files as they are. Cloudflare Pages and Netlify work the
+  same way with no build command.
+
+Progress is saved in the browser (`localStorage`), per device and per site: a save on GitHub Pages is
+separate from a save in the Claude artifact.
+
+## Controls
+
+| Action | Phone | Keyboard |
+|---|---|---|
+| Sail; move in the cabin | ◀ ▶ buttons | `A` `D` or ← → |
+| Main action (Cast, Dock, Feed Pip, Sleep…) | big pink button | `Space`, `F` or `Enter` |
+| Second action in reach | small pink button above it | `G` |
+| Fishing: line up or down; reel | drag; hold the button | `W` `S` or ↑ ↓; hold `Space` |
+| Go inside / go out | Cabin button | `E` |
+| Map, bag, log | buttons at the top | `M`, `B`, `L` |
+| Decorate (in the cabin) | Decorate button | `Q` |
+| Close a panel | ✕ | `Esc` |
+| Tend things, chat with friends | tap them | click them |
+
+## Develop
+
+```
+npm install                      # dev tools only: Playwright, Prettier, acorn
+npx playwright install chromium  # once per machine
+npm test                         # every browser test (a few minutes)
+node tests/run.js life           # only test files whose name contains "life"
+npm run test:perf                # canvas calls per frame against a budget
+npm run format                   # Prettier on js/
+```
+
+Read `AGENTS.md` before changing code. It explains the file layout, the shared scope of the
+scripts, the save format and its migrations, the performance rules and the product rules.
+
+## Repository layout
+
+```
+index.html     markup, CSS, HUD and panel elements, and the ordered list of scripts
+js/            the game, 22 classic scripts loaded in file-name order (see AGENTS.md)
+tests/         browser tests (Playwright) and their runner
+AGENTS.md      how the code works, rules, testing, releasing
+HANDOFF.md     where the project stands, what comes next, known issues, decisions
+CLAUDE.md      entry point for Claude Code sessions (loads AGENTS.md and HANDOFF.md)
+```
+
+## Rules in one breath
+
+Cozy and never stressful. Friendship only, no romance. Grandpa Wren is the player's grandfather.
+Creatures, characters and art are original. Phone and PC are equal. Keep the soft pastel look, and keep
+it fast with caching rather than by making it plainer. Details in `AGENTS.md`.

@@ -74,7 +74,11 @@ tests/                browser tests (Playwright); run with `npm test`
   09-life             routines, chatter, Pip, the harbor cat
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
-HANDOFF.md            status, what's next, known issues
+HANDOFF.md            status, what's next, open questions, known issues, decisions, how the owner works
+README.md             for people: what the game is, how to run, host and test it
+CLAUDE.md             entry point for Claude Code; loads this file and HANDOFF.md
+.nojekyll             tells GitHub Pages to serve the files as they are
+.gitignore            node_modules, tests/out, logs, and stray screenshots in the root (/*.png)
 package.json          dev scripts: test, format; dev tools only (nothing ships)
 .prettierrc.json      code formatting rules (Prettier); .prettierignore keeps the data tables as tables
 ```
@@ -223,12 +227,37 @@ npm run format           # format js/ with Prettier
 - Screenshots of each step land in `tests/out/`. **Look at them** after a visual change, on PC and phone.
 - Write a test for every new system: play it through the real UI where possible
   (`H.tapLocal`, button clicks), and use `HD` only to set up state or read results.
-- `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems.
+- `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
+  his breakfast does not add a second action button).
+- The last full run was **204 passed, 0 failed**. A new version should only add to that number.
+- Performance at 0.5.1, canvas calls per frame: harbor about 1,980, sea about 1,770, cabin about 1,680.
+  Budgets: harbor 2,400, sea 2,200, mesas 2,500, flats 2,500, cabin 3,800, dive 1,200.
+
+**In a Claude Code cloud session** (claude.ai/code), the container already has Chromium and Playwright:
+`require('playwright')` works from anywhere. **Do not run `npx playwright install`** (it fetches a browser
+the preinstalled Playwright cannot use), and you do not need `npm install` to run the tests:
+`node tests/run.js` works as it is. Two dev tools are not preinstalled:
+
+- acorn, for the load-order check in `00-structure` (without it that check is skipped, with a note):
+  `npm install --no-save --prefix /tmp/hd-tools acorn` and then
+  `NODE_PATH=$NODE_PATH:/tmp/hd-tools/node_modules node tests/run.js` (append to `NODE_PATH`, do not
+  replace it, or Playwright is no longer found).
+- Prettier: `npx --yes prettier --check js/*.js` (or `--write`), which fetches it on the fly.
+
+Screenshots for your own checks belong in `tests/out/` or a scratch folder, never in the repository root.
 
 ## Releasing
 
 1. `npm test` must pass, and check the screenshots.
 2. Bump the version shown in the menu ("Halcyon Drift alpha 0.x") and in `package.json`.
-3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`).
-4. Update the progress section of the design document.
-5. Do not push to git or deploy anywhere unless the owner asks.
+3. Publish `index.html` and every file in `js/` (nothing else) to the alpha artifact (see `HANDOFF.md`
+   for the slug and the public-sharing arguments). Call the artifact's `list_files` first.
+4. Update `HANDOFF.md` (version history, what comes next), the progress and build order in the design
+   document.
+5. Git: the code lives at https://github.com/procontentagency1/Halcyon-Drift (branch `main`). Commit and
+   push only when the owner asks. Never commit screenshots, `node_modules` or `tests/out`. Do not deploy
+   anywhere else unless asked.
+6. **GitHub Pages serves `main`** at https://procontentagency1.github.io/Halcyon-Drift/, so a push to `main` is a release: players get it a minute
+   later. Push to `main` only tested work that is ready to play. Unfinished work goes on another branch
+   (for example `claude/0.5.2-weather`) until it is done. After pushing, open the Pages URL once and check
+   the game starts without errors.
