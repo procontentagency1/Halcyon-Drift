@@ -474,6 +474,37 @@ residents over the chapters), and each new town gets 3 or 4. Every person gets a
 people beat many shallow ones. People are of more than one faith, living well together (see Faith and
 kindness).
 
+### Every place worth returning to (decided 8 December 2026)
+
+Today almost every person and every mission is at Lantern Harbor, so the other towns risk being
+visited once for the story and then left. As Stardew's island has its own goals that keep players coming
+back, **every place gets five things**: two to four people with a character sheet and an arc
+(`docs/WRITING.md`); its own source of missions; a weekly reason to return (goods sold only there, a
+local fish or forage, a local activity); a part in a festival; and one set of Wren's logbook pages.
+
+| Place | People by 1.0 | Own missions and weekly reason | Chapter |
+|---|---|---|---|
+| Lantern Harbor | 9: Marisol, Tobi, Mira, Kiki and Bas, the aquarium keeper, the anchor-smith, two more | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
+| Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
+| Hush Atoll | 2: Anwen and one more (to design) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
+| Fernwick Floats | 3: Nell and two more (to design); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
+| Coralcourt | 3: Sora, Ilo and one more (to design) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
+| Saltmarrow | 3: Juno and two more (to design) | Juno's salvage contracts; Ark relics for Collections | 5 |
+| Kelp Cathedral | 2: Hum and one more Tidefolk (to design) | Song barter with the Tidefolk; song-pearls | 6 |
+| Spireback Atolls | 2: the last keeper and one more (to design) | Big catches on rough-sea days; storm glass | 7 |
+| At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |
+
+That is about 26 people, inside the 22 to 26 target; about ten are still to design, two or three per
+chapter.
+
+- **Life at sea too:** each route has its own encounters (other fishers, a boat in trouble to help,
+  which ties to Faith and kindness) and daily surprises of its own, so the crossing feels inhabited.
+- **Towns stay panels** (only Lantern Harbor is walkable), so each town panel gets an illustration of
+  the town with its people standing in it, and their lines follow `docs/WRITING.md`, so the town does
+  not feel thin.
+- **Missions are spread on purpose:** a new chapter adds its town's mission source, so the harbor never
+  holds every goal.
+
 ## The first season: Grandpa Wren's Kettle (built in 0.4)
 
 **Decided:** the game starts from almost nothing, like Stardew, in our own way. The world is beautiful
@@ -1362,3 +1393,8 @@ and about 80 crafting recipes are written into Homestead. The ferment cask becom
 (The chart, under The sea): left is always home, few junctions with a button to turn, a route bar,
 sailing from the chart, one new route per chapter; a 2-route prototype in 0.7.4 is played on a phone
 before more routes are built.
+
+**8 December 2026, by the owner:** every place is worth returning to (Every place worth returning to,
+under People): each town gets two to four people, its own missions, a weekly reason to return, a part in
+a festival and a set of logbook pages; about 26 people by 1.0, about ten still to design; encounters on
+every route; illustrated town panels.
