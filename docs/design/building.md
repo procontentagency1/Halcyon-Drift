@@ -78,6 +78,21 @@ goods and keepsakes by **hearts**.
 Moving the existing 0.4 restoration jobs, the Pet Corner and the sprinkler onto the job board needs a
 careful save migration and a test.
 
+### Tracking an upgrade
+
+Offer **Track goal** on a tool upgrade, job, known recipe or visible skill milestone. It creates a
+personal goal in the [Journal](../DESIGN.md#missions-and-motivation), showing the unlock condition,
+materials on hand and missing, and where to take the next step. Use the intended action's rules to
+count eligible stock in the Bag and aboard. Show which materials are ready to use and which the
+player needs to bring along for a hand-in ashore. Stock changes update the counts. Tracking leaves
+materials available for other uses. Only confirming the craft, order or hand-in spends them.
+
+**Paper walkthrough: a crafted sprinkler.** The player opens a known sprinkler recipe at the
+workbench and chooses Track goal. The Journal shows the materials in the Bag and eligible chests,
+what is missing, and a source for each missing material. After gathering the rest, the player
+returns to the workbench and confirms the craft. They place the sprinkler in the garden and can see
+its effect when it waters the plots. This path works the same after a reload.
+
 ## Build catalogue (decided 8 December 2026)
 
 Every building, every tier, what it adds, what it costs and when it opens, in one place, like Robin's

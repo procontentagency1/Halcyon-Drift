@@ -99,8 +99,11 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
 - **Penny the gull postie** leaves a letter in the Kettle's mailbox each morning: lost letters from
   Grandpa Wren (collected in the Log; they also carry the story thread toward Beacon Two), requests,
   invitations, Tobi's funny bills. Unread letters stay in the mailbox and can be read in delivery
-  order. **Decided** 8 Dec 2026: the postie is Penny; Juno stays the
-  salvage diver.
+  order. Keep the full letters in the Journal's archive. A letter that points to an actionable goal
+  has **View goal**. It opens that goal's details and leaves any current tracking choice in place.
+  Today shows a short reminder when the task is relevant, with the same progress as Goals. A single
+  Journal marker can draw attention to unread mail or something new to act on. **Decided**
+  8 December 2026: Penny is the postie and Juno is the salvage diver.
 - **Rusty**, Tobi's dog, dozes by the shed and can be patted. **Decided** 8 Dec 2026, so the puppy in
   0.6 has a mother players already know.
 - **Save export and import** in the menu: copy a save code and paste it on another device or site.

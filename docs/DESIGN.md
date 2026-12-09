@@ -5,7 +5,7 @@ artifact, which is retired and no longer updated.
 Change a decision here only with the owner's agreement, and note the date. Status of what is built is in
 `HANDOFF.md`, every shipped change in `CHANGELOG.md`, how the code works in `AGENTS.md`.
 
-**Last updated: 8 December 2026.** The **Vision to 1.0** section below is the agreed direction for
+**Last updated: 9 December 2026.** The **Vision to 1.0** section below is the agreed direction for
 the whole game (story, systems, roadmap). The details per system live in `docs/design/` (table below).
 When you change a design file, update its date here and add a line to the Decision log
 (`docs/design/decisions.md`) for every decision.
@@ -231,8 +231,9 @@ pages. **Song-shards** are narrower: only from cave bosses and the Tidefolk, use
 - **A goal on every horizon:** today (water, one request, a surprise); this moon cycle (Moon Market,
   fishing contest, Ondo); this season (a festival, a harvest, a logbook page); this chapter (the next
   beacon); long term (the next cave floor, the Megalodon, full collections).
-- **A hook for tomorrow:** the end-of-day summary always says what waits tomorrow (a crop ripens, Ondo
-  arrives, a festival in two days, a letter from Penny). That is the "one more day".
+- **A hook for tomorrow:** the end-of-day summary previews the next useful change (a crop ripens,
+  Ondo arrives, a festival is two days away, or Penny is bringing a letter). Today shows what is
+  relevant when the player wakes up. Both use the same dates and progress.
 - **Never a burden:** every side goal is optional and never timed against the player.
 
 **Goals that pull you in without overwhelming you (decided 8 December 2026).** The plan above matches
@@ -243,9 +244,12 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
 1. **One Journal, four tabs: Today, Goals, Collections, Legends** (0.7.5). Every kind of goal lives
    there, the Log included. A tab appears only once it has something in it, with a one-line tip the
    first time.
-2. **On screen: one ★ and at most three ☆.** The ★ is the main step; the ☆ are suggestions from Today.
-   The Today tab holds at most five lines. Every goal shows its reward, where to go and its progress;
-   tapping it marks the place on the chart.
+2. **One ★ on the main screen.** It shows the tracked goal. Today holds at most five lines, with up
+   to three optional ☆ suggestions. Each goal shows its next action, progress, location when relevant,
+   and reward or visible result. Tap Journal to open Today, or tap ★ to open the tracked goal's
+   details. Use **Show on chart** from the details when the next step has a known location
+   ([navigation](design/sea.md#the-chart-a-network-of-routes-decided-8-december-2026)). Test `J` as the direct keyboard
+   shortcut for Journal on PC when specifying the controls.
 3. **New kinds of goals arrive one at a time**, each with its version, never several in the first days:
    the ★ and the daily request first, the logbook pages in 0.7.5, harbor orders and Collections later.
 4. **Daily requests of five kinds** (0.7.1): a fish, a crop, a meal, a craft, or "take this to someone".
@@ -258,10 +262,20 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
    you reached that year (friends, Collections, the Kettle, beacons, the garden), with gifts at 4 and 8
    lanterns. Never a score to fail, and no ghost: it is the harbor thanking you.
 8. **Every milestone gets a small celebration:** a short fanfare and a stamp in the day summary.
-9. **The ★ never says "wait":** while the main step waits (a crop growing) or a version's story ends,
-   the ★ points to an open side goal instead of "next update" (0.7.1).
+9. **The ★ points to an available action.** **Track goal** lets the player choose a chapter step,
+   harbor project or personal upgrade, with the available chapter step as the default. Keep the
+   player's choice on reload until they change or complete it. When the chosen or default goal is
+   waiting, Goals keeps its progress and explains what will make it ready. The ★ can show an available
+   suggestion while that goal waits. If nothing is available, leave the HUD clear. When a waiting
+   goal becomes ready, show it in Today without replacing an available goal the player chose.
 10. **No pile of red dots:** at most one marker on the Journal button, never one per item; nothing is
    lost by ignoring any side goal.
+
+**Journal links.** A letter with a task links to the existing goal through **View goal**. Today
+shows the actionable part, with a separate link to Penny's letter archive within the tab. A stall
+or workbench can open the same personal upgrade goal. See
+[Penny's mail](design/harbor.md#lively-harbor-05-to-07) and
+[upgrade tracking](design/building.md#tracking-an-upgrade).
 
 ### Growing your character (RPG)
 
@@ -314,8 +328,8 @@ Who makes what, the material ladder, unlock rules and Tobi's job board: `docs/de
    by chapter, goes home and visits), **sea companions** (helpers in the caves, bought and levelled up
    to the Megalodon) and **ranch animals** (produce). Each has its own tab and its own rules, and none
    does another's job.
-9. **A calm screen:** one morning summary and one **Today** list in the Log gather everything; the
-   main screen shows only the ★ goal; at most 3 new things are offered per day.
+9. **A calm screen:** see Missions and motivation for the single ★, the Today list and the summary
+   that previews what is coming. At most three new things are offered per day.
 10. **Late money goals:** big harbor projects, rare decor, luxury Kettle customising, the Megalodon,
     festival donations.
 

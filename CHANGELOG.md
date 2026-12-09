@@ -65,6 +65,8 @@ Four kinds of animals with separate roles; pets become "who stays" and grow from
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.
 0.7.4 split in two (0.7.5 holds the logbook pages, skill branches, shipping crate, Today list and Memories).
+Clarified the 1.0 design for Journal access, reminders and letters, tracking and chart actions,
+personal upgrade goals, and storage aboard including the galley icebox.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

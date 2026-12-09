@@ -48,8 +48,10 @@ the harbor and Beacon One, so a dive needs no long trip. Positions are a proposa
 3. **Each route lasts about 1 to 1.5 minutes at cruise,** with something to find about every 20 seconds.
 4. **A small route bar** at the top shows where you are, the next stop and the time to it
    (`Harbor ◀──●──▶ Beacon Two`); the ★ goal points the way ("← Harbor · 40 s", "Turn at the Twin Buoy").
-5. **Sail from the chart:** tap a known place on Wren's chart and the Kettle sails there at cruise;
-   stop any time; floating finds still pass by. This helps phones most.
+5. **Sail from the chart:** **Show on chart** in a goal's details highlights the next known location.
+   Selecting a destination on the chart offers **Sail here**, which starts cruising to that known
+   place. The player can stop any time, and floating finds still pass by. **Track goal** changes the
+   ★ and its directions independently of the sailing controls.
 6. **One new route per chapter**, so the player learns them one at a time.
 7. **Each route has its own name banner on entry, sea colour, sky and music.**
 8. Running out of fuel or energy still means a tow home.

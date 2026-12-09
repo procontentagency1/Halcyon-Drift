@@ -52,9 +52,23 @@ in the game today, and the roof pots stay the first little garden.
   already in the game nibble crops now and then), section shapes.
 - **No penalty for size:** a bigger homestead does not slow the Kettle or burn more fuel. The camera
   pulls back a little as she grows; at sea the homestead is one cached picture, drawn simpler when far.
-- **Storage:** chests made from driftwood, placed anywhere, coloured and labelled; a galley cupboard;
-  crafting and cooking take from every chest aboard; "Stow all" sends items to chests that hold the
-  same kind. The Bag and the fish hold stay and grow by upgrades. Never a new pressure (decision 14).
+- **Storage:** driftwood chests can be placed, coloured and labelled. The Bag is for carried items,
+  the fish hold keeps catches, and both can grow through upgrades. Chests and specialised containers
+  are described in [Storage aboard](#storage-aboard).
+
+### Storage aboard
+
+- **General chests** hold the stock the player wants to organise. The **seed box** holds seeds. The
+  **galley icebox** is a container for cooking ingredients, available once the galley works and the
+  storage system is available. Choose its recipe and capacity in the storage spec.
+- **Stow all** moves items into eligible aboard containers already holding the same item. If no
+  matching container has room or an item has no match, the remainder stays in the Bag and the
+  transfer summary shows what stayed. Individual transfers remain available for sorting by hand.
+- **Cook and craft from stock aboard.** The stove can use eligible ingredients in the Bag and in
+  aboard storage, including the icebox. The workbench can use eligible materials in the Bag and
+  aboard storage. Show the available total and where it is stored. The icebox makes ingredients
+  convenient to find and use. The existing design drops freshness management
+  ([decision 14](decisions.md)).
 
 ### Crops
 
@@ -165,8 +179,7 @@ module built by Tobi (soft coral and rock, then every ore band).
 ### Crafting recipes (target about 80 by 1.0, decided 8 December 2026)
 
 Recipes come from skill levels (two or three per level), friends' letters, the logbook and Ondo. The
-workbench takes materials from every chest aboard, and can make 1, 5 or 10 at once (no tapping one by
-one on a phone).
+workbench uses eligible stock from [storage aboard](#storage-aboard) and can make 1, 5 or 10 at once.
 
 | Family | Examples |
 |---|---|

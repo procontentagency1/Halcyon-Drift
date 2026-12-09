@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 8 December 2026** (0.6.0 Friends and Pets release). Update this date and
+**Last updated: 9 December 2026** (1.0 goal tracking and storage design). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -102,6 +102,10 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:
+
+The 1.0 design now links Penny's letters, Today, the tracked ★ and the chart. Personal upgrade goals
+use eligible Bag and onboard stock counts. See Missions and motivation, Tracking an upgrade, and
+Storage aboard. These are design updates for the planned systems below.
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|

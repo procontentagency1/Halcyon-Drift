@@ -259,3 +259,13 @@ milestone, a ★ that never says "wait", and no pile of red dots (Missions and m
 paint, parts, deck and roof, and the name plate), with colour swatches instead of sliders, free painting
 once unlocked and new parts as rewards: paint and flag in 0.7.5, buildings and the other tabs in 0.9
 (`docs/design/building.md`, Visible progress).
+
+**9 December 2026, approved by the owner:** align the 1.0 design for the Journal, mail, upgrade
+tracking and storage aboard. Keep one ★ on the main screen and put optional ☆ suggestions in
+Today. The Journal opens to Today, ★ opens goal details, and relevant letters link to their goal.
+Choosing a goal, showing a chart location and setting sail are separate actions. Personal upgrade
+goals show unlocks and eligible stock without using it. General chests, the seed box and the
+galley icebox have distinct uses. Stow all leaves unmatched or excess items in the Bag. The stove
+and workbench can draw on eligible stock aboard. The icebox provides access to ingredients under
+the existing no-freshness rule. The icebox recipe and capacity and the proposed PC shortcut are
+details for the relevant version specs.
