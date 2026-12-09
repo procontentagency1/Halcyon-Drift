@@ -282,3 +282,14 @@ speed and resumes afterward if held. Dock and braking take priority. Cruises on 
 free, and Beacon Flare is for fast travel. This replaces the 8 December kelp-oil fuel-cell boost
 proposal. Fuel cost per use, burst timing and the Sailing unlock level are prototype tuning.
 See [Turbo](sea.md#turbo).
+
+**9 December 2026, approved by the owner:** keep left and right movement aboard and under the
+raft. In 0.9, the top-down garden plan opened at the garden replaces direct raft taps as the main
+way to plant, water and harvest. Tend opens first. Arrange Garden uses the same plan for placement
+and sprinkler previews. In 0.10, the dive ladder is accessed from a dry space in the cabin and
+opens with the underwater layer. The Ray Pen and Oyster Cage have their own actions. A coop panel
+covers the building and yard, and petting a nearby animal on the raft shares the panel's daily
+care state. Rosters stay accessible as animals roam. Raft modules can make more room for yards,
+with the number of roaming animals in one view tuned on a phone separately from housing capacity.
+The exact ladder layout and a possible added dry room belong to the cabin spec. See
+[Homestead](homestead.md) and [Visible progress](building.md#visible-progress-decided-8-december-2026).

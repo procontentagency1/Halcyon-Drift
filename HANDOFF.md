@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 9 December 2026** (1.0 goal tracking, storage and sailing design). Update this date and
+**Last updated: 9 December 2026** (approved garden, ranch and underwater routine). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -111,6 +111,12 @@ The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwic
 aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
 existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
 
+The owner approved the walk-up garden panel with Tend and Arrange Garden for 0.9, and roaming
+coop yards, shared daily petting state and cabin access to underwater habitat panels for 0.10.
+See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
+Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,
+housing capacity and Deep Caves progression still apply.
+
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
@@ -121,8 +127,8 @@ existing route and homestead playtests. Use them to discuss the daily rhythm wit
 | 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
 | 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder, economy simulator |
-| 0.9 | 3: Homestead and Fernwick | The raft lashed to the Kettle and walkable, tides and anchorages, coral trees, processing, chests |
-| 0.10 | 3: the Ranch | The underwater layer and sea animals, cave floors 11–20 (Iron) |
+| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests |
+| 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
 | 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |

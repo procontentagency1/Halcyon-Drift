@@ -290,8 +290,10 @@ the sailing checks and the homestead playtest for the full day.
   approaches and what time remains for the evening. See
   [Everyday sailing checks](sea.md#everyday-sailing-checks).
 - **Day aboard.** Stay anchored. Harvest, stow part of the produce, prepare a meal and make progress
-  on a chosen upgrade. Compare walking the raft with using the garden and storage shortcuts. Record
-  required taps, repeated trips and whether there is still time for something the player chose.
+  on a chosen upgrade. Walk to the garden panel and compare individual care with bulk actions
+  and installed upgrades. Record required taps, repeated trips and time left for a chosen activity.
+  Use the [homestead checks](homestead.md#compare-the-new-routine-in-playtests) for the direct-tap
+  comparison and the ranch and dive routines.
 
 Repeat with a familiar route and a larger homestead. Ask what was worth doing again and what the
 player would skip tomorrow. Investigate any compulsory refuelling errand, missed docking prompt,

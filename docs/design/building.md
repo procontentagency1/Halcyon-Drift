@@ -178,8 +178,9 @@ it going to the end.
    gears, a round sonar like an old clock. Never chrome or sci-fi; keep the soft pastel, textured look.
 3. **Every stage reads on a phone by its silhouette**, not by small details. At most three floors and
    four or five raft sections (decided); the camera pulls back a little as the homestead grows.
-4. **What you own is what you see:** every animal you have is drawn (up to 12 per building; more are
-   shown by a small sign), every upgrade shows on the tool, the building or the boat.
+4. **What you own is what you see:** the habitat shows its residents up to the building's visual
+   limit of 12. The panel lists every resident. The number roaming outside at once follows the
+   space in the yard and on screen. Each upgrade shows on the tool, building or boat.
 5. **Performance:** stages are cached sprites redrawn only when they change; live drawing is kept to
    moving animals, water and lights, and checked against the canvas budget (`AGENTS.md`).
 6. **Style is the player's:** hull paint, trim colour, window shapes and a flag are chosen freely, so a
@@ -248,7 +249,18 @@ logbook-paper look:
 | Big | Two floors, a little ladder, a porch; up to 8 hens |
 | Deluxe | A pearl-shell roof, lamps, a glowing incubator, an auto-feeder that moves; up to 12 hens with Golden puffhens |
 
-Animals wander the raft by day, sleep in a heap at night, and their young follow them.
+Animals wander the raft by day, sleep in a heap at night, and their young follow them. On fair
+days, Puffhens leave the porch for an attached yard that can reach the edge of the garden.
+Give them places to peck, rest and sun themselves along the side of the path. Animals can cross
+the path without blocking the player or trampling crops. Place plot and animal targets far
+enough apart for reliable taps on a phone.
+
+An extra raft section can extend the yard. Start testing with one or two animals outside on a
+small raft and about three or four active in one screen view on a larger raft. These are
+prototype targets for view density. Housing capacity still comes from building upgrades.
+Residents naturally take turns leaving and returning, and groups can be seen along different
+parts of the raft as the camera follows the player. All residents remain accessible from their
+[habitat panel](homestead.md#ranching-decided-original-sea-creatures-with-familiar-roles).
 
 **The underwater layer, seen from above** (0.10): a row of kelp floats on the surface, Wool ray
 shadows gliding under the water, net pens on coloured posts, and at night the Honey jellyfish glowing

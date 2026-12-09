@@ -69,6 +69,8 @@ Clarified the 1.0 design for Journal access, reminders and letters, tracking and
 personal upgrade goals, and storage aboard including the galley icebox.
 Added proposed 1.0 daily-play scenarios and checks for repetitive sailing, docking, fuel and chores.
 Recorded the approved Sailing skill Turbo and its fuel, glide and Throttle Up rules in the 1.0 design.
+Recorded the approved 0.9 garden plan and 0.10 ranch design: walk-up care panels, visible roaming
+animals, a cabin dive ladder and habitat-specific underwater work. Added comparisons for the phone playtests.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

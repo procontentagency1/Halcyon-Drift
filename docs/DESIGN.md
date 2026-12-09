@@ -299,7 +299,9 @@ or workbench can open the same personal upgrade goal. See
 - **Rooms with a purpose chosen by the player** on floors two and three (workshop, aquarium, small
   glasshouse, pet room). Still at most three floors.
 - **Outside:** paint, sails, flags, lamps, a figurehead; the submarine too.
-- **The homestead aboard:** raft sections lashed to the Kettle, laid out freely (see `docs/design/homestead.md`).
+- **The homestead aboard:** walk the raft sections lashed to the Kettle. Open the garden plan to tend
+  or arrange it. Animals roam beside the garden, and each building and underwater habitat has a
+  panel for care and harvest. See [Homestead](design/homestead.md).
 - **Harbor projects** chosen through Wren's logbook.
 
 ### Upgrading and building
@@ -435,8 +437,8 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.7.4 | Chapter 1, Beacon Two: the route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue; chapter goals as short checklists | Planned |
 | 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the Journal with four tabs (Today, Goals, Collections, Legends); the Kettle Style screen (paint and flag) | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup, auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the raft lashed to the Kettle and walkable, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen for the homestead's buildings, with parts and deck decorations | Planned |
-| 0.10 | Chapter 3 continued, the Ranch: the underwater layer, sea animals, coops and pens, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen for the homestead's buildings, with parts and deck decorations | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder, underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, songs, the seabed farm | Planned |
