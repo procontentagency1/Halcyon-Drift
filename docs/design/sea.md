@@ -113,6 +113,26 @@ high tide? Test a reload near the cave, a tide change during a visit, and Beacon
 without entering the cave. The exact location, tide window, finds, and presentation are playtest
 choices. Other between-town stops can grow from the same pattern after the first crossing works.
 
+### Exploration that pulls you on (decided 8 December 2026)
+
+What keeps players in Skyrim, apart from its story, is curiosity that always pays off, at their own
+pace. We take its loops, not its size, and keep them light (never overwhelming):
+
+1. **Something on the horizon.** The far layer always shows the silhouette of somewhere to go next (a
+   lighthouse, an islet, a wreck), so the player wants to sail toward it, and finds other things on the
+   way (0.7.4).
+2. **No empty stretches.** On every route something can be found every 30 to 60 seconds of sailing: a
+   wreck, a rock pool, a flock of birds, another fisher, a bottle (0.7.4, then every new route).
+3. **Small stories at sea, without markers:** an empty raft with a note, words on a buoy, an old boat
+   moored alone. A few lines each, found, never assigned (0.7.4 on).
+4. **Experimenting in the galley,** like Skyrim's alchemy: mix ingredients to discover a recipe, which is
+   then saved; a wrong mix gives a plain dish, never waste. Every ingredient becomes something to try
+   (the item web), and recipes still also come from friends, letters and Ondo (0.7.1).
+5. **Side caves with a whole shape:** a way in, something inside, a unique reward at the end and a
+   shortcut back out (the tidal cave in 0.7.4 first).
+6. **Rumours at the night cook's stall,** like an innkeeper's: a hint of a place, a fish or a legend,
+   once a day if asked (0.7.2).
+
 ### Underwater exploration (long-term proposal)
 
 Start with a dive bell at one wreck, then consider a small submersible launched from the Kettle

@@ -259,3 +259,8 @@ milestone, a ★ that never says "wait", and no pile of red dots (Missions and m
 paint, parts, deck and roof, and the name plate), with colour swatches instead of sliders, free painting
 once unlocked and new parts as rewards: paint and flag in 0.7.5, buildings and the other tabs in 0.9
 (`docs/design/building.md`, Visible progress).
+
+**9 December 2026, by the owner:** exploration that pulls you on, Skyrim's loop our way: something on
+the horizon, no empty stretches (something every 30 to 60 seconds of sailing), small stories at sea,
+experimenting in the galley to discover recipes, side caves with a whole shape, rumours at the night
+cook's stall (`docs/design/sea.md`).
