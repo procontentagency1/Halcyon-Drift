@@ -293,3 +293,8 @@ care state. Rosters stay accessible as animals roam. Raft modules can make more 
 with the number of roaming animals in one view tuned on a phone separately from housing capacity.
 The exact ladder layout and a possible added dry room belong to the cabin spec. See
 [Homestead](homestead.md) and [Visible progress](building.md#visible-progress-decided-8-december-2026).
+
+**9 December 2026, by the owner:** exploration that pulls you on, Skyrim's loop our way: something on
+the horizon, no empty stretches (something every 30 to 60 seconds of sailing), small stories at sea,
+experimenting in the galley to discover recipes, side caves with a whole shape, rumours at the night
+cook's stall (`docs/design/sea.md`).
