@@ -277,6 +277,26 @@ One day runs **12 real minutes**, from 6:00 to 2:00 (`S.time += dt / 0.6`). **De
 gather, dock at the harbor to sell, gift and take requests, then craft, cook and decorate in the evening;
 night fishing pays more. Sleep in a bed to save the day. Passing out at 2:00 means a tow home.
 
+### Daily-play scenarios for 1.0
+
+Use the same mid-game save for both scenarios, with a working galley, a garden aboard, and a known
+route to Fernwick. Walk through the choices on paper first. Use the existing route prototype for
+the sailing checks and the homestead playtest for the full day.
+
+- **Day at sea.** Harvest a crop and sail to Fernwick to sell it. On the way, offer a choice between
+  stopping at a cove at low tide or taking the produce straight to town. At high tide the cove's
+  outside fishing spot remains available. From Fernwick, compare cruising home directly with taking
+  one optional salvage stop. Record sailing time, fuel, attention spent steering, failed dock
+  approaches and what time remains for the evening. See
+  [Everyday sailing checks](sea.md#everyday-sailing-checks).
+- **Day aboard.** Stay anchored. Harvest, stow part of the produce, prepare a meal and make progress
+  on a chosen upgrade. Compare walking the raft with using the garden and storage shortcuts. Record
+  required taps, repeated trips and whether there is still time for something the player chose.
+
+Repeat with a familiar route and a larger homestead. Ask what was worth doing again and what the
+player would skip tomorrow. Investigate any compulsory refuelling errand, missed docking prompt,
+stretch of held steering without a decision, or growing chore list that crowds out the player's plans.
+
 ## Resources
 
 - **Gather:** fishing (fish, kelp, scales, fillets), floating finds (driftwood, scrap, glass bottles,

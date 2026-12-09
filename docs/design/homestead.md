@@ -56,6 +56,13 @@ in the game today, and the roof pots stay the first little garden.
   the fish hold keeps catches, and both can grow through upgrades. Chests and specialised containers
   are described in [Storage aboard](#storage-aboard).
 
+**Day aboard check.** Give each space a purpose the player can see. The deck is for preparing the
+next outing, the galley for meals, the workshop for projects, and the raft for growing and tending.
+Try the same morning through walking and the existing bulk actions. As the homestead grows,
+sprinklers and later collection tools should leave time for something the player chose that day.
+Use the [day aboard scenario](harbor.md#daily-play-scenarios-for-10) to check whether the larger
+layout reduces repeat work once those upgrades are fitted.
+
 ### Storage aboard
 
 - **General chests** hold the stock the player wants to organise. The **seed box** holds seeds. The

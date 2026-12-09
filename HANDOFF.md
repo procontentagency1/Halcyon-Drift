@@ -107,6 +107,10 @@ The 1.0 design now links Penny's letters, Today, the tracked ★ and the chart. 
 use eligible Bag and onboard stock counts. See Missions and motivation, Tracking an upgrade, and
 Storage aboard. These are design updates for the planned systems below.
 
+The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwick and a day spent
+aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
+existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
+
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |

@@ -269,3 +269,8 @@ galley icebox have distinct uses. Stow all leaves unmatched or excess items in t
 and workbench can draw on eligible stock aboard. The icebox provides access to ingredients under
 the existing no-freshness rule. The icebox recipe and capacity and the proposed PC shortcut are
 details for the relevant version specs.
+
+**9 December 2026, proposed playtest checks:** compare a direct return from Fernwick with a return
+including one optional stop, and compare walking the homestead with using shortcuts on a day aboard.
+Tune local fuel range, repeat-route steering and docking through those tests. See
+[Daily-play scenarios for 1.0](harbor.md#daily-play-scenarios-for-10).

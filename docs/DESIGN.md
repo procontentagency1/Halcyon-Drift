@@ -343,6 +343,12 @@ effects: `docs/design/world.md`.
 
 ### Watch throughout
 
+**Daily-play design checks for 1.0 (proposed 9 December 2026).** A day aboard and a day at sea
+should each give the player time for something they chose. Use the
+[two day scenarios](design/harbor.md#daily-play-scenarios-for-10) to check for repetitive steering,
+mandatory chores, awkward docking and fuel stops that interrupt local errands. The scenarios
+inform the existing route and homestead playtests.
+
 Phones first (one thumb, big targets, portrait and landscape); 60 fps with the near layer drawn twice
 (cache the homestead, simplify it when sailing); Reduce motion for every new animation and shake; at
 most one new big system per version; new ideas go into a queue for a later version, not into the

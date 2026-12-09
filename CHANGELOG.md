@@ -67,6 +67,7 @@ and feel-good progress in `AGENTS.md`, and the handoff brought up to date.
 0.7.4 split in two (0.7.5 holds the logbook pages, skill branches, shipping crate, Today list and Memories).
 Clarified the 1.0 design for Journal access, reminders and letters, tracking and chart actions,
 personal upgrade goals, and storage aboard including the galley icebox.
+Added proposed 1.0 daily-play scenarios and checks for repetitive sailing, docking, fuel and chores.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

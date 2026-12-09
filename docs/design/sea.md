@@ -245,6 +245,20 @@ Measure the same crossing with the patched engine, the Tidal engine at cruise an
 and a lit route. Include time, fuel used, missed landmarks, and whether the player can dock on
 the first approach. Tune the speed gain, fuel cost, and control placement after the phone playtest.
 
+### Everyday sailing checks
+
+- **The trip out gives the player a choice.** Test a visible optional stop linked to the route's
+  tide, weather or local activity. Keep the direct trip available when the player has a destination.
+  Returning along a known route should work with cruise and a stop when the player wants one.
+- **Docking is predictable at both speeds.** Test whether the player can see the destination and
+  catch the Dock action on the first approach at cruise and after using full throttle. Compare on
+  a small phone and with keyboard controls. Count failed approaches separately from travel time.
+- **Fuel gives advance notice of a choice.** Start tuning with a full basic tank covering one
+  ordinary local round trip at cruise and one short detour, without an engine upgrade or a free
+  current. Compare that with a longer crossing and full throttle. Try a simple return-range hint
+  on the chart. Record forced refuelling stops and whether a low-fuel player understands the tow-home
+  fallback. This is a test target. The actual reserve and costs come from the route playtest.
+
 ## Fishing
 
 Cast, and the camera drops into an underwater cross-section: lower the line through depth bands, watch
