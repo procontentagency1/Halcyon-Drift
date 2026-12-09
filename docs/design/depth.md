@@ -37,7 +37,7 @@ restored. **Rules:**
 | Item | Uses today | Uses to add |
 |---|---|---|
 | Driftwood | Kettle restoration, three crafts, selling | Paths, fences, chests, smoker fuel, homestead floats, Tobi's job board |
-| Kelp | Meals, restoration, crafts, Pip's food | Compost, feed, kelp oil for fuel cells |
+| Kelp | Meals, restoration, crafts, Pip's food | Compost and feed |
 | Scrap metal | Engine upgrade, the glass tank | Smelted in the Furnace aboard (or at the blacksmith) into scrap bars for chests, machines and sprinklers |
 | Sea moss | Selling (2 coins) | Compost, a green dye for paint and clothes, rope for nets and fences |
 | Guano | Selling (1 coins) | Fertilizer (faster growth), compost, Fernwick buys it high for its reed beds |

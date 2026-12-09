@@ -68,6 +68,7 @@ and feel-good progress in `AGENTS.md`, and the handoff brought up to date.
 Clarified the 1.0 design for Journal access, reminders and letters, tracking and chart actions,
 personal upgrade goals, and storage aboard including the galley icebox.
 Added proposed 1.0 daily-play scenarios and checks for repetitive sailing, docking, fuel and chores.
+Recorded the approved Sailing skill Turbo and its fuel, glide and Throttle Up rules in the 1.0 design.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

@@ -237,7 +237,7 @@ the moon instead of named days.
   festival, just the harbor, to start"); each lit beacon makes it brighter. **Decided** 8 Dec 2026: the
   main story advances in this version so players are not stuck at "next update" for long.
 - **Exploration prototype (proposed).** Extend the route past Moonglass Flats toward Beacon Two.
-  Try one optional sea cave and trial full throttle on the new stretch. See
+  Try one optional sea cave and trial Throttle Up on the new stretch. See
   [Exploration and repeat visits](sea.md#exploration-and-repeat-visits) and [Sailing speed](sea.md#sailing-speed).
   The cave is optional for the main story. Keep the festival and Beacon Two milestones in scope.
 

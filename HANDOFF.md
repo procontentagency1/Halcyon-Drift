@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 9 December 2026** (1.0 goal tracking and storage design). Update this date and
+**Last updated: 9 December 2026** (1.0 goal tracking, storage and sailing design). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -150,11 +150,13 @@ existing route and homestead playtests. Use them to discuss the daily rhythm wit
   so expect feedback on it before 0.7.
 
 **Exploration plan.** For 0.7.4, build the route network prototype (2 routes, 1 junction) with the
-crossing toward Beacon Two, one optional tidal cave and the full-throttle mode. Keep the cave optional for
+crossing toward Beacon Two, one optional tidal cave and Throttle Up. Keep the cave optional for
 story progress and check on a phone that the route bar, the junction, the landmark, the dock and the
 safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls
 in playtest, then apply the same pattern to Fernwick in 0.9. The full proposal
 and playtest questions are in `docs/design/sea.md` under Exploration and repeat visits and Sailing speed.
+Turbo is an approved Sailing skill with its own button and a small fuel cost per burst. See Turbo
+in the sea design for the interaction with Throttle Up and the prototype values to tune.
 
 Design rules for the life features: every daily chore is optional and never punished; a few events done
 well beat many flat ones; every tap gives something back; new art goes through the sprite cache; events

@@ -283,6 +283,8 @@ or workbench can open the same personal upgrade goal. See
   (salvage and cooking), each 1 to 10 on the existing XP table.
 - **Choose a branch at levels 5 and 10** for every skill (Farming's choices, in `docs/design/homestead.md`, are the model).
   Fishing and Sailing keep the level 5 and 8 abilities they already have; the choices come on top.
+- **Turbo** is a Sailing skill unlock with its own control and a small fuel cost per burst. For
+  Throttle Up, the glide and docking rules, see [Turbo](design/sea.md#turbo).
 - **Gear:** submarine modules (weapon, hull, lamp, engine) and **sea-glass rings** crafted from what you find in the caves,
   in a few limited slots, so players pick a combination.
 - **Meals give buffs**, so cooking is preparing for a voyage or a dive.

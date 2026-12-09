@@ -194,7 +194,7 @@ workbench uses eligible stock from [storage aboard](#storage-aboard) and can mak
 | Garden | Sprinkler in three tiers (like sprinklers), compost in three grades, scarecrow and its deluxe kind, trellis net |
 | Fishing | Bait, scent bait (draws one kind of fish), magnet bait (draws treasure), tackle (spinner, steady float, treasure hook), crab trap, fish pen |
 | Caves | Blast charge (small, big), Hull repair kit, flare and torpedo ammunition, sonar buoy (shows the way down) |
-| Travel | Beacon flare (sail straight to a lit beacon), fuel cell from kelp oil |
+| Travel | Beacon flare (sail straight to a lit beacon) |
 | Homestead | Paths, fences, lamps, bridges, signs |
 | Rings | 16 sea-glass and metal rings: wider pick-up reach, a stronger Hull, light in the caves and more; bonuses come from material and craft |
 | Food for the road | Sailor's biscuit and other field snacks |

@@ -213,10 +213,11 @@ places add theirs as they open.
 ## Sailing speed
 
 The engine patch already opens the waters past the Shallows. The Tidal engine already raises base
-top speed by 35%. Lit Lantern Routes already boost speed and save fuel.
+top speed by 35%. Cruising along a lit Lantern Route gives a speed boost and uses no fuel.
 
-**Proposed for the 0.7 route playtest.** Give the Tidal engine a player-controlled full-throttle mode
-for open crossings, with extra fuel cost. Cruise is the comfortable pace for spotting finds and
+**Proposed for the 0.7 route playtest.** Give the Tidal engine a **Throttle Up** control
+for open crossings. Hold it to sustain a higher speed at extra fuel cost and release it to cruise.
+Cruise is the comfortable pace for spotting finds and
 lining up for docks. Keep the dock prompt easy to catch when approaching at speed, support touch
 and keyboard, and keep the same braking and control feedback with Reduce motion enabled. Running
 low on fuel follows the existing sailing rules.
@@ -232,30 +233,52 @@ low on fuel follows the existing sailing rules.
 | Moon engine | 2.1× | Silver Refit (0.12) |
 | Song engine | 2.4×, rides the beacons' light | Gold Refit (0.13 to 0.14) |
 
-- **Full throttle:** hold to go faster for more fuel (the proposal above, from 0.7.4).
-- **Kelp-oil boost:** a crafted fuel cell gives 5 to 10 seconds of turbo.
 - **Current lanes:** visible streaks on the sea give free speed to whoever steers into them.
 - **Sails:** on windy days the Kettle's mast carries a sail and sails without fuel (ties to weather).
 - **Beacon flare:** sail straight to a lit beacon, like Stardew's totems.
-- **Cozy rules:** at boost speed floating finds cannot be picked up (fast or curious, the player
-  chooses); the dock prompt stays easy to catch; speed streaks are reduced with Reduce motion; the
-  boost button appears only at sea, through `actions()`.
+- **High-speed travel:** floating finds are out of reach at boost speed. Keep the dock prompt easy
+  to catch and soften speed effects with Reduce motion.
 
-Measure the same crossing with the patched engine, the Tidal engine at cruise and full throttle,
-and a lit route. Include time, fuel used, missed landmarks, and whether the player can dock on
-the first approach. Tune the speed gain, fuel cost, and control placement after the phone playtest.
+### Turbo
+
+**Decided 9 December 2026.** A Sailing skill unlocks a dedicated **Turbo** button at sea. One tap
+gives a short burst of acceleration, most useful from low speed after a stop or in a patch of adverse
+current. The bow lifts slightly, the wake stretches, and the Kettle glides briefly as it slows.
+With Reduce motion, use the wake and sound to communicate the burst. Braking stays responsive and
+Dock takes priority near a landing.
+
+- Each successful activation spends a small amount from the normal fuel tank, including on lit
+  Lantern Routes where cruise is free. Reuse the existing fuel meter.
+- The button dims until the burst and glide are over. Attempts while it is dimmed, or with too
+  little fuel, leave the tank unchanged.
+- Turbo and Throttle Up do not stack. If the player keeps holding Throttle Up during a burst, its
+  speed and extra fuel use resume after the burst and glide. Otherwise the Kettle returns to cruise.
+  Use Turbo for acceleration and Throttle Up for sustained speed.
+- **Beacon Flare** stays the crafted fast-travel option to a lit beacon. Turbo is a skill and uses
+  the fuel tank. It replaces the earlier concept of a crafted kelp-oil boost.
+
+**Prototype example:** after collecting driftwood, the Kettle is nearly stopped. Tap Turbo at 40 fuel
+and immediately see 37, then feel the burst and glide. Holding Throttle Up carries on after the boost.
+Start by testing a 1–2 second burst and a cost of 3 fuel per use. The cost, duration, Sailing unlock
+level, and control binding are for the sailing spec and playtest. Support touch and keyboard.
+
+Compare the same crossing at cruise, with Throttle Up, with Turbo after a stop, and on a lit route.
+Measure travel time, fuel used, missed landmarks, and docking on the first approach. Compare holding
+Throttle Up with repeated Turbo taps across open water. Throttle Up should be the practical choice
+for maintaining speed. Check that a rejected tap uses no fuel and that braking or docking after a
+successful activation does not charge a second time.
 
 ### Everyday sailing checks
 
 - **The trip out gives the player a choice.** Test a visible optional stop linked to the route's
   tide, weather or local activity. Keep the direct trip available when the player has a destination.
   Returning along a known route should work with cruise and a stop when the player wants one.
-- **Docking is predictable at both speeds.** Test whether the player can see the destination and
-  catch the Dock action on the first approach at cruise and after using full throttle. Compare on
+- **Docking is predictable at speed.** Test whether the player can see the destination and
+  catch the Dock action on the first approach at cruise and after using Throttle Up or Turbo. Compare on
   a small phone and with keyboard controls. Count failed approaches separately from travel time.
 - **Fuel gives advance notice of a choice.** Start tuning with a full basic tank covering one
   ordinary local round trip at cruise and one short detour, without an engine upgrade or a free
-  current. Compare that with a longer crossing and full throttle. Try a simple return-range hint
+  current. Compare that with a longer crossing and Throttle Up. Try a simple return-range hint
   on the chart. Record forced refuelling stops and whether a low-fuel player understands the tow-home
   fallback. This is a test target. The actual reserve and costs come from the route playtest.
 

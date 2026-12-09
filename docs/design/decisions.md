@@ -274,3 +274,11 @@ details for the relevant version specs.
 including one optional stop, and compare walking the homestead with using shortcuts on a day aboard.
 Tune local fuel range, repeat-route steering and docking through those tests. See
 [Daily-play scenarios for 1.0](harbor.md#daily-play-scenarios-for-10).
+
+**9 December 2026, approved by the owner:** Turbo is a Sailing skill with a dedicated button.
+Each successful tap spends a little fuel from the shared tank, gives a short leap-like burst and
+glide, and becomes available again after the glide. Throttle Up is the held control for sustained
+speed and resumes afterward if held. Dock and braking take priority. Cruises on lit routes remain
+free, and Beacon Flare is for fast travel. This replaces the 8 December kelp-oil fuel-cell boost
+proposal. Fuel cost per use, burst timing and the Sailing unlock level are prototype tuning.
+See [Turbo](sea.md#turbo).
