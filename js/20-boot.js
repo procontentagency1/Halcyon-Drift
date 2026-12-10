@@ -11,7 +11,7 @@ function start(data) {
   genPickups();
   if (!S.req || S.req.day !== S.day) makeReq();
   lastCoinsT = S.coins;
-  camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  camX = seaCameraX();
   fx = S.boatX - camX - 28;
   fy = WL - 76;
   lastZone = zoneAt(S.boatX);

@@ -119,6 +119,7 @@ function load(d) {
     const fresh = newState();
     const friends = fresh.fr;
     S = Object.assign(fresh, o);
+    S.boatX = resumeSailingPosition(S.boatX, !o.leg || !!S.leg?.rest?.engine);
     S.fr = { ...friends, ...S.fr };
     if (!o.fr) {
       S.fr.marisol.p = Math.min(200, (o.hearts || 0) * 10);
@@ -194,14 +195,7 @@ function validImportedSave(data) {
   const index = (value, table) => count(value) && value < table.length;
   const numbers = value => record(value) && Object.values(value).every(count);
   if (!record(data) || data.v !== 1 || !count(data.day) || data.day < 1 || !count(data.coins)) return false;
-  if (
-    !Number.isFinite(data.time) ||
-    data.time < 360 ||
-    data.time > 1560 ||
-    !Number.isFinite(data.boatX) ||
-    data.boatX < 0 ||
-    data.boatX > WORLD
-  )
+  if (!Number.isFinite(data.time) || data.time < 360 || data.time > 1560 || !validSailingPosition(data.boatX))
     return false;
 
   // Older saves may omit whole fields. Fields that are present must be safe for the game to use.

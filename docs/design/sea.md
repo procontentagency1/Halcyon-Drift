@@ -146,6 +146,173 @@ home waters, the bottom arc, with its five stops, the ring bar and the building 
 and midway in 0.7.4): "can I find every stop in the home waters, reach Beacon Two and sail back
 without getting confused, does quiet Hush feel cozy, and does its waking feel like a reward?"
 
+### 0.6.3 spec: The ring sea foundation (approved 10 December 2026)
+
+**Player outcome.** Sail the Kettle by hand through five readable stops in the home waters, tell
+what lies on either side at a glance, and come back safely from either fog bank. Keep the opening,
+Beacon One, fishing, collecting, the two existing dock interactions and life aboard playable through
+the normal controls. This version builds one system. Its visible additions are three landmarks, the
+ring bar, Wren's ring chart, the two fog edges, arrival sounds and first-time guidance.
+
+#### Sea, stops and travel
+
+The ring uses a continuous signed sailing coordinate for motion, rendering and the existing save
+format. Derive its canonical position with positive modulo; use a provisional circumference of
+44,800 world units (seven times the old canvas world width). This is internal until the remaining
+arcs are laid out. With a seam at x = 0, the west part of the home waters is on the high side of the
+canonical coordinate. Sailing over zero in either direction keeps the camera, wake, collision,
+distance, fuel and chart continuous. Use directional distances on the ring and put a limit at the
+nearest unavailable edge before considering candidates beyond it. Keep the existing zone boundaries
+at 2,200 and 4,300, and extend the Shallows art and camera to the west. Keep dock, NPC, pickup IDs
+and generated positions stable by keeping the legacy generation span and seed.
+
+| West to east | Proposed x | What players can see and do |
+|---|---:|---|
+| Breakwater | −260 | Low stone wall, boarded amber-roofed forge and barred rock mouth. Sail up to the landmark and fish in the Shallows. No new dock action. |
+| Lantern Harbor | 470 | Same dock, shop, characters, repairs and fuel. |
+| Beacon One | 1,940 | Same landing and Visit Pell. Its weak blink and the reward for lighting it retain their existing states and current. |
+| Coral Mesas Lagoon | 3,600 | Sheltered coral-pink inlet, with open fishing water. Mira and Ondo retain their 0.6.2 locations and behavior. |
+| Moonglass Flats | 5,650 | Low pale dome and boarded Moon Observatory with a readable silhouette. Keep night fishing. |
+
+Landmark coordinates refer to the sailing position at the stop; keep existing draw offsets for
+the two old docks. Treat a stop as local within 150 units, breaking equal distances by the ordered
+stop table. Use the existing zone name in open water. The 0.6.2 full-input, restored base engine
+starts at 92 units/s, so the four neighboring legs have about 8, 16, 18 and 22 seconds of base
+cruise before acceleration, current and other modifiers. Keep the existing speeds and fuel/wear
+rates. Keep the existing tarp onboarding and the temporary engine-patch limit at x = 2,110 (Tobi
+can patch it on day one). The west stop is reachable after uncovering the Kettle; the east two
+stops are reachable after the patch, without lighting any beacon. Where the patch blocks an ETA,
+show the local engine limit and repair hint instead. Future open-ocean arcs use their own playtests.
+Record landmark visibility, return travel, fuel and first-attempt docking in the home waters.
+
+#### Ring bar, chart and controls
+
+- At sea, a three-cell night-glass bar shows the nearest reachable known stop left, the Kettle's
+  current stop or zone in the center, and the nearest reachable known stop right. A stop in the
+  center is omitted from the side cells. Where a direction has no reachable stop before fog, show
+  an unnamed “Fog” edge and its estimated time. The engine limit reads “Engine limit” when
+  applicable. Use arrow glyphs with text and a fixed boat mark. Use full names on the chart and
+  readable short names in the bar (for example “Mesas Lagoon”, or “Flats” at larger text sizes).
+- Show a cruise estimate at full lever using the Kettle's engine, skill, hull, load, fuel state
+  and known route current. Use the effective current only for the portion of the trip it covers. Temporary
+  dolphin assistance, throttle position, braking and idle time are outside the estimate.
+  Round up to seconds below 60, then to whole minutes, with “< 1 s” just before a fog edge.
+  Use “Turning back” in the blocked direction during the turn and “Engine limit” without an ETA
+  if the patch blocks travel. Update only on display changes, with no live announcement for each
+  elapsed second. On a directional goal the existing ★ ribbon uses the same reachable direction
+  and estimate; retain the existing local goal wording and omit direction for a local or non-spatial
+  goal. Once both directions open in a future arc, choose the shorter navigable direction.
+- Place the bar immediately below the lowest of the ribbon/meter stack (including “Fuel low”) and
+  the porthole/helm captions, separated by 8 px. Use a minimum 44 px height and safe-area side
+  margins, with a 440 px maximum width. On short landscape screens align the bar at the right with
+  a 340 px maximum so the Kettle's roof remains tappable. At 560×283 use a compact strip beside the
+  meters to keep people at the dock in reach. The bar grows for Large/Larger text and may use shorter
+  display names. Keep the full names in its accessible label. Give the existing zone banner space
+  below the bar; move it to the existing message slot on short screens if the two would overlap.
+  Keep the ring bar visible through a sideways/PC toast, which owns the ribbon slot. In portrait,
+  keep messages in the existing paper-toast area. Hide the bar during casting, in the cabin and
+  under modal panels so the fishing display and sheets have their full space.
+- The entire bar is one Chart button (tap, Tab then Enter/Space). Side cells are information.
+  Preserve the clock, ribbon, helm and M shortcuts, the left/right keys, the analog lever and
+  the existing Dock confirmations. Focus returns to the entry control when dismissing the chart.
+  The chart is paper with a drawn ring, a solid bottom arc with five labeled stop icons, patterned
+  unnamed fog continuing at both ends, and “?” inside. Keep ★, the Kettle, Beacon One's lit current,
+  visible fish hotspots, voyage event markers and Ondo where eligible under existing rules.
+  On a narrow sheet provide an ordered five-stop legend and a text equivalent for map markers;
+  the chart and its labels issue no steering commands.
+
+#### Fog, sound, first use and visible change
+
+- Proposed steering limits are x = −620 and x = 6,100. The last 240 units at each end blend from
+  wisps to dense pale lilac fog in the outward direction. Reduce visibility ahead, dim the sky
+  softly and leave the Kettle silhouette, near wake and UI readable. Use the same distance cues
+  at night and in weather fog. Combine opacities with a ceiling so the vessel remains readable.
+  Draw cached bands once per sea frame, over the world and below HUD/speech, outside the reflected
+  near layer. Reduce motion makes bands stationary and removes extra turn roll/camera motion.
+- At the hard edge, ease the outward speed to zero and face the Kettle inwards, then glide up to
+  64 units back over roughly 1.2 s total (brief stop, slower return). Sufficient inward input
+  hands back control at once. Holding outward cannot repeat the bounce: re-arm that side after
+  neutral or inward steering and leaving its 240-unit band. Keep the hazard out of dock and
+  fishing actions during automatic movement; allow normal casting once the boat settles. Account
+  for normal travel before the band; moving in the band and turning costs zero fuel, hull or energy
+  and earns no distance XP. Keep ordinary clock, day and tow rules (fog itself never initiates a
+  tow). Preserve existing nearby pickups with their one-time IDs. Gate removal in a future release
+  is data-driven and independent of the secret fog mechanic.
+- On first sea use, `tips()` points to the chart (“The ring bar shows what lies either way. Tap it
+  to open Wren's chart.”). At the turn, show “Too thick to see. Let's turn back.” using the existing
+  paper message channel. One message per approach; on the first encounter the text is sufficient
+  to explain the automatic return. Both messages stay in plain English. Neither names anything
+  beyond the fog. Keep tips compatible with Show tips again.
+- Keep the existing three zone tracks and Beacon One music. Add a quiet generated arrival phrase
+  for each of the three new landmarks: muted low notes at the Breakwater, a two-note rising pluck
+  at the lagoon, two soft high bell notes at the Observatory. Play once per arrival; re-arm on
+  leaving a 220-unit radius. In fog lower the music to 65% of the configured level at the edge
+  and recover smoothly outside, with a single soft airy sound during the automatic turn.
+  Use existing music/effects preferences and pause behavior. Check gain and triggering
+  automatically and leave the final by-ear check for the owner on a phone.
+- Capture 0.6.2 before and 0.6.3 after on a phone at both fog edges, the five stops, the chart
+  and the HUD at 390×844, 844×390 and 360×640. Include a low meter, an active toast, night and
+  Reduce motion. The visible changes are at sea: an extended western shoreline, the forge and
+  cave silhouettes, the lagoon inlet and the Observatory, and fog that thickens ahead.
+
+#### Saves, scope and design audit
+
+- Keep `HD1`, voyage keys and the `boatX` field as the single saved sailing coordinate. Load and
+  import share coordinate validation. Preserve finite legacy positions in the old valid [0, 6,400]
+  span and normalize any position outside this release's reachable limits back to the nearest safe
+  side; retain valid positions inside the reachable arc, including negative x in the new western
+  water. Restore a snapshot in the outermost 64 units to that 64-unit turn-back point at rest, with
+  no running transition. Imported non-finite/out-of-domain coordinates are rejected. For an unusable
+  local position use the existing harbor spawn as a fallback. Legacy `chart` remains the high-water
+  mark for existing optional markers; a turn or seam never inflates it. Home-water landmarks are
+  already known on Wren's chart, so there is no new visited collection. Add only the one-time
+  ring-tip flag under `S.tips`, default unseen for old voyages; keep fog, sound and input runtime-only.
+  Preserve inventory, restoration, quests, pets, progress and all three save slots.
+- No inventory items, prices, recipes, currencies or sources change. Item-web work stays with
+  0.7.1. The Depth plan has no 0.6.3 content increment: preserve seven people, 13 fish, four cooking
+  recipes, five crafting recipes, 18 furniture entries and zero festivals. The existing home arc
+  gets a visible future cave entrance; the optional tidal
+  side cave on the first **new** arc is part of 0.7.4. The quiet/awake checklist first applies to
+  Hush Atoll in 0.7.4 (quiet landing and fuel can, then Beacon Night and the awake services on
+  their scheduled releases).
+- **Fog and access.** The temporary unbuilt-arc fog in the Sea design is a release scaffold.
+  In the finished world, the Tidefolk village, Spireback and the Moonwell are the three secrets;
+  the first four quiet towns are visitable when their arcs ship, before their beacons are lit.
+  Beacon One stays dim until lit and does not remove either 0.6.3 edge. Lantern Harbor is the
+  first stop with services; the Kettle is home. The ring remains manual without junctions.
+- **Breakwater and Observatory.** The world destinations table says the Breakwater opens after
+  Beacon Two; its day-one boarded art and the 0.6.3 Build plan put the shoreline on the open
+  home arc. Treat the Beacon Two requirement as applying to the forge and cave access. The
+  playable opening follows the Build plan: Moon Observatory in 0.7.5, forge and Deep Caves in
+  0.8. The story unlock still belongs after Beacon Two. The home-water time scale (seconds to
+  about a minute in World) takes precedence here over the Sea's 1–1.5 minute guideline for the
+  later crossings. Keep the current short legs and verify the feel.
+- **Existing opening.** “Open from day one” describes the world and current restoration
+  prerequisites still apply to this release. The engine patch gates the far east briefly as in
+  0.6.2. The owner approved this interpretation with the spec.
+  Pell's shop and Mira's move stay on their Build plan rows (0.7.1 and 0.7.2).
+
+#### Verification and internal checkpoints
+
+1. **Coordinate and stops.** Add a focused ring-sea browser test for positive modulo (negative
+   position and both seam directions), signed distance and reachable direction with edges, manual
+   steering across the seam without glitches, the opening patch, all five landmarks and both
+   existing docks. Test migration and save transfer for old finite positions, negative positions,
+   an invalid import, and a voyage near each edge; verify tips, other voyage slots and progress.
+2. **Chart and HUD.** Add ring-UI cases for all three specified phone viewports and desktop:
+   center/side handoff; correct ETA on the lit current and at an engine gate; keyboard and tap
+   chart access and focus return; goal/star, event and Ondo markers; large text, safe-area insets,
+   low meters, zone banner and the toast lane. Verify that cabin, fishing, Dock and ordinary
+   touch and keyboard controls remain usable. Check before/after screenshots at each size.
+3. **Fog, audio and polish.** Test both edges with held, released and reversed touch/key input;
+   high incoming speed; no retrigger while held; no crossing, fog travel cost, XP or duplicate
+   pickups; clear weather/day fog, night and Reduce motion; arrival/fog audio and mute settings;
+   and the existing tow fallback. Test save/reload during the turn, first-use tip reset and return
+   navigation. Run targeted tests while working, the performance suite after drawing changes,
+   and the full suite at each completed checkpoint. Compare canvas calls to the existing scene
+   budgets, including weather plus edge fog. Finish on PC and phone screenshots and document
+   route times and fuel. Release once after the owner's release approval.
+
 ### Exploration and repeat visits
 
 The goal is the familiar daily rhythm that makes Stardew's map satisfying. Let players learn a

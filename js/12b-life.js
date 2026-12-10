@@ -65,8 +65,10 @@ function drawFriend(c, id, footY) {
   const x = a.x - camX,
     r = a.slot,
     pose = r ? r.pose : 'stand';
-  drawPerson2(c, x, footY, a.dir, a.walk, pose === 'rod', a.amt, NPCS[id].look);
-  if (pose === 'sweep') {
+  // A speech bubble can still be clamped into view while its speaker is offscreen.
+  const inView = x > -60 && x < VW + 60;
+  if (inView) drawPerson2(c, x, footY, a.dir, a.walk, pose === 'rod', a.amt, NPCS[id].look);
+  if (inView && pose === 'sweep') {
     // broom
     const sw = Math.sin(T * 5) * MO(2, 0.5);
     c.strokeStyle = '#8a5a3a';

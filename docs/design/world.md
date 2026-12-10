@@ -176,15 +176,16 @@ from the top of the ring, and after the ending paths of light open from every be
 (`docs/design/sea.md`).
 
 **The home waters, open from day one, with the essentials spread out** (as Stardew spreads Willy,
-Marnie and Robin around the town's edges; a few seconds to a minute of sailing apart):
+Marnie and Robin around the town's edges; a few seconds to a minute of sailing apart). In 0.6.3,
+the opening engine patch lets the Kettle reach the two eastern stops.
 
 | Stop | Essentials | Anchoring bonus |
 |---|---|---|
 | **Lantern Harbor** | Marisol (this season's seeds, basics, buys fish), Tobi's slipway (big builds: the Kettle berths there), the request board, the night cook's stall, festivals, fuel | Near friends and festivals |
 | **Beacon One** | **Pell's tackle shop:** rods, tackle, bait, fuel | Near the dawn fishing spots |
 | **Coral Mesas lagoon** | **Mira's animal sanctuary** (pets now, sea animals later); **Ondo anchors here** twice a moon cycle | Tropical crops grow faster |
-| **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded up from day one, opened after Beacon Two); night fishing | Glowing crops |
-| **The breakwater** | The blacksmith's forge (boarded up from day one) and the Deep Caves' mouth, after Beacon Two | — |
+| **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded from day one, opens after Beacon Two in 0.7.5); night fishing | Glowing crops |
+| **The breakwater** | Visible from day one. The boarded forge and cave mouth open after Beacon Two in 0.8 | — |
 
 Fuel is sold at the harbor and at Beacon One, so no day needs a refuelling errand; quiet towns can
 spare a can, and an awake town has a pump at its dock. Mira moves from the harbor to the
@@ -199,7 +200,7 @@ the rod leaves Tobi's.
 | Beacon One | Outpost | Start | Pell | In his beacon tower (climbable) | Tackle shop |
 | Coral Mesas | Lagoon stop | Start | Mira | Her house at the sanctuary | Pets, sea companions, ranch animals |
 | Moonglass Flats | Stop | Start (the Observatory after Beacon Two) | The library and museum keeper | Above the Observatory | Collections donations, Wren's writings, teaches the twins |
-| The breakwater | Stop | After Beacon Two | The blacksmith | Behind the forge | Tools, weapons, smelting |
+| The breakwater | Stop | Start (forge and caves after Beacon Two) | The blacksmith | Behind the forge | Tools, weapons, smelting |
 | Hush Atoll | Outpost (B2) | Day one, quiet; wakes with Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
 | Fernwick Floats | Town (B3) | Day one, quiet; wakes with Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
 | Coralcourt | Town (B4) | Day one, quiet; wakes with Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |

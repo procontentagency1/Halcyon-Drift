@@ -12,6 +12,8 @@ module.exports = async (t, H) => {
   const bite = async id => {
     await p.evaluate(id => {
       const D = HD.D; D.reel = null;
+      // The real cast may already have a fish swimming to the line. Isolate the chosen bite.
+      for (const fish of D.fish) if (fish.st === 'come') fish.st = 'swim';
       const f = D.fish[0]; f.f = FISH.find(x => x.id === id); f.st = 'nib';
       D.eng = f; D.state = 'nib'; D.nib = 0.05;
     }, id);

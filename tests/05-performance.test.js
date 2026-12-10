@@ -7,6 +7,8 @@ const SCENES = [['harbor', { t: 20 * 60, x: 470 }], ['sea', { t: 21 * 60, x: 150
   ['flats', { t: 23 * 60, x: 5200 }], ['cabin', { t: 20 * 60, x: 470, cabin: 1 }], ['dive', { t: 12 * 60, x: 1500, dive: 1 }],
   ['rain at harbor', { t: 9 * 60, x: 470, weather: 'rain', budget: BUDGET.harbor }],
   ['fog at sea', { t: 8.5 * 60, x: 1500, weather: 'fog', budget: BUDGET.sea, surprise: 'fogfish' }],
+  ['weather fog at the west edge', { t: 8 * 60, x: -595, weather: 'fog', budget: BUDGET.sea }],
+  ['right edge at night', { t: 23 * 60, x: 6075, budget: BUDGET.flats }],
   ['Ondo in the Shallows with three pets', { t: 11 * 60, x: 900, day: 3, pets: true, budget: BUDGET.sea }],
   ['cabin with the third berth', { t: 11 * 60, x: 470, day: 4, pets: true, cabin: 1, budget: BUDGET.cabin }]];
 // counts every CanvasRenderingContext2D method call on the page
@@ -21,7 +23,7 @@ module.exports = async (t, H) => {
   await p.goto(H.GAME + '?aq=0'); await H.wait(p, 1200);   // aq=0: no adaptive quality, so numbers are comparable
   await H.closePanels(p);
   // a realistic 0.4 boat: tarp off, the cabin clear, a full set of debris
-  await p.evaluate(() => { const S = HD.S; S.tutDone = 1; S.leg.tarp = 1; S.leg.clutter = []; HD.upkeepNight(); HD.upkeepNight(); });
+  await p.evaluate(() => { const S = HD.S; S.tutDone = 1; S.leg.tarp = 1; S.leg.rest.engine = 1; S.leg.clutter = []; HD.upkeepNight(); HD.upkeepNight(); });
   for (const [name, sc] of SCENES) {
     await p.evaluate(o => { const S = HD.S; S.time = o.t; S.boatX = o.x; HD.B.v = 0;
       if (o.day) S.day = o.day;
@@ -38,7 +40,7 @@ module.exports = async (t, H) => {
     // before warming their caches, even when browser scheduling makes the transition take longer.
     await p.waitForFunction(({ cabin, dive }) => {
       const expected = cabin ? 'cabin' : dive ? 'dive' : 'sea';
-      const target = cabin ? HD.S.boatX + CABIN_CENTER - VW / 2 : clamp(HD.S.boatX - VW * 0.4, 0, WORLD - VW);
+      const target = cabin ? HD.S.boatX + CABIN_CENTER - VW / 2 : seaCameraX();
       return HD.scene === expected && !fadeTo && Math.abs(zoomT - (cabin ? 1 : 0)) < 0.01 &&
         Math.abs(camX - target) < 2;
     }, sc).catch(async error => {

@@ -83,6 +83,11 @@ function tips() {
       toast(msg);
     }
   };
+  once(
+    'ring',
+    scene === 'sea' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
+    "The ring bar shows what lies either way. Tap it to open Wren's chart."
+  );
   once('fuel', S.fuel < 25, "Fuel is getting low. Refill at Marisol's, or the Kettle will only putter along.");
   once('tired', S.stamina < 20, "You're getting tired. Eat something from your Bag, or head to bed.");
   once(

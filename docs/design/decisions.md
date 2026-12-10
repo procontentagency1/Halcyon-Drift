@@ -351,6 +351,11 @@ yearly festival day per awake town; a notice post with requests in every awake t
 lives at the breakwater. Saltmarrow's engine mechanic only sells parts, so the four places to upgrade
 stay four. Anwen's research request is weekly. Beacon One is dim in the game too from 0.6.1.
 
+**10 December 2026, approved with the 0.6.3 spec:** keep the opening engine patch before the two
+eastern stops. The Breakwater itself is on the open home arc with boarded buildings. Beacon Two
+unlocks their story access, with the Moon Observatory playable in 0.7.5 and the forge and Deep Caves
+in 0.8. The two anonymous fog banks at the ends of 0.6.3 are temporary until the neighboring arcs ship.
+
 **10 December 2026, by the owner, after an audit of the Build plan:** a new version **0.6.3, the ring
 sea foundation** (the home waters as the ring's bottom arc), so the riskiest design is tested before
 0.7.1 to 0.7.3 place things on it; Wren's logbook pages move to 0.7.4 so Beacon Two is lit with them;

@@ -88,10 +88,13 @@ js/                   the game, split by topic; loaded in file-name order
   03-legacy-data.js   0.4 data: crops, restoration jobs, debris spots, cabin clutter, starting state
   03b-life-data.js    0.5 data: friends' daily routines, the lines they say out loud, Pip's finds
   03c-surprises-data.js  0.5.2 weather odds, daily events, Penny’s letters
+  03d-ring-data.js    0.6.3 home-water stops, ring distances and saved coordinate bounds
   04-state.js         the saved state S: newState(), save(), load() and migrations
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
+  06b-ring-sea.js    0.6.3 cruise estimates, ring neighbors, arrivals and fog turns
   07-draw-world.js    sky, sea, islands, harbor, beacon, buoys, pickups
+  07b-draw-ring.js   0.6.3 cached home-water landmarks and fog bands
   08-draw-boat.js     the Kettle, its separate cabin view, and people
   08b-people.js       0.6.1 body kit: the seven people's bodies, clothes, hair, props, idle actions
   09-draw-sea.js      fish art, composing the sea scene, ambient life
@@ -134,6 +137,7 @@ tests/                browser tests (Playwright); run with `npm test`
   18-interface        the 0.6.2 HUD: pairs, sailing lever, helm, low meters, paper toasts
   19-voyages-and-settings  save slots, Settings, text size
   20-fishing          forgiving common fish, Relaxed fishing, bait on landing
+  21-ring-sea         coordinate seam, manual steering, fog turns, HD1, chart, phone HUD and audio gain
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
@@ -247,6 +251,9 @@ The code uses some very short names for things used on almost every line:
   new pickups and requests. `daySummary()` shows what happened.
 - **Coordinates.** World units, not pixels. The view is 360 units tall (`VH0`); its width depends on the
   screen (at least 480). The waterline is `WL = 252`. `S.boatX` is the boat's world x; the camera follows it.
+  It is signed in the home waters. Use `ringPosition(x)` for the wrapped coordinate and
+  `ringDistance(from, to, direction)` for distance around the ring. Use `seaCameraX()` for the sea
+  camera. The legacy `WORLD` still defines the original generation span and the upper HD1 import bound.
   Boat art is drawn in **boat-local** units: the hull spans x −120 to 140, the deck is at y −28, the lower
   floor at y −88 to −28, the upper floor at −131 to −88, the roof at −138, the mast at x 110.
   `HD.toScreen(x, y)` and `HD.toLocal(px, py)` convert boat-local units to screen pixels and back.
@@ -347,14 +354,12 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run (0.6.2) was **456 passed, 0 failed** across 21 files. A new version should only
-  add to that number.
-- Performance at 0.6.2 (measured 10 December 2026), canvas calls per frame: harbor about 1,800 to
-  1,960, sea about 1,770, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo
-  at sea with three pets about 2,050 of 2,200, rain at the harbor about 2,200 to 2,320 of 2,400. The
-  HUD is HTML, so it adds no canvas calls. Numbers vary a few percent
-  between runs. Budgets: harbor 2,400, sea 2,200, mesas 2,500,
-  flats 2,500, cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
+- The 0.6.3 release suite passed **498 checks across 22 files** with no failures.
+- Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
+  Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,
+  nighttime at the east edge 1,610, and Ondo with three pets 1,280. The HUD is HTML.
+  Numbers vary between runs. Budgets: harbor 2,400, sea 2,200, Mesas and Flats 2,500,
+  cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
 
 **In a Claude Code cloud session** (claude.ai/code), the container already has Chromium and Playwright:
 `require('playwright')` works from anywhere. **Do not run `npx playwright install`** (it fetches a browser

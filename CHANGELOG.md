@@ -13,6 +13,24 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.6.3 The ring sea foundation (December 2026)
+
+See the [sea design and version spec](docs/design/sea.md#063-spec-the-ring-sea-foundation-approved-10-december-2026).
+
+### Added
+
+- Sail the home stretch of the ring past the Breakwater, Lantern Harbor, Beacon One, Coral Mesas
+  Lagoon and Moonglass Flats. The boarded forge, cave mouth and Moon Observatory mark future visits.
+- The ring bar shows where the Kettle is, what lies left and right, and the estimated sailing times.
+  Tap it or press M to open Wren's ring chart. The chart shows the Kettle, the goal and local markers.
+- Pale fog builds near either edge of the home waters. The Kettle slows and turns back gently without
+  using fuel or wearing the hull. The banks soften the music, and new landmarks have arrival sounds.
+
+### Changed
+
+- Signed sailing coordinates let the Kettle cross the ring's coordinate seam without a camera jump.
+  Existing voyages and HD1 saves remain usable, including saves from before 0.6.2.
+
 ## 0.6.2 Interface (December 2026)
 
 The spec is in `docs/design/interface.md`.

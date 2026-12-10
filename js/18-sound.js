@@ -16,6 +16,7 @@ const AU = (() => {
     bus = {},
     mIn,
     mF,
+    fogGain,
     aF,
     nb,
     rev,
@@ -93,7 +94,9 @@ const AU = (() => {
     mF = ac.createBiquadFilter();
     mF.type = 'lowpass';
     mF.frequency.value = 6000;
-    mF.connect(bus.music);
+    fogGain = ac.createGain();
+    mF.connect(fogGain);
+    fogGain.connect(bus.music);
     mIn = mF;
     aF = ac.createBiquadFilter();
     aF.type = 'lowpass';
@@ -450,6 +453,7 @@ const AU = (() => {
     }
     const P = palette(S.time),
       sea = scene === 'sea';
+    fogGain.gain.setTargetAtTime(sea ? 1 - 0.35 * Math.abs(edgeFog()) : 1, t, 0.3);
     aF.frequency.setTargetAtTime(scene === 'dive' ? 280 : scene === 'cabin' ? 700 : 5000, t, 0.4);
     mF.frequency.setTargetAtTime(scene === 'cabin' ? 2600 : scene === 'dive' ? 1400 : 6000, t, 0.4);
     crackleG.gain.setTargetAtTime(scene === 'cabin' ? 0.006 : 0, t, 0.5);
@@ -535,6 +539,23 @@ const AU = (() => {
     const t = ac.currentTime,
       o = bus.sfx;
     switch (n) {
+      case 'breakwater':
+      case 'lagoon':
+      case 'observatory': {
+        const notes = { breakwater: [52, 47], lagoon: [67, 72], observatory: [81, 86] }[n];
+        notes.forEach((note, i) =>
+          tone(o, hz(note), t + i * 0.18, {
+            type: n === 'breakwater' ? 'triangle' : 'sine',
+            a: 0.02,
+            dec: 0.5,
+            g: 0.035
+          })
+        );
+        break;
+      }
+      case 'ringFog':
+        burst(o, t, { f: 950, q: 0.7, a: 0.12, dec: 0.34, g: 0.045, f2: 430, white: true });
+        break;
       case 'tap': // a soft wooden knock (0.6.2)
         burst(o, t, { f: 760 + R() * 80, q: 5, dec: 0.045, g: 0.11 });
         tone(o, 230, t, { dec: 0.06, g: 0.06, f2: 150, ft: 0.05 });

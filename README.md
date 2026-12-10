@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.6.2 "Interface"**.
+A personal side project by Ardy. Current version: **alpha 0.6.3 "The ring sea foundation"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -37,7 +37,7 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 | Second action in reach | small button above it | `G` |
 | Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |
 | Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
-| Map | the porthole clock or the goal ribbon | `M` |
+| Wren's chart | the ring bar, porthole clock or goal ribbon | `M` |
 | Bag | the bag button above the lever | `B` |
 | Logbook, Settings | the helm (top right) | `L`, `Esc` |
 | Decorate (in the cabin) | Decorate button | `Q` |
@@ -46,6 +46,8 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 
 Tap or press the action once to open the **Sleep** or **Dock** confirmation. In the garden, each
 plot shows its next action and growth progress. Clear moss before watering or harvesting a covered plot.
+The ring bar shows the Kettle’s position and estimated sailing times to either side. At the edge of
+the home waters, fog turns the Kettle back gently without using fuel.
 
 ## Develop
 
@@ -65,7 +67,7 @@ scripts, the save format and its migrations, the performance rules and the produ
 
 ```
 index.html     markup, CSS, HUD and panel elements, and the ordered list of scripts
-js/            the game, 22 classic scripts loaded in file-name order (see AGENTS.md)
+js/            the game, classic scripts loaded in file-name order (see AGENTS.md)
 tests/         browser tests (Playwright) and their runner
 docs/DESIGN.md the design's index: vision, build plan (details and the decision log in docs/design/)
 CHANGELOG.md   every feature, change and fixed bug

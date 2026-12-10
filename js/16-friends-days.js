@@ -236,14 +236,15 @@ function objective() {
     };
   const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id && !jobUnlock(r.id));
   if (nr) return { t: `★ Restore the Kettle: ${nr.name.toLowerCase()} at Tobi's`, x: HARBOR_X + 40 };
-  return { t: '★ Beacon Two waits past the Flats (next update)', x: null };
+  return { t: '★ Explore the home waters', x: null };
 }
 function objDist(o) {
   if (o.x === null || scene !== 'sea') return '';
-  const d = o.x - S.boatX;
-  if (Math.abs(d) < 150) return 'here';
-  const m = Math.abs(d);
-  return `${d > 0 ? '→' : '←'} ${m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m / 50) * 50 + ' m'}`;
+  if (Math.abs(o.x - S.boatX) < LOCAL_STOP) return 'here';
+  const destination = ringDestination(o.x);
+  if (!destination) return 'Engine limit · Ask Tobi';
+  const { direction, distance } = destination;
+  return `${direction > 0 ? '→' : '←'} ${cruiseLabel(ringCruiseTime(S.boatX, o.x, distance))}`;
 }
 // ---- hotspots ----
 function genHot() {
@@ -522,53 +523,79 @@ function lightBeacon() {
   });
 }
 // ---- Wren's chart (map) ----
-function openMap() {
-  const cx = wx => 40 + (wx / WORLD) * 920,
-    ch = S.chart,
-    wy = x => 150 + Math.sin(x / 520) * 22;
-  let path = '';
-  for (let x = 0; x <= WORLD; x += 80) path += `${x ? 'L' : 'M'}${cx(x).toFixed(1)} ${wy(x).toFixed(1)}`;
-  const zc = ['#7fd6e6', '#f2a0b0', '#c4b2f2'];
-  let svg = `<svg viewBox="0 0 1000 280" role="img" aria-label="Wren's chart of the home waters"><defs><pattern id="fog" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9ccb0"/><circle cx="10" cy="12" r="9" fill="#e6dbc2"/><circle cx="30" cy="30" r="11" fill="#e6dbc2"/></pattern></defs>`;
-  ZONES.forEach((z, i) => {
-    svg += `<rect x="${cx(z.x0)}" y="40" width="${cx(z.x1) - cx(z.x0)}" height="220" fill="${zc[i]}" opacity=".35"/><text x="${(cx(z.x0) + cx(z.x1)) / 2}" y="248" text-anchor="middle" class="zl">${esc(z.name)}</text>`;
+function openMap(opener) {
+  // The chart is schematic. Along the bottom arc, the marker positions still follow sailing distance.
+  const angle = x => ((25 + ((x - HOME_WEST) / (HOME_EAST - HOME_WEST)) * 130) * Math.PI) / 180;
+  const point = x => [500 - 424 * Math.cos(angle(x)), 140 + 153 * Math.sin(angle(x))];
+  const dot = (x, y, style, label, r = 8) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" ${style}><title>${esc(label)}</title></circle>`;
+  const arc = (from, to) => `M ${point(from).join(' ')} A 424 153 0 0 0 ${point(to).join(' ')}`;
+  let svg = `<svg viewBox="0 0 1000 332" role="img" aria-label="Wren's chart. Five stops on the bottom arc, fog at both ends, and a question mark in the middle.">
+  <defs><pattern id="chartFog" width="30" height="18" patternUnits="userSpaceOnUse"><rect width="30" height="18" fill="#ded2c7"/><path d="M1 4h18M9 12h20" stroke="#f6efe3" stroke-width="3" stroke-linecap="round"/></pattern></defs>
+  <path d="M ${point(HOME_WEST).join(' ')} C 30 160 99 44 276 32 C 446 10 554 10 724 32 C 901 44 970 160 ${point(HOME_EAST).join(' ')}" fill="none" stroke="url(#chartFog)" stroke-width="26" stroke-linecap="round"/>
+  <text x="106" y="147" text-anchor="middle" class="ll">Fog</text><text x="894" y="147" text-anchor="middle" class="ll">Fog</text>
+  <path d="${arc(HOME_WEST, HOME_EAST)}" fill="none" stroke="#816746" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="500" cy="136" r="47" fill="url(#chartFog)" stroke="#ab94a8" stroke-dasharray="4 6"/>
+  <text x="500" y="150" text-anchor="middle" fill="#624966" font-size="44" font-weight="700">?</text>`;
+  if (S.lit.b1)
+    svg += `<path d="${arc(ROUTE1[0], ROUTE1[1])}" fill="none" stroke="#d59432" stroke-width="10" stroke-linecap="round"><title>Beacon One's current</title></path>`;
+  SEA_STOPS.forEach((stop, i) => {
+    const [x, y] = point(stop.x);
+    svg += `<g transform="translate(${x} ${y})">
+    <path d="M0 -5v-29" stroke="#886f56" stroke-width="2"/><circle cy="-40" r="16" fill="${stop.id === 'beacon' && S.lit.b1 ? '#f6c776' : '#f7e9c6'}" stroke="#57445c" stroke-width="2"/>
+    <text y="-34" text-anchor="middle" class="ll">${i + 1}</text><title>${esc(stop.name)}</title></g>`;
   });
-  svg += `<path d="${path}" fill="none" stroke="#7a5a40" stroke-width="3" stroke-dasharray="10 8"/>`;
-  if (S.lit.b1) {
-    let rp = '';
-    for (let x = ROUTE1[0]; x <= ROUTE1[1]; x += 40)
-      rp += `${x === ROUTE1[0] ? 'M' : 'L'}${cx(x).toFixed(1)} ${wy(x).toFixed(1)}`;
-    svg += `<path d="${rp}" fill="none" stroke="#ffcf5a" stroke-width="9" stroke-linecap="round" opacity=".8"/>`;
+  const notes = [];
+  const hotspots = (W.hot || []).filter(h => h.x < S.chart && h.x <= HOME_EAST);
+  for (const h of hotspots) {
+    const [x, y] = point(h.x);
+    svg += dot(x, y + 22, 'fill="#70c6d7" stroke="#366575" stroke-width="2"', 'Fishing hotspot');
   }
-  for (const h of W.hot || [])
-    if (h.x < ch)
-      svg += `<g transform="translate(${cx(h.x)} ${wy(h.x) + 34})"><circle r="9" fill="#4fd3e3" opacity=".5"/><circle r="4" cx="-5" cy="-4" fill="#fff"/><circle r="3" cx="5" cy="2" fill="#fff"/></g>`;
-  const hx = cx(HARBOR_X),
-    bx = cx(BEACON_X);
-  svg += `<g transform="translate(${hx} ${wy(HARBOR_X) - 8})"><rect x="-14" y="-22" width="28" height="20" fill="#efe6cf" stroke="#3b3458" stroke-width="2"/><path d="M-18 -22 L0 -36 L18 -22 Z" fill="#c95b45" stroke="#3b3458" stroke-width="2"/><text y="-44" text-anchor="middle" class="ll">Lantern Harbor</text></g>`;
-  svg += `<g transform="translate(${bx} ${wy(BEACON_X) - 8})">${S.lit.b1 ? '<circle cy="-40" r="22" fill="#ffd76a" opacity=".55"/>' : ''}<path d="M-9 0 L-6 -38 L6 -38 L9 0 Z" fill="#f2ebd8" stroke="#3b3458" stroke-width="2"/><rect x="-7" y="-48" width="14" height="10" fill="${S.lit.b1 ? '#ffd76a' : '#8f9ab0'}" stroke="#3b3458" stroke-width="2"/><text y="-58" text-anchor="middle" class="ll">Beacon One${S.lit.b1 ? ' ✦' : ''}</text></g>`;
-  if (ch < WORLD)
-    svg += `<rect x="${cx(ch)}" y="36" width="${980 - cx(ch)}" height="228" fill="url(#fog)" opacity=".93"/><text x="${(cx(ch) + 980) / 2}" y="160" text-anchor="middle" class="ll">Uncharted</text>`;
-  const ob = objective();
-  if (ob.x !== null)
-    svg += `<text x="${cx(ob.x)}" y="${wy(ob.x) - (ob.x > HARBOR_X + 400 ? 92 : 78)}" text-anchor="middle" class="star">★</text>`;
-  if (surpriseMarker())
-    svg += `<circle cx="${cx(S.ev.x)}" cy="${wy(S.ev.x) + 42}" r="9" fill="#f4bf83" stroke="#665074" stroke-width="2"><title>${esc(surpriseLabel())}</title></circle>`;
+  if (hotspots.length) {
+    const waters = [...new Set(hotspots.map(h => ZONES[zoneAt(h.x)].name))].join(', ');
+    notes.push(`Fishing hotspots: ${waters}.`);
+  }
+  const goal = objective();
+  if (goal.x !== null) {
+    const [x, y] = point(goal.x);
+    svg += `<text x="${x}" y="${y - 62}" text-anchor="middle" class="star">★</text>`;
+    notes.push(goal.t.replace(/^★\s*/, 'Goal: ') + '.');
+  }
+  if (surpriseMarker()) {
+    const [x, y] = point(S.ev.x);
+    svg += dot(x, y + 10, 'fill="#f4bf83" stroke="#665074" stroke-width="2"', surpriseLabel());
+    notes.push(surpriseLabel() + '. Check the Log for details.');
+  }
   const trader = ondoVoyage();
-  if (trader && trader.x <= ch)
-    svg += `<circle cx="${cx(trader.x)}" cy="${wy(trader.x) + 64}" r="9" fill="#79b9aa" stroke="#665074" stroke-width="2"><title>Auntie Ondo</title></circle>`;
-  if (buoyRace?.day === S.day)
-    svg += `<circle cx="${cx(RACE_BUOY)}" cy="${wy(RACE_BUOY) + 35}" r="8" fill="#e89950"><title>Race buoy</title></circle>`;
-  const bxx = cx(S.boatX);
-  svg += `<g transform="translate(${bxx} ${wy(S.boatX)})"><circle r="13" fill="#f5c6e7" stroke="#3b3458" stroke-width="2.5"><animate attributeName="r" values="11;15;11" dur="1.6s" repeatCount="indefinite"/></circle><path d="M-6 2 L6 2 L4 6 L-4 6 Z M-1 -7 L-1 2 L5 0 Z" fill="#3b3458"/></g>`;
-  svg += `</svg>`;
-  const pct = Math.round(Math.min(1, ch / WORLD) * 100);
-  let h = `<div class="chart">${svg}</div><p class="note">You · ★ next goal · charted ${pct}% of the home waters. Blue bubbles are today's hotspots, where rarer fish bite.</p>`;
-  if (trader) h += '<p>Ondo’s green marker is on today’s trading route. Check the Log for her whereabouts.</p>';
-  if (surpriseMarker()) h += '<p>The amber mark shows today’s surprise. Check the Log for details.</p>';
+  if (trader && trader.x <= S.chart) {
+    const [x, y] = point(trader.x);
+    svg += dot(x, y + 10, 'fill="#79b9aa" stroke="#665074" stroke-width="2"', 'Auntie Ondo');
+    notes.push(`Auntie Ondo is trading in ${ZONES[zoneAt(trader.x)].name}. Check the Log for her whereabouts.`);
+  }
+  if (buoyRace?.day === S.day) {
+    const [x, y] = point(RACE_BUOY);
+    svg += dot(x, y + 10, 'fill="#e89950"', 'Race buoy');
+    notes.push(`The race buoy is in ${ZONES[zoneAt(RACE_BUOY)].name}.`);
+  }
+  const [x, y] = point(S.boatX);
+  svg += `<g transform="translate(${x} ${y})"><circle r="13" fill="#f5c6e7" stroke="#3b3458" stroke-width="2.5"/><path d="M-6 2 L6 2 L4 6 L-4 6 Z M-1 -7 L-1 2 L5 0 Z" fill="#3b3458"/><title>Kettle</title></g></svg>`;
+  const names = SEA_STOPS.map(stop => `<li>${esc(stop.name)}</li>`).join('');
+  const where = ringNeighbors().center.name;
+  let h = `<div class="chart">${svg}</div><ol class="ring-legend" aria-label="Stops from left to right">${names}</ol>
+  <p class="note">Kettle · ${esc(where)}. ${notes.map(esc).join(' ')}</p>`;
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
-  h += `<p>Each beacon you light brings a sea town back within reach, and makes the Lantern Festival at the end of the year a little brighter.</p>`;
-  panel("Wren's chart", h, null, 'paper');
+  h +=
+    '<p>Each beacon you light wakes a place and makes the Lantern Festival at the end of the year a little brighter.</p>';
+  panel(
+    "Wren's chart",
+    h,
+    () => {
+      if (opener === el.ring && scene === 'sea') el.ring.hidden = false;
+      opener?.focus();
+    },
+    'paper'
+  );
+  $('#pX').focus();
 }
 // ---- end of day ----
 function daySummary(td, day) {

@@ -66,6 +66,7 @@ function spawnFish(reach) {
   });
 }
 function startDive() {
+  if (fogTurn.active) return;
   if (S.stamina < 1) {
     toast('Too tired to fish. Eat something from your Bag.');
     return;

@@ -1,7 +1,7 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.2 Interface released; next: the owner plays 0.6.1 and 0.6.2 together on a phone). Update this date and
-the sections below at the end of every working session. Read `AGENTS.md` first.
+**Last updated: 10 December 2026** (0.6.3 released; next: phone playtest and the 0.7.1 spec).
+Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
 
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.2 Interface**, live on Pages (released 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.3 The ring sea foundation**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -130,8 +130,8 @@ housing capacity and Deep Caves progression still apply.
 |---|---|---|
 | 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
 | 0.6.2 (released) | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
-| **0.6.3 (next)** | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
-| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
+| 0.6.3 (released) | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
+| **0.7.1 (next)** | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
@@ -143,6 +143,11 @@ housing capacity and Deep Caves progression still apply.
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
+
+Start 0.7.1 with a reviewable spec in `docs/design/homestead.md`. Write the four-season crop and
+recipe tables, map each basic material to its tool and fallback, and define the economy simulation
+and item-web checks. Include Pell's tackle shop, Marisol's essentials, the bag, and the five daily
+request types. Bring phone-playtest feedback into that spec.
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
@@ -163,9 +168,18 @@ housing capacity and Deep Caves progression still apply.
 - **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
   garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
   people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
-- **For 0.6.3 (the ring bar):** the top centre of the 0.6.2 HUD already holds the goal ribbon and the
-  meter capsule, and sideways a message takes the ribbon's place. Place the ring bar so it fits that
-  layout on 390×844, 844×390 and 360×640, and show the owner a phone mock-up before code, as in 0.6.2.
+- **0.6.3 phone playtest:** the ring bar sits below the meters in portrait and shifts right in
+  short landscape so the roof pots stay tappable. At 560×283 it fits alongside the meters, clear
+  of dockside taps. On a physical phone, check navigation, both fog turns and the arrival sounds.
+- **0.6.3 route measurement:** fixed 60 Hz browser simulation, steering from rest with a restored
+  base engine, full fuel and hull, and no lit current. Between neighboring stops, west to east:
+  8.3 s and 4.9 fuel, 16.3 s and 9.8 fuel, 18.4 s and 11.1 fuel, 22.6 s and 13.7 fuel. Travel
+  in reverse gave the same figures. With Beacon One lit, Harbor to Beacon One took 11.8 s and 1.4 fuel.
+- **0.6.3 canvas measurements:** harbor 1,693 calls/frame, sea 1,405, Mesas 1,405, Flats 1,395,
+  west edge with weather fog 1,063, east edge at night 1,610, and Ondo with three pets 1,280.
+  All were within the existing scene budgets. Numbers are browser measurements.
+- **0.6.3 checks:** full Playwright release suite, 498 passed and 0 failed across 22 files.
+  Format and diff checks passed. The phone views were checked in Chromium emulation. Settings identifies alpha 0.6.3.
 - **Before 0.7.3** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
   seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
   story's conflicts in Vision to 1.0, and show the owner a sample.
@@ -174,7 +188,7 @@ housing capacity and Deep Caves progression still apply.
   so expect feedback on it before 0.7.
 
 **Exploration plan.** The ring sea is built in two steps (`docs/design/sea.md`, The chart: one ring
-of sea). **0.6.3** turns today's world into the home waters with its five stops, the ring bar and the
+of sea). **0.6.3** established the home waters with its five stops, the ring bar and the
 building fog at both ends. **0.7.4** adds the right arc to quiet Hush Atoll and its waking with Beacon
 Two, one optional tidal cave and Throttle Up; the owner plays it midway. Keep the cave optional for
 story progress and check on a phone that the ring bar, the fog, the landmark, the dock and the
@@ -195,7 +209,7 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **Phone playtest of 0.6.1 and 0.6.2 together** (owner, 10 December 2026): 0.6.2 is live. Questions
+- **Phone playtest of the shipped art, interface and ring sea** (owner, 10 December 2026): Questions
   2 to 4 of its spec used the recommended defaults (Decision log, 10 December 2026); ask the owner
   after the playtest whether to keep them.
 - **After the phone playtest:** fixes go into the next version unless they block play. Check

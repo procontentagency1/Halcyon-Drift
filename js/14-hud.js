@@ -6,6 +6,12 @@
 /* ================= HUD ================= */
 const el = {
   obj: $('#obj'),
+  ring: $('#ringBar'),
+  ringLeft: $('#ringLeft'),
+  ringLeftTime: $('#ringLeftTime'),
+  ringCenter: $('#ringCenter'),
+  ringRight: $('#ringRight'),
+  ringRightTime: $('#ringRightTime'),
   objT: $('#objT'),
   objD: $('#objD'),
   clock: $('#clock'),
@@ -89,7 +95,40 @@ function setW(e, v) {
 }
 // an upright phone shows toasts as slips over the water; otherwise they take the ribbon's place (index.html)
 const UPRIGHT = matchMedia('(orientation:portrait) and (max-width:600px)');
+const ringLayout = new ResizeObserver(() => {
+  const top = Math.max(
+    $('.topc').getBoundingClientRect().bottom,
+    $('.capl').getBoundingClientRect().bottom,
+    $('.capr').getBoundingClientRect().bottom
+  );
+  const origin = el.hudEl.getBoundingClientRect().top;
+  el.hudEl.style.setProperty('--ring-top', top - origin + 8 + 'px');
+  el.hudEl.style.setProperty('--ring-bottom', top - origin + el.ring.offsetHeight + 16 + 'px');
+});
+for (const selector of ['.topc', '.capl', '.capr', '#ringBar']) ringLayout.observe($(selector));
+
+function ringHud() {
+  const hide = scene !== 'sea' || paused;
+  if (el.ring.hidden !== hide) el.ring.hidden = hide;
+  if (hide) return;
+  const { left, center, right } = ringNeighbors();
+  const narrow = innerHeight <= 320 && innerWidth > innerHeight;
+  const compact = narrow || innerWidth < 372 || SETS.text > 1;
+  const name = stop => (narrow && stop.narrow) || (compact ? stop.short : stop.name);
+  setTxt(el.ringLeft, '‹ ' + name(left));
+  setTxt(el.ringLeftTime, left.eta);
+  setTxt(el.ringCenter, name(center));
+  setTxt(el.ringRight, name(right) + ' ›');
+  setTxt(el.ringRightTime, right.eta);
+  const label = `Open Wren's chart. Left: ${left.name}, ${left.eta}. Kettle: ${center.name}. Right: ${right.name}, ${right.eta}.`;
+  if (hudCache.ringLabel !== label) {
+    hudCache.ringLabel = label;
+    el.ring.setAttribute('aria-label', label);
+  }
+}
+
 function hud() {
+  ringHud();
   guideTick();
   tips();
   const dayStr = `${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1}`,
@@ -223,6 +262,10 @@ function toast(msg) {
 let zoneTimer;
 function showZone(z) {
   AU.sfx('chime');
+  if (innerHeight <= 430) {
+    toast(ZONES[z].name);
+    return;
+  }
   const e = $('#zone');
   e.querySelector('b').textContent = ZONES[z].name;
   e.querySelector('span').textContent = ZONES[z].sub;

@@ -151,6 +151,7 @@ function paintNear(x, cvs, s, P) {
   } else x.clearRect(0, y0, cvs.width, y1 - y0);
   view(x, s);
   drawHarbor(x, P);
+  drawRingLandmarks(x);
   drawRaft(x, P);
   drawBeacon(x, P);
   drawBuoys(x, P);
@@ -159,7 +160,7 @@ function paintNear(x, cvs, s, P) {
   drawBoat(x, P);
   drawGulls(x);
   if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
-  if (s === 1) drawSaying(x);
+  if (s === 1 && !edgeFog()) drawSaying(x);
   const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 1);
   if (tintA > 0.01) {
     x.setTransform(1, 0, 0, 1, 0, 0);
@@ -351,6 +352,11 @@ function renderSea(P) {
     c.fillText(f.txt, x, y);
   }
   drawWeather(c);
+  if (edgeFog()) {
+    drawRingFog(c);
+    view(c);
+    drawSaying(c);
+  }
 }
 function drawFore(c, P, a) {
   drawFore0(c, P, a);

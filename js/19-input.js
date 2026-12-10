@@ -92,13 +92,12 @@ el.deco.addEventListener('click', () => {
   deco = !deco;
   if (deco) toast('Tap a dotted spot to place furniture, or a wall for wallpaper.');
 });
-$('#obj').addEventListener('click', () => {
-  if (!paused) openMap();
-});
+for (const control of [el.obj, el.clock, el.ring]) {
+  control.addEventListener('click', () => {
+    if (!paused) openMap(control);
+  });
+}
 $('#bBag').addEventListener('click', () => openBag());
-$('#clock').addEventListener('click', () => {
-  if (!paused) openMap();
-});
 $('#bMenu').addEventListener('click', () => openHelm());
 let dragDepth = null,
   dragStart = null,
@@ -165,6 +164,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.repeat) return;
+  if ((e.key === ' ' || e.key === 'Enter') && [el.ring, el.obj, el.clock].includes(e.target)) return;
   if (e.key === ' ' || e.key === 'f' || e.key === 'F' || e.key === 'Enter') {
     I.act = 1;
     onAction();
@@ -172,7 +172,7 @@ addEventListener('keydown', e => {
   } else if (e.key === 'g' || e.key === 'G') onAction(true);
   else if (e.key === 'e' || e.key === 'E') {
     scene === 'cabin' ? leaveCabin() : enterCabin();
-  } else if (e.key === 'm' || e.key === 'M') openMap();
+  } else if (e.key === 'm' || e.key === 'M') openMap(e.target instanceof HTMLButtonElement ? e.target : undefined);
   else if (e.key === 'b' || e.key === 'B') openBag();
   else if (e.key === 'l' || e.key === 'L') openLog();
   else if ((e.key === 'q' || e.key === 'Q') && scene === 'cabin') deco = !deco;

@@ -249,6 +249,7 @@ function mesaBody(c, P, m, x, col) {
 function zoneTint(z, base, P) {
   return z === 1 ? mixc(base, [226, 132, 140], 0.35) : z === 2 ? mixc(base, [150, 214, 236], 0.35) : base;
 }
+const ISLAND_PALM_SPRITES = new Map();
 function drawIslands(c, P) {
   for (const s of W.islands) {
     const x = s.x - camX * 0.5;
@@ -269,26 +270,42 @@ function drawIslands(c, P) {
         th = 12 + r() * 22,
         lean = (r() - 0.5) * 10 + Math.sin(T * 0.9 + (s.seed % 7) + i * 1.3) * MO(1.3, 0.5),
         cw = 8 + r() * 7;
-      c.strokeStyle = rgba(dark);
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.moveTo(tx, y - h - 2);
-      c.quadraticCurveTo(tx + lean * 0.2, y - h - th * 0.6, tx + lean, y - h - th);
-      c.stroke();
-      c.fillStyle = rgba(mixc(grass, dark, 0.45));
-      ell(c, tx + lean, y - h - th + 1.5, cw, 3);
-      c.fill();
-      c.fillStyle = rgba(grass);
-      ell(c, tx + lean, y - h - th - 0.5, cw * 0.92, 2.6);
-      c.fill();
-      c.fillStyle = rgba(grass);
-      ell(c, tx + lean + 1, y - h - th - 4, cw * 0.62, 2.2);
-      c.fill();
-      c.fillStyle = rgba(mixc(grass, [255, 255, 255], 0.4));
-      ell(c, tx + lean - cw * 0.25, y - h - th - 5, cw * 0.3, 0.9);
-      c.fill();
+      // Round sway to a fifth of a world unit, below one screen pixel at normal phone scale.
+      const sway = Math.round(lean * 5);
+      const ty = y - h;
+      cached(
+        c,
+        `island-palm-${s.seed}-${i}-${sway}`,
+        Math.floor(PV / 4),
+        tx - 28,
+        ty - th - 9,
+        56,
+        th + 11,
+        ctx => paintIslandPalm(ctx, tx, ty, th, sway / 5, cw, dark, grass),
+        ISLAND_PALM_SPRITES,
+        224
+      );
     }
   }
+}
+function paintIslandPalm(c, tx, y, th, lean, cw, dark, grass) {
+  c.strokeStyle = rgba(dark);
+  c.lineWidth = 1.6;
+  c.beginPath();
+  c.moveTo(tx, y - 2);
+  c.quadraticCurveTo(tx + lean * 0.2, y - th * 0.6, tx + lean, y - th);
+  c.stroke();
+  c.fillStyle = rgba(mixc(grass, dark, 0.45));
+  ell(c, tx + lean, y - th + 1.5, cw, 3);
+  c.fill();
+  c.fillStyle = rgba(grass);
+  ell(c, tx + lean, y - th - 0.5, cw * 0.92, 2.6);
+  c.fill();
+  ell(c, tx + lean, y - th - 4, cw * 0.62, 2.2);
+  c.fill();
+  c.fillStyle = rgba(mixc(grass, [255, 255, 255], 0.4));
+  ell(c, tx + lean - cw * 0.25, y - th - 5, cw * 0.3, 0.9);
+  c.fill();
 }
 function islandBody(c, s, x, y, w, h, rock, dark, grass) {
   {
@@ -369,56 +386,72 @@ function islandBody(c, s, x, y, w, h, rock, dark, grass) {
     c.fill();
   }
 }
+const SEA_FEATURE_SPRITES = new Map();
 function drawFeatures(c, P) {
   for (const f of W.feat) {
     const x = f.x - camX * 0.8;
     if (x < -60 || x > VW + 60) continue;
-    const r = rng(f.seed);
-    if (f.kind === 'spire') {
-      const col = mixc([238, 140, 170], P.sb, 0.3 + (1 - P.li) * 0.05),
-        dk = mixc(col, P.md, 0.35),
-        n = 1 + Math.floor(r() * 3);
-      for (let j = 0; j < n; j++) {
-        const sx = x + j * 9,
-          h = f.h * (1 - j * 0.25),
-          bend = (r() - 0.5) * 26,
-          bw = 9 - j * 2;
-        c.fillStyle = rgba(j % 2 ? dk : col);
-        c.beginPath();
-        c.moveTo(sx - bw, HZ + 2);
-        c.quadraticCurveTo(sx - bw * 0.4 + bend * 0.3, HZ - h * 0.6, sx + bend, HZ - h);
-        c.quadraticCurveTo(sx + bw * 0.5 + bend * 0.3, HZ - h * 0.55, sx + bw, HZ + 2);
-        c.closePath();
-        c.fill();
-        c.fillStyle = rgba(mixc(col, [255, 255, 255], 0.4), 0.6);
-        for (let q = 1; q < 4; q++) c.fillRect(sx - bw * (1 - q / 4) * 0.9 + (bend * q) / 6, HZ - (h * q) / 4, 3, 1.2);
-      }
-    } else {
-      const col = mixc([170, 236, 248], P.sb, 0.25),
-        n = 3 + Math.floor(r() * 3);
-      for (let j = 0; j < n; j++) {
-        const sx = x + (j - n / 2) * 6 + r() * 4,
-          h = f.h * (0.4 + r() * 0.6),
-          a = (r() - 0.5) * 0.5,
-          w = 3 + r() * 3;
-        c.save();
-        c.translate(sx, HZ + 3);
-        c.rotate(a);
-        c.fillStyle = rgba(col, 0.9);
-        c.beginPath();
-        c.moveTo(-w, 0);
-        c.lineTo(-w, -h * 0.8);
-        c.lineTo(0, -h);
-        c.lineTo(w, -h * 0.8);
-        c.lineTo(w, 0);
-        c.closePath();
-        c.fill();
-        c.fillStyle = rgba([255, 255, 255], 0.55);
-        c.fillRect(-w + 0.8, -h * 0.78, 1.2, h * 0.74);
-        c.restore();
-      }
-      if (P.li > 0.2 && c === ctx)
-        glows.push({ x, y: HZ - f.h * 0.4, r: 20 + f.h * 0.5, c: [190, 240, 255], a: 0.3 * P.li });
+    // The spires and crystals have seeded, static silhouettes. Keep their live night glow separate.
+    cached(
+      c,
+      'sea-feature-' + f.seed,
+      PV,
+      x - 43,
+      HZ - f.h - 8,
+      86,
+      f.h + 16,
+      ctx => paintSeaFeature(ctx, P, f, x),
+      SEA_FEATURE_SPRITES,
+      80
+    );
+    if (f.kind === 'crystal' && P.li > 0.2 && c === ctx)
+      glows.push({ x, y: HZ - f.h * 0.4, r: 20 + f.h * 0.5, c: [190, 240, 255], a: 0.3 * P.li });
+  }
+}
+function paintSeaFeature(c, P, f, x) {
+  const r = rng(f.seed);
+  if (f.kind === 'spire') {
+    const col = mixc([238, 140, 170], P.sb, 0.3 + (1 - P.li) * 0.05),
+      dk = mixc(col, P.md, 0.35),
+      n = 1 + Math.floor(r() * 3);
+    for (let j = 0; j < n; j++) {
+      const sx = x + j * 9,
+        h = f.h * (1 - j * 0.25),
+        bend = (r() - 0.5) * 26,
+        bw = 9 - j * 2;
+      c.fillStyle = rgba(j % 2 ? dk : col);
+      c.beginPath();
+      c.moveTo(sx - bw, HZ + 2);
+      c.quadraticCurveTo(sx - bw * 0.4 + bend * 0.3, HZ - h * 0.6, sx + bend, HZ - h);
+      c.quadraticCurveTo(sx + bw * 0.5 + bend * 0.3, HZ - h * 0.55, sx + bw, HZ + 2);
+      c.closePath();
+      c.fill();
+      c.fillStyle = rgba(mixc(col, [255, 255, 255], 0.4), 0.6);
+      for (let q = 1; q < 4; q++) c.fillRect(sx - bw * (1 - q / 4) * 0.9 + (bend * q) / 6, HZ - (h * q) / 4, 3, 1.2);
+    }
+  } else {
+    const col = mixc([170, 236, 248], P.sb, 0.25),
+      n = 3 + Math.floor(r() * 3);
+    for (let j = 0; j < n; j++) {
+      const sx = x + (j - n / 2) * 6 + r() * 4,
+        h = f.h * (0.4 + r() * 0.6),
+        a = (r() - 0.5) * 0.5,
+        w = 3 + r() * 3;
+      c.save();
+      c.translate(sx, HZ + 3);
+      c.rotate(a);
+      c.fillStyle = rgba(col, 0.9);
+      c.beginPath();
+      c.moveTo(-w, 0);
+      c.lineTo(-w, -h * 0.8);
+      c.lineTo(0, -h);
+      c.lineTo(w, -h * 0.8);
+      c.lineTo(w, 0);
+      c.closePath();
+      c.fill();
+      c.fillStyle = rgba([255, 255, 255], 0.55);
+      c.fillRect(-w + 0.8, -h * 0.78, 1.2, h * 0.74);
+      c.restore();
     }
   }
 }
@@ -433,7 +466,11 @@ const AQUARIUM_SPRITES = new Map();
 function drawHarbor(c, P) {
   const x0 = HARBOR_X - camX;
   if (x0 < -460 || x0 > VW + 420) return;
-  cached(c, 'harbor', LIQ, x0 - 352, WL - 134, 524, 150, c => harborBody(c, P, x0));
+  // The people have separate bounds. Skip the heavy pier sprite once its own edge is offscreen.
+  const pierLeft = x0 - 352,
+    pierWidth = 524;
+  if (pierLeft < VW + 2 && pierLeft + pierWidth > -2)
+    cached(c, 'harbor', LIQ, pierLeft, WL - 134, pierWidth, 150, c => harborBody(c, P, x0));
   const px0 = x0 - 340,
     py = WL - 22,
     sx = px0 + 16,

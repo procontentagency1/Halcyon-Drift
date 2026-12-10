@@ -36,7 +36,7 @@ function update(dt) {
   if (scene === 'sea') updateSea(dt);
   else if (scene === 'dive') updateDive(dt);
   else updateCabin(dt);
-  const tgt = scene === 'cabin' ? S.boatX + CABIN_CENTER - VW / 2 : clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  const tgt = scene === 'cabin' ? S.boatX + CABIN_CENTER - VW / 2 : seaCameraX();
   camX = lerp(camX, tgt, 1 - Math.exp(-dt * MO(4, 2.4)));
   fx = S.boatX - camX - 28;
   fy = WL - 76;
@@ -63,14 +63,9 @@ function updateSea(dt) {
       toast('The Kettle is still under her tarp. Tap her to pull it off.');
     }
   }
-  let max = 92 * eng.spd * (1 + 0.02 * (ls - 1)) * (route ? (ls >= 8 ? 1.7 : 1.5) : 1);
-  if (dolphins) max *= DOLPHIN_SPEED;
-  if (S.fuel <= 0 && !route && !dolphins) max = 22;
-  if (S.hull < 30) max *= 0.75;
-  if (!R.engine) max *= 0.8;
-  const nb = barnN();
-  if (nb >= 7) max *= 0.9;
-  else if (nb >= 5) max *= 0.95;
+  if (advanceFogTurn(dt, dir)) return;
+  if (dir * fogTurn.side > 0) dir = 0;
+  const max = seaCruiseSpeed(route, dolphins, eng, ls) * (1 - 0.55 * Math.abs(edgeFog()));
   if (dir) {
     // The lever is analog: a half push holds about half speed. Past that pace the boat eases back
     // instead of stopping hard, so letting the lever slide back feels like a throttle, not a brake.
@@ -81,11 +76,13 @@ function updateSea(dt) {
   } else B.v *= Math.exp(-dt * 1.4);
   B.v = clamp(B.v, -max, max);
   if (Math.abs(B.v) < 0.5 && !dir) B.v = 0;
-  const lim = R.engine ? WORLD - 300 : ZONES[1].x0 - 90;
-  const nx = clamp(S.boatX + B.v * dt, 200, lim);
-  const dist = Math.abs(nx - S.boatX);
+  const lim = homeEast(R.engine);
+  const nx = clamp(S.boatX + B.v * dt, HOME_WEST, lim);
+  const dist = openWaterTravel(S.boatX, nx);
   S.boatX = nx;
-  if (nx === 200 || nx === lim) B.v = 0;
+  if ((nx === HOME_WEST && B.v < 0) || (R.engine && nx === lim && B.v > 0)) {
+    beginFogTurn(nx === HOME_WEST ? -1 : 1);
+  } else if (nx === lim && B.v > 0) B.v = 0;
   if (nx === lim && !R.engine && dir > 0 && T - coughT > 6) {
     coughT = T;
     toast("The engine coughs and won't go farther than the Shallows. Tobi can patch it.");
@@ -105,6 +102,7 @@ function updateSea(dt) {
     toast('The Lantern Route carries the Kettle. Faster, and no fuel needed here.');
   }
   harborVoyageTick();
+  ringArrival();
   const z = zoneAt(S.boatX);
   if (z !== lastZone) {
     if (lastZone !== -1) showZone(z);
@@ -150,6 +148,7 @@ function collect(p) {
 function actions() {
   if (scene === 'sea') {
     if (!S.leg.tarp) return [{ label: 'Uncover', run: uncover }];
+    if (fogTurn.active) return [];
     const dk = nearDock(),
       l = [{ label: 'Cast', run: startDive }];
     if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: () => openDockConfirm(dk) });
@@ -238,7 +237,9 @@ function passOut() {
   }
   const atHome = Math.abs(S.boatX - HARBOR_X) < 400;
   S.boatX = HARBOR_X + 40;
-  camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+  camX = seaCameraX();
+  fogTurn.active = false;
+  fogTurn.side = 0;
   scene = 'sea';
   deco = false;
   B.v = 0;
