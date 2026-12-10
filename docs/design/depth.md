@@ -142,7 +142,7 @@ Also:
 2. **0.7 becomes "year one complete"**, built in five parts (decided): 0.7.1 crops for every season (moved
    forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
    Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
-   scenes to the year-one target; 0.7.4 Beacon Two, the route network and the
+   scenes to the year-one target; 0.7.4 Beacon Two, the ring sea and the
    Wayfin calf; 0.7.5 the logbook pages, skill branches, the shipping crate, the Today list and Memories.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
 4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen

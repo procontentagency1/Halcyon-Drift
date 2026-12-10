@@ -14,76 +14,119 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Lantern Shallows | Start | Always open | Glassfin, kelp, driftwood |
 | Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
 | Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
-| Fernwick Reeds | A beacon | Low tide shows the mudflats | Puffcod, clams, seeds |
+| Fernwick Reeds | Beacon Three | Low tide shows the mudflats | Puffcod, clams, seeds |
 | Saltmarrow Wrecks | Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
 | Kelp Cathedral | Beacon Six | Dark below | Lantern eels, song-pearls |
 | Spireback Atolls | Beacon Seven | Rough-sea days are rich | Starback tuna, storm glass |
-| The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
+| The Moonwell | The first full moon after Beacon Seven | Behind an eternal storm until then | The Wayfins, the ending |
 
-### The chart: a network of routes (decided 8 December 2026)
+### The chart: one ring of sea (decided 10 December 2026)
 
-One long line would be too far: today the whole world is 6,400 units, under a minute end to end with
-the Tidal engine; seven beacons on one line would take about seven minutes of a 12-minute day. So the
-world becomes **short routes joined at junctions**, like Stardew's maps joined at their edges. Sailing
-stays left and right.
+*Replaces the network of routes and junctions decided on 8 December 2026.* The Kettle is home and
+there is no centre (`docs/design/world.md`, The shape of the world), so the sea has no "home end"
+either. It is **one ring**, sailed left and right by hand, like a long road that comes back to where
+it started.
 
 ```
-                    Fernwick (B3, 0.9)
-                         |
-  Coralcourt (B4) — HARBOR — Beacon One — Mesas — Flats — Hush Atoll / Beacon Two (0.7.4)
-        |                                         |
-  Spireback (B7)                         Saltmarrow (B5) — Kelp Cathedral (B6)
-                    … the Moonwell (1.0), open at the year's end
+                 Kelp Cathedral · the Tidefolk village (B6)
+                /                                          \
+     Spireback (B7)                                   Saltmarrow (B5)
+          |                ~ eternal storm ~                  |
+     Fernwick (B3)          ( the Moonwell )            Coralcourt (B4)
+                \                                          /
+            the left arc                           Hush Atoll (B2)
+                  \                                      /
+          breakwater · Lantern Harbor · Beacon One · Mesas · Flats
+                    (the home waters; the Kettle starts here)
 ```
 
-The East route is today's world, extended to Beacon Two. The Deep Caves open under the breakwater between
-the harbor and Beacon One, so a dive needs no long trip. Positions are a proposal to tune.
+Sailing right from the home waters: Hush Atoll (Beacon Two), Coralcourt (Beacon Four), Saltmarrow
+(Beacon Five), Kelp Cathedral and the Tidefolk village (Beacon Six), Spireback (Beacon Seven),
+Fernwick (Beacon Three), and back to the home waters from their left end. Fernwick sits closest on the left because
+players go there most, for seeds. Beacons Three and Four lie in opposite directions, so either can
+come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
 
 **Rules that keep it easy:**
 
-1. **Left is always toward home, right always onward**, on every route, without exception.
-2. **Few junctions, two choices at most,** each a named buoy with a lantern. Sailing past goes straight
-   on; turning needs a big button ("Turn to Fernwick", through `actions()`), so nobody turns by mistake.
-   A turn plays a short fade and the chart's animation, about a second.
-3. **Each route lasts about 1 to 1.5 minutes at cruise,** with something to find about every 20 seconds.
-4. **A small route bar** at the top shows where you are, the next stop and the time to it
-   (`Harbor ◀──●──▶ Beacon Two`); the ★ goal points the way ("← Harbor · 40 s", "Turn at the Twin Buoy").
-5. **Sail from the chart:** **Show on chart** in a goal's details highlights the next known location.
-   Selecting a destination on the chart offers **Sail here**, which starts cruising to that known
-   place. The player can stop any time, and floating finds still pass by. **Track goal** changes the
-   ★ and its directions independently of the sailing controls.
-6. **One new route per chapter**, so the player learns them one at a time.
-7. **Each route has its own name banner on entry, sea colour, sky and music.**
-8. Running out of fuel or energy still means a tow home.
+1. **Manual left and right, always.** Right leads on toward Hush Atoll and Coralcourt, left toward
+   Fernwick and Spireback, and both come round to the same places. There is no
+   autopilot, no "Sail here", no "toward home" and no junction to choose at: you hold a direction and
+   you get there, or you turn round.
+2. **Every place is reachable both ways once the ring is open**, so the furthest stop is never more
+   than half the ring away. Lit arcs carry a current (1.5×), and the engine ladder, Turbo and beacon
+   flares cut the time further (Sailing speed).
+3. **Each arc between two stops lasts about 1 to 1.5 minutes at cruise,** with something to find
+   about every 30 to 60 seconds (Exploration that pulls you on).
+4. **A ring bar** at the top shows the ring unrolled around the Kettle: the nearest known place in
+   each direction and the time to it, for example `◀ Fernwick 40 s · ● Mesas · Hush Atoll 1 min ▶`.
+   The ★ goal picks the shorter way ("→ Hush Atoll · 1 min").
+5. **Wren's chart only shows; it never steers.** It draws the ring, the places found so far, the fog
+   and the "?" in the middle. **Show on chart** in a goal's details highlights a place; **Track goal**
+   changes the ★ and its directions.
+6. **Each arc has its own name banner on entry, sea colour, sky and music.**
+7. Running out of fuel or energy still means a friendly tow, as today.
 
-**Not only left and right:** fishing, the homestead's underwater layer and the cave floors go down;
-tides open shortcuts through reefs; wrecks, tidal caves and Wren's secret notes hide at route edges.
+**The fog around every dark beacon.** The fog is what is left of the Long Dark. Every unlit beacon
+(from Beacon Two on) is wrapped in thick fog, which is why the towns lost each other for forty
+years. Sailing into it: the sky dims, the music softens, the view turns white, Pip or the player says
+a line ("Too thick to see. Grandpa never sailed this blind."), and the Kettle slows and turns back
+gently. No damage, no fuel lost, no cost of any kind; the player may sail to a fog edge any time.
 
-**What opens when (decided 8 December 2026; beacons in the order of The shape of the world, `docs/design/world.md`, 10 December 2026).** Every route's first half is open from the start; its fog clears with its beacon. As in Stardew, the home waters are open from the start and
-special places are locked behind progress. Main places open with the story; side places open with
-tools and upgrades, so an upgrade is rewarded with somewhere new.
+- **Crossing it:** when a beacon's supplies are complete, the Wayfin calf leads the Kettle through
+  the fog. That first crossing is the beacon's adventure; on arrival the beacon lights, Beacon Night
+  begins, and that fog is gone for good.
+- **The order keeps itself.** A beacon's supplies (Wren's logbook pages) appear only once the beacons
+  before it are lit, so no wall or rule is needed: Saltmarrow's supplies appear after Fernwick and
+  Coralcourt are lit, and so on.
+- **Beacon One is dim, not dark.** Pell kept it blinking weakly through all forty years, so it has no
+  fog and sits in the open home waters; relighting it with its first supplies in Spring is how the
+  player learns how beacons work. Pell is the one keeper who never gave up.
+- **Secret places stay secret:** the fog in front of the Tidefolk village and Spireback carries no
+  name on the ring bar or the chart until the player has heard of them.
 
-| Place | Opens |
+**What the player can reach, step by step:**
+
+| When | Open |
 |---|---|
-| Lantern Shallows, the harbor, Beacon One | From the start |
-| Coral Mesas, Moonglass Flats | When the Kettle's engine is patched (in the game) |
-| The tidal cave, Hush Atoll, Beacon Two | Chapter 1 (0.7.4), led by Wren's letters |
-| The Deep Caves | After Beacon Two (0.8), with the Teacup; deeper bands by depth and material |
-| Fernwick | Beacon Three (Three and Four in either order, after Beacon Two) |
-| Coralcourt | Beacon Four |
-| Saltmarrow Wrecks | Beacon Five |
-| Kelp Cathedral | Beacon Six |
-| Spireback Atolls | Beacon Seven |
-| The Moonwell | The ending, only at the year's end |
-| Side places (one or two per new route, designed in each chapter's spec) | Tools and upgrades: a reef gap for the Copper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
+| Day one | The home waters (the harbor, Beacon One, the Mesas lagoon, Moonglass Flats, the breakwater) and the open sea **left to Fernwick's fog** and **right to Hush Atoll's fog**, with fishing spots, rock pools, wrecks and dive sites on both arcs |
+| Beacon Two lit | Hush Atoll; the open sea on to Coralcourt's fog; the Moon Observatory, the forge and the Deep Caves in the home waters |
+| Beacons Three and Four | Fernwick and the left arc on to an unnamed fog; Coralcourt and the right arc on to Saltmarrow's fog |
+| Beacon Five | Saltmarrow and the sea on to an unnamed fog (the Tidefolk village) |
+| Beacon Six | Kelp Cathedral and the Tidefolk village; the last fog, around Spireback, can be reached from both sides |
+| Beacon Seven | Spireback: the ring is whole, and the seven beams cross above the storm in the middle |
 
-**Less back and forth:** the homestead travels with you (anchor and sleep in any town), beacon flares,
-lit routes 1.5× faster, and the engine ladder and boosts (Sailing speed).
+**The Moonwell, in the middle of the ring.** The middle is hidden by an eternal storm from day one:
+the "?" on Wren's chart, where the lines between his seven circles meet. Inside is calm water, the
+moon's light falling into a great well of light on the sea floor, and the oldest song-stone.
 
-**Code:** today one world (`WORLD`, `ZONES`); each route gets its own data (length, zones, docks,
-junctions) and the save keeps the current route; old saves move to the East route. **Prototype first in
-0.7.4 with 2 routes and 1 junction;** the owner checks on a phone: "can I reach Beacon Two and come home
-without getting confused?" Only then do more routes follow the same pattern.
+- **The way in:** once all seven beacons are lit, their beams cross over the storm; from the top of
+  Spireback the player sees it. On **the first full moon after Beacon Seven** (at most 7 days later)
+  the storm parts and a **path of light** opens from the top of the ring, between Kelp Cathedral and
+  Spireback. One big button, "Turn to the Moonwell" (through `actions()`), and then left and right as
+  always.
+- **The ending** plays there (`docs/DESIGN.md`, Chapters: Finale).
+- **After the ending** the storm calms for good and **paths of light open from every beacon** to the
+  middle, so the centre of the ring becomes a shortcut to anywhere: a reward, never a requirement.
+  **Moonwell Night** is held there every year at the year's end, and the calf comes with her family.
+- **Proposed:** the Trench (after 1.0) opens from the bottom of the Moonwell, so the deepest place in
+  the world lies under its middle.
+
+**Not only left and right:** fishing, the homestead's underwater layer, dive sites and the cave floors
+go down; beacon towers and the crow's nest go up (Three layers); tides open shortcuts through reefs;
+wrecks, tidal caves and Wren's secret notes hide along the arcs.
+
+**Side places** (one or two per arc, designed in each chapter's spec) open with tools and upgrades,
+so an upgrade is rewarded with somewhere new: a reef gap for the Copper scraper, a wreck against the
+current for the Current engine, a hidden islet reached under sail. The tidal cave on the way to Hush
+Atoll comes in 0.7.4, led by Wren's letters; the Deep Caves after Beacon Two (0.8), with the Teacup.
+
+**Code:** today's world (`WORLD`, `ZONES`, about 6,400 units) becomes the bottom arc, the home waters.
+The ring is one coordinate that wraps round (position modulo the ring's length), with zones and docks
+laid along it and each fog an edge the Kettle turns back from. That is simpler than separate routes
+and junctions. Unbuilt parts of the ring simply stay in fog until their version ships, so every
+release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to Hush
+Atoll through its fog, and Fernwick's fog on the left; the owner checks on a phone: "can I reach
+Beacon Two and sail back without getting confused, and does the fog feel like a promise, not a wall?"
 
 ### Exploration and repeat visits
 

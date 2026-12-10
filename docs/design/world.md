@@ -44,7 +44,7 @@ centred on the harbor, and that "seven chapters in order" felt like an RPG campa
    from anywhere at the base price, while towns that want a good pay more.
 2. **Beacons are our Community Center.** A beacon is lit by filling its **supplies** (Wren's logbook
    pages: fish, crops, meals, cave materials), whenever the player chooses. Full supplies bring
-   **Beacon Night**: the fog on that route clears for good, its current lights, its town opens, the
+   **Beacon Night**: the fog around it clears for good, its current lights, its town opens, the
    calf grows, and the story scenes for it play. Story scenes come by themselves (arriving in a town,
    lighting a beacon, hearts), as Stardew's events do, never as a chain of tasks. The player sees
    **"Beacons 3/7"**, never the word "chapter", which stays a working term for the design and the
@@ -59,9 +59,9 @@ is built in 0.9, Coralcourt in 0.11).
 
 ```
 WORLD (Lumora)
- └─ SEA ROUTES ...... 2D stretches sailed left and right, with fishing zones
+ └─ THE RING SEA .... one loop sailed left and right by hand, with fishing zones
      ├─ SIDE PLACES ... tidal caves, rock pools, wrecks, dive sites, islets
-     └─ DESTINATIONS .. at the end of a route, three kinds:
+     └─ DESTINATIONS .. along the ring, three kinds:
           ├─ the first town: Lantern Harbor
           ├─ a beacon with a town (4): Fernwick, Coralcourt, Saltmarrow, the Tidefolk village
           └─ a beacon with an outpost (3): Beacon One, Hush Atoll, Spireback
@@ -71,12 +71,14 @@ THE KETTLE + RAFT ... the player's home, which travels everywhere
 THE MOONWELL ........ the end of the story
 ```
 
-**Every route has a lit half and a dark half.** From the start the player can sail the first part of
-every route (fishing spots, rock pools, wrecks, dive sites). Midway lies a **fog bank**: the Kettle
-turns back gently, without any cost. Lighting the route's beacon clears the fog for good. Reaching a
-beacon through the fog the first time is that beacon's big moment, with one way through (Wren's safe
-passage in a letter, the calf leading, a new tool), so the crossing is an adventure, never a wall
-to grind.
+**The sea is one ring, and every dark beacon is wrapped in fog** (decided 10 December 2026, replacing
+"a lit half and a dark half" on each route; details in `docs/design/sea.md`, The chart: one ring of
+sea). From day one the player sails the home waters and the open sea left to Fernwick's fog and right
+to Hush Atoll's fog, with fishing spots, rock pools, wrecks and dive sites on the way. At a fog edge
+the Kettle turns back gently, without any cost. When a beacon's supplies are complete, the Wayfin
+calf leads the first crossing through its fog: that is the beacon's big moment, never a wall to
+grind, and the fog is gone for good. Each lit beacon opens the sea on to the next fog, until the ring
+is whole. Beacon One is dim, not dark: Pell kept it blinking for forty years, so it has no fog.
 
 **Mystery in three levels:**
 
@@ -89,7 +91,10 @@ to grind.
 **The twist at the top:** Beacon Seven stands on Spireback's tallest sea spire, above the storm clouds,
 and the last chapter is a climb (the "up" layer at its peak; no flying, no magic). From the top the
 player sees the Moonwell where the seven beacons' beams cross: the point Wren marked "?" on his
-chart, where the lines between his seven circles meet, from day one.
+chart, where the lines between his seven circles meet, from day one. It lies in the middle of the
+ring behind an eternal storm; on the first full moon after Beacon Seven a path of light opens to it
+from the top of the ring, and after the ending paths of light open from every beacon
+(`docs/design/sea.md`).
 
 **The home waters, open from day one, with the essentials spread out** (as Stardew spreads Willy,
 Marnie and Robin around the town's edges; a few seconds to a minute of sailing apart):

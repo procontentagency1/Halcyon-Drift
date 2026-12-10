@@ -78,6 +78,8 @@ and the Tidefolk living under the sea (`docs/design/sea.md`, `docs/design/world.
 The shape of the world (10 December 2026): the Kettle as home with no centre, the essentials spread over
 the home waters, beacons lit like Stardew's Community Center, every place with its people and homes, fog
 on each route's far half, three levels of mystery, one dive site per place (`docs/design/world.md`).
+The sea as one ring sailed left and right by hand, fog around every dark beacon, and the way to the
+Moonwell in its middle (10 December 2026; `docs/design/sea.md`, `docs/design/world.md`).
 
 ## 0.6.0 Friends and Pets (December 2026)
 

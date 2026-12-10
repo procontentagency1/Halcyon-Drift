@@ -124,7 +124,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The route network prototype (2 routes, 1 junction), the Wayfin calf and the first Beacon Night, the tidal cave |
+| 0.7.4 | 1: Beacon Two | The ring sea prototype (the home waters, the arc to Hush Atoll, the fog), the Wayfin calf and the first Beacon Night, the tidal cave |
 | 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests |
@@ -155,9 +155,9 @@ housing capacity and Deep Caves progression still apply.
   and income ideas (Decision log, 8 December 2026). Nothing in it has been played on a real phone yet,
   so expect feedback on it before 0.7.
 
-**Exploration plan.** For 0.7.4, build the route network prototype (2 routes, 1 junction) with the
-crossing toward Beacon Two, one optional tidal cave and Throttle Up. Keep the cave optional for
-story progress and check on a phone that the route bar, the junction, the landmark, the dock and the
+**Exploration plan.** For 0.7.4, build the ring sea prototype (the home waters, the right arc through
+the fog to Beacon Two, Fernwick's fog on the left; `docs/design/sea.md`, The chart: one ring of sea), one optional tidal cave and Throttle Up. Keep the cave optional for
+story progress and check on a phone that the ring bar, the fog, the landmark, the dock and the
 safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls
 in playtest, then apply the same pattern to Fernwick in 0.9. The full proposal
 and playtest questions are in `docs/design/sea.md` under Exploration and repeat visits and Sailing speed.

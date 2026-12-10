@@ -324,3 +324,13 @@ the storm clouds; the Moonwell where the beams cross. Every person has a home (t
 twins' mother; Vale lives in the Beacon Guild house, boarded up until chapter 3; the Tidefolk child
 is the song teacher's grandchild). A visitor, not a resident, on each Beacon Night. A story animal per
 town. One dive site per place. The dive bell is dropped; sea companions come through Mira.
+
+**10 December 2026, by the owner:** the sea is **one ring** sailed left and right by hand, replacing
+the network of routes and junctions (8 December 2026): no autopilot, no "Sail here", no "left is home".
+Order going right: the home waters, Hush Atoll (B2), Coralcourt (B4), Saltmarrow (B5), Kelp Cathedral
+and the Tidefolk village (B6), Spireback (B7), Fernwick (B3), back to the home waters; Fernwick moves
+closest on the left. Every dark beacon is wrapped in fog, crossed with the Wayfin calf once its
+supplies are complete (replacing the fog bank midway on each route); Beacon One is dim, not dark, and
+has no fog. The Moonwell lies in the middle behind an eternal storm: a path of light opens on the
+first full moon after Beacon Seven (replacing "only at the year's end"), paths from every beacon after
+the ending, Moonwell Night yearly; the Trench proposed under it. The 0.7.4 prototype becomes the ring.
