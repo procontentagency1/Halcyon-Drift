@@ -39,12 +39,20 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
   missing and the Kettle is moored at Lantern Harbor, one gold button buys exactly the missing amount
   (Marisol's fallback prices: kelp 9, driftwood 12, scrap metal 30 coins). At sea the row says where
   it is sold.
+- **Settings** (from the helm): Voyages, Sound, Comfort (Reduce motion, Relaxed fishing, Text size)
+  and More (Export and Import save, Full screen, Show tips again, How to play).
+- **Three voyages** (save slots) per browser. Your current save is Voyage 1, unchanged. Each voyage
+  shows its day, coins and how much of the Kettle is mended; Load, New voyage and Delete ask first
+  where it matters. Export and Import act on the voyage being played.
+- **Text size**: Normal, Large and Larger scale the panels, the HUD's words, toasts and the speech
+  bubbles. Settings stay on the device and are not part of a voyage.
 - A soft wooden tap for buttons. Escape opens the helm when no panel is open.
 - `tests/18-interface.test.js`, and `tests/tools/shots.js` and `tests/tools/panels.js` for before and
   after pictures of the HUD and the panels.
 
 ### Changed
 
+- Reset save is now Delete on the voyage being played, in Settings.
 - The Map and Log buttons are gone: the map opens from the porthole or the ribbon (or `M`), the Logbook
   from the helm (or `L`).
 

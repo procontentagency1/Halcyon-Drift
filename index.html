@@ -16,7 +16,7 @@
    COLOUR fixed twilight indigo UI, cloud pink action button, lamp gold highlights
    TYPE Fredoka for UI and titles + Nunito for body text
    LAYOUT full-screen canvas; HUD in the four corners inside safe areas; panels as centred sheets */
-:root{color-scheme:dark;--ui:rgba(22,20,66,.62);--hud:rgba(24,22,70,.74);--line:rgba(255,255,255,.16);--pink:#f5c6e7;--gold:#ffd76a;--teal:#4fd3e3;--ink:#f4f0ff;--mute:#c9c3ea;--sheet:#24215f}
+:root{--ts:1;color-scheme:dark;--ui:rgba(22,20,66,.62);--hud:rgba(24,22,70,.74);--line:rgba(255,255,255,.16);--pink:#f5c6e7;--gold:#ffd76a;--teal:#4fd3e3;--ink:#f4f0ff;--mute:#c9c3ea;--sheet:#24215f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:#17163f;overflow:hidden}
 body{font:15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -158,6 +158,22 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.wide{display:block;width:100%;margin-top:10px}
 .btn.buy{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
 .lack{color:#f9b6c8}.paper .lack{color:#a3365f}
+/* Settings, Text size (--ts 1, 1.15, 1.3): panels zoom as a whole and shrink their box to keep fitting;
+   the HUD's words grow on their own, the buttons keep their size */
+.sheet{zoom:var(--ts)} /* percentages are not zoomed, so the sheet still fits the screen */
+.ribbon{font-size:calc(14px * var(--ts))}
+.cap,.lowword,.coins{font-size:calc(12px * var(--ts))}
+.pill{font-size:calc(14px * var(--ts))}
+#toast div{font-size:calc(13px * var(--ts))}
+.seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg span{flex:1 0 100%;font:600 14px Fredoka,sans-serif}
+.seg button{flex:1;min-height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.seg button[aria-pressed=true]{background:#f29ac0;border-color:#f29ac0;color:#2a1f55}
+.voy{grid-template-columns:44px minmax(0,1fr) auto}
+@media (max-width:600px){.voy .acts{grid-column:2/-1;justify-content:flex-start}}
+.voy .vn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass,rgba(24,22,70,.62));border:1px solid rgba(226,192,126,.6);font:700 18px Fredoka,sans-serif;color:#e2c07e;justify-self:center}
+.voy.here .vn{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
+.playing{font:600 13px Fredoka,sans-serif;color:#f29ac0;padding:0 6px;align-self:center}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 body.calm .sheet{animation:none}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}

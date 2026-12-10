@@ -141,18 +141,19 @@ function updateChatter(dt) {
 // a speech bubble with up to two lines of text; x, y: the bubble's bottom middle (view units)
 function speech(c, x, y, text) {
   c.save();
-  c.font = '600 9px Fredoka, sans-serif';
+  const ts = SETS.text || 1; // Settings, Text size
+  c.font = `600 ${9 * ts}px Fredoka, sans-serif`;
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   const words = text.split(' '),
     lines = [''];
   for (const w of words) {
     const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
-    if (c.measureText(t).width > 136 && lines[lines.length - 1] && lines.length < 2) lines.push(w);
+    if (c.measureText(t).width > 136 * ts && lines[lines.length - 1] && lines.length < 2) lines.push(w);
     else lines[lines.length - 1] = t;
   }
-  const w = Math.max(...lines.map(l => c.measureText(l).width)) + 10,
-    h = lines.length * 10.5 + 5,
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + 10 * ts,
+    h = (lines.length * 10.5 + 5) * ts,
     // keep it on screen; when the cabin is zoomed in, the visible part of the view is narrower
     left = fx - fx / zoom + 4,
     right = fx + (VW - fx) / zoom - 4,
@@ -167,7 +168,7 @@ function speech(c, x, y, text) {
   c.lineTo(x + 3, by + h - 0.5);
   c.fill();
   c.fillStyle = '#3b3458';
-  lines.forEach((l, i) => c.fillText(l, bx + w / 2, by + 8 + i * 10.5));
+  lines.forEach((l, i) => c.fillText(l, bx + w / 2, by + (8 + i * 10.5) * ts));
   c.restore();
 }
 

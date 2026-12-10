@@ -675,7 +675,7 @@ function openSaveTransfer(exporting, pastedCode = '') {
     <label for="save-code">Save code</label>
     <textarea class="save-code" id="save-code" spellcheck="false" autocapitalize="off" autocomplete="off"${exporting ? ' readonly' : ''}></textarea>
     <p id="save-code-status" role="status"></p>
-    <div class="acts"><button class="btn alt big" data-act="back">Back to menu</button>
+    <div class="acts"><button class="btn alt big" data-act="back">Back to settings</button>
     <button class="btn big" data-act="transfer">${exporting ? 'Copy code' : 'Review import'}</button></div>`
   );
   const field = $('#save-code'),
@@ -685,7 +685,7 @@ function openSaveTransfer(exporting, pastedCode = '') {
   pB.oninput = () => (status.textContent = '');
   pB.onclick = async e => {
     const act = e.target.closest('[data-act]')?.dataset.act;
-    if (act === 'back') openMenu();
+    if (act === 'back') openSettings();
     if (act !== 'transfer') return;
     if (exporting) {
       try {
@@ -756,7 +756,7 @@ function openHelm() {
       flip = on => b.setAttribute('aria-checked', on);
     if (a === 'log') openLog();
     else if (a === 'map') openMap();
-    else if (a === 'settings') openMenu();
+    else if (a === 'settings') openSettings();
     else if (a === 'snd') {
       AU.toggle();
       flip(AU.pref.on);
@@ -773,27 +773,109 @@ function openHelm() {
     }
   };
 }
-function openMenu() {
+/* ================= settings ================= */
+// What a stored voyage shows in Settings: its day, coins and how much of the Kettle is mended.
+function voyageInfo(n) {
+  let o = null;
+  try {
+    o = JSON.parse(localStorage.getItem(voyKey(n)) || 'null');
+  } catch (e) {}
+  if (!o || !o.day) return null;
+  const day = o.day,
+    fixed = ['upper', 'engine', 'hull', 'mast'].filter(id => o.leg?.rest?.[id] || !o.leg).length;
+  return `${SEASONS[Math.floor((day - 1) / 21) % 4]} ${((day - 1) % 21) + 1} · ${fmt(o.coins || 0)} coins · Kettle ${fixed} of 4 mended`;
+}
+function voyagesHTML() {
+  let h = '';
+  for (let n = 1; n <= VOYAGES; n++) {
+    const info = voyageInfo(n),
+      here = n === VOY;
+    const btns = here
+      ? `<span class="playing">Playing</span>${info ? `<button class="btn alt" data-voy="del" data-n="${n}">Delete</button>` : ''}`
+      : info
+        ? `<button class="btn" data-voy="load" data-n="${n}">Load</button><button class="btn alt" data-voy="del" data-n="${n}">Delete</button>`
+        : `<button class="btn" data-voy="new" data-n="${n}">New voyage</button>`;
+    h += `<div class="row voy${here ? ' here' : ''}" id="voy-${n}"><b class="vn">${n}</b><div><div class="nm">Voyage ${n}</div><div class="sub">${info ? esc(info) : 'Empty'}</div></div><div class="acts">${btns}</div></div>`;
+  }
+  return h;
+}
+// Switch the game to another voyage: the page reloads and load() reads that voyage's save.
+function switchVoyage(n) {
+  save();
+  importingSave = true; // nothing may save over the new voyage while the page unloads
+  try {
+    localStorage.setItem(VOY_KEY, String(n));
+  } catch (e) {}
+  location.reload();
+}
+function restartHere() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch (er) {}
+  S = newState();
+  genPickups();
+  makeReq();
+  lastCoinsT = S.coins;
+  G.step = -2;
+  camX = 0;
+  lastZone = -1;
+  scene = 'sea';
+  closePanel();
+  intro();
+}
+function openSettings() {
+  const sizes = TEXT_SIZES.map(
+    ([n, v]) => `<button aria-pressed="${(SETS.text || 1) === v}" data-text="${v}">${n}</button>`
+  ).join('');
+  const empty = [1, 2, 3].some(n => !voyageInfo(n));
   panel(
-    'Menu',
-    `<div class="acts" style="justify-content:flex-start"><button class="btn big" data-act="save">Save now</button><button class="btn alt big" data-act="full">Full screen</button></div><h3>Save transfer</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button></div><h3>Sound</h3>${AU.menuHTML()}<h3>Comfort</h3><div class="acts" style="justify-content:flex-start"><button class="btn big${CALM ? '' : ' alt'}" data-act="calm">${CALM ? 'Reduce motion: on' : 'Reduce motion: off'}</button></div><button class="btn alt" data-act="tips" style="margin-top:8px">Show tips again</button><p class="note">Calms the boat's rocking, the water ripples, the foreground and the little ambient animations. Helpful if the motion makes you dizzy.</p>${helpHTML()}${PLAYTEST ? '<h3>Playtest</h3><button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}<h3>Start over</h3><p>Deletes your save on this device.</p><button class="btn alt" data-act="reset">Reset save</button><p class="note">Halcyon Drift alpha 0.6.1 · a personal side project. Your progress is saved in this browser.</p>`
+    'Settings',
+    `<h3>Voyages</h3>${voyagesHTML()}${empty && !S.tips.voyages ? '<p class="note">You can keep up to three voyages on this device.</p>' : ''}` +
+      `<h3>Sound</h3>${AU.menuHTML()}` +
+      `<h3>Comfort</h3><div class="sws">${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}</div>` +
+      `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
+      `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
+      `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
+      `<p class="note">Halcyon Drift alpha 0.6.1 · a personal side project. Your voyages are saved in this browser.</p>`
   );
+  if (empty) S.tips.voyages = 1;
   pB.oninput = e => {
     const r = e.target.closest('[data-vol]');
     if (r) AU.setVol(r.dataset.vol, r.value / 100);
   };
   pB.onclick = e => {
+    const v = e.target.closest('[data-voy]');
+    if (v) {
+      const n = +v.dataset.n,
+        what = v.dataset.voy;
+      if (what === 'load') return switchVoyage(n);
+      if (!v.dataset.sure) {
+        v.dataset.sure = 1;
+        v.textContent = what === 'new' ? 'Tap again to set sail' : 'Tap again to delete';
+        return;
+      }
+      if (what === 'new') return switchVoyage(n);
+      // delete
+      if (n === VOY) return restartHere();
+      try {
+        localStorage.removeItem(voyKey(n));
+      } catch (er) {}
+      return keepScroll(openSettings);
+    }
+    const ts = e.target.closest('[data-text]');
+    if (ts) {
+      setTextSize(+ts.dataset.text);
+      for (const x of pB.querySelectorAll('[data-text]')) x.setAttribute('aria-pressed', x === ts);
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
-    const a = b.dataset.act;
-    if (a === 'save') {
-      save();
-      toast('Saved');
-    } else if (a === 'debug') {
-      openPlaytest();
-    } else if (a === 'export' || a === 'import') {
-      openSaveTransfer(a === 'export');
-    } else if (a === 'full') {
+    const a = b.dataset.act,
+      flip = on => b.setAttribute('aria-checked', on);
+    if (a === 'debug') openPlaytest();
+    else if (a === 'help') openLog('help');
+    else if (a === 'export' || a === 'import') openSaveTransfer(a === 'export');
+    else if (a === 'full') {
       try {
         const d = document.documentElement;
         (document.fullscreenElement
@@ -811,31 +893,14 @@ function openMenu() {
       closePanel();
     } else if (a === 'calm') {
       setCalm(!CALM);
-      b.textContent = CALM ? 'Reduce motion: on' : 'Reduce motion: off';
-      b.classList.toggle('alt', !CALM);
+      flip(CALM);
+    } else if (a === 'relaxed') {
+      setRelaxed(!RELAXED);
+      flip(RELAXED);
     } else if (a === 'snd') {
       AU.toggle();
       b.textContent = AU.pref.on ? 'Sound on' : 'Sound off';
       b.classList.toggle('alt', !AU.pref.on);
-    } else if (a === 'reset') {
-      if (b.dataset.sure) {
-        try {
-          localStorage.removeItem(KEY);
-        } catch (er) {}
-        S = newState();
-        genPickups();
-        makeReq();
-        lastCoinsT = S.coins;
-        G.step = -2;
-        camX = 0;
-        lastZone = -1;
-        scene = 'sea';
-        closePanel();
-        intro();
-      } else {
-        b.dataset.sure = 1;
-        b.textContent = 'Tap again to erase everything';
-      }
     }
   };
 }

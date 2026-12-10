@@ -45,7 +45,7 @@ module.exports = async (t, H) => {
     [4, 'rain', 2, 1, 1], 'overnight growth uses yesterday’s water, then rain waters the new day');
   await H.closePanels(p);
   await H.helm(p, 'settings');
-  await p.getByRole('button', { name: 'Reduce motion: off' }).click();
+  await p.getByRole('switch', { name: 'Reduce motion' }).click();
   await p.getByRole('button', { name: 'Playtest tools' }).click();
   await p.getByRole('button', { name: 'Morning fog' }).click();
   await H.closePanels(p);
