@@ -2,7 +2,7 @@
 module.exports = async (t, H) => {
   const ordinary = await t.open(H.PC);
   await H.restoredKettle(ordinary);
-  await ordinary.locator('#bMenu').click();
+  await H.helm(ordinary, 'settings');
   t.eq(await ordinary.getByRole('button', { name: 'Playtest tools' }).count(), 0, 'playtest controls are hidden without the flag');
   const p = await t.open(H.PHONE, '?debug=1');
   await H.restoredKettle(p);
@@ -14,7 +14,7 @@ module.exports = async (t, H) => {
     HD.S.day = 3;
     HD.S.time = 11 * 60;
   });
-  await p.locator('#bMenu').click();
+  await H.helm(p, 'settings');
   await p.getByRole('button', { name: 'Playtest tools' }).click();
   const coins = await p.evaluate(() => HD.S.coins);
   await p.getByRole('button', { name: 'Add 500 coins' }).click();
@@ -27,7 +27,7 @@ module.exports = async (t, H) => {
   await p.reload();
   await p.waitForFunction(() => !document.querySelector('#loading'));
   t.eq(await p.evaluate(() => [HD.S.wx, HD.S.gd.raft[0].wat]), ['rain', 1], 'weather and watering persist after reload');
-  await p.locator('#bMenu').click();
+  await H.helm(p, 'settings');
   await p.getByRole('button', { name: 'Playtest tools' }).click();
   await p.evaluate(() => {
     const random = Math.random;
@@ -44,7 +44,7 @@ module.exports = async (t, H) => {
   t.eq(await p.evaluate(() => [HD.S.day, HD.S.wx, HD.S.gd.pots[0].age, HD.S.gd.raft[0].age, HD.S.gd.raft[0].wat]),
     [4, 'rain', 2, 1, 1], 'overnight growth uses yesterday’s water, then rain waters the new day');
   await H.closePanels(p);
-  await p.locator('#bMenu').click();
+  await H.helm(p, 'settings');
   await p.getByRole('button', { name: 'Reduce motion: off' }).click();
   await p.getByRole('button', { name: 'Playtest tools' }).click();
   await p.getByRole('button', { name: 'Morning fog' }).click();

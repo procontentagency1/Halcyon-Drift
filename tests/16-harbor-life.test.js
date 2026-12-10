@@ -9,7 +9,8 @@ module.exports = async (t, H) => {
     HD.S.items.kelp = 3;
   });
   const log = async () => {
-    await p.locator('#bLog').tap();
+    await p.locator('#bMenu').tap();
+    await p.locator('#pB [data-act=log]').tap();
     await p.getByRole('button', { name: 'Goals', exact: true }).tap();
   };
   await H.until(p, () => Math.abs(camX - (HD.S.boatX - VW * 0.4)) < 12 && scene === 'sea');

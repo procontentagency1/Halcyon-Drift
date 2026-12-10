@@ -116,7 +116,7 @@ function endDive() {
 function updateDive(dt) {
   const maxD = rodLv().depth;
   if (D.state === 'aim') {
-    const v = ((I.d || I.r ? 1 : 0) - (I.u || I.l ? 1 : 0)) * 14;
+    const v = leverPos() * 14; // the lever and the arrow keys, analog
     D.depth = clamp(D.depth + v * dt, 1, maxD);
     if (dragDepth !== null) D.depth = clamp(dragDepth, 1, maxD);
   }

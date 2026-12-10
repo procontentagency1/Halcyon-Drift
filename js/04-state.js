@@ -4,7 +4,20 @@
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= state ================= */
-const KEY = 'halcyon-drift-alpha-1';
+/* Voyages (save slots): Voyage 1 keeps the key every older save used; Voyages 2 and 3 add ':2' and ':3'.
+   The active voyage is remembered on the device. KEY always names the active voyage's save. */
+const VOYAGES = 3,
+  VOY_KEY = 'halcyon-drift-voyage';
+const voyKey = n => (n > 1 ? `halcyon-drift-alpha-1:${n}` : 'halcyon-drift-alpha-1');
+let VOY = (() => {
+  try {
+    const n = +localStorage.getItem(VOY_KEY);
+    if (n >= 1 && n <= VOYAGES) return n;
+  } catch (e) {}
+  return 1;
+})();
+let KEY = voyKey(VOY);
+let savedAt = 0; // performance.now() of the last save, for the helm's "saved a moment ago"
 function newPets() {
   return {
     companions: [],
@@ -86,6 +99,7 @@ function save() {
   if (!stateReady || importingSave) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
+    savedAt = performance.now();
   } catch (e) {}
 }
 function load(d) {

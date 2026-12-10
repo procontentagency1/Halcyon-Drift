@@ -11,7 +11,34 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-No change to the game. `AGENTS.md`: Working efficiently (without losing quality), agreed with the
+**0.6.2 Interface, in progress** (`docs/design/interface.md`).
+
+### Added
+
+- A new HUD in symmetric pairs: a brass **porthole clock** at the top left (time, moon and weather; the
+  day under it; tap for the map) and the **helm** at the top right (Menu). Between them a cream **goal
+  ribbon** with a pink pin (tap for the map) and a slim **meter capsule** with coloured icons; a meter at
+  a quarter or less turns pink and names itself ("Fuel low").
+- The **sailing lever** replaces the arrow buttons: drag the brass knob, and the further it goes the
+  faster the Kettle sails; it springs back when let go, and a quick tap on an end nudges her that way.
+  While fishing it moves the line up and down. The arrow keys work as before.
+- **Dock** (or whatever the main action is) is a pink life ring; Cast sits above it and Cabin to its left.
+- **The helm sheet**: Logbook, Map and Settings, and quick switches for Sound, Reduce motion, Relaxed
+  fishing and Save now, with the voyage and when it last saved.
+- **Paper toasts**: a torn cream slip over the water on an upright phone (two at most); sideways and on
+  PC the newest message takes the goal ribbon's place for a moment.
+- `tests/18-interface.test.js`, and `tests/tools/shots.js` for before and after pictures of the HUD.
+
+### Changed
+
+- The Map and Log buttons are gone: the map opens from the porthole or the ribbon (or `M`), the Logbook
+  from the helm (or `L`).
+
+### Fixed
+
+- Toasts no longer cover the meters (Known issues since 0.6.0).
+
+Also no change to the game: `AGENTS.md`: Working efficiently (without losing quality), agreed with the
 owner: one conversation per version, small screenshots for own checks, and what is never saved on.
 
 ## 0.6.1 Art Pass (December 2026)

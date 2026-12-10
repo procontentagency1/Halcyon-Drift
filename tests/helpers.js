@@ -66,4 +66,10 @@ const until = (page, fn, arg, max = 10000) =>
 // True in the page while a panel is open (same test as panelOpen, for use with until).
 const PANEL = () => { const x = document.getElementById('pX'); return !!(x && x.offsetParent); };
 
-module.exports = { GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait, until, PANEL };
+// Since 0.6.2 the Logbook and Settings live behind the helm (the brass wheel at the top right).
+async function helm(page, act) {
+  await page.locator('#bMenu').click();
+  await page.locator(`#pB [data-act=${act}]`).click();
+}
+
+module.exports = { helm, GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait, until, PANEL };

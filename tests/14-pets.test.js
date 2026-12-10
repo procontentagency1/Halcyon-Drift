@@ -42,7 +42,7 @@ module.exports = async (t, H) => {
   t.eq(await p.evaluate(() => HD.S.pip.follow), false, 'Pip stays by default');
   await p.locator('#bCabin').click();
   await H.until(p, () => HD.scene === 'cabin');
-  await p.locator('#bLog').click();
+  await H.helm(p, 'log');
   await p.getByRole('button', { name: 'Pets', exact: true }).click();
   await p.getByRole('button', { name: 'Follow me', exact: true }).click();
   t.eq(await p.evaluate(() => HD.S.pip.follow), true, 'Follow me enables following');

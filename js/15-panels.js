@@ -8,7 +8,9 @@ const pnl = $('#panel'),
   pT = $('#pT'),
   pB = $('#pB');
 let onClose = null;
-function panel(title, html, close) {
+// kind: 'glass' (shops, galley, Bag, helm, settings) or 'paper' (the Log, letters, the chart, the day's summary, scenes)
+function panel(title, html, close, kind = 'glass') {
+  pnl.querySelector('.sheet').classList.toggle('paper', kind === 'paper');
   pB.onclick = null;
   pB.oninput = null;
   pT.textContent = title;
@@ -593,6 +595,52 @@ function confirmSaveImport(data, code) {
   };
 }
 
+/* ================= the helm ================= */
+// The helm (top-right brass wheel) holds the Logbook, the Map and Settings, and four quick switches.
+function savedAgo() {
+  if (!savedAt) return 'not saved yet';
+  const s = (performance.now() - savedAt) / 1000;
+  return s < 90 ? 'saved a moment ago' : s < 3600 ? `saved ${Math.round(s / 60)} minutes ago` : 'saved a while ago';
+}
+function sw(act, label, on) {
+  return `<button class="sw" role="switch" aria-checked="${on}" data-act="${act}"><span>${esc(label)}</span><i></i></button>`;
+}
+function openHelm() {
+  if (paused && pnl.hidden) return;
+  const tile = (act, label, d) =>
+    `<button class="tile" data-act="${act}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${label}</span></button>`;
+  panel(
+    'The helm',
+    `<div class="tiles">${tile('log', 'Logbook', '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/>')}${tile('map', 'Map', '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>')}${tile('settings', 'Settings', '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>')}</div>` +
+      `<div class="sws">${sw('snd', 'Sound', AU.pref.on)}${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}<button class="sw" data-act="save"><span>Save now</span><b>Save</b></button></div>` +
+      `<p class="note" id="helmSaved">Voyage ${VOY} · ${savedAgo()}</p>`,
+    null,
+    'glass'
+  );
+  pB.onclick = e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const a = b.dataset.act,
+      flip = on => b.setAttribute('aria-checked', on);
+    if (a === 'log') openLog();
+    else if (a === 'map') openMap();
+    else if (a === 'settings') openMenu();
+    else if (a === 'snd') {
+      AU.toggle();
+      flip(AU.pref.on);
+    } else if (a === 'calm') {
+      setCalm(!CALM);
+      flip(CALM);
+    } else if (a === 'relaxed') {
+      setRelaxed(!RELAXED);
+      flip(RELAXED);
+    } else if (a === 'save') {
+      save();
+      $('#helmSaved').textContent = `Voyage ${VOY} · ${savedAgo()}`;
+      toast('Saved');
+    }
+  };
+}
 function openMenu() {
   panel(
     'Menu',

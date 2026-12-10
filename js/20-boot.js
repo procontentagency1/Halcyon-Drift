@@ -18,6 +18,7 @@ function start(data) {
   S.zone = lastZone;
   $('#loading').remove();
   document.body.classList.toggle('calm', CALM);
+  setTextSize(SETS.text || 1);
   if (STY.tex && !$('#grain')) {
     const g = document.createElement('div');
     g.id = 'grain';
