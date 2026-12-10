@@ -1,5 +1,6 @@
-// 0.6.2 interface: the HUD's symmetric pairs (porthole clock and helm), the goal ribbon and meter
-// capsule, the analog sailing lever, the Dock life ring with Cast and Cabin beside it, and paper toasts.
+// 0.6.2 interface (made quieter in 0.6.3.1): the porthole clock and the Menu chip, the meter strip at the
+// very top with the goal ribbon under it, the analog sailing lever, the Dock life ring with Cast and Cabin
+// beside it, and paper toasts in the goal's place.
 // Played through the real buttons on a phone upright, a phone sideways and a PC.
 const SIDE = { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true };
 
@@ -16,8 +17,10 @@ module.exports = async (t, H) => {
   t.eq(Math.round(clock.y), Math.round(helm.y), 'upright: the porthole and the helm sit on one line');
   t.ok(Math.abs(clock.x - (390 - helm.x - helm.width)) < 1.5, 'upright: they are mirror images');
   t.ok(rib.x > clock.x + clock.width && rib.x + rib.width < helm.x, 'upright: the goal ribbon fits between them');
-  t.ok(Math.abs(rib.x + rib.width / 2 - 195) < 1.5, 'upright: the ribbon is centred');
-  t.eq(dock.width, 88, 'upright: Dock is the big 88 px life ring');
+  const met = await box('#meters');
+  t.ok(Math.abs(met.y - clock.y) < 1.5 && met.y + met.height <= rib.y - 6, 'upright: the meters sit at the very top, the goal right under them');
+  t.ok(helm.height < clock.height && (await p.textContent('#bMenu')).trim() === 'Menu', 'upright: Menu is a small chip with its name');
+  t.eq(dock.width, 84, 'upright: Dock is the big 84 px life ring');
   t.ok(Math.abs(lever.y + lever.height / 2 - (dock.y + dock.height / 2)) < 1.5, 'the lever and Dock share a centre line');
   t.ok(Math.abs(cab.y + cab.height / 2 - (dock.y + dock.height / 2)) < 1.5, 'Cabin sits level with Dock');
   t.ok(cab.x + cab.width <= dock.x - 11, 'Cabin is left of Dock with a gap');
@@ -92,7 +95,7 @@ module.exports = async (t, H) => {
   const s = await t.open(SIDE);
   await H.restoredKettle(s);
   const [sc, sd, sl] = await Promise.all(['#clock', '#bAct', '#lever'].map(sel => s.locator(sel).boundingBox()));
-  t.eq([sc.width, sd.width, sl.width, sl.height], [64, 80, 160, 56], 'sideways: porthole 64, Dock 80, lever 160 by 56');
+  t.eq([sc.width, sd.width, sl.width, sl.height], [52, 76, 150, 52], 'sideways: porthole 52, Dock 76, lever 150 by 52');
   await s.evaluate(() => toast('A test message for the ribbon.'));
   await H.wait(s, 200);
   t.eq(await s.evaluate(() => getComputedStyle(document.getElementById('obj')).visibility), 'hidden', 'sideways: a message takes the ribbon’s place');
@@ -102,11 +105,18 @@ module.exports = async (t, H) => {
   await H.until(s, () => getComputedStyle(document.getElementById('obj')).visibility === 'visible', null, 9000);
   t.eq(await s.evaluate(() => getComputedStyle(document.getElementById('obj')).visibility), 'visible', 'the ribbon comes back after the message');
 
-  // 6. upright, a toast is a paper slip over the water, clear of the meters and the buttons
-  await p.evaluate(() => toast('A paper slip.'));
+  // 6. upright, a toast also takes the goal's place, under the meters that never move
+  const m0 = await box('#meters');
+  await p.evaluate(() => toast('A paper slip that is long enough to need more than two short lines on an upright phone, so it is cut.'));
   await H.wait(p, 200);
-  const pt = await p.locator('#toast div').last().boundingBox(), cap = await box('#meters'), bg = await box('#bBag');
-  t.ok(pt.y > cap.y + cap.height + 40 && pt.y + pt.height < bg.y, 'upright: the slip floats between the meters and the buttons');
+  const pt = await p.locator('#toast div').last().boundingBox(), cap = await box('#meters');
+  t.ok(pt.y >= cap.y + cap.height + 4 && pt.y < 90, 'upright: the slip sits under the meters, in the goal’s place');
+  t.eq([cap.y, cap.height], [m0.y, m0.height], 'upright: the meters do not move for a message');
+  t.ok(pt.height < 60 && (await p.evaluate(() => el.toast.lastElementChild.classList.contains('more'))), 'upright: a long slip is cut to two lines with a ›');
+  await p.locator('#toast div').last().tap(); await H.until(p, H.PANEL);
+  t.eq(await title(), 'Recent messages', 'tapping the slip opens Recent messages');
+  t.ok((await p.textContent('#pB')).includes('so it is cut.'), 'which shows the message in full');
+  await H.closePanels(p);
 
   // 7. while fishing the lever moves the line up and down
   await p.evaluate(() => { HD.S.boatX = 1500; HD.B.v = 0; });

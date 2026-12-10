@@ -31,54 +31,67 @@ body{font:15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-se
 button{font:600 15px Fredoka,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes pulse{to{transform:scale(1.07)}}
-/* 0.6.2 HUD: symmetric pairs (porthole clock and helm), the goal ribbon and meter capsule between them,
-   the sailing lever and Bag at the bottom left, and the actions around the Dock life ring at the bottom right.
-   Colours follow 60-30-10: night glass, brass and cream, and one pink accent (Dock, the pin, switches that are on).
-   Sizes live in custom properties so the sideways phone only changes numbers. */
-#hud{--m:16px;--T:72px;--dock:88px;--sub:56px;--lh:64px;--lw:136px;--top:max(var(--m),env(safe-area-inset-top));--bot:max(var(--m),env(safe-area-inset-bottom));--lft:max(var(--m),env(safe-area-inset-left));--rgt:max(var(--m),env(safe-area-inset-right));--brass:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);--glass:rgba(24,22,70,.62);--cream:#f6e6be;--accent:#f29ac0}
-@media (min-width:900px) and (min-height:431px){#hud{--lw:160px}}
-@media (max-height:430px){#hud{--m:12px;--T:64px;--dock:80px;--sub:52px;--lh:56px;--lw:160px}}
+/* 0.6.2 HUD, made quieter in 0.6.3.1: the porthole clock top left, a small Menu chip top right, and between
+   them the meter strip at the very top with one line under it (the goal, or the newest message). The sailing
+   lever and Bag sit at the bottom left, the actions around the Dock life ring at the bottom right (mirrored
+   for the left hand). Colours follow 60-30-10: night glass, brass and cream, and one pink accent.
+   Sizes live in custom properties so the sideways phone only changes numbers; --hs is Settings, Button size. */
+#hud{--m:16px;--T:calc(56px * var(--hs,1));--dock:calc(84px * var(--hs,1));--sub:calc(50px * var(--hs,1));--lh:calc(60px * var(--hs,1));--lw:calc(136px * var(--hs,1));--mw:calc(84px * var(--hs,1));--top:max(var(--m),env(safe-area-inset-top));--bot:max(var(--m),env(safe-area-inset-bottom));--lft:max(var(--m),env(safe-area-inset-left));--rgt:max(var(--m),env(safe-area-inset-right));--brass:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);--glass:rgba(24,22,70,.62);--cream:#f6e6be;--accent:#f29ac0}
+@media (min-width:900px) and (min-height:431px){#hud{--lw:calc(160px * var(--hs,1))}}
+@media (max-height:430px){#hud{--m:12px;--T:calc(52px * var(--hs,1));--dock:calc(76px * var(--hs,1));--sub:calc(46px * var(--hs,1));--lh:calc(52px * var(--hs,1));--lw:calc(150px * var(--hs,1))}}
 .gl{background:var(--glass);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .twin{position:absolute;top:var(--top);width:var(--T);height:var(--T);border-radius:50%;border:0;padding:0;background:none;display:grid;place-items:center;pointer-events:auto;filter:drop-shadow(0 2px 3px rgba(20,10,40,.45))}
 .twin .rim{position:absolute;inset:0;width:100%;height:100%}
 .twin:active{transform:scale(.96)}
-#clock{left:var(--lft)}#bMenu{right:var(--rgt)}
+#clock{left:var(--lft)}
 #clock .sky{fill:#6a58c0}
 .ptxt{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
-.ptxt b{font:700 18px/1.05 Fredoka,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(40,20,80,.5);margin-top:1px}
-.ptxt i{font:700 10px/1 Fredoka,sans-serif;font-style:normal;color:#fff2c8}
-.cap{position:absolute;top:calc(var(--top) + var(--T) + 4px);width:var(--T);text-align:center;font:600 12px Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(30,20,70,.9);pointer-events:none;white-space:nowrap}
-.capl{left:var(--lft)}.capr{right:var(--rgt)}
-.topc{position:absolute;top:calc(var(--top) + 6px);left:calc(var(--lft) + var(--T) + 16px);right:calc(var(--rgt) + var(--T) + 16px);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
-.ribbon{pointer-events:auto;width:100%;max-width:420px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px;border:0;border-radius:6px;background:var(--cream);color:#4a3020;box-shadow:0 2px 0 #c49a64;font:800 14px/1.25 Nunito,sans-serif;text-align:center}
+.ptxt b{font:700 calc(15px * var(--hs,1))/1.05 Fredoka,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(40,20,80,.5);margin-top:1px}
+.ptxt i{font:700 calc(9px * var(--hs,1))/1 Fredoka,sans-serif;font-style:normal;color:#fff2c8}
+.cap{position:absolute;top:calc(var(--top) + var(--T) + 3px);width:calc(var(--T) + 16px);margin-left:-8px;text-align:center;font:600 11px Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(30,20,70,.9);pointer-events:none;white-space:nowrap}
+.capl{left:var(--lft)}
+/* Menu: a small glass chip with the helm's wheel and the word; its hit area reaches 44 px */
+.menuchip{position:absolute;top:var(--top);right:var(--rgt);width:var(--mw);height:calc(34px * var(--hs,1));display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:calc(17px * var(--hs,1));pointer-events:auto;font:600 calc(14px * var(--hs,1)) Fredoka,sans-serif;color:#fff}
+.menuchip::before,.ringbar::before{content:"";position:absolute;inset:-6px -2px}
+.menuchip svg{flex:none;width:calc(16px * var(--hs,1));height:calc(16px * var(--hs,1))}
+.menuchip:active{background:rgba(242,154,192,.38)}
+/* the top line: meters first and never moving, then the goal (or the newest message in its place) */
+.topc{position:absolute;top:var(--top);left:calc(var(--lft) + var(--T) + 10px);right:calc(var(--rgt) + var(--mw) + 10px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.ribbon{pointer-events:auto;width:100%;max-width:400px;min-height:32px;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 12px;border:0;border-radius:6px;background:var(--cream);color:#4a3020;box-shadow:0 2px 0 #c49a64;font:800 13px/1.25 Nunito,sans-serif;text-align:center}
 .ribbon svg{flex:none}
-.rt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:8px}
-@media (max-width:600px){.rt{flex-direction:column;align-items:center}}
+.rt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:7px}
 .ribbon i{font-style:normal;font-weight:600;font-size:12px;color:#8a5a36;white-space:nowrap}
+@media (max-width:600px){.ribbon{font-size:12px;padding:4px 10px;min-height:40px}}
 @media (max-width:600px){#track{display:none}}
-.meters{width:100%;max-width:300px;height:26px;border-radius:13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
-.mt{display:flex;align-items:center;gap:6px;padding:0 8px}
+.meters{width:100%;max-width:290px;height:24px;flex:none;border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.mt{display:flex;align-items:center;gap:5px;height:100%;padding:0 8px}
 .mt+.mt{border-left:1px solid rgba(255,255,255,.15)}
 .mt svg{flex:none}
 .mt i{flex:1;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
 .mt i b{display:block;height:100%;width:100%;border-radius:3px;transition:width .3s}
-.mt.low i b{background:#f48fa8!important}.mt.low svg path:first-child{fill:#f48fa8}
-.lowword{margin-top:-8px;font:600 12px Fredoka,sans-serif;color:#f9b6c8;text-shadow:0 1px 2px rgba(30,20,70,.9)}
-.ringbar{position:absolute;box-sizing:border-box;top:var(--ring-top,114px);left:max(var(--lft),calc(50% - 220px));right:max(var(--rgt),calc(50% - 220px));min-height:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding:5px 7px;pointer-events:auto;color:#fff2de;background:rgba(28,26,66,.94);border:1px solid #c7a46c;border-radius:14px;box-shadow:0 3px 9px #19183945;text-align:center}
-.ringbar[hidden]{display:none}.ringbar>span{display:grid;align-content:center;gap:3px;padding:0 3px;overflow-wrap:anywhere}
-.ringbar>span+span{border-left:1px solid #c7a46c66}
-.ringbar b{font:800 calc(12px * var(--ts))/1.15 Nunito,sans-serif}
-.ringbar small{font:700 calc(11px * var(--ts))/1.15 Nunito,sans-serif;color:#f2d9a5}
-.ringbar>span:nth-child(2) small{color:#f7bed0}
-/* The landscape boat sits higher. Leave its roof pots and ladder open to taps. */
-@media (orientation:landscape) and (max-height:430px){.ringbar{left:auto;right:var(--rgt);width:min(340px,44vw)}}
-/* In a shallow in-app viewport, the dock and its people fill the middle of the screen. */
-@media (orientation:landscape) and (max-height:320px){
-  .ringbar{top:calc(var(--top) + var(--T) + 16px);width:min(156px,30vw);height:44px;min-height:44px;padding:3px 4px}
-  .ringbar b,.ringbar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(10px * var(--ts))}
-  .ringbar>span{padding:0 2px}
-  .meters{max-width:210px}
-}
+.mt.low{background:rgba(244,143,168,.22)}.mt.low svg path:first-child{fill:#f48fa8}
+/* a low meter names itself inside the strip (the bar gives way to the word), so nothing under it moves */
+.mt.low i{display:none}.mt.low::after{content:attr(data-low);flex:1;font:700 11px/1 Fredoka,sans-serif;color:#ffc4d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt:first-child{border-radius:12px 0 0 12px}.mt:last-child{border-radius:0 12px 12px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The ring bar (0.6.3; one line since 0.6.3.1): where the Kettle is and the stops either way. It shows in full
+   for a few seconds when she starts sailing or reaches a new stop, then shrinks to a chip with the stop's name. */
+.ringbar{position:absolute;top:var(--ring-top,90px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 2 * var(--m)));height:28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;pointer-events:auto;color:#f2d9a5;background:rgba(28,26,66,.86);border:1px solid #c7a46c99;border-radius:14px;box-shadow:0 2px 6px #19183940;white-space:nowrap;transition:width .35s,opacity .35s}
+.ringbar[hidden]{display:none}
+.ringbar>span{display:flex;align-items:baseline;gap:4px;min-width:0;overflow:hidden}
+.ringbar>span>*{overflow:hidden;text-overflow:ellipsis}
+.ringbar b{font:700 calc(11px * var(--ts)) Nunito,sans-serif}
+.ringbar small{flex:none;font:700 calc(10px * var(--ts)) Nunito,sans-serif;color:#e8c98e}
+.ringbar>span:nth-child(2){flex:none;max-width:44%}
+.ringbar>span:nth-child(2) b{font:600 calc(12px * var(--ts)) Fredoka,sans-serif;color:#fff}
+.ringbar>span:nth-child(2) b::before{content:"● ";color:#f7bed0}
+.ringbar>span:last-child::after{content:"›";flex:none;font-weight:700}
+.ringbar.mini{width:auto;max-width:calc(100% - 2 * var(--m));opacity:.9;justify-content:center}
+.ringbar.mini>span:not(:nth-child(2)){display:none}
+.ringbar.mini>span:nth-child(2){max-width:none}
+.ringbar.mini>span:nth-child(2)::before,.ringbar.mini>span:nth-child(2)::after{content:"‹";font:700 11px Nunito,sans-serif;color:#e8c98e}
+.ringbar.mini>span:nth-child(2)::after{content:"›"}
+body.calm .ringbar{transition:none}
 #hud:has(.ringbar:not([hidden])) #zone{top:max(24%,var(--ring-bottom,166px))}
 .ring-legend{padding-inline-start:1.6em;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:3px 24px}
 .lcol{position:absolute;left:var(--lft);top:calc(var(--top) + var(--T) + 24px);display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
@@ -111,13 +124,29 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .act:disabled{opacity:.5}
 /* short screens: the side pills sit on Dock's bottom line, clear of the net at the deck's end */
 @media (max-height:330px){.siderow{bottom:var(--bot)}}
-@media (max-height:430px){.act span{font-size:16px}.ptxt b{font-size:17px}.ribbon{min-height:40px;font-size:13px;max-width:340px}.meters{max-width:240px}.topc{top:calc(var(--top) + 2px);gap:8px}#track{display:none}}
-/* toasts: a torn cream slip over the water on an upright phone; sideways and on PC the newest message takes the ribbon's place */
-#toast{position:absolute;left:50%;bottom:calc(var(--bot) + var(--dock) + 112px);transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(288px,80vw)}
-#toast div{width:100%;padding:9px 16px;background:var(--cream);color:#4a3020;font:600 13px/1.3 Fredoka,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(30,20,60,.3);clip-path:polygon(0 6%,5% 0,12% 5%,20% 1%,28% 5%,36% 0,44% 4%,52% 0,60% 5%,68% 1%,76% 5%,84% 0,92% 4%,100% 1%,100% 94%,94% 100%,86% 95%,78% 99%,70% 95%,62% 100%,54% 96%,46% 100%,38% 95%,30% 99%,22% 95%,14% 100%,6% 95%,0 99%);animation:tin .3s ease-out}
-@media not all and (orientation:portrait) and (max-width:600px){#toast{bottom:auto;top:calc(var(--top) + 6px);width:min(420px,calc(100vw - 2 * (var(--T) + 48px)))}#toast div{display:none;min-height:48px;align-content:center;font-size:14px}#toast div:last-child{display:grid}#hud.msg .ribbon{visibility:hidden}}
-@media (max-height:430px){#toast{top:calc(var(--top) + 2px);width:min(460px,calc(100vw - 2 * (var(--T) + 40px)))}#toast div{min-height:40px;font-size:13px}}
-#toast div:nth-last-child(n+3){display:none}
+/* Settings, Hand: Left mirrors the bottom row (lever and Bag right, the actions left) */
+#hud.lefty .lever{left:auto;right:var(--rgt)}
+#hud.lefty .baggrp{left:auto;right:calc(var(--rgt) + var(--lw) / 2 - var(--sub) / 2);flex-direction:row-reverse}
+#hud.lefty .siderow{right:auto;left:calc(var(--lft) + var(--dock) + 12px)}
+#hud.lefty .act2{right:auto;left:calc(var(--lft) + var(--dock) / 2 - 38px)}
+#hud.lefty .act{right:auto;left:var(--lft)}
+/* Settings, Minimal screen: after a quiet moment only the clock, the meters and the big action stay */
+#hud .menuchip,#hud .ribbon,#hud .ringbar,#hud .siderow,#hud .act2,#hud .cap,#hud .lever,#hud .baggrp{transition:opacity .6s}
+#hud.idle :is(.menuchip,.ribbon,.ringbar,.siderow,.act2,.cap){opacity:0;pointer-events:none}
+#hud.idle .siderow .pill{pointer-events:none}
+#hud.idle :is(.lever,.baggrp){opacity:.3}
+body.calm #hud :is(.menuchip,.ribbon,.siderow,.act2,.cap,.lever,.baggrp){transition:none}
+@media (max-height:430px){.act span{font-size:calc(15px * var(--hs,1))}.ribbon{min-height:30px;max-width:380px}.meters{max-width:270px}#track{display:none}}
+/* Toasts (0.6.3.1): one cream slip in the goal's place, under the meters, on every screen. Only the newest
+   shows; a long one is cut short (one line sideways, two upright) and a tap opens Recent messages in full. */
+#toast{position:absolute;top:calc(var(--top) + 32px);left:calc(var(--lft) + var(--T) + 10px);right:calc(var(--rgt) + var(--mw) + 10px);display:flex;justify-content:center;pointer-events:none}
+#toast div{display:none;max-width:400px;width:100%;min-height:32px;align-items:center;gap:6px;padding:5px 14px;background:var(--cream);color:#4a3020;font:600 13px/1.3 Fredoka,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(30,20,60,.3);clip-path:polygon(0 6%,5% 0,12% 5%,20% 1%,28% 5%,36% 0,44% 4%,52% 0,60% 5%,68% 1%,76% 5%,84% 0,92% 4%,100% 1%,100% 94%,94% 100%,86% 95%,78% 99%,70% 95%,62% 100%,54% 96%,46% 100%,38% 95%,30% 99%,22% 95%,14% 100%,6% 95%,0 99%);animation:tin .3s ease-out;pointer-events:auto;cursor:pointer}
+#toast div:last-child{display:flex}
+#toast div span{flex:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+#toast div.more::after{content:"›";flex:none;color:#a0785a;font-weight:700}
+@media (max-width:600px){#toast div{min-height:40px;max-height:40px;padding:3px 12px;font-size:12.5px;line-height:1.25}#toast div span{-webkit-line-clamp:2}}
+#hud.msg .ribbon{visibility:hidden}
+body.calm #toast div{animation:none}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 #zone{position:absolute;left:0;right:0;top:24%;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none}
 #zone.show{opacity:1}
@@ -218,6 +247,7 @@ body.calm .sheet{animation:none}
 .tile svg{width:28px;height:28px;fill:none;stroke:#e2c07e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tile:active{background:rgba(242,154,192,.25)}
 .sws{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msgs{list-style:none;margin:4px 0;padding:0}.msgs li{padding:8px 0;border-bottom:1px dashed rgba(120,90,60,.3);font:600 14px/1.4 Nunito,sans-serif}.msgs small{display:block;font:700 11px Fredoka,sans-serif;opacity:.7}
 .sw{min-height:52px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;text-align:left;font:600 14px Fredoka,sans-serif}
 .sw i{flex:none;width:40px;height:24px;border-radius:12px;background:rgba(255,255,255,.22);position:relative;transition:background .2s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#f6e6be;transition:transform .2s}
@@ -249,6 +279,7 @@ kbd{font:600 13px Fredoka,sans-serif;border:1px solid var(--line);border-radius:
 @media (orientation:portrait) and (max-width:600px){.guide{position:fixed;left:12px;right:12px;bottom:214px;width:auto}}
 #hint{position:absolute;left:50%;bottom:calc(var(--bot) + var(--dock) + 72px);transform:translateX(-50%);display:none}
 @media (orientation:portrait) and (max-width:700px){#hint{display:block}}
+#hint.gone{display:none!important}
 @media (prefers-reduced-motion:reduce){.act.hot{animation:none}}
 body.calm .act.hot{animation:none}
 #loading{position:absolute;inset:0;display:grid;place-items:center;font:700 40px Fredoka,sans-serif;color:var(--pink);background:#17163f;z-index:9}
@@ -295,26 +326,23 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <canvas id="cv"></canvas>
   <div id="hud">
     <button class="twin" id="clock" aria-label="Clock, opens the map">
-      <svg class="rim" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="url(#brass)"/><circle class="sky" cx="36" cy="36" r="30" stroke="rgba(60,40,20,.55)" stroke-width="1.5"/></svg>
+      <svg class="rim" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79a"/><stop offset=".55" stop-color="#c49a52"/><stop offset="1" stop-color="#e2c07e"/></linearGradient></defs><circle cx="36" cy="36" r="36" fill="url(#brass)"/><circle class="sky" cx="36" cy="36" r="30" stroke="rgba(60,40,20,.55)" stroke-width="1.5"/></svg>
       <span class="ptxt"><svg id="clockIc" width="18" height="9" viewBox="0 0 18 9" aria-hidden="true"></svg><b id="clockT">6:00</b><i id="clockAP">AM</i></span>
     </button>
     <div class="cap capl" id="clockD">Spring 1</div>
-    <button class="twin" id="bMenu" aria-label="Helm: logbook, map and settings">
-      <svg class="rim" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79a"/><stop offset=".55" stop-color="#c49a52"/><stop offset="1" stop-color="#e2c07e"/></linearGradient></defs><circle cx="36" cy="36" r="36" fill="url(#brass)"/><circle cx="36" cy="36" r="30" fill="#2a2570" stroke="rgba(60,40,20,.55)" stroke-width="1.5"/><g stroke="#e2c07e" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="36" cy="36" r="10"/><path d="M36 17v9M36 46v9M17 36h9M46 36h9M22.6 22.6l6.4 6.4M43 43l6.4 6.4M49.4 22.6L43 29M29 43l-6.4 6.4"/></g><circle cx="36" cy="36" r="3" fill="#e2c07e"/></svg>
-    </button>
-    <div class="cap capr">Menu</div>
+    <button class="menuchip gl" id="bMenu" aria-label="Menu: logbook, map and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#e2c07e" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5M5.3 5.3l3.5 3.5M15.2 15.2l3.5 3.5M18.7 5.3l-3.5 3.5M8.8 15.2l-3.5 3.5"/></g><circle cx="12" cy="12" r="1.4" fill="#e2c07e"/></svg>Menu</button>
     <div class="topc">
-      <button class="ribbon" id="obj" aria-label="Current goal, open the map"><svg width="12" height="16" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#f29ac0" stroke="#b8708f" stroke-width="1.2"/><path d="M8 11v8" stroke="#8a6a50" stroke-width="1.6"/></svg><span class="rt"><span id="objT"></span><i id="objD"></i></span></button>
       <div class="meters gl" id="meters" role="img" aria-label="Energy, fuel and hull">
-        <span class="mt" id="mtSta"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 .5L3 8h3.5l-1 5.5L11 6H7.5z" fill="#9fe08f"/></svg><i><b id="mSta" style="background:#7cc873"></b></i></span>
-        <span class="mt" id="mtFuel"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2.4 3.4 4.5 5.6 4.5 7.8a4.5 4.5 0 0 1-9 0C2.5 6.6 4.6 4.4 7 1z" fill="#f6a58a"/></svg><i><b id="mFuel" style="background:#f08a6c"></b></i></span>
-        <span class="mt" id="mtHull"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h4v4H5z" fill="#efe8d4"/><path d="M.5 7h13l-2.2 5H2.7z" fill="#efe8d4"/><path d="M1.3 9h11.4" stroke="#c0563f" stroke-width="1.3"/></svg><i><b id="mHull" style="background:#efe8d4"></b></i></span>
+        <span class="mt" id="mtSta" data-low="Energy low"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 .5L3 8h3.5l-1 5.5L11 6H7.5z" fill="#9fe08f"/></svg><i><b id="mSta" style="background:#7cc873"></b></i></span>
+        <span class="mt" id="mtFuel" data-low="Fuel low"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2.4 3.4 4.5 5.6 4.5 7.8a4.5 4.5 0 0 1-9 0C2.5 6.6 4.6 4.4 7 1z" fill="#f6a58a"/></svg><i><b id="mFuel" style="background:#f08a6c"></b></i></span>
+        <span class="mt" id="mtHull" data-low="Hull worn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h4v4H5z" fill="#efe8d4"/><path d="M.5 7h13l-2.2 5H2.7z" fill="#efe8d4"/><path d="M1.3 9h11.4" stroke="#c0563f" stroke-width="1.3"/></svg><i><b id="mHull" style="background:#efe8d4"></b></i></span>
       </div>
-      <div class="lowword" id="lowW" hidden></div>
+      <div class="vh" id="lowW" aria-live="polite" hidden></div>
+      <button class="ribbon" id="obj" aria-label="Current goal, open the map"><svg width="12" height="16" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#f29ac0" stroke="#b8708f" stroke-width="1.2"/><path d="M8 11v8" stroke="#8a6a50" stroke-width="1.6"/></svg><span class="rt"><span id="objT"></span><i id="objD"></i></span></button>
     </div>
     <button type="button" id="ringBar" class="ringbar" aria-label="Open Wren's chart" hidden>
       <span><b id="ringLeft"></b><small id="ringLeftTime"></small></span>
-      <span><b id="ringCenter"></b><small>● Kettle</small></span>
+      <span><b id="ringCenter"></b></span>
       <span><b id="ringRight"></b><small id="ringRightTime"></small></span>
     </button>
     <div class="lcol">
@@ -347,35 +375,35 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
-<script src="js/01-utils.js?v=0.6.3"></script>
-<script src="js/02-data.js?v=0.6.3"></script>
-<script src="js/03-legacy-data.js?v=0.6.3"></script>
-<script src="js/03b-life-data.js?v=0.6.3"></script>
-<script src="js/03c-surprises-data.js?v=0.6.3"></script>
-<script src="js/03d-ring-data.js?v=0.6.3"></script>
-<script src="js/04-state.js?v=0.6.3"></script>
-<script src="js/05-canvas.js?v=0.6.3"></script>
-<script src="js/06-world.js?v=0.6.3"></script>
-<script src="js/06b-ring-sea.js?v=0.6.3"></script>
-<script src="js/07-draw-world.js?v=0.6.3"></script>
-<script src="js/07b-draw-ring.js?v=0.6.3"></script>
-<script src="js/08-draw-boat.js?v=0.6.3"></script>
-<script src="js/08b-people.js?v=0.6.3"></script>
-<script src="js/09-draw-sea.js?v=0.6.3"></script>
-<script src="js/10-dive.js?v=0.6.3"></script>
-<script src="js/11-cabin.js?v=0.6.3"></script>
-<script src="js/12-legacy.js?v=0.6.3"></script>
-<script src="js/12b-life.js?v=0.6.3"></script>
-<script src="js/12c-surprises.js?v=0.6.3"></script>
-<script src="js/12d-pets.js?v=0.6.3"></script>
-<script src="js/12e-harbor-life.js?v=0.6.3"></script>
-<script src="js/13-loop.js?v=0.6.3"></script>
-<script src="js/14-hud.js?v=0.6.3"></script>
-<script src="js/15-panels.js?v=0.6.3"></script>
-<script src="js/16-friends-days.js?v=0.6.3"></script>
-<script src="js/17-guide.js?v=0.6.3"></script>
-<script src="js/18-sound.js?v=0.6.3"></script>
-<script src="js/19-input.js?v=0.6.3"></script>
-<script src="js/20-boot.js?v=0.6.3"></script>
+<script src="js/01-utils.js?v=0.6.3.1"></script>
+<script src="js/02-data.js?v=0.6.3.1"></script>
+<script src="js/03-legacy-data.js?v=0.6.3.1"></script>
+<script src="js/03b-life-data.js?v=0.6.3.1"></script>
+<script src="js/03c-surprises-data.js?v=0.6.3.1"></script>
+<script src="js/03d-ring-data.js?v=0.6.3.1"></script>
+<script src="js/04-state.js?v=0.6.3.1"></script>
+<script src="js/05-canvas.js?v=0.6.3.1"></script>
+<script src="js/06-world.js?v=0.6.3.1"></script>
+<script src="js/06b-ring-sea.js?v=0.6.3.1"></script>
+<script src="js/07-draw-world.js?v=0.6.3.1"></script>
+<script src="js/07b-draw-ring.js?v=0.6.3.1"></script>
+<script src="js/08-draw-boat.js?v=0.6.3.1"></script>
+<script src="js/08b-people.js?v=0.6.3.1"></script>
+<script src="js/09-draw-sea.js?v=0.6.3.1"></script>
+<script src="js/10-dive.js?v=0.6.3.1"></script>
+<script src="js/11-cabin.js?v=0.6.3.1"></script>
+<script src="js/12-legacy.js?v=0.6.3.1"></script>
+<script src="js/12b-life.js?v=0.6.3.1"></script>
+<script src="js/12c-surprises.js?v=0.6.3.1"></script>
+<script src="js/12d-pets.js?v=0.6.3.1"></script>
+<script src="js/12e-harbor-life.js?v=0.6.3.1"></script>
+<script src="js/13-loop.js?v=0.6.3.1"></script>
+<script src="js/14-hud.js?v=0.6.3.1"></script>
+<script src="js/15-panels.js?v=0.6.3.1"></script>
+<script src="js/16-friends-days.js?v=0.6.3.1"></script>
+<script src="js/17-guide.js?v=0.6.3.1"></script>
+<script src="js/18-sound.js?v=0.6.3.1"></script>
+<script src="js/19-input.js?v=0.6.3.1"></script>
+<script src="js/20-boot.js?v=0.6.3.1"></script>
 </body>
 </html>

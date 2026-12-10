@@ -74,6 +74,7 @@ module.exports = async (t, H) => {
   t.ok(await p.evaluate(() => !fogTurn.active && !B.v), 'a western voyage reloads at rest');
 
   const ring = p.locator('#ringBar');
+  await p.evaluate(() => ringExpand());
   await ring.focus();
   await p.keyboard.press('Enter');
   t.eq(await p.locator('#pT').textContent(), "Wren's chart", 'keyboard opens the chart from the bar');
@@ -127,15 +128,21 @@ module.exports = async (t, H) => {
         SETS.text = 1.3;
       }
       toast('A message over the water.');
+      ringExpand();
     }, { x, small: width === 360 });
     const button = phone.locator('#ringBar');
     await button.waitFor({ state: 'visible' });
     await phone.waitForFunction(() => {
       const bar = el.ring.getBoundingClientRect();
-      const minTop = Math.max(...['.topc', '.capl', '.capr'].map(s => $(s).getBoundingClientRect().bottom));
-      return bar.top >= minTop + 7 && bar.left >= 12 && bar.right <= innerWidth - 12;
+      const slip = el.toast.lastElementChild?.getBoundingClientRect();
+      const minTop = Math.max($('.topc').getBoundingClientRect().bottom, slip ? slip.bottom : 0);
+      return !el.ring.classList.contains('mini') && bar.top >= minTop + 4 && bar.left >= 12 && bar.right <= innerWidth - 12;
     });
-    t.ok(await button.evaluate(b => b.offsetHeight >= 44 && [...b.children].every(e => e.scrollWidth <= e.clientWidth)), `${width}×${height}: bar fits below low meters and the toast`);
+    t.ok(await button.evaluate(b => [...b.querySelectorAll('b,small')].every(e => e.scrollWidth <= e.clientWidth + 1)), `${width}×${height}: the one-line bar fits below the meters and the message`);
+    t.ok(await button.evaluate(b => {
+      const r = b.getBoundingClientRect();
+      return document.elementFromPoint(r.x + r.width / 2, r.y - 4)?.closest('#ringBar') === b && document.elementFromPoint(r.x + r.width / 2, r.bottom + 4)?.closest('#ringBar') === b;
+    }), `${width}×${height}: the thin bar still has a 40 px tap area`);
     if (width === 844) {
       t.ok(await phone.evaluate(() => {
         const roof = HD.toScreen(18, -135);
@@ -143,6 +150,12 @@ module.exports = async (t, H) => {
       }), 'landscape leaves the roof clear of the bar');
     }
     await H.shot(phone, `ring-${width}x${height}`);
+    await phone.evaluate(() => { ringUntil = 0; });
+    await phone.waitForFunction(() => el.ring.classList.contains('mini'));
+    t.ok(await phone.evaluate(() => el.ring.offsetWidth < 260 && el.ringCenter.offsetWidth > 0), `${width}×${height}: after a few seconds the bar shrinks to the stop's name`);
+    await button.tap();
+    await phone.waitForFunction(() => !el.ring.classList.contains('mini'), null, { timeout: 3000 }).catch(() => {});
+    t.ok(await phone.evaluate(() => !el.ring.classList.contains('mini') && pnl.hidden), `${width}×${height}: tapping the chip opens the bar again, not the chart`);
     await button.tap();
     t.eq(await phone.locator('#pT').textContent(), "Wren's chart", `${width}×${height}: tap opens the chart`);
     if (width === 390) await H.shot(phone, 'ring-chart-phone');

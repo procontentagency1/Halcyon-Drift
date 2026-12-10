@@ -93,39 +93,67 @@ function setW(e, v) {
     e.style.width = v + '%';
   }
 }
-// an upright phone shows toasts as slips over the water; otherwise they take the ribbon's place (index.html)
-const UPRIGHT = matchMedia('(orientation:portrait) and (max-width:600px)');
+// The ring bar sits under the top line; it moves below the clock's caption only where it would reach it.
 const ringLayout = new ResizeObserver(() => {
-  const top = Math.max(
-    $('.topc').getBoundingClientRect().bottom,
-    $('.capl').getBoundingClientRect().bottom,
-    $('.capr').getBoundingClientRect().bottom
-  );
-  const origin = el.hudEl.getBoundingClientRect().top;
-  el.hudEl.style.setProperty('--ring-top', top - origin + 8 + 'px');
+  const origin = el.hudEl.getBoundingClientRect().top,
+    cap = $('.capl').getBoundingClientRect(),
+    ringLeft = (innerWidth - Math.min(440, innerWidth - 24)) / 2;
+  let top = $('.topc').getBoundingClientRect().bottom;
+  if (ringLeft < cap.right + 6) top = Math.max(top, cap.bottom);
+  el.hudEl.style.setProperty('--ring-top', top - origin + 6 + 'px');
   el.hudEl.style.setProperty('--ring-bottom', top - origin + el.ring.offsetHeight + 16 + 'px');
 });
-for (const selector of ['.topc', '.capl', '.capr', '#ringBar']) ringLayout.observe($(selector));
+for (const selector of ['.topc', '.capl', '#ringBar']) ringLayout.observe($(selector));
 
+/* The ring bar shows in full for a few seconds when the Kettle starts sailing, reaches a new stop or the
+   player taps the chip, then shrinks to the stop's name (Settings, Ring bar: Brief or Always). */
+let ringUntil = 0,
+  ringStop = '',
+  ringMoving = false;
+function ringExpand(ms = 6000) {
+  ringUntil = performance.now() + ms;
+}
 function ringHud() {
   const hide = scene !== 'sea' || paused;
   if (el.ring.hidden !== hide) el.ring.hidden = hide;
   if (hide) return;
   const { left, center, right } = ringNeighbors();
+  const now = performance.now(),
+    v = Math.abs(B.v),
+    moving = ringMoving ? v > 4 : v > 24;
+  if (moving && !ringMoving) ringExpand(4000);
+  ringMoving = moving;
+  if (center.name !== ringStop) {
+    ringStop = center.name;
+    ringExpand(4000);
+  }
+  const mini = SETS.ring !== 'always' && now > ringUntil;
+  if (hudCache.ringMini !== mini) {
+    hudCache.ringMini = mini;
+    el.ring.classList.toggle('mini', mini);
+  }
   const narrow = innerHeight <= 320 && innerWidth > innerHeight;
-  const compact = narrow || innerWidth < 372 || SETS.text > 1;
-  const name = stop => (narrow && stop.narrow) || (compact ? stop.short : stop.name);
+  const compact = narrow || innerWidth < 430 || SETS.text > 1;
+  // the one-line bar uses the shortest names on a narrow phone or with large text
+  const tight = narrow || innerWidth < 380 || SETS.text > 1.15;
+  const name = stop => (tight && stop.narrow) || (compact ? stop.short : stop.name);
   setTxt(el.ringLeft, '‹ ' + name(left));
   setTxt(el.ringLeftTime, left.eta);
   setTxt(el.ringCenter, name(center));
-  setTxt(el.ringRight, name(right) + ' ›');
-  setTxt(el.ringRightTime, right.eta);
-  const label = `Open Wren's chart. Left: ${left.name}, ${left.eta}. Kettle: ${center.name}. Right: ${right.name}, ${right.eta}.`;
+  setTxt(el.ringRight, name(right));
+  setTxt(el.ringRightTime, right.eta); // the › is drawn by CSS
+  const label = mini
+    ? `Kettle at ${center.name}. Show the stops either way.`
+    : `Open Wren's chart. Left: ${left.name}, ${left.eta}. Kettle: ${center.name}. Right: ${right.name}, ${right.eta}.`;
   if (hudCache.ringLabel !== label) {
     hudCache.ringLabel = label;
     el.ring.setAttribute('aria-label', label);
   }
 }
+
+// Settings, Minimal screen: the HUD rests after a quiet moment and any touch or key wakes it.
+let lastInput = performance.now();
+const HUD_REST = 6000;
 
 function hud() {
   ringHud();
@@ -208,14 +236,22 @@ function hud() {
     el.wake.classList.toggle('rev', lp < 0);
     el.lever.setAttribute('aria-valuenow', Math.round(lp * 100));
   }
+  // the newest message takes the goal's place under the meters (index.html, Toasts)
   const msg = el.toast.children.length > 0;
-  el.hudEl.classList.toggle('msg', msg);
-  // Sideways and on PC a message takes the ribbon's place; if it wraps taller, the meters step down.
-  const last = msg && el.toast.lastElementChild,
-    extra = last && !UPRIGHT.matches ? Math.max(0, last.offsetHeight - el.obj.offsetHeight) : 0;
-  if (hudCache.extra !== extra) {
-    hudCache.extra = extra;
-    $('#meters').style.marginTop = extra ? extra + 'px' : '';
+  if (hudCache.msg !== msg) {
+    hudCache.msg = msg;
+    el.hudEl.classList.toggle('msg', msg);
+  }
+  const idle =
+    !!SETS.minimal &&
+    scene === 'sea' &&
+    !paused &&
+    !msg &&
+    Math.abs(B.v) < 3 &&
+    performance.now() - lastInput > HUD_REST;
+  if (hudCache.idle !== idle) {
+    hudCache.idle = idle;
+    el.hudEl.classList.toggle('idle', idle);
   }
   let label = '',
     alt = '',
@@ -250,14 +286,22 @@ function hud() {
     el.bag.style.display = scene === 'dive' ? 'none' : '';
   }
 }
-let toastQ = 0;
+// Recent messages (not saved): every toast, newest first, so a message cut short can be read in full.
+const MSGS = [];
 function toast(msg) {
   const t = $('#toast'),
-    d = document.createElement('div');
-  d.textContent = msg;
+    d = document.createElement('div'),
+    line = document.createElement('span');
+  line.textContent = msg;
+  d.appendChild(line);
   t.appendChild(d);
   while (t.children.length > 3) t.firstChild.remove();
-  setTimeout(() => d.remove(), 3400);
+  MSGS.unshift({ msg, day: S.day, time: S.time });
+  if (MSGS.length > 30) MSGS.length = 30;
+  // only the newest slip shows; a long one is clamped, gets a › and stays a little longer
+  const more = line.scrollHeight > line.clientHeight + 1;
+  d.classList.toggle('more', more);
+  setTimeout(() => d.remove(), more ? 4600 : 3400);
 }
 let zoneTimer;
 function showZone(z) {

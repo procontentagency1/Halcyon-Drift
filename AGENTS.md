@@ -134,10 +134,11 @@ tests/                browser tests (Playwright); run with `npm test`
   15-farm-economy     crop income from a low balance, roof sprinkler, phone garden layout
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   17-art              silhouettes differ, children shorter, elders, bubbles above heads
-  18-interface        the 0.6.2 HUD: pairs, sailing lever, helm, low meters, paper toasts
+  18-interface        the HUD: clock and Menu chip, meters on top, sailing lever, helm, low meters, messages
   19-voyages-and-settings  save slots, Settings, text size
   20-fishing          forgiving common fish, Relaxed fishing, bait on landing
   21-ring-sea         coordinate seam, manual steering, fog turns, HD1, chart, phone HUD and audio gain
+  22-hud-layout       0.6.3.1 Screen layout: Button size, Hand, Ring bar, Minimal screen, the one-time hint
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
@@ -229,7 +230,13 @@ The code uses some very short names for things used on almost every line:
 ## Core ideas you need
 
 - **Voyages.** Three save slots: `KEY` is the active voyage's key (`voyKey(VOY)`; Voyage 1 is the old
-  `halcyon-drift-alpha-1`). Device settings (`SETS`: calm, relaxed, text) are not in `S`.
+  `halcyon-drift-alpha-1`). Device settings (`SETS`: calm, relaxed, text, and the 0.6.3.1 Screen layout
+  `hs`, `hand`, `ring`, `minimal`, plus `sideHint`) are not in `S`.
+- **HUD (0.6.3.1).** Top: the clock, the meter strip, one line for the goal or the newest `toast()`
+  (all toasts of the session are in `MSGS`, shown by `openMessages()`), the Menu chip, and the ring bar
+  (`ringHud()`: full for a few seconds via `ringExpand()`, then the `.mini` chip). Bottom: lever and Bag,
+  Cabin, Cast and Dock (`#hud.lefty` mirrors them). Every HUD size scales with `--hs` (Button size);
+  `#hud.idle` is Minimal screen at rest (`lastInput`, `HUD_REST`).
 - **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
   `save()` writes `S` as JSON to `localStorage[KEY]` (the active voyage; Voyage 1 is
   `halcyon-drift-alpha-1`). The game also saves when a panel
@@ -354,7 +361,7 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The 0.6.3 release suite passed **498 checks across 22 files** with no failures.
+- The 0.6.3.1 suite passed **529 checks across 23 files** with no failures (0.6.3: 498 across 22).
 - Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
   Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,
   nighttime at the east edge 1,610, and Ondo with three pets 1,280. The HUD is HTML.

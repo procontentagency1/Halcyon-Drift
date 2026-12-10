@@ -391,3 +391,10 @@ sideways, a message takes the goal ribbon's place for a moment instead of coveri
 recommended defaults, which the owner may overturn after playing: Marisol's fallback prices for "Buy
 what's missing" (kelp 9, driftwood 12, scrap metal 30; sea glass not sold), three voyages, and Ama's
 Daughter staying a challenge with Relaxed fishing on.
+
+**10 December 2026, by the owner:** a quieter play screen as the fix release 0.6.3.1, chosen from a
+phone mock-up after an audit of 0.6.3 (`docs/design/interface.md`, 0.6.3.1 spec): the meters always at
+the very top, one line for the goal or a message, Menu as a small chip with the wheel and the word
+(option C), the ring bar shown briefly and then minimized to the stop's name (the owner's idea), and
+Settings → Screen layout (Button size, Hand, Ring bar, Minimal screen) built in the same release.
+Free dragging of buttons waits until the presets have been tried on a phone.

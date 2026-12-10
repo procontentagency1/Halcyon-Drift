@@ -19,6 +19,16 @@ function start(data) {
   $('#loading').remove();
   document.body.classList.toggle('calm', CALM);
   setTextSize(SETS.text || 1);
+  document.documentElement.style.setProperty('--hs', HUD_SIZES.some(t => t[1] === SETS.hs) ? SETS.hs : 1);
+  $('#hud').classList.toggle('lefty', SETS.hand === 'left');
+  // "Turn your phone sideways" shows once on this device, for a few seconds
+  const hint = $('#hint');
+  if (SETS.sideHint) hint.classList.add('gone');
+  else
+    setTimeout(() => {
+      if (getComputedStyle(hint).display !== 'none') setPref('sideHint', 1);
+      hint.classList.add('gone');
+    }, 9000);
   if (STY.tex && !$('#grain')) {
     const g = document.createElement('div');
     g.id = 'grain';

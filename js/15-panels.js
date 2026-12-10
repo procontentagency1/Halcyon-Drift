@@ -756,7 +756,8 @@ function openHelm() {
     'The helm',
     `<div class="tiles">${tile('log', 'Logbook', '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/>')}${tile('map', 'Map', '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>')}${tile('settings', 'Settings', '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>')}</div>` +
       `<div class="sws">${sw('snd', 'Sound', AU.pref.on)}${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}<button class="sw" data-act="save"><span>Save now</span><b>Save</b></button></div>` +
-      `<p class="note" id="helmSaved">Voyage ${VOY} · ${savedAgo()}</p>`,
+      `<p class="note" id="helmSaved">Voyage ${VOY} · ${savedAgo()}</p>` +
+      `<div class="acts" style="justify-content:flex-start"><button class="btn alt" data-act="msgs">Recent messages</button></div>`,
     null,
     'glass'
   );
@@ -768,6 +769,7 @@ function openHelm() {
     if (a === 'log') openLog();
     else if (a === 'map') openMap($('#bMenu'));
     else if (a === 'settings') openSettings();
+    else if (a === 'msgs') openMessages();
     else if (a === 'snd') {
       AU.toggle();
       flip(AU.pref.on);
@@ -783,6 +785,18 @@ function openHelm() {
       toast('Saved');
     }
   };
+}
+// Recent messages: the toasts of this session in full, newest first (a slip on screen may be cut short).
+function openMessages() {
+  const day = d => `${SEASONS[Math.floor((d - 1) / 21) % 4]} ${((d - 1) % 21) + 1}`;
+  panel(
+    'Recent messages',
+    MSGS.length
+      ? `<ul class="msgs">${MSGS.map(m => `<li><small>${day(m.day)} · ${clockStr(m.time)}</small>${esc(m.msg)}</li>`).join('')}</ul>`
+      : '<p>No messages yet.</p>',
+    null,
+    'paper'
+  );
 }
 /* ================= settings ================= */
 // What a stored voyage shows in Settings: its day, coins and how much of the Kettle is mended.
@@ -838,16 +852,43 @@ function openSettings() {
   const sizes = TEXT_SIZES.map(
     ([n, v]) => `<button aria-pressed="${(SETS.text || 1) === v}" data-text="${v}">${n}</button>`
   ).join('');
+  const seg = (key, label, opts, cur) =>
+    `<div class="seg" role="group" aria-label="${label}"><span>${label}</span>${opts
+      .map(([n, v]) => `<button aria-pressed="${cur === v}" data-${key}="${v}">${n}</button>`)
+      .join('')}</div>`;
+  const layout =
+    seg('hs', 'Button size', HUD_SIZES, HUD_SIZES.some(t => t[1] === SETS.hs) ? SETS.hs : 1) +
+    seg(
+      'hand',
+      'Hand',
+      [
+        ['Left', 'left'],
+        ['Right', 'right']
+      ],
+      SETS.hand === 'left' ? 'left' : 'right'
+    ) +
+    seg(
+      'ring',
+      'Ring bar',
+      [
+        ['Brief', 'brief'],
+        ['Always', 'always']
+      ],
+      SETS.ring === 'always' ? 'always' : 'brief'
+    ) +
+    `<div class="sws">${sw('minimal', 'Minimal screen', !!SETS.minimal)}</div>` +
+    `<p class="note">Hand: Left puts the action buttons on the left and the sailing lever on the right. Ring bar: Brief shows the stops either way for a few seconds when you set off or arrive, then just the stop's name (tap it to see more). Minimal screen fades the buttons when you stop for a while; tap anywhere to bring them back.</p>`;
   const empty = [1, 2, 3].some(n => !voyageInfo(n));
   panel(
     'Settings',
     `<h3>Voyages</h3>${voyagesHTML()}${empty && !S.tips.voyages ? '<p class="note">You can keep up to three voyages on this device.</p>' : ''}` +
       `<h3>Sound</h3>${AU.menuHTML()}` +
+      `<h3>Screen layout</h3>${layout}` +
       `<h3>Comfort</h3><div class="sws">${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}</div>` +
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.6.3 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.6.3.1 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {
@@ -872,6 +913,16 @@ function openSettings() {
         localStorage.removeItem(voyKey(n));
       } catch (er) {}
       return keepScroll(openSettings);
+    }
+    const lay = e.target.closest('[data-hs],[data-hand],[data-ring]');
+    if (lay) {
+      const d = lay.dataset;
+      if (d.hs) setHudSize(+d.hs);
+      else if (d.hand) setHand(d.hand);
+      else setPref('ring', d.ring);
+      const key = d.hs ? 'hs' : d.hand ? 'hand' : 'ring';
+      for (const x of pB.querySelectorAll(`[data-${key}]`)) x.setAttribute('aria-pressed', x === lay);
+      return;
     }
     const ts = e.target.closest('[data-text]');
     if (ts) {
@@ -908,6 +959,9 @@ function openSettings() {
     } else if (a === 'relaxed') {
       setRelaxed(!RELAXED);
       flip(RELAXED);
+    } else if (a === 'minimal') {
+      setPref('minimal', SETS.minimal ? 0 : 1);
+      flip(!!SETS.minimal);
     } else if (a === 'snd') {
       AU.toggle();
       b.textContent = AU.pref.on ? 'Sound on' : 'Sound off';
