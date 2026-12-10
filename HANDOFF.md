@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2 boardwalk released; 0.7.3 spec drafted).
+**Last updated: 10 December 2026** (0.7.2.1 live; the 0.7.3 spec now uses the new promenade).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,22 +94,24 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.2 The harbor boardwalk**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
-numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
-`js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
+**0.7.2.1 A harbor worth walking** is live on GitHub Pages from `main` (`cf93abc`).
+The release passed 640 browser checks and the year-one economy simulation.
+This branch holds the 0.7.3 checkpoint `7142904` on the older 0.7.2 code.
 
 ## What comes next
 
-The [0.7.2 boardwalk spec](docs/design/harbor.md#072-lantern-harbor-boardwalk-spec)
-and [night cook sheet](docs/design/world.md#night-cook-character-sheet-072-proposal) were approved
-on 10 December 2026. The owner approved the public 0.7.2 release.
-The full browser suite passed 622 checks across 26 files. The dusk boardwalk benchmark
-used 571 canvas calls per frame against the harbor budget of 2,400. The economy simulator passed.
-The owner’s phone playtest checks dock-to-pier movement, stairs, the lagoon crossing, panel legibility
-and the two new music cues. The [0.7.3 festival spec](docs/design/harbor.md#073-festivals-and-friendship-spec)
-and [seven character sheets](docs/design/world.md#year-one-character-sheets-073-proposal) are ready
-for owner review on the work branch. Confirm the six-festival distribution and the small Lantern
-Festival before Beacon Two before implementing.
+The [0.7.3 festival spec](docs/design/harbor.md#073-festivals-and-friendship-spec) now places
+Flower Festival, Sharing Moon and the winter lanterns in the east Festival Square, and Moon Market
+at the Night Stall. The [seven character sheets](docs/design/world.md#year-one-character-sheets-073-proposal)
+remain available for review.
+
+Before continuing implementation, integrate the released promenade from `main` into the work
+branch and port the checkpoint there. Use the shared
+`SHORE_PLACES.square`, `SHORE_PLACES.stall` and gangway entries in venue logic, scene staging and
+`tests/26-festivals.test.js`. Keep the promenade's shore-save migration, test overlap evenings
+and quiet-rise access, and keep the material regression suite when resolving test files. The
+current checkpoint still targets the old pier. Confirm the six-festival distribution and the
+small Lantern Festival before Beacon Two before finishing 0.7.3.
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:

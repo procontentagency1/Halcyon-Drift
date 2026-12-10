@@ -445,9 +445,11 @@ of the slipway and old sanctuary, then compare the same pier at dawn, dusk and a
 
 ### 0.7.3 Festivals and friendship spec
 
-**Proposed 10 December 2026.** Build the festival system in one release with internal checkpoints.
-The release also adds the Calendar, birthdays, pet celebrations, friendship writing, dialogue
-portraits, the night fishing lamp and year-end lanterns.
+**Proposed 10 December 2026.** The Lantern Harbor venues below use the released
+[0.7.2.1 promenade](https://github.com/procontentagency1/Halcyon-Drift/blob/cf93abc6fc48b502dd042a212b269a7082c52c86/docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026).
+Build the festival system in one release with internal checkpoints. The release also adds the
+Calendar, birthdays, pet celebrations, friendship writing, dialogue portraits, the night fishing
+lamp and year-end lanterns.
 
 #### Calendar and annual festivals
 
@@ -457,11 +459,11 @@ beginning and exclude the end. Activities are optional, and missing them leaves 
 | ID and date | Stop and hours | Activity and reward | Host and sound |
 |---|---|---|---|
 | kite · Spring 7 · Beacon Kite Day | Beacon One, 10:00–17:00 | Follow five flight prompts with the lever. Three clean turns earn a Beacon ribbon. Retry during the event. | Pell and Kiki. Wood flute, string hum and soft clicks. |
-| flower · Spring 14 · Flower Festival | Lantern Harbor, 10:00–18:00 | Catch eight petals in 25 seconds with the lever. The boat show gives one point per living roof pot (up to four) and per distinct exterior decoration (up to two). Three points earn a commendation. Join to learn Petal rice. The stall sells Pearlberry and the Petal mat. | Marisol and the twins. Plucked strings and petal chimes. |
+| flower · Spring 14 · Flower Festival | Lantern Harbor, Festival Square, 10:00–18:00 | Catch eight petals in 25 seconds with the lever. The boat show gives one point per living roof pot (up to four) and per distinct exterior decoration (up to two). Three points earn a commendation. Join to learn Petal rice. The stall sells Pearlberry and the Petal mat. | Marisol and the twins. Plucked strings and petal chimes. |
 | lagoon · Summer 11 · Lagoon Day | Coral Mesas Lagoon, 10:00–17:00 | Follow three prompts along the jetty with one pet, Pip, or on a solo walk. Each option earns a Beacon ribbon if still unclaimed. The stall offers the Petal mat. | Mira. Reed melody, gentle percussion and rope bells. |
 | glass · Autumn 15 · Moonglass Evening | Moonglass Flats, 17:00–23:00 | Match three glass pairs. Repeat freely. Finish to learn Moonleaf poached fruit. The stall offers the Petal mat. | Ondo. Glass tones and a soft brush. |
 | watch · Winter 8 · Beacon Watch | Beacon One, 17:00–23:00 | Identify three flash patterns at your own pace. A numbered sequence is available with Reduce motion. Pell shares the Warm kelp rice recipe. | Pell and Tobi. Slow bass and three harbor bells. |
-| lantern · Winter 21 · Lantern Festival | Lantern Harbor, 17:00–01:00 | View year-end lanterns and claim any earned gifts. Leave whenever ready. | Marisol and the night cook. Warm strings and a fixed four-note lantern phrase. |
+| lantern · Winter 21 · Lantern Festival | Lantern Harbor, Festival Square, 17:00–01:00 | View year-end lanterns and claim any earned gifts. Leave whenever ready. | Marisol and the night cook. Warm strings and a fixed four-note lantern phrase. |
 
 Use existing Harbor and Beacon One landings, Mira's lagoon jetty and a temporary float at the known
 Flats stop. The eastern visits require the restored engine. Show that requirement in Calendar and
@@ -477,9 +479,25 @@ the first Lantern Festival to Beacon Two. The Build plan assigns Beacon Two to 0
 lanterns to 0.7.3. Proposed: hold the small Harbor celebration even before Beacon Two and add its
 story and new light in 0.7.4. Keep the Memories page in 0.7.5.
 
+#### Lantern Harbor venues on the promenade
+
+From the gangway, walk east on the quay to the Night Stall and Festival Square. Use the shared
+`SHORE_PLACES` entries `stall` and `square` from 0.7.2.1. Flower Festival games and entries,
+Sharing Moon suppers and year-end lanterns use the square. Marisol and the twins host the flower
+activities there, and Marisol and the night cook host the winter lights. Moon Market uses the
+Night Stall. On overlap evenings, the square opens the supper and the stall opens the market.
+Keep the Night Stall's regular service and rumour reachable during market hours. Outside events,
+the square still has its sign. Keep the musholla and chapel on the quiet rise behind the
+square, with their own sign interactions and a clear view of both buildings.
+
+Use the promenade's existing tap-to-walk and keyboard prompts for the venues. Prevent festival
+signs, host positions and decorations from covering the gangway, ordinary service targets or
+the two signs on the rise. Keep the square decor in cached layers within the promenade's
+2,400 canvas calls per frame budget, including during overlap evenings.
+
 #### Moon days, suppers and year-end lights
 
-- **Full moon, Moon Market:** Lantern Harbor, 18:00–01:00. The night cook and Ondo share a stall.
+- **Full moon, Moon Market:** Night Stall at Lantern Harbor, 18:00–01:00. The night cook and Ondo share a stall.
   Each of the seven friends can greet the player there. Sell items with existing sale prices
   through the same handlers and limits, and use existing tea and food prices. The market stocks
   one Petal mat per occurrence. It uses a plucked bass and a bell motif.
@@ -560,9 +578,11 @@ friend and recent line history. Annual IDs use year index; recurring IDs use abs
 unique rewards use stable item IDs. Keep the current and previous year's history plus lifetime
 unique ownership. Persist active contest best catch and committed grants. Apply item, payment,
 friendship and claim writes together. Old voyages start with empty event claims and preserve
-inventory, crop stock, existing equipment, friendships and beacon progress. Reject future
-claim IDs on import and verify isolation across voyages. Open panels, timers and selected
-Calendar day belong to the view.
+inventory, crop stock, existing equipment, friendships and beacon progress. Keep the 0.7.2.1
+shore migration: old pier positions map to the nearest landmark, the old upper walk maps to the
+square, and valid promenade positions keep their coordinates. Loading at a venue never starts,
+charges for or claims an event. Reject future claim IDs on import and verify isolation across
+voyages. Open panels, timers and selected Calendar day belong to the view.
 
 **Art and sound.** Compare the ordinary Harbor, Flower Festival, temporary Flats landing, year-end
 square at 4/8 lights and Calendar/portraits at 390×844, 844×390, 560×283 and desktop. Give each venue
@@ -574,7 +594,10 @@ text, and Reduce motion. Physical-phone playtest checks sound, controls and remi
    midnight, new/full moon, overlapping events, year rollover, eastern access and aboard services.
 2. Six annual venues, moon events, suppers, rewards and Pearlberry. Test reachability, back aboard,
    retries and untimed mode, date and clock boundaries, contest catch qualification, duplicate claims,
-   stock migration, and market purchases and sales.
+   stock migration, and market purchases and sales. Use the shared `square`, `stall` and `board`
+   locations in the harbor fixtures. Check touch and keyboard at both venues, same-evening market
+   and supper, the ordinary stall and sanctuary signs, and an old upper-walk save loaded at the
+   square on a festival date.
 3. Birthdays and writing, portraits, lamp and year-end lights. Test same-day and weekly caps,
    absent Ondo, pet migration, unique keepsakes, line history, legacy festivals, 4/8 thresholds,
    equipping and removing the gear, visible night lighting without an odds change, and save round-trip.
