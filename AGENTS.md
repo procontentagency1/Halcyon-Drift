@@ -362,7 +362,7 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The 0.6.3.2 suite passed **560 checks across 24 files** with no failures (0.6.3.1: 529 across 23).
+- The 0.6.3.3 suite passed **561 checks across 24 files** with no failures (0.6.3.2: 560).
 - Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
   Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,
   nighttime at the east edge 1,610, and Ondo with three pets 1,280. The HUD is HTML.
