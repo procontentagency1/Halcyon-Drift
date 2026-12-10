@@ -267,7 +267,7 @@ without its corporate villain, which would fight the cozy tone and the story:
 | Saloon | The night cook (0.7.2) |
 | Clothes | The tailor at Fernwick (0.11) |
 | Furniture | Marisol, then the painter at Coralcourt (0.11) |
-| Secret shop (Krobus) | Tidefolk barter |
+| Secret shop (Krobus) | Tidefolk barter, in their village under Kelp Cathedral (an old octopus helps behind the counter) |
 | Night market | The Moon Market, every full moon |
 
 ## A day

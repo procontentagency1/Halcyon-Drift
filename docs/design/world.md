@@ -61,6 +61,7 @@ need to finish an act within its season.
 | **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Chapter 5 |
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
+| The Tidefolk child (named in the 0.11 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
 | The blacksmith (to design in the 0.8 spec) | Lantern Harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
 | The keeper of the library and museum (to design) | Lantern Harbor | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
 | The night cook (to design) | Lantern Harbor | A noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
@@ -135,11 +136,12 @@ chapter's character sheet; names of new people come later):
 | The salvage captain | Saltmarrow | Elder, tall, broad | Big beard, captain's coat and hat | Burgundy | Spyglass · looks through it |
 | Hum | Kelp Cathedral | Tidefolk, medium | Fins, glowing patterns, wraps | Sea teal | Shell horn · sways, singing |
 | The song teacher | Kelp Cathedral | Tidefolk elder, tall | Long fins, wraps | Pale violet | Chime staff · hums |
+| The Tidefolk child | Kelp Cathedral | Tidefolk child, small | Short fins, a shell-bead wrap, glowing freckles | Soft aqua | A net bag of shells · peeks from behind things |
 | The last keeper | Spireback Atolls | Adult, tall, slim | Hood, oilskin coat | Storm grey | Lantern key · watches the sky |
 | The storm fisher | Spireback Atolls | Adult, medium, broad | Knitted cap, thick jumper | Deep red | Heavy rod · casts |
 | Director Vale | The Beacon Guild | Elder, tall, slim, very upright | Long Guild coat with silver trim | Midnight blue | Pocket watch · checks it |
 
-Spread: 2 children and a teenager, 7 elders, 2 Tidefolk (one elder), 2 hijabs, 3 beards, every height and build.
+Spread: 3 children and a teenager, 7 elders, 3 Tidefolk (one elder, one child), 2 hijabs, 3 beards, every height and build.
 
 ### Every place worth returning to (decided 8 December 2026)
 
@@ -157,22 +159,54 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 | Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
 | Coralcourt | 3: Sora, Ilo and the painter (wallpaper, the furniture catalogue, paint for buildings) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
 | Saltmarrow | 3: Juno, the engine mechanic (parts, help with Refits) and an old salvage captain (wreck relics, the story of Wren's first boat) | Juno's salvage contracts; wreck relics for Collections | 5 |
-| Kelp Cathedral | 2: Hum and a Tidefolk song teacher (the songs) | Song barter with the Tidefolk; song-pearls | 6 |
+| Kelp Cathedral | 3: Hum, a Tidefolk song teacher (the songs) and the Tidefolk child (met in chapter 4) | Song barter with the Tidefolk; song-pearls | 6 |
 | Spireback Atolls | 2: the last keeper and a storm fisher (legendary fish hints, a rough-sea contest) | Big catches on rough-sea days; storm glass | 7 |
 | At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |
 
-That is 25 people and Director Vale, inside the target. About ten still need a character sheet, two or
+That is 26 people and Director Vale, inside the target (the Tidefolk child added 10 December 2026). About ten still need a character sheet, two or
 three per chapter, but each already has a role; their names and natures are written in the chapter's spec.
 
 - **Life at sea too:** each route has its own encounters (other fishers, a boat in trouble to help,
   which ties to Faith and kindness) and daily surprises of its own, so the crossing feels inhabited.
 - **Towns become physical step by step (decided 8 December 2026):** from chapter 3 (Fernwick, 0.9) every
   new town gets a **walkable dock street one screen long**, built on the harbor boardwalk of 0.7.2, with
-  its people standing and walking on their routines; shops and trades stay panels. Hush Atoll (chapter
+  its people standing and walking on their routines; shops and trades stay panels. Streets are built
+  in **tiers** (decided 10 December 2026): stairs and ladders up to walkways, a roof garden or a
+  lookout, so a town is explored up as well as along. Hush Atoll (chapter
   1, before the boardwalk is proven) gets its street with Fernwick. After 1.0 one town per update is
   widened (1.1 Fernwick, 1.2 Coralcourt, …). Town panels keep an illustration with the people in it.
 - **Missions are spread on purpose:** a new chapter adds its town's mission source, so the harbor never
   holds every goal.
+
+### The Tidefolk (decided 10 December 2026)
+
+The Tidefolk are amphibious: their real home is under the sea, and they come on land when they choose.
+They need no helmet and swim freely, which is also why people need one.
+
+- **Their village** lies on the seabed under Kelp Cathedral: houses of coral and shell, song lanterns, a
+  kelp garden. The only town under the sea, as small as a dive site (2 to 3 screens), opened in chapter
+  6 (0.13).
+- **On land they like wet places:** they sit at the end of a jetty with their feet in the water, rest in
+  tide pools, and come more often in rain and morning fog. They keep routines like everyone else (Hum:
+  mornings in the village, the harbor jetty at midday, home to the sea at dusk). The body kit gets a
+  **swimming pose** (fins moving) beside the walking one, in that version's art.
+- **They swim beside the player:** Hum and the child now and then keep the Teacup or the diver company.
+- **A mystery built slowly,** so they never appear out of nowhere (the legends' rule: a myth that turns
+  out true):
+
+  | When | What the player sees |
+  |---|---|
+  | 0.8, the harbor seabed | A quick shadow in the distance that darts away; faint singing |
+  | 0.10, diving | Wet webbed footprints on the jetty some mornings; small shells left on a song-stone |
+  | Chapter 4 (0.11) | The frightened Tidefolk child; the player helps them home |
+  | Chapter 6 (0.13) | The village opens; Hum, the barter, the songs |
+  | After the ending | They visit the harbor and join the festivals |
+
+- **The Tidefolk child** (cast table above) is the player's friend under the sea from chapter 4, the
+  first bridge to the Tidefolk before Hum.
+- **The Tidefolk barter** (the secret shop, `docs/design/harbor.md`) is in the village; an old octopus
+  helps behind the counter, a small funny touch, not a shop of its own.
+- **No other sea peoples** (no merfolk of other kinds): one people drawn deeply beats several thin ones.
 
 ### Wren's writings (decided 8 December 2026)
 

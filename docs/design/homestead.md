@@ -41,7 +41,8 @@ in the game today, and the roof pots stay the first little garden.
   animals. The dive ladder is reached from a dry space inside the Kettle and opens with the underwater
   layer in 0.10. The first dive requires no separate room purchase. A larger or adjacent dry room
   remains a possible cabin expansion. Use the helmet and swim left or right between habitats. The
-  submarine still goes to the deeper seabed and Deep Caves.
+  same ladder takes the player diving at the dive sites (0.10). The Teacup still goes to the deeper
+  seabed and the Deep Caves (`docs/design/sea.md`, Under the sea).
 - **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days) and laid
   out freely (plots, coops, machines, chests, decorations). Grandpa's raft (24 spots in the game today)
   is the first; a Glasshouse section, safe from season change, comes in year two. At most 4 or 5

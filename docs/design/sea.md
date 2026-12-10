@@ -135,14 +135,79 @@ pace. We take its loops, not its size, and keep them light (never overwhelming):
 6. **Rumours at the night cook's stall,** like an innkeeper's: a hint of a place, a fish or a legend,
    once a day if asked (0.7.2).
 
-### Underwater exploration (long-term proposal)
+### Three layers: up, along and down (decided 10 December 2026)
 
-Start with a dive bell at one wreck, then consider a small submersible launched from the Kettle
-for deeper routes. Prototype one wreck with a few connected rooms, salvage and one optional
-encounter. Try creatures with readable patterns that the player can avoid, ward off with light,
-or engage in a light encounter. If the player runs low on energy or gets overwhelmed, return
-them to the Kettle with the materials they already gathered. Saltmarrow Wrecks and Kelp Cathedral
-are possible settings. The submersible has no assigned release.
+A 2D game can still feel wide. Exploration goes three ways, each small and full, never endless:
+
+- **Up:** the **beacon towers** can be climbed; from the top the chart around them fills in and the
+  horizon shows the next place to go (from 0.7.4, Beacon Two first; Beacon One gets its stair in the
+  same version). The Kettle's mast gets a **crow's nest** (0.7.4): climb it at sea to see further ahead
+  for a moment. Towns are built in **tiers** with stairs and ladders (upper walkways, a roof garden, a
+  lookout), from the first dock street in 0.9 on (`docs/design/world.md`, Every place worth returning
+  to).
+- **Along:** the routes of the chart (above).
+- **Down:** dive sites, diving and the Teacup (below), and the Deep Caves.
+
+### Under the sea: dive sites, diving and the Teacup (decided 10 December 2026)
+
+Replaces the earlier long-term proposal (a dive bell at one wreck, then a submersible).
+
+**Dive sites, not a second world.** The seabed is not as wide as the surface. Each route has one or two
+**dive sites**, marked by a special buoy, plus one by Lantern Harbor: about 10 to 12 by 1.0. A shallow
+site (diving) is 2 to 3 screens wide and 1 deep; a deep site (the Teacup) 2 to 3 wide and 3 to 4 deep.
+Reef or cliff walls close the edges, so no one swims off and gets lost.
+
+**The Kettle can't be lost.** Every dive starts from the Kettle anchored right above the site, with a
+guide line hanging down to it. Surfacing always returns the player to the Kettle, and a "Back to
+Kettle" button works at any time. The Teacup is lowered from the Kettle and comes back to her too.
+
+**Two ways down, two different jobs:**
+
+| | **Diving** (snorkel, then helmet) | **The Teacup** (the submarine) |
+|---|---|---|
+| Role | The hands: shallow, close, by hand | The reach: deep, dark, far |
+| Gets | Small critters with a hand net (crabs, seahorses, sea cucumbers), shells, pearls, seaweed | Deep fish shoals with the rod (the same fishing mini-game), scans of large creatures and legends, deep salvage |
+| Fish | **Never.** Fish come only from the rod, so diving never replaces fishing | Only with the rod, at deep shoals |
+| Limit | Depth only; no oxygen meter; uses energy; tired means a safe return to the Kettle | Hull, lamp, pressure; upgrades open each band |
+| Controls | Free in four directions, the same as the Teacup | Free in four directions |
+| When | From the Kettle in 0.10 (the cabin's dive ladder, which also reaches the homestead's underwater layer) | 0.8: free movement and a small seabed under the harbor; then each chapter adds its route's sites |
+
+One **Diving** skill covers both. The Teacup's claw arm is dropped: what it would grab is the diver's
+job. Each later chapter adds its route's sites and one key Teacup upgrade (a brighter lamp, the pressure
+hull, the drill, the sonar, the propeller), at most one new track per version as always. The **Deep
+Caves** stay the combat "mine" (below); dive sites have no monsters.
+
+**Bounded depth, in bands:** shallow (diving), twilight (the Teacup), midnight (the pressure hull), and
+the Trench (after 1.0). Each site shows "Explored 80%" on the chart. Only the Deep Caves' floors go on
+without end, and only after the ending.
+
+**Never empty: location kits.** Every site is built from the same small kits, repeated on purpose, so it
+is easy to make and never lonely:
+
+- **Wayfin song-stones**, the repeated monument: each holds a few notes of the Wayfin song; collect a
+  route's notes to open something there (a hidden grotto, a legend, a memory of Wren).
+- Wrecks in three sizes, air-pocket grottos, Tidefolk lantern posts (lights to find the way, never
+  shrines), coral and kelp gardens, glowing vents, pearl beds, old research posts.
+- **Density:** something to find every 15 to 20 seconds. At least one song-stone, one wreck, one shoal,
+  one critter patch and one small story per site.
+- **Each day is a little different:** shoals move, currents follow the tide.
+
+**Who is down there** (no new people, except one Tidefolk child; see below):
+
+- **Juno's salvage contracts** (chapter 5) and **Anwen's research buoys and scans** (from chapter 1).
+- **The Wayfin calf** swims alongside and guides the player to song-stones.
+- **An old turtle** who shows the way at the first sites.
+- **The Tidefolk** (`docs/design/world.md`, The Tidefolk): glimpses from 0.8, their village in chapter 6.
+
+**Missions under the sea:** salvage, research, freeing creatures caught in old nets, lost things to
+return, secret notes and legends.
+
+### The Tidefolk at sea and on land (decided 10 December 2026)
+
+See `docs/design/world.md`, The Tidefolk: their village under Kelp Cathedral, their life on land, the
+clues before chapter 6 and the named Tidefolk child.
+
+### The Deep Caves
 
 **Deep Caves: submarine combat and sea companions (decided with the owner, 8 December 2026).**
 Inspired by the feel of Stardew's mines (not its content). Not the same as the 0.7 tidal cave, which
@@ -309,3 +374,18 @@ silhouettes that move in their own ways, then reel against a tension bar. On a f
 harder and rare ones rise. Every species has size and quality stars in the logbook. *Later:* overnight
 nets and crab pots, spear dives with the dive bell, an anchor mode where nets fill slowly. The legendary
 fish is Ama's Daughter (abyss, full moon, once a year).
+
+**Fish come only from the rod (decided 10 December 2026),** from the Kettle or from the Teacup at deep
+shoals; diving never catches fish, so fishing always stays the way to get them.
+
+**Easier and better fishing (decided 10 December 2026).** The mini-game has three ways to lose a fish
+today: hooking too late, the line snapping under tension, and the fish slipping away. Fishing is the
+first thing the player does every day, so it must feel good from the first cast:
+
+- **Common fish are forgiving:** a wider window to hook, and the line does not snap early in the game
+  (0.6.2).
+- **The challenge is kept for rare and legendary fish,** so "I got it!" still means something.
+- **Losing a fish costs nothing:** the bait is not used up; cast again.
+- **"Relaxed fishing"** in the settings menu (0.6.2) for players who want it fully calm.
+- **The Fishing skill makes it easier,** for example small fish are caught at once at a high level.
+- **Richer catches:** quality stars, size and tackle that changes the game (already planned).

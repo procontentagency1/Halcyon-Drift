@@ -73,6 +73,8 @@ Added proposed 1.0 daily-play scenarios and checks for repetitive sailing, docki
 Recorded the approved Sailing skill Turbo and its fuel, glide and Throttle Up rules in the 1.0 design.
 Recorded the approved 0.9 garden plan and 0.10 ranch design: walk-up care panels, visible roaming
 animals, a cabin dive ladder and habitat-specific underwater work. Added comparisons for the phone playtests.
+Design (10 December 2026): three layers of exploration, dive sites, diving and the Teacup, easier fishing,
+and the Tidefolk living under the sea (`docs/design/sea.md`, `docs/design/world.md`).
 
 ## 0.6.0 Friends and Pets (December 2026)
 
