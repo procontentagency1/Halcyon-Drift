@@ -409,12 +409,12 @@ line with the decisions (clearer names, supplies, Beacon One dim).
    **tap areas stay as big as today** for everyone (children are not harder to tap: phones first).
 
 6. **New buildings brought up to the old harbor's look.** First an audit with before screenshots on a
-   phone and PC of everything drawn since 0.5.2: Mira's house, Ondo's boat, the mailbox and Penny,
+   phone and PC of everything drawn since 0.5.2: Ondo's boat, the mailbox and Penny,
    Rusty and Tobi's shed, the Pet Corner aboard, the twins' things, the turtle. Each that falls short
    gets the old harbor's touches: dark outlines, plank, shingle or canvas texture, one or two
    lived-in details (a flower box, a lantern, a rope, a sign), and windows that glow at night. **Mira's
-   house is drawn as one piece that can be placed anywhere**, because it moves to the Coral Mesas lagoon
-   in 0.7.2. All of it stays in cached sprites. **Pets in the cabin** look faint next to people in the
+   house waits** (owner, 10 December 2026): it is redrawn once, in 0.7.2, when it moves to the Coral
+   Mesas lagoon, so the work is not done twice. All of it stays in cached sprites. **Pets in the cabin** look faint next to people in the
    PC screenshot (`pets-cabin-pc.png`): give them the same outline weight as people.
 
 7. **Beacon One dim, not dark.** The unlit beacon shows a weak, slow blink at its top (a small live
@@ -467,7 +467,7 @@ A save from 0.6.0 loads unchanged (checked in `02-save-migration`).
 |---|---|---|
 | A | The body kit in `personRaw`, the cache per person, the silhouette test (failing) | — |
 | B | The seven people redrawn; idle actions; bubbles and taps by height; silhouette test passes | **A lineup screenshot of the seven, before and after, for the owner's yes before part C** |
-| C | The building audit and the redrawn buildings; pets' outlines in the cabin; Beacon One's blink | Before and after screenshots on a phone |
+| C | The building audit and the redrawn buildings (not Mira's house, which waits for 0.7.2); pets' outlines in the cabin; Beacon One's blink | Before and after screenshots on a phone |
 | D | Clearer names, supplies, Pell's and Marisol's lines; tests updated | — |
 | E | Fixes from the owner's playtest; performance check; full suite; release | The release on Pages |
 

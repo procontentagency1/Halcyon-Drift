@@ -87,6 +87,7 @@ spread over the world, fuel in every town, and small fixes to who lives and work
 Build plan audited (10 December 2026): 0.6.3 the ring sea foundation added, 0.11 split in two, Wren's
 logbook pages before Beacon Two, the economy simulator in 0.7.1, at most one big system per version.
 The 0.6.1 Art pass spec written (`docs/design/world.md`), with a check of today's people and buildings.
+Mira's house is redrawn in 0.7.2, when it moves to the Coral Mesas lagoon, not in 0.6.1 (owner, 10 December 2026).
 
 ### Changed
 

@@ -189,7 +189,8 @@ wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with I
 (both decided 8 December 2026).
 
 - **0.6.1 spec** approved by the owner on 10 December 2026 (`docs/design/world.md`, 0.6.1 spec: the
-  Art pass); build it on `work/0.6.1-art`, part A first.
+  Art pass); built on `work/0.6.1-art`. Parts A and B (the body kit, the seven people) are done and
+  accepted; part C (buildings without Mira's house, pet outlines, Beacon One's blink) is next.
 - **Blocks 0.6.1's last part:** has the owner played 0.6.0 on a phone, and what felt wrong? 0.6.1 includes those
   fixes. If there is no playtest yet, the art pass can start with the body kit and the buildings, and
   the fixes join it before release.
@@ -205,7 +206,7 @@ here, each with the version it blocks.
   new characters look too much alike, and the new buildings are not beautiful enough. Give each person
   a distinct silhouette, palette, clothes, hair, age and a prop from their job, using the body kit and
   the cast table (`docs/design/world.md`, How people look); bring the new buildings
-  (Mira's house, Ondo's boat and the like) up to the soft, textured look of the old harbor. Show the
+  (Ondo's boat and the like; Mira's house in 0.7.2, when it moves) up to the soft, textured look of the old harbor. Show the
   owner before and after screenshots on a phone, and propose the plan first.
 
 ## Known issues and limits

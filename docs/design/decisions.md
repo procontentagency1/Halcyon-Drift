@@ -368,3 +368,6 @@ version, go in 0.7.4 and 0.7.5 (Turbo with the skill branches).
 **10 December 2026, by the owner:** the 0.6.1 Art pass spec approved (`docs/design/world.md`),
 including Pell's line "Forty years I've kept her blinking. Barely." and Marisol's "…the only one from
 the harbor who kept sailing out"; clothes vary in shape and colour, no two people alike.
+
+**10 December 2026, by the owner:** the seven people's new look (0.6.1 part B) accepted. Mira's
+house is not redrawn in 0.6.1: it is redrawn once in 0.7.2, when it moves to the Coral Mesas lagoon.
