@@ -46,6 +46,22 @@ function setTextSize(v) {
   setPref('text', v);
   document.documentElement.style.setProperty('--ts', v);
 }
+// Screen layout (0.6.3.1): Button size scales every HUD button; Hand mirrors the bottom row.
+const HUD_SIZES = [
+  ['Small', 0.85],
+  ['Normal', 1],
+  ['Large', 1.18]
+];
+function setHudSize(v) {
+  if (!HUD_SIZES.some(t => t[1] === v)) v = 1;
+  setPref('hs', v);
+  document.documentElement.style.setProperty('--hs', v);
+}
+function setHand(v) {
+  v = v === 'left' ? 'left' : 'right';
+  setPref('hand', v);
+  document.getElementById('hud').classList.toggle('lefty', v === 'left');
+}
 const MO = (full, calm) => (CALM ? calm : full);
 const STY = (() => {
   const q = new URLSearchParams(location.search);

@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.6.3 "The ring sea foundation"**.
+A personal side project by Ardy. Current version: **alpha 0.6.3.1 "A quieter screen"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -25,7 +25,7 @@ generated with Web Audio, so there are no image or audio files.
   same way with no build command.
 
 Progress is saved in the browser (`localStorage`), per device and per site: a save on the phone is
-separate from a save on the PC. Use **Menu (the helm) → Settings → Export save** on one device and **Import save** on
+separate from a save on the PC. Use **Menu → Settings → Export save** on one device and **Import save** on
 the other to move your progress. Settings keeps up to three voyages (save slots) per browser.
 
 ## Controls
@@ -37,16 +37,18 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 | Second action in reach | small button above it | `G` |
 | Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |
 | Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
-| Wren's chart | the ring bar, porthole clock or goal ribbon | `M` |
+| Wren's chart | the porthole clock, the goal ribbon, or the ring bar (tap its chip first to open it) | `M` |
 | Bag | the bag button above the lever | `B` |
-| Logbook, Settings | the helm (top right) | `L`, `Esc` |
+| Logbook, Settings, Recent messages | the Menu chip (top right); tap a message to read it in full | `L`, `Esc` |
 | Decorate (in the cabin) | Decorate button | `Q` |
 | Close a panel | ✕ or swipe it down | `Esc` |
 | Tend things, chat with friends | tap them | click them |
 
 Tap or press the action once to open the **Sleep** or **Dock** confirmation. In the garden, each
 plot shows its next action and growth progress. Clear moss before watering or harvesting a covered plot.
-The ring bar shows the Kettle’s position and estimated sailing times to either side. At the edge of
+The ring bar shows the Kettle’s position and estimated sailing times to either side for a few
+seconds when you set off or arrive, then just the stop's name. **Settings → Screen layout** sets the
+button size, left or right hand, the ring bar (Brief or Always) and a Minimal screen. At the edge of
 the home waters, fog turns the Kettle back gently without using fuel.
 
 ## Develop

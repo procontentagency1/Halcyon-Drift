@@ -4,6 +4,45 @@ How the game's screens look and work on phone and PC: the HUD, panels, toasts, t
 The look itself was decided on 8 December 2026 ("the Kettle and Wren's logbook", `docs/DESIGN.md`,
 Art direction); this file holds the specs that build it.
 
+## 0.6.3.1 spec: a quieter screen (approved by the owner on 10 December 2026; built the same day)
+
+The owner looked at 0.6.3 sideways on a phone and found the play screen far too full: a three-line
+message over the top, the meters under it, a three-column ring bar on the Cast button, a big helm.
+The owner asked for an audit, chose from a phone mock-up (a private Claude canvas, not in this
+repository) and asked for the settings in the same release. It changes the 0.6.2 HUD below; where they
+differ, this section wins.
+
+**Rule:** show only what changes or can be used now.
+
+1. **Meters at the very top.** A thin strip (24 px) at the top centre that never moves. A low meter
+   turns pink and shows its word in its own cell ("Fuel low", "Energy low", "Hull worn"); a hidden
+   live region still reads it out.
+2. **One line under the meters:** the goal ribbon, or the newest message in its place on every screen.
+   Messages never stack: only the newest shows, clamped to one line sideways and two upright, with a ›
+   when cut and a longer stay (4.6 s instead of 3.4 s). A tap opens **Recent messages** (the last 30 of
+   the session, not saved; also a button in the Menu sheet).
+3. **Menu:** option C of three (text, a small helm, or both), a glass chip with the wheel and the
+   word "Menu", 34 px tall with a 44 px tap area. The porthole clock is 56 px upright and 52 sideways.
+4. **Ring bar:** one 28 px line centred under the goal (left stop and time, the current stop, right
+   stop and time; short names on narrow phones). It shows in full for 4 seconds when the Kettle starts
+   sailing or reaches a new stop, then shrinks to a chip with the current stop's name (the owner's
+   idea, "muncul sebentar lalu minimized"). A tap on the chip opens the full bar for 6 seconds; a tap on
+   the full bar opens Wren's chart. It never sits in the action column.
+5. **Bottom row:** the lever and Bag on one side, Cabin, Cast and Dock on the other. Sizes upright:
+   Dock 84, buttons 50, lever 136 by 60; sideways: Dock 76, buttons 46, lever 150 by 52.
+6. **Settings → Screen layout** (device settings in `SETS`, like Text size): Button size (Small 0.85,
+   Normal 1, Large 1.18, scaling every HUD size through `--hs`), Hand (Left mirrors the bottom row),
+   Ring bar (Brief or Always), Minimal screen (after 6 s without input, not sailing and no message, the
+   Menu, goal, ring bar, Cabin, Cast and the clock's caption fade out and cannot be hit, the lever and
+   Bag dim to 30 %; the clock, the meters and Dock stay; any touch or key wakes them). Free dragging of
+   each button was left for later, if the presets are not enough.
+7. "Turn your phone sideways" shows once per device, for 9 seconds.
+
+**Tests:** `tests/18-interface` (the top line, Menu chip, sizes, messages and Recent messages),
+`tests/21-ring-sea` (the one-line bar fits at 390×844, 360×640 with large text and 844×390, its tap
+area, the chip and the roof), and the new `tests/22-hud-layout` (Screen layout through the Settings
+sheet, a reload, Minimal screen and the one-time hint).
+
 ## 0.6.2 spec: the Interface (look approved by the owner on 10 December 2026; built the same day)
 
 The phone mock-up is a private Claude canvas (not in this repository). The owner reviewed it in

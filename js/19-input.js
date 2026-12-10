@@ -92,11 +92,21 @@ el.deco.addEventListener('click', () => {
   deco = !deco;
   if (deco) toast('Tap a dotted spot to place furniture, or a wall for wallpaper.');
 });
-for (const control of [el.obj, el.clock, el.ring]) {
+for (const control of [el.obj, el.clock]) {
   control.addEventListener('click', () => {
     if (!paused) openMap(control);
   });
 }
+// The ring chip opens into the full bar; the full bar opens Wren's chart.
+el.ring.addEventListener('click', () => {
+  if (paused) return;
+  if (el.ring.classList.contains('mini')) ringExpand();
+  else openMap(el.ring);
+});
+el.toast.addEventListener('click', () => {
+  if (!paused) openMessages();
+});
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => (lastInput = performance.now()), true);
 $('#bBag').addEventListener('click', () => openBag());
 $('#bMenu').addEventListener('click', () => openHelm());
 let dragDepth = null,

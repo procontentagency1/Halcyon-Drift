@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.3 released; next: phone playtest and the 0.7.1 spec).
+**Last updated: 10 December 2026** (0.6.3.1 A quieter screen built; next: the owner's go to release it, the phone playtest, then the 0.7.1 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.3 The ring sea foundation**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.3.1 A quieter screen** (a fix release on top of 0.6.3 The ring sea foundation, 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -131,6 +131,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
 | 0.6.2 (released) | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
 | 0.6.3 (released) | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
+| 0.6.3.1 | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
 | **0.7.1 (next)** | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
@@ -157,8 +158,10 @@ request types. Bring phone-playtest feedback into that spec.
 - **Save transfer and voyages (0.6.2):** helm → Settings → Export save / Import save with an `HD1:`
   code, acting on the voyage being played; three voyages per browser (`KEY` = `voyKey(VOY)`);
   `?debug=1` shows the playtest tools in Settings. Device settings (`SETS`) are not in a save.
-- **HUD (0.6.2):** porthole clock and ribbon open the map, the helm holds Logbook, Map and Settings,
-  the sailing lever sets `I.l`/`I.r` from 0 to 1. Before/after pictures: `node tests/tools/shots.js
+- **HUD (0.6.2, quieter in 0.6.3.1):** porthole clock and ribbon open the map, the Menu chip opens the
+  helm sheet (Logbook, Map, Settings, Recent messages), the sailing lever sets `I.l`/`I.r` from 0 to 1.
+  0.6.3.1: meters always on top, one line for the goal or the newest message, the ring bar brief then a
+  chip, Settings → Screen layout (`AGENTS.md`, Core ideas, HUD; spec in `docs/design/interface.md`). Before/after pictures: `node tests/tools/shots.js
   <name> 2` and `tests/tools/panels.js`.
 - **Pets (0.6.0):** two places aboard, a third from Tobi's Pet Corner; Mira's adoptions, the harbor
   cat, Rusty's puppy and the rescued turtle share them. Pip has his own place and follows on request.
@@ -168,9 +171,12 @@ request types. Bring phone-playtest feedback into that spec.
 - **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
   garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
   people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
-- **0.6.3 phone playtest:** the ring bar sits below the meters in portrait and shifts right in
-  short landscape so the roof pots stay tappable. At 560×283 it fits alongside the meters, clear
-  of dockside taps. On a physical phone, check navigation, both fog turns and the arrival sounds.
+- **0.6.3 phone playtest:** since 0.6.3.1 the ring bar is one line under the goal, centred, and
+  shrinks to a chip after a few seconds. On a physical phone, check navigation, both fog turns and the
+  arrival sounds, and that the bar and the chip are clear of the roof pots sideways.
+- **0.6.3.1 phone playtest:** ask the owner whether the screen now feels calm enough; whether the
+  Menu chip, the one-line messages and Recent messages are easy to find; how Large buttons, the left
+  hand and Minimal screen feel. Free dragging of buttons waits for this answer.
 - **0.6.3 route measurement:** fixed 60 Hz browser simulation, steering from rest with a restored
   base engine, full fuel and hull, and no lit current. Between neighboring stops, west to east:
   8.3 s and 4.9 fuel, 16.3 s and 9.8 fuel, 18.4 s and 11.1 fuel, 22.6 s and 13.7 fuel. Travel
@@ -178,6 +184,9 @@ request types. Bring phone-playtest feedback into that spec.
 - **0.6.3 canvas measurements:** harbor 1,693 calls/frame, sea 1,405, Mesas 1,405, Flats 1,395,
   west edge with weather fog 1,063, east edge at night 1,610, and Ondo with three pets 1,280.
   All were within the existing scene budgets. Numbers are browser measurements.
+- **0.6.3.1 checks (10 December 2026):** full suite 529 passed, 0 failed across 23 files after the last
+  code change; canvas calls unchanged (sea 1,407, rain at harbor 1,811; the HUD is HTML). Phone views
+  checked in Chromium emulation at 390×844, 844×390, 360×640 and PC, not on a real phone.
 - **0.6.3 checks:** full Playwright release suite, 498 passed and 0 failed across 22 files.
   Format and diff checks passed. The phone views were checked in Chromium emulation. The GitHub
   Pages deployment of release commit `8f01de8` succeeded, and browser verification found alpha 0.6.3
@@ -224,6 +233,11 @@ The owner can overturn any of them: if they do, update the design files and this
 here, each with the version it blocks.
 
 ## Owner feedback to act on
+
+- **The play screen is far too full** (owner, 10 December 2026, from 0.6.3 sideways on a phone): fewer
+  things at once, a smaller text Menu, meters always at the very top, and the player able to arrange
+  the buttons. **Done in 0.6.3.1** with presets (Button size, Hand, Ring bar, Minimal screen); free
+  dragging waits for the owner's playtest.
 
 - **Art pass as 0.6.1, before 0.7 adds more people and buildings** (owner, 8 December 2026): the
   new characters look too much alike, and the new buildings are not beautiful enough. Give each person

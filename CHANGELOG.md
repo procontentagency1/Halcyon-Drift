@@ -13,6 +13,45 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.6.3.1 A quieter screen (December 2026)
+
+A fix release after the owner's first look at 0.6.3 on a phone: the play screen showed too much at once.
+The spec is in `docs/design/interface.md` (0.6.3.1 spec).
+
+### Changed
+
+- **The meters sit at the very top** in a thin strip, and nothing moves them any more. A low meter turns
+  pink and names itself inside the strip ("Fuel low") instead of under it.
+- **One line under the meters:** the goal, or the newest message in its place. Only one message shows
+  at a time; a long one is cut to one line sideways (two upright) with a ›, stays a little longer, and a
+  tap opens **Recent messages** with every message of this session in full (also in the Menu sheet).
+  Upright, messages no longer float over the water.
+- **Menu is a small chip** with the helm's wheel and the word "Menu", instead of a brass circle as big
+  as the clock. The porthole clock is smaller too (56 upright, 52 sideways).
+- **The ring bar is one thin line** under the goal, centred, instead of a three-column box that sat on
+  the Cast button sideways. It shows in full for about four seconds when the Kettle sets off or reaches
+  a new stop, then shrinks to a chip with the stop's name; tap the chip to see the stops either way,
+  tap the full bar for Wren's chart.
+- Buttons are a little smaller on phones (Dock 84 upright, 76 sideways; the lever 150 by 52 sideways).
+- "Turn your phone sideways" shows once on a device, for a few seconds.
+
+### Added
+
+- **Settings → Screen layout:** Button size (Small, Normal, Large), Hand (Left mirrors the bottom row:
+  the actions on the left, the lever and Bag on the right), Ring bar (Brief or Always) and **Minimal
+  screen** (after a quiet moment only the clock, the meters and the big action stay; a touch or a key
+  brings the rest back). These are device settings, like Text size, and are not part of a voyage.
+
+### Fixed
+
+- **Sideways, the ring bar covered the Cast button** (0.6.3). Cause: the bar was moved to the right
+  column on short landscape screens to keep the roof pots clear, which is where Cast sits above Dock.
+  Fix: the bar is a single 28 px line centred under the goal (with a 40 px tap area), clear of both
+  the roof and the action column, and it shrinks to a chip after a few seconds.
+- **Sideways, a long message pushed the meters down** (0.6.2). Cause: the message took the goal's
+  place above the meters and wrapped to several lines. Fix: the meters come first and the message is
+  clamped to one line.
+
 ## 0.6.3 The ring sea foundation (December 2026)
 
 See the [sea design and version spec](docs/design/sea.md#063-spec-the-ring-sea-foundation-approved-10-december-2026).
