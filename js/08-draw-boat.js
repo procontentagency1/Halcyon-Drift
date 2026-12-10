@@ -460,6 +460,7 @@ function drawPerson2(c, x, y, dir, walk, rod, amt = 0, o = null) {
     iph = q.ph || 0,
     th = T * 2.2 + iph,
     blink = (T + iph) % 4.3 < 0.12;
+  if (q.kit) return drawKitPerson(c, x, y, dir, walk, amt, q, th, blink, rod);
   // standing still: the only motion is a sub-pixel breath, so the pose is cached in 16 breath steps
   // (the reflection pass reuses the same cache at its own scale: one image copy per person)
   if (amt < 0.01) {

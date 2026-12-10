@@ -147,7 +147,7 @@ function chatCue(c, id, x, y) {
   if (!f || !friendNear(id) || scene === 'dive') return;
   const ev = nextHeartScene(id);
   if (f.t === S.day && !ev) return;
-  const b = y - 44 + Math.sin(T * 2.4) * MO(1.5, 0);
+  const b = y - headTop(NPCS[id].look) - 9 + Math.sin(T * 2.4) * MO(1.5, 0);
   cached(
     c,
     ev ? 'chat-cue-event' : 'chat-cue',

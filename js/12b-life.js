@@ -85,7 +85,7 @@ function drawFriend(c, id, footY) {
   }
   if (nearS !== 1) return; // no words in the reflection
   if (talk.id === id)
-    saying = { x, y: footY - 46 }; // drawn last, over gulls and the boat (drawSaying)
+    saying = { x, y: footY - headTop(NPCS[id].look) - 11 }; // drawn last, over gulls and the boat (drawSaying)
   else if (id !== 'pell' || S.met.pell) chatCue(c, id, x, footY);
 }
 

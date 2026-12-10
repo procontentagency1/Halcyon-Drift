@@ -88,6 +88,17 @@ Build plan audited (10 December 2026): 0.6.3 the ring sea foundation added, 0.11
 logbook pages before Beacon Two, the economy simulator in 0.7.1, at most one big system per version.
 The 0.6.1 Art pass spec written (`docs/design/world.md`), with a check of today's people and buildings.
 
+### Changed
+
+- **Seven distinct people** (0.6.1, Art pass, parts A and B): a new body kit (`js/08b-people.js`) gives
+  Marisol, Tobi, Pell, Mira, Kiki, Bas and Auntie Ondo their own height, build, age, hair, clothes,
+  colours and a prop from their life (a coffee pot, a hammer, a lantern on a staff, a treat tin, a kite,
+  a net, a ledger). The twins are now clearly children, Pell and Ondo clearly elders. Each person has a
+  small idle action every 8 to 14 seconds (smaller with Reduce motion), drawn from the sprite cache.
+  Pell holds a real fishing rod when he fishes at dusk. Speech bubbles and chat cues follow each head's
+  height. The player keeps the overalls and scarf. New test `tests/17-art.test.js`: every two people
+  must differ in shape by at least 20% (Marisol and Mira had the same shape before).
+
 ## 0.6.0 Friends and Pets (December 2026)
 
 ### Added

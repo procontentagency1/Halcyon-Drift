@@ -93,6 +93,7 @@ js/                   the game, split by topic; loaded in file-name order
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
   07-draw-world.js    sky, sea, islands, harbor, beacon, buoys, pickups
   08-draw-boat.js     the Kettle, its separate cabin view, and people
+  08b-people.js       0.6.1 body kit: the seven people's bodies, clothes, hair, props, idle actions
   09-draw-sea.js      fish art, composing the sea scene, ambient life
   10-dive.js          the fishing mini-game
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
@@ -129,6 +130,7 @@ tests/                browser tests (Playwright); run with `npm test`
   14-pets             Pip's commands, adoption order, boarding, capacity and reload
   15-farm-economy     crop income from a low balance, roof drip coil, phone garden layout
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
+  17-art              silhouettes differ, children shorter, elders, bubbles above heads
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
 docs/DESIGN.md        the design's index: Vision to 1.0, build plan, where the details are
@@ -169,7 +171,7 @@ Other things to know:
 | Data | 02, 03 | `ZONES`, `FISH`, `ITEMS`, `FURN`, `WALLS`, `SLOTS`/`ROOMS`/`INTER`/`FLOORS` (cabin), `UPG`, `GOALS`, `NOTES`, `SEASONS`, `DOCKS`, `NPCS`, `GIFTABLE`, `SKILLS`, `CROPS`, `REST`, `DSL`, `CLUT`, `newGarden`, `newLeg` |
 | Saving | 04 | `KEY`, `newState()`, `save()`, `load()` |
 | Drawing tools | 05 | `palette(time)`, `resize()`, `view()`, `cached()` (read its comment) |
-| Art | 07, 08, 09 | `drawSky`, `drawIslands`, `drawHarbor`, `drawBeacon`, `drawBoat`, `boatBody`, `drawPerson2`, `renderSea`, `paintNear` |
+| Art | 07, 08, 08b, 09 | `drawSky`, `drawIslands`, `drawHarbor`, `drawBeacon`, `drawBoat`, `boatBody`, `drawPerson2`, `personKit` (a look with `kit: 1`), `headTop`, `renderSea`, `paintNear` |
 | Fishing | 10 | `startDive`, `updateDive`, `hook`, `catchFish` |
 | Cabin | 11 | `cabinTap`, `walkTo`, `comfort`, `tier` |
 | 0.5 life | 03b, 12b | `ROUTINE`, `CHATTER`, `npcAt`/`npcX`, `drawFriend`, `talk`/`speech`, `PIP`, `pipTap`, `pipNight`, `GULLS`, `CAT` |
