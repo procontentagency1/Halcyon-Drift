@@ -20,6 +20,7 @@ When you change a design file, update its date here and add a line to the Decisi
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
 | `docs/design/sea.md` | The sea, The chart (one ring of sea, quiet towns, fog around the secrets, the Moonwell, what the player can reach when), Exploration (and what pulls you on), Three layers, Under the sea (dive sites, diving, the Teacup), the Deep Caves, Where every material comes from, Sailing speed (engines and boosts), Fishing |
+| `docs/design/interface.md` | Interface: the HUD, panels, toasts, settings and save slots (the 0.6.2 spec) |
 | `docs/design/depth.md` | Depth plan: the item web, counts against Stardew, what each system needs, order of work |
 | `docs/design/decisions.md` | The Decision log: every decision with its date |
 | `docs/WRITING.md` | How to write people, lines, letters and scenes |

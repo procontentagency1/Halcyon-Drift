@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.1 Art Pass released; working efficiently agreed). Update this date and
+**Last updated: 10 December 2026** (0.6.1 Art Pass released; working efficiently agreed; 0.6.2 interface look chosen from a phone mock-up). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -188,6 +188,9 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
+- **0.6.2 spec** (`docs/design/interface.md`): the look is approved; four questions remain before
+  building: play 0.6.1 first or together with 0.6.2; Marisol's fallback prices for materials (kelp 9,
+  driftwood 12, scrap 30); three save slots enough; Ama's Daughter with Relaxed fishing.
 - **Blocks 0.6.2's spec:** the owner has not played 0.6.0 or 0.6.1 on a phone yet (10 December 2026:
   the build is not final, so no playtest for now). The playtest fixes moved from 0.6.1 to 0.6.2.
 
