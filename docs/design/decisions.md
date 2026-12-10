@@ -364,3 +364,7 @@ year festival (Fernwick a spring planting fair, Coralcourt a glass-blowing fair,
 fair). A fix-only release now adds a fourth number (0.6.1 → 0.6.1.1), because the
 next third number is usually a planned version. Throttle Up and Turbo, decided earlier without a
 version, go in 0.7.4 and 0.7.5 (Turbo with the skill branches).
+
+**10 December 2026, by the owner:** the 0.6.1 Art pass spec approved (`docs/design/world.md`),
+including Pell's line "Forty years I've kept her blinking. Barely." and Marisol's "…the only one from
+the harbor who kept sailing out"; clothes vary in shape and colour, no two people alike.

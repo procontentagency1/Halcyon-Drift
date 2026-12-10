@@ -358,7 +358,7 @@ chapter's character sheet; names of new people come later):
 
 Spread: 3 children and a teenager, 7 elders, 3 Tidefolk (one elder, one child), 2 hijabs, 3 beards, every height and build.
 
-### 0.6.1 spec: the Art pass (written 10 December 2026, waiting for the owner's yes)
+### 0.6.1 spec: the Art pass (approved by the owner, 10 December 2026)
 
 **Why.** The owner's feedback (8 December 2026): the people look too much alike and the new buildings
 are not as beautiful as the old harbor. A check on 10 December 2026 confirms it: all seven people and the
@@ -394,6 +394,9 @@ line with the decisions (clearer names, supplies, Beacon One dim).
    (child, round, goggles on the forehead, vest, sea green, hand net), Auntie Ondo (elder, round, head
    wrap, long coat and scarf, ochre, ledger). **The player keeps today's look** (overalls and scarf);
    no one else wears that pair, so the player is still known at a glance.
+   **Clothes vary in shape and colour** (the owner, 10 December 2026): no two of the seven share a
+   garment's shape or their main colours; long and short, loose and fitted, dresses, coats, jumpers,
+   aprons and shorts, so each person reads differently even in a crowd.
 
 3. **Idle actions without motion sickness or lost speed.** Standing people keep today's slow breath.
    Every 8 to 14 seconds a person plays their idle action once (about a second, a few cached frames);

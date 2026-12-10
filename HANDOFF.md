@@ -188,8 +188,8 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **0.6.1 spec** is written (`docs/design/world.md`, 0.6.1 spec: the Art pass) and waits for the
-  owner's yes before part A starts.
+- **0.6.1 spec** approved by the owner on 10 December 2026 (`docs/design/world.md`, 0.6.1 spec: the
+  Art pass); build it on `work/0.6.1-art`, part A first.
 - **Blocks 0.6.1's last part:** has the owner played 0.6.0 on a phone, and what felt wrong? 0.6.1 includes those
   fixes. If there is no playtest yet, the art pass can start with the body kit and the buildings, and
   the fixes join it before release.
