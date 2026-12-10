@@ -91,7 +91,7 @@ function tips() {
   once(
     'fuel',
     S.fuel < 25,
-    "Fuel is getting low. Refill at Marisol's; if the tank runs dry, Old Pell tows you home for free."
+    "Fuel is getting low. Refill at Marisol's; if the tank runs dry, crawl slowly or Old Pell tows you home for free."
   );
   once('tired', S.stamina < 20, "You're getting tired. Eat something from your Bag, or head to bed.");
   once(

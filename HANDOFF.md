@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.3.2 Easier running costs released; next: the owner's phone playtest, then the 0.7.1 spec).
+**Last updated: 10 December 2026** (0.6.3.3 Crawl home released; next: the owner's phone playtest, then the 0.7.1 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.3.2 Easier running costs** (a fix release after 0.6.3.1 A quieter screen, both on top of 0.6.3 The ring sea foundation, 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.3.3 Crawl home** (a fix release after 0.6.3.2 Easier running costs and 0.6.3.1 A quieter screen, both on top of 0.6.3 The ring sea foundation, 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -133,6 +133,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3 (released) | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
 | 0.6.3.1 (released) | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
 | 0.6.3.2 (released) | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
+| 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | **0.7.1 (next)** | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
@@ -186,7 +187,7 @@ request types. Bring phone-playtest feedback into that spec.
   west edge with weather fog 1,063, east edge at night 1,610, and Ondo with three pets 1,280.
   All were within the existing scene budgets. Numbers are browser measurements.
 - **0.6.3.2 (10 December 2026):** fuel `FUEL_DIST` 200 and `FUEL_PRICE` 0.8, `FREE_FUEL_DAYS` 7,
-  hull `HULL_DIST` 1,560 (`js/02-data.js`); the 0.6.3 route figures above shrink to about 3.7, 7.4,
+  hull `HULL_DIST` 1,560, and since 0.6.3.3 `CRAWL_SPEED` 30 on an empty tank (`js/02-data.js`); the 0.6.3 route figures above shrink to about 3.7, 7.4,
   8.3 and 10.3 fuel. Full suite 560 passed, 0 failed across 24 files after the last code change.
   Ask the owner after a phone playtest whether fuel and coins now feel right; the shipping crate, the
   crop ladder, fish prices and the upgrade curve are for the 0.7.1 economy simulator.

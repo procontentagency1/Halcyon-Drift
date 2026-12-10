@@ -91,7 +91,8 @@ function updateSea(dt) {
   const wear = 1 - 0.04 * (ls - 1);
   if (S.fuel > 0 && !route && !dolphins) {
     S.fuel = Math.max(0, S.fuel - (dist / FUEL_DIST) * eng.eff * wear);
-    if (S.fuel <= 0) toast('Out of fuel. Call a tow and Old Pell will bring the Kettle to Lantern Harbor.');
+    if (S.fuel <= 0)
+      toast('Out of fuel. The Kettle can crawl slowly, or Call a tow and Old Pell brings her to Lantern Harbor.');
   }
   S.hull = Math.max(0, S.hull - (dist / HULL_DIST) * wear);
   sailAcc += dist;

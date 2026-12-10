@@ -54,12 +54,12 @@ function advanceFogTurn(dt, dir) {
 function seaCruiseSpeed(route, dolphins = false, eng = UPG.engine.lv[S.upg.engine], ls = slv('sailing')) {
   let speed = 92 * eng.spd * (1 + 0.02 * (ls - 1)) * (route ? (ls >= 8 ? 1.7 : 1.5) : 1);
   if (dolphins) speed *= DOLPHIN_SPEED;
-  // an empty tank stops the engine; the action button offers a free tow (towHome)
-  if (S.fuel <= 0 && !route && !dolphins) speed = 0;
   if (!S.leg.rest.engine) speed *= 0.8;
   const load = barnN();
   if (load >= 7) speed *= 0.9;
   else if (load >= 5) speed *= 0.95;
+  // an empty tank: crawl slowly, or take the free tow the action button offers (towHome)
+  if (S.fuel <= 0 && !route && !dolphins) speed = Math.min(speed, CRAWL_SPEED);
   return speed;
 }
 
@@ -71,7 +71,7 @@ function ringCruiseTime(from, to, distance) {
 }
 
 function cruiseLabel(seconds) {
-  if (!isFinite(seconds)) return 'no fuel'; // an empty tank: the engine is stopped until a tow or a refill
+  if (!isFinite(seconds)) return '…'; // guards against a zero speed
   if (seconds < 1) return '< 1 s';
   if (seconds <= 60) return Math.ceil(seconds) + ' s';
   return Math.ceil(seconds / 60) + ' min';

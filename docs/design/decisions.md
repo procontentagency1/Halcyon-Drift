@@ -406,3 +406,6 @@ slower and never slows the Kettle, an empty tank offers a free tow home instead 
 and sells in quantities (the owner's request), the day summary shows coins earned and spent, and the Bag
 sits above Cabin next to the actions (the owner's request). The shipping crate, a crop ladder per season,
 fish prices and the upgrade curve wait for the economy simulator in 0.7.1.
+
+**10 December 2026, by the owner:** with an empty tank the Kettle crawls slowly again (speed 30) and the
+free tow stays as a choice (0.6.3.3).

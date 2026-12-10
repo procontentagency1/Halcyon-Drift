@@ -32,6 +32,8 @@ const FM = Object.fromEntries(FISH.map(f => [f.id, f]));
 // Running costs (0.6.3.2): sailing should cost far less than a catch earns. Fuel: 1 unit per FUEL_DIST
 // world units (about 0.46 a second on the first engine), refilled at FUEL_PRICE coins a unit; the tank is
 // topped up free each morning for the first FREE_FUEL_DAYS days. The hull wears 1 point per HULL_DIST.
+// With an empty tank the Kettle can still crawl at CRAWL_SPEED (0.6.3.3), or call a free tow.
+const CRAWL_SPEED = 30;
 const FUEL_DIST = 200, FUEL_PRICE = 0.8, FREE_FUEL_DAYS = 7, HULL_DIST = 1560;
 const LOVES = ['sunsnapper', 'moonbream', 'wrasse'];
 
