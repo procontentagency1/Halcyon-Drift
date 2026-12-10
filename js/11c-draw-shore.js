@@ -18,8 +18,13 @@ const SHORE_COOK_LOOK = {
   pants: '#4d527f',
   sleeve: 'short'
 };
-const shoreZoom = () => clamp(VW / 208, 2.3, 3.3);
-const shoreScreenY = () => (innerWidth >= innerHeight ? 264 : 248) + oy * 1.15;
+// Upright phones frame about 150 units of promenade and fill the height with the terrace above and
+// the water below; wide screens frame about 125 units of height so a two-storey shop fits under the HUD.
+const shorePortrait = () => VH > VW * 1.05;
+const shoreZoom = () => (shorePortrait() ? clamp(VW / 150, 2.6, 3.6) : clamp(VH / 134, 2.3, 3.3));
+const shoreScreenY = () => VH * (shorePortrait() ? 0.64 : 0.8);
+const SHORE_TERRACE_Y = SHORE_Y - 22;
+const SHORE_TERRACE_SCALE = 0.8;
 const shoreCameraTarget = () => {
   const width = VW / shoreZoom();
   return clamp(S.shore.x - width / 2, 0, Math.max(0, SHORE_END - width));
@@ -197,54 +202,152 @@ function drawHarborBackdrop(c, P, left, right) {
 function drawPromenadeGround(c, P, left, right) {
   const tile = 72;
   const y = SHORE_Y;
-  c.fillStyle = rgba(mixc(hx(HARBOR_PACK.stone), P.mi, P.li * 0.45));
-  c.fillRect(left, y + 3, right - left, 24);
   for (let x = Math.floor(left / tile) * tile; x < right; x += tile) {
-    cached(c, 'harbor-quay-' + x, PV + ':' + LIQ, x, y - 4, tile, 47, c => {
+    cached(c, 'harbor-quay-' + x, PV + ':' + LIQ, x, y - 7, tile, 44, c => {
+      // Deck boards seen slightly from above, then the damp stone face of the quay.
       drawHarborMaterial(
         c,
         'planks',
-        { x, y: y - 4, w: tile, h: 9 },
-        {
-          seed: x + 315,
-          wear: 0.29,
-          palette: P,
-          tint: HARBOR_PACK.ground
-        }
+        { x, y: y - 6, w: tile, h: 11 },
+        { seed: x + 315, wear: 0.29, palette: P, tint: HARBOR_PACK.ground }
       );
+      c.fillStyle = 'rgba(255,244,222,.22)';
+      c.fillRect(x, y - 6, tile, 1);
+      harborBlock(c, x - 1, y + 4.5, tile + 2, 3.4, harborTone(P, '#8e6a5f'), 0);
       drawHarborMaterial(
         c,
         'stone',
-        { x, y: y + 5, w: tile, h: 23 },
-        {
-          seed: x + 517,
-          wear: 0.56,
-          palette: P,
-          tint: HARBOR_PACK.stone
-        }
+        { x, y: y + 7.5, w: tile, h: 27 },
+        { seed: x + 517, wear: 0.56, palette: P, tint: HARBOR_PACK.stone }
       );
-      c.fillStyle = '#715963';
-      c.fillRect(x, y + 4, tile, 1.25);
-      if (Math.abs(x + 20 - GANGWAY_X) > 46) {
-        harborBlock(c, x + 20, y - 1, 4, 28, '#917261', 0.9);
-        c.strokeStyle = '#dbbe91';
-        c.lineWidth = 0.75;
-        for (const offset of [0, 1.6, 3.2]) {
-          c.beginPath();
-          c.moveTo(x + 19, y + 8 + offset);
-          c.lineTo(x + 25, y + 8 + offset);
-          c.stroke();
-        }
+      c.fillStyle = 'rgba(46,36,66,.3)';
+      c.fillRect(x, y + 7.5, tile, 2);
+      if (Math.abs(x + 36 - GANGWAY_X) > 50) {
+        // A short iron bollard on the edge and a mooring ring on the face.
+        c.fillStyle = harborTone(P, '#5a5268');
+        c.strokeStyle = OUT;
+        c.lineWidth = 0.7;
+        c.beginPath();
+        c.moveTo(x + 34, y + 1);
+        c.lineTo(x + 34.6, y - 2.5);
+        c.quadraticCurveTo(x + 33, y - 4.6, x + 36, y - 5);
+        c.quadraticCurveTo(x + 39, y - 4.6, x + 37.4, y - 2.5);
+        c.lineTo(x + 38, y + 1);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = 'rgba(255,240,220,.3)';
+        c.fillRect(x + 35, y - 3.6, 0.8, 3.5);
+        c.strokeStyle = harborTone(P, '#5e5670');
+        c.lineWidth = 1;
+        circ(c, x + 12, y + 16, 2.6);
+        c.stroke();
       }
-      c.fillStyle = rgba(mixc(P.gr, P.mi, 0.4));
-      for (const dx of [50, 59, 63]) {
-        ell(c, x + dx, y + 32, 0.9, 4 + (dx % 4));
+      c.fillStyle = 'rgba(111,140,96,.5)';
+      for (let i = 0; i < 5; i++) {
+        ell(c, x + 6 + i * 15, y + 33, 4 + (i % 3), 1.4);
         c.fill();
       }
-      ell(c, x + 40, y + 40, 4.8, 1.6);
-      c.fill();
     });
   }
+}
+
+function drawShoreStreet(c, P, left, right, houses, ty, s, id) {
+  for (const house of houses) {
+    const half = house.width * 0.5 * s + 14;
+    if (house.x + half < left || house.x - half > right) continue;
+    c.save();
+    c.translate(house.x, ty);
+    c.scale(s, s);
+    c.translate(-house.x, -ty);
+    const tall = house.tree ? 46 : house.height + 10 + house.width * 0.22 + 14;
+    cached(
+      c,
+      id + house.seed + '-' + Math.round(house.x),
+      PV + ':' + LIQ,
+      house.x - house.width / 2 - 16,
+      ty - tall,
+      house.width + 32,
+      tall + 2,
+      c => paintTerraceHouse(c, house, P, ty)
+    );
+    c.restore();
+  }
+}
+
+function drawShoreTerrace(c, P, left, right) {
+  const ty = SHORE_TERRACE_Y;
+  // The hill town climbs behind the upper street; it moves a little slower, like the far hills.
+  const hill = ty - 34;
+  const shift = shoreCamera * 0.25;
+  // Upright phones see far above the roofs, so the hill climbs higher there with a second street.
+  const high = shorePortrait();
+  if (high) {
+    const top = hill - 44;
+    const back = shoreCamera * 0.4;
+    c.save();
+    c.translate(back, 0);
+    c.fillStyle = rgba(mixc(P.gr, P.mi, 0.62 + P.li * 0.15));
+    c.beginPath();
+    c.moveTo(left - back - 40, ty);
+    for (let x = left - back - 40; x <= right - back + 40; x += 20)
+      c.lineTo(x, top - 26 - Math.sin(x * 0.009 + 2) * 18 - Math.sin(x * 0.031) * 5);
+    c.lineTo(right - back + 40, ty);
+    c.closePath();
+    c.fill();
+    drawShoreStreet(c, P, left - back, right - back, HARBOR_HILLTOP, top, 0.46, 'hilltop-');
+    c.fillStyle = rgba(mixc(P.mi, P.sb, 0.65), 0.16 + P.li * 0.04);
+    c.fillRect(left - back - 40, top - 70, right - left + 80, ty - top + 70);
+    c.restore();
+  }
+  c.save();
+  c.translate(shift, 0);
+  const green = c.createLinearGradient(0, hill - 60, 0, ty);
+  green.addColorStop(0, rgba(mixc(P.gr, P.mi, 0.5 + P.li * 0.2)));
+  green.addColorStop(1, rgba(mixc(P.gr, P.mi, 0.3 + P.li * 0.3)));
+  c.fillStyle = green;
+  c.beginPath();
+  c.moveTo(left - shift - 40, ty);
+  for (let x = left - shift - 40; x <= right - shift + 40; x += 20)
+    c.lineTo(x, hill - 10 - Math.sin(x * 0.011) * 14 - Math.sin(x * 0.027 + 1) * 6);
+  c.lineTo(right - shift + 40, ty);
+  c.closePath();
+  c.fill();
+  drawShoreStreet(c, P, left - shift, right - shift, HARBOR_HILLTOWN, hill, 0.6, 'hilltown-');
+  const far = c.createLinearGradient(0, hill - 50, 0, ty);
+  const mistFar = mixc(P.mi, P.sb, 0.6);
+  far.addColorStop(0, rgba(mistFar, 0.1 + P.li * 0.04));
+  far.addColorStop(1, rgba(mistFar, 0.24 + P.li * 0.06));
+  c.fillStyle = far;
+  c.fillRect(left - shift - 40, hill - 50, right - left + 80, ty - hill + 50);
+  c.restore();
+  drawShoreStreet(c, P, left, right, HARBOR_TERRACE, ty, SHORE_TERRACE_SCALE, 'terrace-');
+  // Mist settles over the upper street so the quay reads in front of it.
+  const haze = c.createLinearGradient(0, ty - 70, 0, ty);
+  const mist = mixc(P.mi, P.sb, 0.55);
+  haze.addColorStop(0, rgba(mist, 0));
+  haze.addColorStop(1, rgba(mist, 0.16 + P.li * 0.08));
+  c.fillStyle = haze;
+  c.fillRect(left, ty - 70, right - left, 70);
+  // The retaining wall and a hedge line along the terrace edge.
+  const tile = 96;
+  for (let x = Math.floor(left / tile) * tile; x < right; x += tile)
+    cached(c, 'terrace-wall-' + x, PV + ':' + LIQ, x, ty - 4, tile, SHORE_Y - ty + 2, c => {
+      drawHarborMaterial(
+        c,
+        'stone',
+        { x, y: ty, w: tile, h: SHORE_Y - ty - 2 },
+        { seed: x + 911, wear: 0.4, palette: P, tint: '#b7aab0' }
+      );
+      c.fillStyle = 'rgba(46,36,66,.18)';
+      c.fillRect(x, ty, tile, 3);
+      const random = rng(x + 77);
+      for (let hx0 = x; hx0 < x + tile; hx0 += 5) {
+        c.fillStyle = harborTone(P, '#79a57e', random() * 0.3 - 0.15);
+        ell(c, hx0, ty - 1, 4 + random() * 2, 2.8 + random() * 1.6);
+        c.fill();
+      }
+    });
 }
 
 function promenadeBuilding(c, building, P, y) {
@@ -254,15 +357,17 @@ function promenadeBuilding(c, building, P, y) {
     restored: building.states.includes('restored') && Object.values(S.leg.rest).some(Boolean)
   };
   const version = [PV, LIQ, Number(dusk), Number(state.closed), Number(state.restored)].join(':');
-  const extra = 9;
+  const extra = 14;
+  const lean = building.lean || 0;
+  const tall = building.height + (building.rise || 20) + 24;
   cached(
     c,
     'promenade-' + building.id,
     version,
-    building.x - building.width / 2 - extra,
-    y - 91,
-    building.width + extra * 2,
-    97,
+    building.x - building.width / 2 - extra - lean,
+    y - tall,
+    building.width + extra * 2 + lean,
+    tall + 8,
     c => paintHarborBuilding(c, building, P, y, state)
   );
 }
@@ -273,11 +378,14 @@ function drawShoreScenery(c, P) {
   const visible = (x, radius = 55) => x + radius > left && x - radius < right;
   const y = SHORE_Y;
   drawHarborBackdrop(c, P, left, right);
+  drawShoreTerrace(c, P, left, right);
 
   for (const building of HARBOR_PACK.back)
-    if (visible(building.x, building.width / 2 + 12)) promenadeBuilding(c, building, P, y - 21);
+    if (visible(building.x, building.width / 2 + 12)) promenadeBuilding(c, building, P, SHORE_TERRACE_Y);
 
-  const front = HARBOR_PACK.buildings.filter(building => visible(building.x, building.width / 2 + 12));
+  const front = HARBOR_PACK.buildings.filter(building =>
+    visible(building.x, building.width / 2 + (building.lean || 0) + 16)
+  );
   // Reflections reuse the façade sprites and are clipped past the damp face of the quay.
   c.save();
   c.beginPath();
@@ -291,6 +399,17 @@ function drawShoreScenery(c, P) {
 
   drawPromenadeGround(c, P, left, right);
   for (const building of front) promenadeBuilding(c, building, P, y - 4);
+  if (P.li > 0.12) {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    for (const building of front)
+      if (building.kit === 'storefront')
+        for (const light of storefrontLights(building, y - 4)) {
+          c.globalAlpha = light.a * Math.min(1, P.li * 1.5);
+          c.drawImage(glowDot([255, 196, 120]), light.x - light.r, light.y - light.r, light.r * 2, light.r * 2);
+        }
+    c.restore();
+  }
   const places = SHORE_PLACES;
   for (const [id, title, w] of [
     ['board', 'Kettle', 26],

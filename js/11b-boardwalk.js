@@ -75,7 +75,7 @@ const SHORE_POINTS = [
   { id: 'slipway', label: 'Visit slipway', run: () => openHarbor('tobi'), height: 52 },
   { id: 'rusty', label: 'Pat Rusty', show: () => rustyAround(), run: () => patRusty() },
   { id: 'cat', label: 'Visit harbor cat', show: () => catAround(), run: () => openHarborCat() },
-  { id: 'shop', label: 'Open shop', run: () => openHarbor('buy'), height: 60 },
+  { id: 'shop', label: 'Open shop', run: () => openHarbor('buy'), height: 92 },
   { id: 'requests', label: 'Read requests', run: () => openHarbor('requests') },
   { id: 'post', label: 'Check mail', run: () => openLog('mail') },
   { id: 'houseboat', label: 'Visit Kiki and Bas', run: () => openTwins(), height: 55 },

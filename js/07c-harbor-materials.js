@@ -116,7 +116,7 @@ function paintHarborStone(c, { w, h, wear, random, shade, stroke }) {
   c.fillRect(0, 0, w, h);
   for (let row = 0; row * 12 < h; row++) {
     const y = row * 12 + 0.7;
-    for (let x = -17 + (row % 2) * 8; x < w;) {
+    for (let x = -17 + (row % 2) * 8; x < w; ) {
       const length = 14 + random() * 13;
       const height = 9 + random() * 1.7;
       c.fillStyle = shade((random() - 0.58) * 0.34);
@@ -251,6 +251,14 @@ function paintHarborGlass(c, { w, h, wear, random, shade, stroke, P }) {
   glass.addColorStop(1, shade(-0.1));
   c.fillStyle = glass;
   c.fillRect(0, 0, w, h);
+  // Lamps are lit inside after dusk: the panes turn amber before the reflections go on top.
+  if (P.li > 0.2) {
+    const lamp = c.createLinearGradient(0, 0, 0, h);
+    lamp.addColorStop(0, `rgba(255,196,120,${Math.min(0.85, (P.li - 0.2) * 1.3)})`);
+    lamp.addColorStop(1, `rgba(255,226,160,${Math.min(0.95, (P.li - 0.2) * 1.5)})`);
+    c.fillStyle = lamp;
+    c.fillRect(0, 0, w, h);
+  }
   if (P.li > 0.25) {
     const windowLight = c.createRadialGradient(w * 0.53, h * 0.61, 2, w * 0.53, h * 0.61, w * 0.56);
     windowLight.addColorStop(0, rgba(hx('#ffe1a0'), P.li * 0.82));
