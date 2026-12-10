@@ -338,9 +338,9 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run (0.6.0) was **340 passed, 0 failed** across 17 files. A new version should only
+- The last full run (0.6.1) was **360 passed, 0 failed** across 18 files. A new version should only
   add to that number.
-- Performance at 0.6.0 (measured 8 December 2026), canvas calls per frame: harbor about 1,770, sea
+- Performance at 0.6.1 (measured 10 December 2026), canvas calls per frame: harbor about 1,780, sea
   about 1,750, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo at sea with
   three pets about 2,100 of 2,200, rain at the harbor about 2,130 of 2,400. Numbers vary a few percent
   between runs. Budgets: harbor 2,400, sea 2,200, mesas 2,500,

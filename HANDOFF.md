@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (the shape of the world: the ring sea, quiet towns, places and people spread out). Update this date and
+**Last updated: 10 December 2026** (0.6.1 Art Pass built on `work/0.6.1-art`, waiting for the owner's go to release). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.0 Friends and Pets**, live on Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.1 Art Pass**, on the branch `work/0.6.1-art` and waiting for the owner's go (until then 0.6.0 Friends and Pets is live on Pages). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -128,8 +128,8 @@ housing capacity and Deep Caves progression still apply.
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" and Beacon One dim, not dark, the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
-| 0.6.2 | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
+| 0.6.1 (built) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
+| **0.6.2 (next)** | Interface | Fixes from the owner's phone playtest, the interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
 | 0.6.3 | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
@@ -188,12 +188,10 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **0.6.1 spec** approved by the owner on 10 December 2026 (`docs/design/world.md`, 0.6.1 spec: the
-  Art pass); built on `work/0.6.1-art`. Parts A and B (the body kit, the seven people) are done and
-  accepted; part C (buildings without Mira's house, pet outlines, Beacon One's blink) is next.
-- **Blocks 0.6.1's last part:** has the owner played 0.6.0 on a phone, and what felt wrong? 0.6.1 includes those
-  fixes. If there is no playtest yet, the art pass can start with the body kit and the buildings, and
-  the fixes join it before release.
+- **0.6.1 release:** built on `work/0.6.1-art` (all parts, 360 tests green); it reaches `main` and
+  Pages only when the owner says go.
+- **Blocks 0.6.2's spec:** the owner has not played 0.6.0 or 0.6.1 on a phone yet (10 December 2026:
+  the build is not final, so no playtest for now). The playtest fixes moved from 0.6.1 to 0.6.2.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log (`docs/design/decisions.md`).
@@ -206,12 +204,18 @@ here, each with the version it blocks.
   new characters look too much alike, and the new buildings are not beautiful enough. Give each person
   a distinct silhouette, palette, clothes, hair, age and a prop from their job, using the body kit and
   the cast table (`docs/design/world.md`, How people look); bring the new buildings
-  (Ondo's boat and the like; Mira's house in 0.7.2, when it moves) up to the soft, textured look of the old harbor. Show the
-  owner before and after screenshots on a phone, and propose the plan first.
+  (Ondo's boat and the like; Mira's house in 0.7.2, when it moves) up to the soft, textured look of the old harbor.
+  **Done in 0.6.1** except Mira's house (0.7.2).
 
 ## Known issues and limits
 
 Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
+
+- **The twins and Mira's house hide behind the Kettle when she is docked at Lantern Harbor** (found
+  10 December 2026, since 0.6.0): their spots (`HARBOR_X + 97`, `MIRA_HOUSE`) fall behind her hull,
+  so a tap there hits the Kettle or her mailbox. Sailing a little east or west of the dock shows them,
+  and the harbor panel's "Visit Kiki and Bas" button still works. Fix when Mira moves to the Mesas lagoon (0.7.2) and the
+  harbor boardwalk is laid out; ask the owner if it should be fixed sooner.
 
 - Only Spring crops exist. In the other seasons the seed stall says seeds arrive with the next update.
 - Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a

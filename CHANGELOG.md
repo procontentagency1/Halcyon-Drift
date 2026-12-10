@@ -11,7 +11,9 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-No change to the game. Documentation: current test and performance numbers in `AGENTS.md`;
+## 0.6.1 Art Pass (December 2026)
+
+The game changes are under Changed and Fixed below. Documentation since 0.6.0: current test and performance numbers in `AGENTS.md`;
 `HANDOFF.md` notes shortened and brought up to 0.6.0. The owner's decision that cozy allows real
 challenge and combat, and the Deep Caves plan (submarine combat, weapons, sea companions), recorded in `docs/DESIGN.md`; the
 art pass for new people and buildings recorded in `HANDOFF.md`.
