@@ -61,7 +61,7 @@ const HARBOR_MAIL = [
   {
     id: 'tobi-bill',
     title: 'An invoice from Tobi',
-    text: 'For looking at the Kettle and muttering: 0 TM. For Rusty supervising the looking and muttering: also 0 TM. I can put it on your tab.'
+    text: 'For looking at the Kettle and muttering: 0 coins. For Rusty supervising the looking and muttering: also 0 coins. I can put it on your tab.'
   },
   {
     id: 'marisol-invitation',

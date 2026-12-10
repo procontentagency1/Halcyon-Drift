@@ -55,7 +55,7 @@ function hud() {
     setTxt(el.objT, ob.t);
     setTxt(el.objD, objDist(ob));
   }
-  setTxt(el.coins, `${fmt(S.coins)} TM`);
+  setTxt(el.coins, `${fmt(S.coins)} coins`);
   const h = S.time / 60;
   setTxt(
     el.track,
@@ -133,7 +133,7 @@ function showBanner(f, sz, st) {
   b.querySelector('img').src = icon('fish', f.id);
   b.querySelector('b').textContent = f.name;
   b.querySelector('span').textContent =
-    `${sz} cm · ${'★'.repeat(st)}${'☆'.repeat(3 - st)} · ${fishPrice({ id: f.id, stars: st })} TM`;
+    `${sz} cm · ${'★'.repeat(st)}${'☆'.repeat(3 - st)} · ${fishPrice({ id: f.id, stars: st })} coins`;
   b.classList.add('show');
   clearTimeout(banT);
   banT = setTimeout(() => b.classList.remove('show'), 2600);
@@ -147,7 +147,7 @@ function goal(id) {
   let rew = '';
   if (g.coins) {
     S.coins += g.coins;
-    rew = `+${g.coins} TM`;
+    rew = `+${g.coins} coins`;
   }
   if (g.bait) {
     S.items.bait = (S.items.bait || 0) + g.bait;

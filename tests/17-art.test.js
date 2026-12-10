@@ -100,4 +100,45 @@ module.exports = async (t, H) => {
   });
   t.ok(bub.kiki > bub.tobi + 5, `a child's speech bubble sits lower than Tobi's (${bub.kiki} vs ${bub.tobi})`);
   t.ok(bub.kiki !== null && 200 - bub.kiki > r.tops.kiki, "Kiki's bubble sits above her head");
+
+  // The twins are shorter now, but their tap area is as big as before: tap each on a small phone.
+  const ph = await t.open({ viewport: { width: 560, height: 283 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await H.restoredKettle(ph);
+  await H.closePanels(ph);
+  for (const [id, name] of [
+    ['kiki', 'Kiki'],
+    ['bas', 'Bas']
+  ]) {
+    await ph.evaluate(() => {
+      // the Kettle stays west of the twins (her mailbox is not in front of them) and close enough to visit
+      Object.assign(HD.S, { day: 2, time: 11 * 60, wx: 'clear', boatX: HARBOR_X - 60 });
+      B.v = 0;
+    });
+    await H.wait(ph, 600);
+    // tap the middle of the child's body, in the Kettle's local units
+    const at = await ph.evaluate(id => ({ x: npcX(id) - HD.S.boatX, y: WL - 27 - 14 - boatPos.y }), id);
+    await H.tapLocal(ph, at.x, at.y);
+    await H.until(ph, H.PANEL);
+    const txt = await ph.locator("#pT").textContent();
+    t.ok(txt.includes(name), `tapping ${name} on a small phone opens the twins (${txt})`);
+    await H.closePanels(ph);
+  }
+
+  // No old name is left in the visible text (0.6.1 clearer names): the HUD, the Bag and the harbor.
+  await ph.evaluate(() => {
+    HD.S.boatX = HARBOR_X - 40;
+    HD.S.items.glass = 1;
+  });
+  await H.wait(ph, 400);
+  const OLD = /\b(TM|Bloomtide|Glimmertide|Driftfall|Stillwater|Moonglass shard|drip coil|offerings?)\b/;
+  let seen = await ph.evaluate(() => document.getElementById('hud').innerText);
+  t.ok(!OLD.test(seen) && /coins/.test(seen) && /Spring/.test(seen), 'the HUD says coins and Spring');
+  for (const open of [() => openBag(), () => openHarbor('marisol'), () => openHarbor('tobi'), () => openBeacon()]) {
+    await ph.evaluate(open);
+    await H.until(ph, H.PANEL);
+    seen = await ph.locator('#pB').innerText();
+    t.ok(!OLD.test(seen), `no old name in ${await ph.locator('#pT').innerText()} (${(seen.match(OLD) || ['none'])[0]})`);
+    await H.closePanels(ph);
+  }
 };
+

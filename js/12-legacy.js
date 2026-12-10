@@ -127,7 +127,7 @@ function harvest(cl) {
 function plant(cl) {
   const id = S.gd.sel;
   if (!id || !(S.seeds[id] > 0)) return "No seeds of that kind. Buy some at Marisol's.";
-  if (seasonOf(S.day) !== 0) return `${CROPS[id].name} only grows in Bloomtide.`;
+  if (seasonOf(S.day) !== 0) return `${CROPS[id].name} only grows in Spring.`;
   S.seeds[id]--;
   Object.assign(cl, { st: 'crop', crop: id, age: 0, wat: 0, g: 0, m: 0 });
   if (S.gd.useG && S.items.guano > 0) {
@@ -216,7 +216,7 @@ function cellInfo(cl) {
   const days = cropDays(cl);
   const left = days - cl.age;
   const progress = `${left} watering day${left === 1 ? '' : 's'} left`;
-  if (readyToHarvest(cl)) return ['Harvest', 'ripe', `${CROPS[cl.crop].sell} TM each`];
+  if (readyToHarvest(cl)) return ['Harvest', 'ripe', `${CROPS[cl.crop].sell} coins each`];
   return [cl.wat ? 'Watered today' : 'Water', cl.wat ? '' : 'dry', progress];
 }
 const plotKey = cl =>
@@ -249,13 +249,13 @@ function openGarden(keep, bed) {
   const rp = cells.filter(readyToHarvest).length;
   const value = produceValue();
   const plots = S.gd[gardenBed];
-  const coil = S.leg.rest.coil ? '<p class="note">The drip coil waters all four roof pots at dawn.</p>' : '';
+  const coil = S.leg.rest.coil ? '<p class="note">The sprinkler waters all four roof pots at dawn.</p>' : '';
   const covered = plots.filter(cell => cell.st === 'cov').length;
   const panelStatus =
     gmsg ||
     (seasonOf(S.day) === 0
       ? 'Clear a spot, plant a seed, then water. Sell your harvest to Marisol.'
-      : 'These seeds grow in Bloomtide. You can still sell produce or fish at the harbor.');
+      : 'These seeds grow in Spring. You can still sell produce or fish at the harbor.');
   let h = `<div class="tabs" aria-label="Garden beds">
     <button data-bed="pots" aria-pressed="${gardenBed === 'pots'}">Roof pots</button>
     <button data-bed="raft" aria-pressed="${gardenBed === 'raft'}" ${grp.includes('raft') ? '' : 'disabled'}>Grandpa's raft</button>
@@ -274,14 +274,14 @@ function openGarden(keep, bed) {
   if (covered)
     h += `<button class="btn alt" data-covered aria-expanded="${showCovered}">${showCovered ? 'Hide' : 'Show'} ${covered} covered plots</button>`;
   if (value) {
-    h += `<p class="note">Produce in your Bag · ${fmt(value)} TM at Marisol's</p>
+    h += `<p class="note">Produce in your Bag · ${fmt(value)} coins at Marisol's</p>
       ${grp.includes('raft') ? '<button class="btn big" data-g="sell">Sell at Marisol’s</button>' : '<p class="note">Dock at Lantern Harbor and choose Sell.</p>'}`;
   }
   h += `<p class="note" aria-live="polite">${esc(panelStatus)}</p>`;
   if (seasonOf(S.day) === 0) {
     h += own.length
       ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
-      : `<p class="note">No seeds in your Bag. Marisol sells Bubble radish seeds for ${CROPS.radish.seed} TM.</p>`;
+      : `<p class="note">No seeds in your Bag. Marisol sells Bubble radish seeds for ${CROPS.radish.seed} coins.</p>`;
     if (!own.length && grp.includes('raft')) h += '<button class="btn alt" data-g="seeds">Shop for seeds</button>';
   }
   const fertilizer = [
@@ -299,7 +299,7 @@ function openGarden(keep, bed) {
   }
   const dl = daysLeft(S.day);
   if (seasonOf(S.day) === 0 && dl <= 4)
-    h += `<p class="note">Bloomtide ends in ${dl} day${dl === 1 ? '' : 's'}. Harvest before the season turns.</p>`;
+    h += `<p class="note">Spring ends in ${dl} day${dl === 1 ? '' : 's'}. Harvest before the season turns.</p>`;
   panel('Garden', h);
   gmsg = '';
   const extras = pB.querySelector('.garden-extras');
@@ -877,7 +877,7 @@ function clearClutter(k) {
     msg = '+2 Driftwood';
   } else if (cl.k === 'dust') {
     S.coins += 25;
-    msg = '+25 TM under the dust';
+    msg = '+25 coins under the dust';
   } else if (cl.k === 'bed') {
     S.items.tea = (S.items.tea || 0) + 2;
     msg = '+2 Moonleaf tea';
@@ -951,7 +951,7 @@ function kettleHTML() {
   let h = `<p>Grandpa Wren's Kettle. Tobi does the big repairs at his slipway in the harbor, one job a night.</p><h3>Restoring her</h3>`;
   h += REST.map(
     r =>
-      `<div class="goal ${L.rest[r.id] ? 'done' : ''}"><i>${L.rest[r.id] ? '✓' : ''}</i><span>${esc(r.name)} <span class="note">· ${L.rest[r.id] ? 'done' : L.pend === r.id ? 'Tobi is on it, ready tomorrow' : `${tobiDisc(r.cost)} TM and ${esc(needStr(r.mat))} at Tobi's`}</span></span></div>`
+      `<div class="goal ${L.rest[r.id] ? 'done' : ''}"><i>${L.rest[r.id] ? '✓' : ''}</i><span>${esc(r.name)} <span class="note">· ${L.rest[r.id] ? 'done' : L.pend === r.id ? 'Tobi is on it, ready tomorrow' : `${tobiDisc(r.cost)} coins and ${esc(needStr(r.mat))} at Tobi's`}</span></span></div>`
   ).join('');
   h += `<h3>Hull ${Math.round(S.hull)}/${hm}</h3><div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Patch it yourself</div><div class="sub">2 driftwood mends 10, up to ${cap}. Tobi can mend it all the way${hm < 100 ? ' once the hull is re-planked' : ''}. You have ${S.items.driftwood || 0} driftwood.</div></div><button class="btn" data-act="patch" ${canPatch ? '' : 'disabled'}>Patch</button></div>`;
   const nb = barnN();

@@ -78,7 +78,7 @@ module.exports = async (t, H) => {
   await targetField.fill(` \n${code}\n `);
   await review.click();
   const replace = target.getByRole('button', { name: 'Replace save', exact: true });
-  t.ok((await target.locator('#pB').textContent()).includes('day 17 · 812 TM'), 'confirmation identifies the incoming voyage');
+  t.ok((await target.locator('#pB').textContent()).includes('day 17 · 812 coins'), 'confirmation identifies the incoming voyage');
   await target.getByRole('button', { name: 'Cancel', exact: true }).click();
   t.eq((await targetField.inputValue()).trim(), code, 'cancel returns to the paste field');
   t.eq(await savedCoins(), 123, 'cancel leaves the stored voyage alone');

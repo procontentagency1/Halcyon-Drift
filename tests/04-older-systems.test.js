@@ -77,7 +77,7 @@ module.exports = async (t, H) => {
   for (let k = 0; k < 8; k++) { const b = await p.$('[data-act=offer]:not([disabled])'); if (!b) break; await b.click(); await H.wait(p, 80); }
   await p.click('[data-tab=beacon]').catch(() => {});
   const light = await p.$('[data-act=light]:not([disabled])');
-  t.ok(!!light, 'all offerings in: the beacon can be lit');
+  t.ok(!!light, 'all supplies in: the beacon can be lit');
   if (light) { await light.click(); for (let i = 0; i < 6; i++) { const n = await p.$('[data-act=next]:visible'); if (!n) break; await n.click(); await H.wait(p, 80); } }
   t.eq(await ev(() => HD.S.lit.b1), await ev(() => HD.S.day), 'Beacon One is lit (S.lit.b1 stores the day it was lit)');
   await H.closePanels(p);

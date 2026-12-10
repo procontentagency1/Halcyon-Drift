@@ -10,7 +10,7 @@ module.exports = async (t, H) => {
   const garden = async () => p.evaluate(() => HD.openGarden(false, 'pots'));
   await p.getByRole('button', { name: 'Shop for seeds' }).tap();
   await p.locator('[data-act=buys][data-id=radish][data-n="1"]').tap();
-  t.eq(await p.evaluate(() => [HD.S.coins, HD.S.seeds.radish]), [5, 1], '20 TM buys a starter seed');
+  t.eq(await p.evaluate(() => [HD.S.coins, HD.S.seeds.radish]), [5, 1], '20 coins buys a starter seed');
   await garden();
   const first = p.locator('.plot[data-g=pots][data-i="0"]');
   await first.tap();
@@ -30,10 +30,10 @@ module.exports = async (t, H) => {
   await p.getByRole('button', { name: /Harvest all/ }).tap();
   await p.getByRole('button', { name: 'Sell at Marisol’s' }).tap();
   await p.locator('[data-act=sellc][data-id=radish]').tap();
-  t.eq(await p.evaluate(() => [HD.S.coins, HD.S.leg.farmSold]), [37, true], 'selling the first 32 TM crop recovers the seed budget');
+  t.eq(await p.evaluate(() => [HD.S.coins, HD.S.leg.farmSold]), [37, true], 'selling the first 32 coins crop recovers the seed budget');
   await p.getByRole('button', { name: 'Shop', exact: true }).tap();
   await p.locator('[data-act=buys][data-id=radish][data-n="1"]').tap();
-  t.eq(await p.evaluate(() => HD.S.coins), 22, 'replanting leaves more TM than the first purchase');
+  t.eq(await p.evaluate(() => HD.S.coins), 22, 'replanting leaves more coins than the first purchase');
   await p.getByRole('button', { name: 'Slipway', exact: true }).tap();
   t.ok(await p.locator('#rest-coil button').isDisabled(), 'coil requires savings');
   await p.evaluate(() => {

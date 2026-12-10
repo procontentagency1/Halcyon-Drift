@@ -43,7 +43,7 @@ function openPlaytest() {
   panel(
     'Playtest',
     `<p>Day ${esc(S.day)} · ${esc(weatherName())}</p>
-    <div class="tabs"><button data-debug="day">Next day</button><button data-debug="coins">Add 500 TM</button></div>
+    <div class="tabs"><button data-debug="day">Next day</button><button data-debug="coins">Add 500 coins</button></div>
     <div class="tabs">${Object.entries(WEATHER)
       .map(
         ([id, weather]) => `<button data-weather="${id}" aria-pressed="${S.wx === id}">${esc(weather.name)}</button>`
@@ -60,7 +60,7 @@ function openPlaytest() {
     } else if (button.dataset.debug === 'coins') {
       S.coins += 500;
       save();
-      toast('Added 500 TM.');
+      toast('Added 500 coins.');
     } else if (button.dataset.debug === 'day') {
       const td = S.td,
         day = S.day;
@@ -126,7 +126,7 @@ function finishFisherTow() {
   if (S.ev.id === 'fisher' && S.ev.stage === 'towing') S.ev.stage = 'done';
   S.coins += SURPRISE_PRIZES.tow;
   addFr('marisol', SURPRISE_PRIZES.friendship);
-  toast(`The fisher is safely home. +${SURPRISE_PRIZES.tow} TM · Marisol is grateful.`);
+  toast(`The fisher is safely home. +${SURPRISE_PRIZES.tow} coins · Marisol is grateful.`);
   save();
   return true;
 }
@@ -160,7 +160,7 @@ function actOnSurprise() {
         event.stage = 'done';
         S.coins += SURPRISE_PRIZES.treasure;
         S.items.glass = (S.items.glass || 0) + 1;
-        toast(`A little treasure. +${SURPRISE_PRIZES.treasure} TM and a piece of sea glass.`);
+        toast(`A little treasure. +${SURPRISE_PRIZES.treasure} coins and a piece of sea glass.`);
       }
       break;
     case 'fisher':

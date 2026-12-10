@@ -19,8 +19,8 @@ module.exports = async (t, H) => {
   const beforeTrade = await p.evaluate(() => HD.S.coins);
   await H.shot(p, 'harbor-ondo-portrait');
   await p.getByRole('button', { name: 'Trade shells' }).tap();
-  await p.getByRole('button', { name: 'Learn · 90 TM' }).tap();
-  await p.getByRole('button', { name: 'Buy · 180 TM' }).tap();
+  await p.getByRole('button', { name: 'Learn · 90 coins' }).tap();
+  await p.getByRole('button', { name: 'Buy · 180 coins' }).tap();
   t.eq(await p.evaluate(() => [HD.S.items.shell, HD.S.seeds.moonbean, HD.S.met.ondoBroth, HD.S.furn.ondolantern, HD.S.coins]),
     [0, 2, true, 1, beforeTrade - 270], 'Ondo offers barter, a recipe and cabin furniture');
   await H.closePanels(p);

@@ -189,10 +189,10 @@ function openPetOffer(type) {
   const info = full
     ? 'The Kettle is full. Mira can look after a pet to make a little room.'
     : S.coins < donation
-      ? 'You can come back when you have enough TM.'
+      ? 'You can come back when you have enough coins.'
       : story
         ? petOfferLines[type]
-        : `Suggested donation · ${donation} TM`;
+        : `Suggested donation · ${donation} coins`;
   panel(
     PET_TYPES[type].label,
     `<p>${esc(info)}</p>

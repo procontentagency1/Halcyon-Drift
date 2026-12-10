@@ -172,7 +172,7 @@ function chatCue(c, id, x, y) {
     8
   );
 }
-// ---- beacon offerings ----
+// ---- beacon supplies (called offerings before 0.6.1; the code keeps the old names) ----
 const bKey = (set, nd) => `${set.id}.${nd.id || nd.k}`;
 const bGiven = (set, nd) => S.bc[bKey(set, nd)] || 0;
 const setDone = set => set.need.every(nd => bGiven(set, nd) >= nd.n);
@@ -199,7 +199,7 @@ function giveOffering(set, nd) {
     S.bc[bKey(set, nd)] = bGiven(set, nd) + n;
   }
   AU.sfx(setDone(set) ? 'goal' : 'pickup');
-  if (setDone(set)) toast(`Offering complete: ${set.name}`);
+  if (setDone(set)) toast(`Supplies complete: ${set.name}`);
 }
 // ---- daily request ----
 function makeReq() {
@@ -224,7 +224,7 @@ function objective() {
   if (!S.lit.b1) {
     const n = beaconSetsDone();
     return {
-      t: n === 3 ? '★ Light Beacon One with Pell!' : `★ Relight Beacon One · ${n}/3 offerings`,
+      t: n === 3 ? '★ Light Beacon One with Pell!' : `★ Relight Beacon One · ${n}/3 supplies`,
       x: BEACON_X + 40
     };
   }
@@ -303,7 +303,7 @@ function npcCard(id, full = false) {
   const q = S.req;
   if (q && q.npc === id && q.day === S.day) {
     const hv = S.hold.filter(z => z.id === q.fish).length;
-    x += `<div class="row"><img src="${icon('fish', q.fish)}" alt=""><div><div class="nm">Request: ${q.n} ${esc(FM[q.fish].name)}</div><div class="sub">${q.done ? 'Done. Thank you!' : `You have ${hv} · reward ${reqReward(q)} TM and friendship`}</div></div>${q.done ? '' : `<button class="btn" data-act="req" data-npc="${id}" ${hv >= q.n ? '' : 'disabled'}>Hand over</button>`}</div>`;
+    x += `<div class="row"><img src="${icon('fish', q.fish)}" alt=""><div><div class="nm">Request: ${q.n} ${esc(FM[q.fish].name)}</div><div class="sub">${q.done ? 'Done. Thank you!' : `You have ${hv} · reward ${reqReward(q)} coins and friendship`}</div></div>${q.done ? '' : `<button class="btn" data-act="req" data-npc="${id}" ${hv >= q.n ? '' : 'disabled'}>Hand over</button>`}</div>`;
   }
   if (full)
     x += `<p class="perk ${h >= 3 ? 'on' : ''}">3♥ · ${esc(n.perks[3])}${h >= 3 ? ' ✓' : ''}</p><p class="perk ${h >= 6 ? 'on' : ''}">6♥ · ${esc(n.perks[6])}${h >= 6 ? ' ✓' : ''}</p>`;
@@ -430,7 +430,7 @@ function npcAct(b, reopen, gift) {
     S.coins += reqReward(q);
     addFr(id, FR_GAIN.request);
     f.line = 'You brought them! Here, this is for you.';
-    toast(`Request done · +${reqReward(q)} TM`);
+    toast(`Request done · +${reqReward(q)} coins`);
     reopen();
     return true;
   }
@@ -464,7 +464,7 @@ function openBeacon(tab = 'beacon') {
             full = g >= nd.n,
             hv = have(nd);
           const label =
-            nd.k === 'coins' ? `${nd.n} TM for lamp oil` : nd.k === 'fish' ? FM[nd.id].name : ITEMS[nd.id].name;
+            nd.k === 'coins' ? `${nd.n} coins for lamp oil` : nd.k === 'fish' ? FM[nd.id].name : ITEMS[nd.id].name;
           const img = nd.k === 'fish' ? icon('fish', nd.id) : icon('item', nd.k === 'coins' ? 'bait' : nd.id);
           const can = !full && (nd.k === 'coins' ? S.coins >= nd.n : hv > 0);
           h += `<div class="need"><img src="${img}" alt=""><span>${esc(label)}${nd.k === 'coins' ? '' : ` <b>${g}/${nd.n}</b>`}${!full && nd.k !== 'coins' ? ` <span class="note">· you have ${hv}</span>` : ''}</span><span class="q">${full ? '✓' : `<button class="btn" data-act="offer" data-set="${set.id}" data-nd="${nd.id || nd.k}" ${can ? '' : 'disabled'}>Give</button>`}</span></div>`;
@@ -575,10 +575,10 @@ function daySummary(td, day) {
   const bn = S.lit.b1
     ? 'Beacon One is lit. ✦'
     : S.met.pell
-      ? `Beacon One: ${beaconSetsDone()}/3 offerings.`
+      ? `Beacon One: ${beaconSetsDone()}/3 supplies.`
       : 'Old Pell is waiting at Beacon One.';
   const fullIn = (4 - phase() + 7) % 7;
-  let h = `<h3>Day ${day} in the logbook</h3><div class="sumg"><div><b>${td.fish}</b><span>fish caught</span></div><div><b>+${fmt(td.coins)}</b><span>TM earned</span></div><div><b>+${td.fx}</b><span>Fishing XP · Lv ${slv('fishing')}</span></div><div><b>+${td.sx}</b><span>Sailing XP · Lv ${slv('sailing')}</span></div></div>`;
+  let h = `<h3>Day ${day} in the logbook</h3><div class="sumg"><div><b>${td.fish}</b><span>fish caught</span></div><div><b>+${fmt(td.coins)}</b><span>coins earned</span></div><div><b>+${td.fx}</b><span>Fishing XP · Lv ${slv('fishing')}</span></div><div><b>+${td.sx}</b><span>Sailing XP · Lv ${slv('sailing')}</span></div></div>`;
   if (td.best) h += `<p>Best catch: ${esc(td.best)}.</p>`;
   h += `<p>${bn}</p><h3>Kettle radio, this morning</h3><p>${esc(weatherName())} · ${esc(PHASES[phase()])}${fullIn ? `, full moon in ${fullIn} day${fullIn > 1 ? 's' : ''}` : ''}. Fish are gathering at hotspots in ${esc(hot)}.</p>`;
   if (S.req && !S.req.done) h += `<p>${esc(reqText(S.req))}.</p>`;
@@ -591,7 +591,7 @@ function daySummary(td, day) {
     );
   if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
   if (nw.rainWatered) gl.push('Rain watered the roof pots and raft.');
-  if (nw.coilWatered) gl.push('The roof drip coil watered the pots.');
+  if (nw.coilWatered) gl.push('The roof sprinkler watered the pots.');
   if (S.leg.tarp && S.ev) gl.push(`Today’s surprise: ${SURPRISES[S.ev.id].name}. Check the Log for details.`);
   if (S.mail.inbox.at(-1)?.day === S.day) gl.push('Penny left a letter in the Kettle’s mailbox.');
   if (nw.ripe) gl.push(`${nw.ripe} crop${nw.ripe > 1 ? 's are' : ' is'} ready to harvest.`);

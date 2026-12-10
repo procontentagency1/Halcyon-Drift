@@ -29,7 +29,7 @@ const TUT = [
   },
   {
     t: 'Sell',
-    txt: "Sail back west to the harbor and tap Dock. Sell your fish or garden harvest at Marisol's. Use some of the TM for seeds, then save for a roof drip coil at Tobi's.",
+    txt: "Sail back west to the harbor and tap Dock. Sell your fish or garden harvest at Marisol's. Use some of the coins for seeds, then save for a roof sprinkler at Tobi's.",
     done: () => S.soldTotal > 0 || !!S.leg.farmSold
   },
   {

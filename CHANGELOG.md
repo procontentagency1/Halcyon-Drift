@@ -105,6 +105,14 @@ Mira's house is redrawn in 0.7.2, when it moves to the Coral Mesas lagoon, not i
   cats curled with their tails round, dogs lying chin up, turtles with plated shells, the parrot on its
   feet. The Pet Corner is a wicker basket; the mailbox has outlines and a painted gull.
   **Beacon One is dim, not dark:** a weak, slow blink at its top (steady with Reduce motion).
+- **Clearer names** (0.6.1, part D; text only, so every save keeps working): the seasons are Spring,
+  Summer, Autumn and Winter; TM is now coins ("150 coins", "Buy · 180 coins"); the Moonglass shard is
+  Sea glass; the roof drip coil is the roof sprinkler; Beacon One's offerings are supplies
+  ("★ Relight Beacon One · 2/3 supplies", "Supplies complete: …").
+- Pell's first words: "I keep Beacon One. Forty years I've kept her blinking. Barely." Marisol on
+  Wren: "…he was the only one from the harbor who kept sailing out", since Auntie Ondo sailed on too.
+- `tests/17-art.test.js` also taps Kiki and Bas on a small phone, and checks that no old name is left
+  in the HUD, the Bag, the harbor and Beacon One.
 
 ### Fixed
 

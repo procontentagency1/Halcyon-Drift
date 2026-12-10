@@ -47,12 +47,12 @@ function openOndo(gifting = false) {
     ? giftHTML('ondo')
     : npcCard('ondo') +
       `
-    <div class="npc"><b>${esc(CROPS[seed].name)} seeds</b><p>${spring ? `Two seeds for ${shells} shells. Grows in Bloomtide.` : 'I will bring more seeds in Bloomtide.'}</p>
+    <div class="npc"><b>${esc(CROPS[seed].name)} seeds</b><p>${spring ? `Two seeds for ${shells} shells. Grows in Spring.` : 'I will bring more seeds in Spring.'}</p>
     <button class="btn big" data-ondo-trade="seed" ${!spring || (S.items.shell || 0) < shells ? 'disabled' : ''}>Trade shells</button></div>
     <div class="npc"><b>Shallows broth recipe</b><p>A hot cup of kelp and drift salt.</p>
-    <button class="btn alt big" data-ondo-trade="recipe" ${S.met.ondoBroth || S.coins < 90 ? 'disabled' : ''}>${S.met.ondoBroth ? 'Recipe learned' : 'Learn · 90 TM'}</button></div>
+    <button class="btn alt big" data-ondo-trade="recipe" ${S.met.ondoBroth || S.coins < 90 ? 'disabled' : ''}>${S.met.ondoBroth ? 'Recipe learned' : 'Learn · 90 coins'}</button></div>
     <div class="npc"><b>Stormglass lantern</b><p>A wall decoration for the Kettle.</p>
-    <button class="btn alt big" data-ondo-trade="lantern" ${S.coins < 180 ? 'disabled' : ''}>Buy · 180 TM</button></div>
+    <button class="btn alt big" data-ondo-trade="lantern" ${S.coins < 180 ? 'disabled' : ''}>Buy · 180 coins</button></div>
     ${voyage.rare && !ownsPet('parrot') ? '<button class="btn big" data-ondo-trade="parrot">Meet the sea parrot</button>' : ''}
     <button class="btn alt big" data-close>Set sail</button>`;
   panel('Ondo’s trading boat', h);

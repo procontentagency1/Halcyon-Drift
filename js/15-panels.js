@@ -36,7 +36,7 @@ pnl.addEventListener('click', e => {
 });
 const needStr = need =>
   Object.entries(need)
-    .map(([id, n]) => (id === 'rare' ? `${n} rare fish (120+ TM)` : `${n} ${ITEMS[id].name}`))
+    .map(([id, n]) => (id === 'rare' ? `${n} rare fish (120+ coins)` : `${n} ${ITEMS[id].name}`))
     .join(', ');
 const haveNeed = need =>
   Object.entries(need).every(([id, n]) =>
@@ -81,42 +81,42 @@ function openHarbor(tab = 'sell', focus = null) {
     if (!produceValue()) h += '<p class="note">Bring in a harvest and Marisol will buy it here.</p>';
     for (const id of Object.keys(CROPS))
       if (S.items[id])
-        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} TM each</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button><button class="btn" data-act="sellc" data-id="${id}">Sell ${S.items[id]}</button></div></div>`;
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button><button class="btn" data-act="sellc" data-id="${id}">Sell ${S.items[id]}</button></div></div>`;
     h += `<p>Fish hold ${S.hold.length}/${holdCap()}. Prices drop a little after 10 of one kind in a day.</p>`;
     if (S.hold.length)
-      h += `<button class="btn big" data-act="sellall">Sell all fish · ${fmt(S.hold.reduce((a, f) => a + fishPrice(f), 0))} TM</button>`;
+      h += `<button class="btn big" data-act="sellall">Sell all fish · ${fmt(S.hold.reduce((a, f) => a + fishPrice(f), 0))} coins</button>`;
     for (const { f, n } of Object.values(groups))
-      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} TM each</div></div><div class="acts"><button class="btn alt" data-act="sell1" data-id="${f.id}" data-st="${f.stars}">Sell 1</button><button class="btn" data-act="sellg" data-id="${f.id}" data-st="${f.stars}">Sell ${n}</button></div></div>`;
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} coins each</div></div><div class="acts"><button class="btn alt" data-act="sell1" data-id="${f.id}" data-st="${f.stars}">Sell 1</button><button class="btn" data-act="sellg" data-id="${f.id}" data-st="${f.stars}">Sell ${n}</button></div></div>`;
     for (const id of ['driftwood', 'kelp', 'scrap', 'glass', 'scales', 'shell', 'moss', 'guano'])
       if (S.items[id])
-        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} TM each · keep some for crafting</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button></div></div>`;
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each · keep some for crafting</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button></div></div>`;
     if (!S.hold.length) h += `<p>No fish to sell yet. Sail out, press Cast, and bring something back.</p>`;
   } else if (tab === 'buy') {
     const fuelCost = Math.ceil((100 - S.fuel) * 1.2);
-    h += `<h3>Supplies</h3><div class="row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fill the fuel tank</div><div class="sub">${Math.round(S.fuel)}/100 now</div></div><button class="btn" data-act="fuel" ${fuelCost < 1 || S.coins < fuelCost ? 'disabled' : ''}>${fuelCost} TM</button></div>`;
+    h += `<h3>Supplies</h3><div class="row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fill the fuel tank</div><div class="sub">${Math.round(S.fuel)}/100 now</div></div><button class="btn" data-act="fuel" ${fuelCost < 1 || S.coins < fuelCost ? 'disabled' : ''}>${fuelCost} coins</button></div>`;
     for (const id of ['bait', 'riceball', 'tea']) {
       const it = ITEMS[id];
-      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div><button class="btn" data-act="buyi" data-id="${id}" ${S.coins < it.buy ? 'disabled' : ''}>${it.buy} TM</button></div>`;
+      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div><button class="btn" data-act="buyi" data-id="${id}" ${S.coins < it.buy ? 'disabled' : ''}>${it.buy} coins</button></div>`;
     }
     const sn = seasonOf(S.day),
       dl = daysLeft(S.day);
     h += `<h3 id="seed-shop">Seeds</h3>`;
     if (sn === 0) {
-      h += `<p class="note">Bloomtide seeds. A crop grows one day for each day you water it. Bloomtide has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
+      h += `<p class="note">Spring seeds. A crop grows one day for each day you water it. Spring has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
       for (const [id, cr] of Object.entries(CROPS)) {
         const late = cr.days > dl - 1;
-        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} TM per seed → ${cr.sell} TM per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Bloomtide ends</b>' : ''}</div></div><div class="acts"><button class="btn alt" data-act="buys" data-id="${id}" data-n="1" ${S.coins < cr.seed ? 'disabled' : ''}>${cr.seed} TM</button><button class="btn" data-act="buys" data-id="${id}" data-n="5" ${S.coins < cr.seed * 5 ? 'disabled' : ''}>×5 · ${cr.seed * 5}</button></div></div>`;
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} coins per seed → ${cr.sell} coins per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Spring ends</b>' : ''}</div></div><div class="acts"><button class="btn alt" data-act="buys" data-id="${id}" data-n="1" ${S.coins < cr.seed ? 'disabled' : ''}>${cr.seed} coins</button><button class="btn" data-act="buys" data-id="${id}" data-n="5" ${S.coins < cr.seed * 5 ? 'disabled' : ''}>×5 · ${cr.seed * 5}</button></div></div>`;
       }
     } else
-      h += `<p class="note">${SEASONS[sn]} seeds arrive with the next update. Bloomtide seeds come back next spring.</p>`;
+      h += `<p class="note">${SEASONS[sn]} seeds arrive with the next update. Spring seeds come back next year.</p>`;
     h += `<h3>Furniture</h3>`;
     for (const [id, f] of Object.entries(FURN))
       if (f.price)
-        h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">${f.type} · +${f.comfort} comfort${S.furn[id] ? ` · you own ${S.furn[id]}` : ''}</div></div><button class="btn" data-act="buyf" data-id="${id}" ${S.coins < f.price ? 'disabled' : ''}>${f.price} TM</button></div>`;
+        h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">${f.type} · +${f.comfort} comfort${S.furn[id] ? ` · you own ${S.furn[id]}` : ''}</div></div><button class="btn" data-act="buyf" data-id="${id}" ${S.coins < f.price ? 'disabled' : ''}>${f.price} coins</button></div>`;
     h += `<h3>Wallpaper</h3>`;
     for (const [id, w] of Object.entries(WALLS))
       if (w.price)
-        h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} TM</button>`}</div>`;
+        h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} coins</button>`}</div>`;
   } else if (tab === 'tobi') {
     h += npcCard('tobi');
     if (REST.some(r => !S.leg.rest[r.id])) {
@@ -126,7 +126,7 @@ function openHarbor(tab = 'sell', focus = null) {
         const done = S.leg.rest[r.id],
           pend = S.leg.pend === r.id,
           cst = disc(r.cost);
-        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} ${unlock ? esc(unlock) + ' ' : ''}Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : `<button class="btn" data-act="rest" data-id="${r.id}" ${S.leg.pend || unlock || S.coins < cst || !haveNeed(r.mat) ? 'disabled' : ''}>${fmt(cst)} TM</button>`}</div>`;
+        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} ${unlock ? esc(unlock) + ' ' : ''}Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : `<button class="btn" data-act="rest" data-id="${r.id}" ${S.leg.pend || unlock || S.coins < cst || !haveNeed(r.mat) ? 'disabled' : ''}>${fmt(cst)} coins</button>`}</div>`;
       }
       h += `<h3>Upgrades</h3>`;
     }
@@ -134,11 +134,11 @@ function openHarbor(tab = 'sell', focus = null) {
       const lv = S.upg[key],
         cur = u.lv[lv],
         nxt = u.lv[lv + 1];
-      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? `<button class="btn" data-act="upg" data-id="${key}" ${S.coins < disc(nxt.cost) || !haveNeed(nxt.mat) ? 'disabled' : ''}>${fmt(disc(nxt.cost))} TM</button>` : ''}</div>`;
+      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? `<button class="btn" data-act="upg" data-id="${key}" ${S.coins < disc(nxt.cost) || !haveNeed(nxt.mat) ? 'disabled' : ''}>${fmt(disc(nxt.cost))} coins</button>` : ''}</div>`;
     }
     const hm = hullMax(),
       rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
-    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' TM' : 'Free'}</button></div>`;
+    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' coins' : 'Free'}</button></div>`;
     if (puppyReady() && rustyAround())
       h += '<p><button class="btn big" data-act="puppy">Meet Rusty’s puppy</button></p>';
     if (rustyAround()) h += '<p><button class="btn alt big" data-act="rusty">Pat Rusty</button></p>';
@@ -175,7 +175,7 @@ function openHarbor(tab = 'sell', focus = null) {
       let sum = 0;
       for (const f of S.hold.slice()) sum += sellFish(f);
       S.hold = [];
-      toast(`Sold for ${fmt(sum)} TM`);
+      toast(`Sold for ${fmt(sum)} coins`);
     } else if (a === 'sell1' || a === 'sellg') {
       const list = S.hold.filter(f => f.id === id && f.stars === st);
       const n = a === 'sell1' ? 1 : list.length;
@@ -187,13 +187,13 @@ function openHarbor(tab = 'sell', focus = null) {
     } else if (a === 'sellm') {
       S.items[id]--;
       S.coins += ITEMS[id].sell;
-      if (CROPS[id] && recordHarvestSale(ITEMS[id].sell)) toast('First harvest sold. Ask Tobi about a roof drip coil.');
+      if (CROPS[id] && recordHarvestSale(ITEMS[id].sell)) toast('First harvest sold. Ask Tobi about a roof sprinkler.');
     } else if (a === 'sellc') {
       const n = S.items[id];
       S.items[id] = 0;
       S.coins += n * ITEMS[id].sell;
       const first = recordHarvestSale(n * ITEMS[id].sell);
-      toast(`Sold for ${fmt(n * ITEMS[id].sell)} TM.${first ? ' Tobi can now build a roof drip coil.' : ''}`);
+      toast(`Sold for ${fmt(n * ITEMS[id].sell)} coins.${first ? ' Tobi can now build a roof sprinkler.' : ''}`);
     } else if (a === 'buys') {
       const n = +b.dataset.n,
         cr = CROPS[id];
@@ -268,7 +268,7 @@ function openBag(tab = 'fish') {
   if (tab === 'fish') {
     h += `<p>Hold ${S.hold.length}/${holdCap()}. Fillet a fish for food and scales, or release it.</p>`;
     S.hold.forEach((f, i) => {
-      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">${f.size} cm · worth ${fishPrice(f)} TM</div></div><div class="acts"><button class="btn alt" data-act="rel" data-i="${i}">Release</button><button class="btn" data-act="fil" data-i="${i}">Fillet</button></div></div>`;
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">${f.size} cm · worth ${fishPrice(f)} coins</div></div><div class="acts"><button class="btn alt" data-act="rel" data-i="${i}">Release</button><button class="btn" data-act="fil" data-i="${i}">Fillet</button></div></div>`;
     });
     if (!S.hold.length) h += `<p>Your hold is empty.</p>`;
   } else if (tab === 'items') {
@@ -280,7 +280,7 @@ function openBag(tab = 'fish') {
         : id === 'bait'
           ? 'Used up when you hook a fish'
           : it.crop
-            ? `A crop · Marisol pays ${it.sell} TM`
+            ? `A crop · Marisol pays ${it.sell} coins`
             : id === 'guano'
               ? 'Fertilizer: seeds planted with it grow a day faster'
               : id === 'moss'
@@ -372,7 +372,7 @@ function openLog(tab = 'goals') {
     h += surpriseHTML() + ondoNotice();
     h += GOALS.map(
       g =>
-        `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)} <span class="note">· ${g.coins ? g.coins + ' TM' : g.bait + ' glow bait'}</span></span></div>`
+        `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)} <span class="note">· ${g.coins ? g.coins + ' coins' : g.bait + ' glow bait'}</span></span></div>`
     ).join('');
   } else if (tab === 'pets') h += petLogHTML();
   else if (tab === 'mail') h += mailHTML();
@@ -576,7 +576,7 @@ function openSaveTransfer(exporting, pastedCode = '') {
 function confirmSaveImport(data, code) {
   panel(
     'Replace this save?',
-    `<p>Incoming voyage: day ${esc(fmt(data.day))} · ${esc(fmt(data.coins))} TM</p>
+    `<p>Incoming voyage: day ${esc(fmt(data.day))} · ${esc(fmt(data.coins))} coins</p>
     <p>This will replace your progress in this browser.</p>
     <p id="save-code-status" role="status"></p>
     <div class="acts"><button class="btn alt big" data-act="cancel">Cancel</button>

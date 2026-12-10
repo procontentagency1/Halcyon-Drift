@@ -128,7 +128,7 @@ function collect(p) {
     } else {
       const c = 40 + Math.floor(Math.random() * 90);
       S.coins += c;
-      floats.push({ x: p.x, y: WL - 30, txt: `+${c} TM`, t: 0 });
+      floats.push({ x: p.x, y: WL - 30, txt: `+${c} coins`, t: 0 });
     }
   } else {
     S.items[p.type] = (S.items[p.type] || 0) + 1;

@@ -153,8 +153,8 @@ housing capacity and Deep Caves progression still apply.
   playtest tools in the Menu.
 - **Pets (0.6.0):** two places aboard, a third from Tobi's Pet Corner; Mira's adoptions, the harbor
   cat, Rusty's puppy and the rescued turtle share them. Pip has his own place and follows on request.
-- **Economy to tune by playing on a phone:** Bubble radish seed 15 TM, sells for 32 TM, four watering
-  days; Tobi's roof drip coil 320 TM and two driftwood after the first sale; adoption 250 TM after the
+- **Economy to tune by playing on a phone:** Bubble radish seed 15 coins, sells for 32 coins, four watering
+  days; Tobi's roof sprinkler 320 coins and two driftwood after the first sale; adoption 250 coins after the
   galley repair. Check that these goals fit around hull repairs and fuel.
 - **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
   garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
@@ -213,7 +213,7 @@ here, each with the version it blocks.
 
 Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
-- Only Bloomtide crops exist. In the other seasons the seed stall says seeds arrive with the next update.
+- Only Spring crops exist. In the other seasons the seed stall says seeds arrive with the next update.
 - Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a
   long toast hid the Hull meter. Fix with the paper toasts in 0.6.2 (placed clear of the meters).
 - On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests

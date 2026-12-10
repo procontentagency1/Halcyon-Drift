@@ -17,7 +17,7 @@ module.exports = async (t, H) => {
   await p.locator('#bMenu').click();
   await p.getByRole('button', { name: 'Playtest tools' }).click();
   const coins = await p.evaluate(() => HD.S.coins);
-  await p.getByRole('button', { name: 'Add 500 TM' }).click();
+  await p.getByRole('button', { name: 'Add 500 coins' }).click();
   t.eq(await p.evaluate(() => HD.S.coins), coins + 500, 'debug adds the displayed amount');
   await p.getByRole('button', { name: 'Rain', exact: true }).click();
   t.eq(await p.evaluate(() => [HD.S.wx, HD.S.gd.raft[0].wat, HD.S.gd.pots[1].wat, biteWeather()]),

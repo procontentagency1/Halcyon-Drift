@@ -32,7 +32,7 @@ const LOVES = ['sunsnapper', 'moonbream', 'wrasse'];
 
 const ITEMS = {
   driftwood: { name: 'Driftwood', sell: 4 }, kelp: { name: 'Kelp', sell: 3 }, scrap: { name: 'Scrap metal', sell: 10 },
-  glass: { name: 'Moonglass shard', sell: 18 }, scales: { name: 'Fish scales', sell: 2 },
+  glass: { name: 'Sea glass', sell: 18 }, scales: { name: 'Fish scales', sell: 2 },
   fillet: { name: 'Raw fillet', sell: 6, food: 8 }, grilled: { name: 'Grilled fillet', sell: 18, food: 28 },
   soup: { name: 'Kelp soup', sell: 30, food: 50 }, riceball: { name: 'Rice ball', sell: 10, food: 30, buy: 30 },
   tea: { name: 'Moonleaf tea', sell: 4, food: 15, buy: 12 }, bait: { name: 'Glow bait', sell: 2, buy: 25, pack: 5 }};
@@ -116,7 +116,7 @@ const TALK = [
   ["Old Pell swears he saw a light out past the Flats under the last full moon. Ama's Daughter, he says.", "You've made that boat feel like a home again. He'd be proud."]];
 
 /* ================= story, friends, beacons, skills ================= */
-const SEASONS = ['Bloomtide', 'Glimmertide', 'Driftfall', 'Stillwater'];
+const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const BEACON_X = 1900;
 const DOCKS = [{ id: 'harbor', x: HARBOR_X + 40 }, { id: 'beacon', x: BEACON_X + 40 }];
 const ROUTE1 = [HARBOR_X + 150, BEACON_X - 60];
@@ -128,14 +128,14 @@ const NPCS = {
       ['Pip waved a claw at me this morning. I think that crab likes you.', 'Sunsnappers show up at dawn and dusk out by the Mesas. I love them grilled.'],
       ['Wren used to say the sea gives back what you give it. He mostly meant fish guts.', 'The glass out on the Flats only glows at night. Bring a strong rod.'],
       ["You've made that boat feel like a home again. He'd be proud.", 'Save me the first lantern at the festival, would you?']],
-    events: { 2: [['Marisol', 'Close the door, would you? The wind gets into the coffee.'], ['Marisol', 'Wren used to sit right on that stool. Every morning, same stool, same terrible joke about the weather.'], ['Marisol', 'When the beacons went dark he was the only one who kept sailing out. Everyone else just... stopped visiting.'], ['Marisol', "It's nice to have someone on that stool again."]],
+    events: { 2: [['Marisol', 'Close the door, would you? The wind gets into the coffee.'], ['Marisol', 'Wren used to sit right on that stool. Every morning, same stool, same terrible joke about the weather.'], ['Marisol', 'When the beacons went dark he was the only one from the harbor who kept sailing out. Everyone else just... stopped visiting.'], ['Marisol', "It's nice to have someone on that stool again."]],
       4: [['Marisol', 'I found this in the back. A festival poster, forty years old.'], ['Marisol', 'Seven towns, all their lanterns on the water at once. I was nine. I thought the sea was on fire.'], ['Marisol', "If Pell's beacon ever shines again... maybe we could have a little festival. Just the harbor, to start."], ['You', "I'd like that."]] } },
   tobi: { name: 'Tobi', role: 'Shipwright. Gruff, fair, and secretly soft.', loves: ['scrap', 'glass'], likes: ['driftwood', 'grilled', 'riceball', 'mossback'], hates: ['kelp', 'tea'],
     perks: { 3: 'Upgrades and repairs cost 20% less', 6: 'Hull repairs are free' }, look: { kit: 1, id: 'tobi', ph: 2.6, h: 'tall', b: 'broad', age: 'adult', skin: '#c98a5e', hair: '#2a2430', hairStyle: 'capbeard', beard: '#2a2430', hat: '#c95b45', cloth: 'overalls', c1: '#6a6f86', c2: '#b0603a', pants: '#b0603a', legs: 'rolled', sleeve: 'short', prop: 'hammer', idle: 'tap' },
     lines: [["Hm. Wren's boat. Don't scratch her.", "Bring scrap if you want better parts. Coin alone doesn't build anything."],
       ['The stern still creaks. I can hear it from here.', 'A good hull is quiet. Yours talks too much.'],
       ["You keep her cleaner than Wren did. Don't tell him I said that.", "I built the Kettle's first engine. Ugly thing. Ran for thirty years."],
-      ["When the routes were lit I had six boats a week on that slipway. Now it's you. You're enough.", "Bring me moonglass and I'll make you something that sings."]],
+      ["When the routes were lit I had six boats a week on that slipway. Now it's you. You're enough.", "Bring me sea glass and I'll make you something that sings."]],
     events: { 2: [['Tobi', 'You want to know why I stopped sailing.'], ['Tobi', 'The night the beacons went out I was halfway to Coralcourt. No light. No current. I drifted for three days.'], ['Tobi', 'Wren found me. Towed me home with that same rattling Kettle.'], ['Tobi', 'So. I fix her boat. That is how it is.']],
       4: [['Tobi', 'Here. A star chart. I used it on the old routes.'], ['Tobi', "Hang it in the Kettle. It is not a gift. It is... navigation equipment."], ['You', 'Thank you, Tobi.'], ['Tobi', 'Hm.']] } },
   pell: { name: 'Old Pell', role: "Keeper of Beacon One. Wren's partner in stubbornness.", loves: ['tea', 'soup', 'lanterneel'], likes: ['glassfin', 'mossback', 'grilled', 'riceball', 'puffcod'], hates: ['scrap', 'glass'],
@@ -146,7 +146,7 @@ const NPCS = {
       ['Seven beacons. Seven towns. And one stubborn old man who never left his post.', 'Thank you for coming out here. It gets quiet.']],
     events: { 2: [['Old Pell', 'Sit a moment. Look there, past the Flats.'], ['Old Pell', 'Some nights something huge sings out there. Wren called them Wayfins.'], ['Old Pell', 'He thought the beacons scared them off. I thought he was mad.'], ['Old Pell', 'Lately I am less sure.']],
       4: [['Old Pell', 'Wren left this with me. Said to give it to whoever kept the Kettle afloat a while.'], ['Old Pell', 'A page of his logbook. Go on, read it later. I already know what it says.']] } }};
-const PELL_MEET = [['Old Pell', "Well now. That stripe, that rattle... the Kettle! You must be Wren's grandchild."], ['Old Pell', "I'm Pell. I keep Beacon One. Kept, I should say. Forty years dark."],
+const PELL_MEET = [['Old Pell', "Well now. That stripe, that rattle... the Kettle! You must be Wren's grandchild."], ['Old Pell', "I'm Pell. I keep Beacon One. Forty years I've kept her blinking. Barely."],
   ['Old Pell', 'Wren and I swore we would light it again, so the harbor could see the other towns and the Lantern Festival could come back.'], ['Old Pell', "The stair is rotten, the lamp is dry, and I'm too stiff to fish. But you're not."],
   ['Old Pell', "Bring what's on this list and we'll light her together. No hurry. The sea has waited this long."]];
 const PELL_LIGHT = [['Old Pell', 'Steady now. Strike it. Gently.'], ['Old Pell', '...'], ['Old Pell', 'Ha! Forty years! Look at her shine!'], ['Old Pell', 'Look at the water. The route is waking up. Ride it home and you will feel it.'], ['Old Pell', 'Wren would have cried. I am not crying. It is the wind.']];

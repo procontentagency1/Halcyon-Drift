@@ -128,7 +128,7 @@ tests/                browser tests (Playwright); run with `npm test`
   12-daily-surprises  the original daily events, controls, rewards and reload
   13-penny-and-rusty  mail, the small-phone tap targets and the Slipway
   14-pets             Pip's commands, adoption order, boarding, capacity and reload
-  15-farm-economy     crop income from a low balance, roof drip coil, phone garden layout
+  15-farm-economy     crop income from a low balance, roof sprinkler, phone garden layout
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   17-art              silhouettes differ, children shorter, elders, bubbles above heads
   out/                screenshots from the last run (ignored by git)

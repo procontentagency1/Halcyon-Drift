@@ -25,7 +25,7 @@ const REST = [
   { id: 'engine', name: 'Patch the engine', text: 'No more coughing, and the Kettle can sail past the Shallows.', cost: 250, mat: { driftwood: 4, kelp: 3 } },
   { id: 'hull', name: 'Re-plank the hull', text: 'New planks and pitch, so the hull can be mended all the way to 100.', cost: 350, mat: { driftwood: 10 } },
   { id: 'mast', name: 'Rewire the mast lamps', text: 'The Kettle glows at night again.', cost: 200, mat: { scales: 4, glass: 1 } },
-  { id: 'coil', name: 'Roof drip coil', text: 'Waters all four roof pots each morning.', cost: 320, mat: { driftwood: 2 } },
+  { id: 'coil', name: 'Roof sprinkler', text: 'Waters all four roof pots each morning.', cost: 320, mat: { driftwood: 2 } },
   { id: 'petCorner', name: 'Pet Corner', text: 'Build a cozy berth for a third pet.', cost: 450, mat: { driftwood: 8, kelp: 3 } }];
 // spots on the Kettle where things grow overnight (boat-local coordinates)
 const DSL = [{ x: -92, y: -3, k: 'hull' }, { x: -56, y: -2, k: 'hull' }, { x: -20, y: -2, k: 'hull' }, { x: 16, y: -2, k: 'hull' }, { x: 52, y: -3, k: 'hull' }, { x: 88, y: -4, k: 'hull' },
