@@ -13,6 +13,15 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.6.3.3 Crawl home (December 2026)
+
+### Changed
+
+- **An empty tank lets the Kettle crawl again** (the owner's request): at speed 30, about a third of a
+  normal cruise, without fuel. **Call a tow** stays on the big button for a free trip to Lantern Harbor,
+  so crawling is a choice for short hops, never the only way home. The ring bar shows the real, slower
+  times instead of "no fuel".
+
 ## 0.6.3.2 Easier running costs (December 2026)
 
 A fix release after the owner's economy audit: fuel ran out too fast at the start, and running costs ate

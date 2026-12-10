@@ -495,7 +495,7 @@ function openLog(tab = 'goals') {
 }
 function helpHTML() {
   return `<h3>Buttons and taps</h3><p>The pink life ring does the nearest thing. When two things are in reach, the small button above it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap. The porthole clock and the goal ribbon open the chart (<kbd>M</kbd>); the brass helm holds the Logbook (<kbd>L</kbd>), the chart and Settings (<kbd>Esc</kbd>).</p>
-  <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, Call a tow and Old Pell brings you home.</p>
+  <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, the Kettle crawls slowly, or Call a tow and Old Pell brings you home.</p>
   <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
   <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
   <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
@@ -911,7 +911,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.6.3.2 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.6.3.3 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

@@ -43,7 +43,16 @@ module.exports = async (t, H) => {
     HD.S.fuel = 0;
     HD.S.coins = 0;
   });
-  t.eq(await p.evaluate(() => seaCruiseSpeed(false)), 0, 'an empty tank stops the engine');
+  t.eq(await p.evaluate(() => seaCruiseSpeed(false)), 30, 'an empty tank lets the Kettle crawl at 30');
+  const crawl = await p.evaluate(async () => {
+    const x0 = HD.S.boatX;
+    HD.I.r = 1;
+    await new Promise(r => setTimeout(r, 1500));
+    HD.I.r = 0;
+    HD.B.v = 0;
+    return HD.S.boatX - x0;
+  });
+  t.ok(crawl > 10 && crawl < 60, `the Kettle crawls slowly on an empty tank (${Math.round(crawl)} units in 1.5 s)`);
   await H.until(p, () => document.getElementById('bAct').textContent.includes('Call a tow'));
   t.ok(true, 'the big button says Call a tow');
   t.ok(await p.evaluate(() => !/Infinity|NaN/.test(document.getElementById('ringBar').textContent)), 'the ring bar shows no impossible times on an empty tank');
