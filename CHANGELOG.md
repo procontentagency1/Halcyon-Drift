@@ -72,7 +72,7 @@ The spec is in `docs/design/interface.md`.
 
 - Toasts no longer cover the meters (Known issues since 0.6.0).
 
-Also no change to the game: `AGENTS.md`: Working efficiently (without losing quality), agreed with the
+Documentation: `AGENTS.md` gained Working efficiently (without losing quality), agreed with the
 owner: one conversation per version, small screenshots for own checks, and what is never saved on.
 
 ## 0.6.1 Art Pass (December 2026)

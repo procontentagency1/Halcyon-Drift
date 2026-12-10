@@ -104,7 +104,7 @@ js/                   the game, split by topic; loaded in file-name order
   12e-harbor-life.js  0.6 Ondo's trading boat and the twins' activities
   13-loop.js          update loop (sailing, new day, docking), render loop, adaptive quality
   14-hud.js           HUD and item icons
-  15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, menu)
+  15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, helm, settings)
   16-friends-days.js  friends, skills, logbook, Beacon One, map, day summary, dialogue scenes
   17-guide.js         first-voyage guide and one-time tips
   18-sound.js         generative music, ambience, sound effects
@@ -227,9 +227,10 @@ The code uses some very short names for things used on almost every line:
 - **Voyages.** Three save slots: `KEY` is the active voyage's key (`voyKey(VOY)`; Voyage 1 is the old
   `halcyon-drift-alpha-1`). Device settings (`SETS`: calm, relaxed, text) are not in `S`.
 - **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
-  `save()` writes `S` as JSON to `localStorage['halcyon-drift-alpha-1']`. The game also saves when a panel
+  `save()` writes `S` as JSON to `localStorage[KEY]` (the active voyage; Voyage 1 is
+  `halcyon-drift-alpha-1`). The game also saves when a panel
   closes, every 20 s, on sleep, and when the page is hidden.
-- **Save transfer.** The Menu exports the live `S` as an `HD1:` code with Base64-encoded UTF-8 JSON.
+- **Save transfer.** Settings (helm → Settings) exports the live `S` as an `HD1:` code with Base64-encoded UTF-8 JSON.
   `readSaveCode()` validates the code before confirmation. Only a successful write triggers a reload.
   On startup `load()` migrates the save and clears the one-time import marker. The saved `importId`
   identifies the imported voyage so an older exported snapshot cannot replace it on subsequent
@@ -252,7 +253,9 @@ The code uses some very short names for things used on almost every line:
 - **Scenes.** `scene` is `'sea'`, `'dive'` or `'cabin'`. `renderCabin()` gives the interior its own
   camera and cached room art while keeping the boat-local coordinates for furniture and clutter.
   The sea and its reflections are drawn only in the sea view.
-- **Panels.** `panel(title, html, onClose)` opens the modal and pauses the game. Buttons inside use
+- **Panels.** `panel(title, html, onClose, kind)` opens the modal and pauses the game. `kind` is
+  `'paper'` for records (Log, letters, chart, day summary, scenes) or glass by default (shops, menus);
+  on phones every panel is a bottom sheet. Buttons inside use
   `data-act` / `data-id` attributes and one delegated `pB.onclick` handler per panel. Re-render a panel by
   calling its open function again (keep the scroll position if the list is long, as `openGarden` does).
   `playScene(title, lines, done)` shows dialogue one line at a time. `toast(msg)` shows a short message.
@@ -267,7 +270,7 @@ The code uses some very short names for things used on almost every line:
   `CHATTER` list, a spot in `FRIEND_SPOTS`, and a `drawFriend` call where they stand.
 - **Panels from taps.** Pass a CSS selector as the last argument (`openHarbor('tobi', '#rest-upper')`) to
   scroll to it and make it glow (`focusIn`). Give rows that can be pointed at an `id`.
-- **Objective.** `objective()` decides the ★ goal shown at the top-left and on the map. 0.4 goals come
+- **Objective.** `objective()` decides the goal shown on the ribbon at the top centre and on the map. 0.4 goals come
   first through `legacyObj()`. Keep exactly one clear next step.
 - **Guide.** `TUT` is the first-voyage tip list; each step has `done()`. The tip counter is computed from
   `TUT.length`. One-time contextual tips live in `tips()`, as `once(id, condition, text)` lines.
@@ -346,9 +349,10 @@ only to see which checks ran.
   his breakfast does not add a second action button).
 - The last full run (0.6.2) was **456 passed, 0 failed** across 21 files. A new version should only
   add to that number.
-- Performance at 0.6.1 (measured 10 December 2026), canvas calls per frame: harbor about 1,780, sea
-  about 1,750, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo at sea with
-  three pets about 2,100 of 2,200, rain at the harbor about 2,130 of 2,400. Numbers vary a few percent
+- Performance at 0.6.2 (measured 10 December 2026), canvas calls per frame: harbor about 1,800 to
+  1,960, sea about 1,770, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo
+  at sea with three pets about 2,050 of 2,200, rain at the harbor about 2,200 to 2,320 of 2,400. The
+  HUD is HTML, so it adds no canvas calls. Numbers vary a few percent
   between runs. Budgets: harbor 2,400, sea 2,200, mesas 2,500,
   flats 2,500, cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
 

@@ -149,8 +149,12 @@ housing capacity and Deep Caves progression still apply.
 - **Saved fields by version:** 0.5.2 weather `S.wx`, the daily surprise `S.ev`, Penny's letters
   `S.mail`; 0.6.0 pets `S.pets` (companions, the cat's and turtle's story), the twins `S.twins`,
   `S.pip.follow`. Each is checked and filled in by `load()` and by save import (`readSaveCode()`).
-- **Save transfer:** Menu → Export save / Import save with an `HD1:` code; `?debug=1` shows the
-  playtest tools in the Menu.
+- **Save transfer and voyages (0.6.2):** helm → Settings → Export save / Import save with an `HD1:`
+  code, acting on the voyage being played; three voyages per browser (`KEY` = `voyKey(VOY)`);
+  `?debug=1` shows the playtest tools in Settings. Device settings (`SETS`) are not in a save.
+- **HUD (0.6.2):** porthole clock and ribbon open the map, the helm holds Logbook, Map and Settings,
+  the sailing lever sets `I.l`/`I.r` from 0 to 1. Before/after pictures: `node tests/tools/shots.js
+  <name> 2` and `tests/tools/panels.js`.
 - **Pets (0.6.0):** two places aboard, a third from Tobi's Pet Corner; Mira's adoptions, the harbor
   cat, Rusty's puppy and the rescued turtle share them. Pip has his own place and follows on request.
 - **Economy to tune by playing on a phone:** Bubble radish seed 15 coins, sells for 32 coins, four watering
@@ -159,6 +163,9 @@ housing capacity and Deep Caves progression still apply.
 - **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
   garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
   people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
+- **For 0.6.3 (the ring bar):** the top centre of the 0.6.2 HUD already holds the goal ribbon and the
+  meter capsule, and sideways a message takes the ribbon's place. Place the ring bar so it fits that
+  layout on 390×844, 844×390 and 360×640, and show the owner a phone mock-up before code, as in 0.6.2.
 - **Before 0.7.3** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
   seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
   story's conflicts in Vision to 1.0, and show the owner a sample.
