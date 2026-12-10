@@ -99,7 +99,8 @@ restored. **Rules:**
 - **Friends:** five heart scenes for core people, birthdays, gift tables, lines for every season,
   weather and heart band, a web of ties between people (`docs/WRITING.md`).
 - **Festivals:** two a season with a game or contest, a shop with festival-only goods, every friend
-  there with lines; names and contents decided per version.
+  there with lines; names and contents decided per version. Year one's are spread over the home
+  waters, and each town that wakes adds its own yearly festival day (`docs/design/world.md`).
 - **Goals and quests:** Wren's logbook pages (bundles) with visible rewards in the world; daily
   requests; harbor orders with a deadline you choose to accept; Wren's secret notes; Collections
   milestones; late money goals.

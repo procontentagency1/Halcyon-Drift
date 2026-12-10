@@ -252,7 +252,7 @@ without its corporate villain, which would fight the cozy tone and the story:
 2. **"Buy what's missing":** when a recipe or an upgrade lacks something a shop sells, one tap buys all
    of it (0.6.2). Made for phones.
 3. **Penny's catalogue:** basic goods of any shop you have visited can be ordered from the Kettle by mail,
-   about 15% dearer, delivered the next morning (0.7.4, when a second town opens). Rare and weekly goods
+   about 15% dearer, delivered the next morning (0.7.4, when Hush Atoll is built). Rare and weekly goods
    are bought in person only, so every town keeps its reason to visit.
 4. **Open or closed on the map**, so no one sails to a shut door (0.7.2, with the boardwalk).
 
@@ -285,7 +285,7 @@ the sailing checks and the homestead playtest for the full day.
 
 - **Day at sea.** Harvest a crop and sail to Fernwick to sell it. On the way, offer a choice between
   stopping at a cove at low tide or taking the produce straight to town. At high tide the cove's
-  outside fishing spot remains available. From Fernwick, compare cruising home directly with taking
+  outside fishing spot remains available. From Fernwick, compare cruising straight back to the harbor with taking
   one optional salvage stop. Record sailing time, fuel, attention spent steering, failed dock
   approaches and what time remains for the evening. See
   [Everyday sailing checks](sea.md#everyday-sailing-checks).

@@ -17,7 +17,7 @@ both), so they are folded into four:
 | Where | Makes | Like |
 |---|---|---|
 | **Tobi**, shipwright (the job board) | Everything built: the Kettle's floors and rooms, the **Refits**, raft sections, coops and pens, the Teacup and its modules | Robin |
-| **The blacksmith** (a new harbor resident; their character sheet is written in the 0.8 spec) | Tools and weapons, five tiers each | Clint |
+| **The blacksmith** (a new resident at the breakwater, by the harbor; their character sheet is written in the 0.8 spec) | Tools and weapons, five tiers each | Clint |
 | **Shops**, three tiers each | Gear: the rod and line (Pell's tackle shop at Beacon One), the lamp and bag space (Ondo), the sonar (Hush Atoll) | Pierre, Willy |
 
 **One rule tells them apart:** what is fixed to the Kettle (engine, hull, fish hold, rooms) is Tobi's;

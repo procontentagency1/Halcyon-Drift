@@ -82,6 +82,8 @@ The sea as one ring sailed left and right by hand, fog around every dark beacon,
 Moonwell in its middle (10 December 2026; `docs/design/sea.md`, `docs/design/world.md`).
 Dark towns, not locked towns: four towns open from day one and wake when their beacon is lit; fog
 only around the three secrets (10 December 2026; `docs/design/world.md`, `docs/design/sea.md`).
+Quiet towns (renamed from dark towns), the ring balanced to three towns a side, festivals and requests
+spread over the world, fuel in every town, and small fixes to who lives and works where (10 December 2026).
 
 ## 0.6.0 Friends and Pets (December 2026)
 

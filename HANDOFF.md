@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 9 December 2026** (approved garden, ranch and underwater routine). Update this date and
+**Last updated: 10 December 2026** (the shape of the world: the ring sea, quiet towns, places and people spread out). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -107,6 +107,15 @@ The 1.0 design now links Penny's letters, Today, the tracked ★ and the chart. 
 use eligible Bag and onboard stock counts. See Missions and motivation, Tracking an upgrade, and
 Storage aboard. These are design updates for the planned systems below.
 
+**The shape of the world was settled with the owner on 10 December 2026** (Decision log): the Kettle is
+home and there is no centre; the essentials are spread over the home waters; the sea is **one ring**
+sailed left and right by hand; four **quiet towns** (Hush Atoll, Coralcourt on the right; Fernwick,
+Saltmarrow on the left) can be visited from day one and **wake** when their beacon is lit, like
+Stardew's Community Center; fog only around the three secrets (the Tidefolk village, Spireback, the
+Moonwell); festivals, requests and fuel spread over the world. Read `docs/design/world.md` (The shape
+of the world, Quiet towns) and `docs/design/sea.md` (The chart: one ring of sea) before any version
+that touches places, sailing or people.
+
 The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwick and a day spent
 aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
 existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
@@ -119,12 +128,12 @@ housing capacity and Deep Caves progression still apply.
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies", the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
+| **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" and Beacon One dim, not dark, the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
 | 0.6.2 | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
 | 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The ring sea prototype (the home waters, the arc to dark Hush Atoll), the Wayfin calf and the first Beacon Night, the tidal cave |
+| 0.7.4 | 1: Beacon Two | The ring sea prototype (the home waters, the arc to quiet Hush Atoll), the Wayfin calf and the first Beacon Night, the tidal cave |
 | 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder, economy simulator |
 | 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests |
@@ -156,7 +165,7 @@ housing capacity and Deep Caves progression still apply.
   so expect feedback on it before 0.7.
 
 **Exploration plan.** For 0.7.4, build the ring sea prototype (the home waters, the right arc through
-to dark Hush Atoll and its waking with Beacon Two; `docs/design/sea.md`, The chart: one ring of sea), one optional tidal cave and Throttle Up. Keep the cave optional for
+to quiet Hush Atoll and its waking with Beacon Two; `docs/design/sea.md`, The chart: one ring of sea), one optional tidal cave and Throttle Up. Keep the cave optional for
 story progress and check on a phone that the ring bar, the fog, the landmark, the dock and the
 safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls
 in playtest, then apply the same pattern to Fernwick in 0.9. The full proposal
@@ -173,7 +182,11 @@ and letters work in every season. Play each version yourself before calling it f
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA) comes later, at the owner's
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
-(both decided 8 December 2026). No question is open now.
+(both decided 8 December 2026).
+
+- **Blocks 0.6.1:** has the owner played 0.6.0 on a phone, and what felt wrong? 0.6.1 includes those
+  fixes. If there is no playtest yet, the art pass can start with the body kit and the buildings, and
+  the fixes join it before release.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log (`docs/design/decisions.md`).

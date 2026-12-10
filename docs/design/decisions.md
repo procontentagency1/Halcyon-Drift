@@ -340,3 +340,13 @@ and Saltmarrow can be visited from day one as dark towns (sleepy and cozy, never
 beacon wakes its town (full shop and people, a current, a visitor, the calf grows, the story, one
 hidden find per town), like Stardew's Community Center. Fog wraps only the three secrets: the Tidefolk
 village, Spireback and the Moonwell. Supplies still keep the beacon order.
+
+**10 December 2026, by the owner, after an audit of people, shops and town jobs:** "dark towns" renamed
+**quiet towns**: as bright as anywhere, only less bustle; Ondo and Penny are the two threads that never
+broke during the Long Dark (the Kettle is the first visiting boat in years); each quiet town has one
+reason to come from day one and sells a can of fuel, an awake town has a pump. The ring rebalanced to
+three towns a side (going right: Hush Atoll, Coralcourt, Kelp Cathedral, Spireback, Saltmarrow,
+Fernwick). Festivals spread: year one's over the home waters (at most half at the harbor), plus one
+yearly festival day per awake town; a notice post with requests in every awake town. The blacksmith
+lives at the breakwater. Saltmarrow's engine mechanic only sells parts, so the four places to upgrade
+stay four. Anwen's research request is weekly. Beacon One is dim in the game too from 0.6.1.

@@ -73,38 +73,60 @@ THE MOONWELL ........ the end of the story
 
 **The sea is one ring, sailed left and right by hand** (decided 10 December 2026, replacing "a lit
 half and a dark half" on each route; details in `docs/design/sea.md`, The chart: one ring of sea).
-From day one the player can sail to the home waters and to **four dark towns**: Fernwick on the left;
-Hush Atoll, Coralcourt and Saltmarrow on the right. Fog wraps only the three secrets: the Tidefolk
+From day one the player can sail to the home waters and to **four quiet towns**: Fernwick and
+Saltmarrow on the left, Hush Atoll and Coralcourt on the right. Fog wraps only the three secrets: the Tidefolk
 village, Spireback and the Moonwell. At a fog edge the Kettle turns back gently, without any cost;
 once Beacon Six's or Seven's supplies are complete, the Wayfin calf leads the first crossing.
 
-### Dark towns, not locked towns (decided 10 December 2026)
+### Quiet towns, not locked towns (decided 10 December 2026)
 
-The Kettle's promise is "sail anywhere", so towns are never locked away. As Pelican Town is there
-before the Community Center is restored, every town can be visited from day one, and **its beacon
-changes it**. Without the beacons nobody dared the long crossings, so the towns stopped visiting each
-other; the Kettle is the first boat in years to tie up at their docks.
+*First called "dark towns"; renamed the same day, because the difference is how lively a town is,
+not how much light it has.* The Kettle's promise is "sail anywhere", so towns are never locked away.
+As Pelican Town is there before the Community Center is restored, every town can be visited from day
+one, and **its beacon wakes it**.
 
-**Dark is sleepy and cozy, never sad and never horror.** A dark town is a town that goes to bed
-early: warm lamps and candles in the windows, laundry on the lines, cats on the steps, a soft
-lullaby version of the town's music, a few people about. They are kind but shy of strangers ("A
-boat? From Lantern Harbor? Well, come in, come in"). No ruins, no ghosts, no gloomy music, no
-empty-eyed windows: the town is waiting, not dying. The player feels "this place could shine", never
-"this place is lost". (Product rule: a sad moment only sparks a happier one.)
+**Why the towns grew quiet.** Without the beacons nobody dared the long crossings any more: ordinary
+boats stopped, families stopped visiting, regular trade dried up. Two threads never broke: **Auntie
+Ondo**, who kept sailing her rounds all forty years, and **Penny**, whose gulls still carry letters.
+That is how the player hears of the towns before seeing them, and it gives Ondo a warm part in the
+story: the one sailor who never stopped. The Kettle is the first **visiting boat** in years.
 
-**What a dark town has:** its dock, its fishing spots and its dive site; one or two people out and
-about, who can be befriended from the first visit; a small stall with a few of the town's goods (Nell
-sells this season's seeds only; Juno buys a little scrap). Its other people, homes, big job and
-heart scenes from four hearts wait for its beacon.
+**Quiet is sleepy and cozy, never sad and never horror.** The art is **as bright as anywhere else**
+(soft pastel, readable on a phone in sunlight); only the bustle differs:
+
+| | A quiet town (before its beacon) | An awake town (after) |
+|---|---|---|
+| Day | Normal pastel colours; stalls under cloth covers, boats hauled up on the shore, no bunting, one or two people about, laundry on the lines, cats on the steps | The market open, bunting, boats out, everyone about |
+| Night | A few warm windows lit; the beacon on its height unlit | Lanterns on every roof; the beacon sweeping the sea |
+| Music | A soft, slower version of the town's tune | The full tune |
+| People | Kind but shy of strangers ("A boat? From Lantern Harbor? Well, come in, come in") | Open; their stories and heart scenes begin |
+
+No ruins, no ghosts, no gloomy music, no dark screens: a small town on a quiet Sunday morning, waiting,
+not dying. The player feels "this place could shine", never "this place is lost". (Product rule: a sad
+moment only sparks a happier one.) Art-wise the awake town is the quiet one plus overlays (bunting,
+lanterns, boats, people), so each town is drawn once and cached.
+
+**What a quiet town has:** its dock, a little fuel ("we can spare a can"), its fishing spots and its
+dive site; one or two people out and about, who can be befriended from the first visit; and **one
+strong reason to come from day one**:
+
+| Town | Reason to sail there from day one |
+|---|---|
+| Hush Atoll | A rare-fish spot (fish found nowhere else), and Anwen's first questions about your catches |
+| Fernwick | Nell's small stall with this season's seeds, a few kinds Marisol does not stock |
+| Coralcourt | Ilo sells sea-glass beads for crafting and decorations |
+| Saltmarrow | Juno buys scrap and driftwood at a good price |
+
+Its other people, homes, the town's big job and heart scenes from four hearts wait for its beacon.
 
 **What lighting the beacon brings (the reward and the motivation):**
 
 | Every beacon | |
 |---|---|
-| The town wakes | Beacon Night: lanterns on every roof, music in full, everyone out on the dock to welcome the Kettle |
+| The town wakes | Beacon Night: lanterns on every roof, music in full, everyone out on the dock to welcome the Kettle; a fuel pump at the dock |
 | A current | The arc to the town gets a current, about 1.5× faster and no fuel |
-| The town's big job | Its full shop, its people, homes and heart scenes |
-| A visitor | Someone from the town starts visiting the home waters |
+| The town's big job | Its full shop, its people, homes and heart scenes; a notice post with its people's own requests |
+| A visitor and a festival | Someone from the town starts visiting the home waters; the town hosts its own yearly festival day |
 | The calf grows | And sings a new note of her mother's song |
 | Story and mystery | The Beacon Night scene, a piece of Wren's secret, the next beacon's supplies |
 
@@ -118,15 +140,28 @@ heart scenes from four hearts wait for its beacon.
 | Seven: Spireback | (behind fog until lit) | The climb above the clouds and the Moonwell's light |
 
 **The mystery stays.** Three places stay hidden in fog (the Tidefolk village, Spireback, the
-Moonwell), and every dark town keeps one secret that only its beacon reveals (the right-hand column
+Moonwell), and every quiet town keeps one secret that only its beacon reveals (the right-hand column
 above). Wren's secret and Vale's are told a piece per Beacon Night, as before.
+
+**Festivals are spread out too** (decided 10 December 2026), as Stardew holds its Flower Dance in
+the forest and the Luau on the beach. Year one's eight festivals (two a season, 0.7.3) are spread
+over the home waters: at most half at the harbor (the Flower Festival, the Lantern Festival, the
+Sharing Moon suppers), the rest at the Mesas lagoon, Moonglass Flats and Beacon One; the 0.7.3 spec
+places each. Every town that wakes adds **its own yearly festival day**: Hush Atoll a night of the
+glowing fish count, Fernwick a harvest fair, Coralcourt a lamp-glass night, Saltmarrow a boat race,
+the Tidefolk village a song night, Spireback a storm-fish contest. Each is written in its chapter's
+version.
+
+**Requests are spread out too.** The request board at the harbor (like Stardew's Help Wanted) and
+Vale's harbor orders (like Special Orders) stay; every awake town adds a **notice post** with its own
+people's requests, so a request can be a reason to sail somewhere.
 
 **Mystery in three levels:**
 
 | Level | What the player knows | Places |
 |---|---|---|
-| Known | Visited | The home waters, and every dark town once the player has docked there |
-| Heard of | Name, a silhouette on the horizon, stories, goods from there (Ondo, Penny's letters); reachable as a dark town from day one | Hush Atoll, Fernwick, Coralcourt, Saltmarrow |
+| Known | Visited | The home waters, and every quiet town once the player has docked there |
+| Heard of | Name, a silhouette on the horizon, stories, goods from there (Ondo, Penny's letters); reachable as a quiet town from day one | Hush Atoll, Fernwick, Coralcourt, Saltmarrow |
 | Secret | Not on the chart at all | The Tidefolk village (the "singers under the sea" are a fairy tale), Spireback (the seventh circle on Wren's chart is blotted with ink), the Moonwell, the sunken town of the bell legend |
 
 **The twist at the top:** Beacon Seven stands on Spireback's tallest sea spire, above the storm clouds,
@@ -148,7 +183,8 @@ Marnie and Robin around the town's edges; a few seconds to a minute of sailing a
 | **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded up from day one, opened after Beacon Two); night fishing | Glowing crops |
 | **The breakwater** | The blacksmith's forge (boarded up from day one) and the Deep Caves' mouth, after Beacon Two | — |
 
-Fuel is sold in two places, so no day needs a refuelling errand. Mira moves from the harbor to the
+Fuel is sold at the harbor and at Beacon One, so no day needs a refuelling errand; quiet towns can
+spare a can, and an awake town has a pump at its dock. Mira moves from the harbor to the
 lagoon in 0.7.2, when the harbor is redrawn as the boardwalk; Pell's tackle shop opens in 0.7.1, when
 the rod leaves Tobi's.
 
@@ -161,13 +197,13 @@ the rod leaves Tobi's.
 | Coral Mesas | Lagoon stop | Start | Mira | Her house at the sanctuary | Pets, sea companions, ranch animals |
 | Moonglass Flats | Stop | Start (the Observatory after Beacon Two) | The library and museum keeper | Above the Observatory | Collections donations, Wren's writings, teaches the twins |
 | The breakwater | Stop | After Beacon Two | The blacksmith | Behind the forge | Tools, weapons, smelting |
-| Hush Atoll | Outpost (B2) | Day one, dark; wakes with Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
-| Fernwick Floats | Town (B3) | Day one, dark; wakes with Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
-| Coralcourt | Town (B4) | Day one, dark; wakes with Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |
-| Saltmarrow | Town (B5) | Day one, dark; wakes with Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
+| Hush Atoll | Outpost (B2) | Day one, quiet; wakes with Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
+| Fernwick Floats | Town (B3) | Day one, quiet; wakes with Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
+| Coralcourt | Town (B4) | Day one, quiet; wakes with Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |
+| Saltmarrow | Town (B5) | Day one, quiet; wakes with Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
 | The Tidefolk village | Town under the sea (B6) | Beacon Six (behind fog) | Hum, the song teacher, the Tidefolk child | Coral houses; **the child is the song teacher's grandchild** | The barter (an old octopus helps), the songs |
 | Spireback | Outpost (B7) | Beacon Seven (behind fog) | The last keeper, the storm fisher | The beacon tower, a hut | Legendary fish, the rough-sea contest |
-| At sea | — | Start | Auntie Ondo | Her boat | Travelling trader; anchors at Coral Mesas, later visits open towns |
+| At sea | — | Start | Auntie Ondo | Her boat | Travelling trader, the one sailor who never stopped during the Long Dark; anchors at Coral Mesas, and her rounds take in every town |
 
 Each place adds only two to four new people, so names never pile up. **Every town has one big job the
 player needs again and again** (seeds, decor, salvage, research), and **better prices for its own
@@ -211,7 +247,7 @@ Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
 | Season | Act |
 |---|---|
 | Spring | Patch the Kettle, learn to fish, meet Lantern Harbor, relight Beacon One |
-| Summer | Lantern Routes: beacons 2 to 4 open Fernwick and Coralcourt, the first trade runs |
+| Summer | Lantern Routes: beacons 2 to 4 wake Hush Atoll, Fernwick and Coralcourt, the first trade runs |
 | Autumn | Salt and wrecks: dive the wrecks at Saltmarrow, find Wren's first boat and his journal |
 | Winter | The festival: beacons 5 to 7, the voyage to the Moonwell, every town on the water at once |
 
@@ -238,7 +274,7 @@ need to finish an act within its season.
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The Tidefolk child (named in the 0.11 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
-| The blacksmith (to design in the 0.8 spec) | Lantern Harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
+| The blacksmith (to design in the 0.8 spec) | The breakwater, behind the forge, a short sail from the harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
 | The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
 | The night cook (to design) | Lantern Harbor | Kiki and Bas's mother; a noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
@@ -331,10 +367,10 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 |---|---|---|---|
 | The home waters (Lantern Harbor, Coral Mesas, Moonglass Flats, the breakwater) | 8: Marisol, Tobi, Mira, Kiki and Bas, the blacksmith, the keeper of the library and museum, the night cook (where each lives: The shape of the world) | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
 | Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
-| Hush Atoll | 2: Anwen and the radio operator (weather and tide forecasts, radio shows with recipes, like Stardew's TV) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
+| Hush Atoll | 2: Anwen and the radio operator (weather and tide forecasts, radio shows with recipes, like Stardew's TV) | Anwen's fish research: a weekly request for rare fish, seasonal data | 1 |
 | Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
 | Coralcourt | 3: Sora, Ilo and the painter (wallpaper, the furniture catalogue, paint for buildings) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
-| Saltmarrow | 3: Juno, the engine mechanic (parts, help with Refits) and an old salvage captain (wreck relics, the story of Wren's first boat) | Juno's salvage contracts; wreck relics for Collections | 5 |
+| Saltmarrow | 3: Juno, the engine mechanic (sells engine parts, the materials Tobi fits in the Refits; he builds nothing himself, so the four places to upgrade stay four) and an old salvage captain (wreck relics, the story of Wren's first boat) | Juno's salvage contracts; wreck relics for Collections | 5 |
 | Kelp Cathedral | 3: Hum, a Tidefolk song teacher (the songs) and the Tidefolk child (met in chapter 4) | Song barter with the Tidefolk; song-pearls | 6 |
 | Spireback Atolls | 2: the last keeper and a storm fisher (legendary fish hints, a rough-sea contest) | Big catches on rough-sea days; storm glass | 7 |
 | At sea | Auntie Ondo | Her boat twice a moon cycle: recipes, rare seeds, barter | Prologue on |

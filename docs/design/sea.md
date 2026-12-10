@@ -14,8 +14,8 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Lantern Shallows | Start | Always open | Glassfin, kelp, driftwood |
 | Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
 | Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
-| Fernwick Reeds | Day one (Fernwick dark until Beacon Three) | Low tide shows the mudflats | Puffcod, clams, seeds |
-| Saltmarrow Wrecks | Day one; the old wrecks with Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
+| Fernwick Reeds | Day one (Fernwick quiet until Beacon Three) | Low tide shows the mudflats | Puffcod, clams, seeds |
+| Saltmarrow Wrecks | Day one (Saltmarrow quiet); the old wrecks with Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
 | Kelp Cathedral | Beacon Six | Dark below | Lantern eels, song-pearls |
 | Spireback Atolls | Beacon Seven | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | The first full moon after Beacon Seven | Behind an eternal storm until then | The Wayfins, the ending |
@@ -28,28 +28,29 @@ either. It is **one ring**, sailed left and right by hand, like a long road that
 it started.
 
 ```
-                 Kelp Cathedral · the Tidefolk village (B6)
-                /                                          \
-     Spireback (B7)                                   Saltmarrow (B5)
-          |                ~ eternal storm ~                  |
-     Fernwick (B3)          ( the Moonwell )            Coralcourt (B4)
-                \                                          /
-            the left arc                           Hush Atoll (B2)
-                  \                                      /
+        Spireback (B7) ──── the top of the ring ──── Kelp Cathedral · the Tidefolk village (B6)
+           /                                                    \
+     Saltmarrow (B5)            ~ eternal storm ~            Coralcourt (B4)
+          |                     ( the Moonwell )                  |
+     Fernwick (B3)                                          Hush Atoll (B2)
+           \                                                    /
           breakwater · Lantern Harbor · Beacon One · Mesas · Flats
                     (the home waters; the Kettle starts here)
 ```
 
-Sailing right from the home waters: Hush Atoll (Beacon Two), Coralcourt (Beacon Four), Saltmarrow
-(Beacon Five), Kelp Cathedral and the Tidefolk village (Beacon Six), Spireback (Beacon Seven),
-Fernwick (Beacon Three), and back to the home waters from their left end. Fernwick sits closest on the left because
-players go there most, for seeds. Beacons Three and Four lie in opposite directions, so either can
-come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
+Sailing right from the home waters: Hush Atoll (Beacon Two), Coralcourt (Beacon Four), Kelp
+Cathedral and the Tidefolk village (Beacon Six), over the top of the ring to Spireback (Beacon Seven),
+then Saltmarrow (Beacon Five) and Fernwick (Beacon Three), and back to the home waters from their left
+end. **Three towns on each side** (balanced 10 December 2026, so neither direction feels empty):
+on day one the left holds Fernwick and Saltmarrow, the right Hush Atoll and Coralcourt, and each side
+ends in a secret's fog. Fernwick sits closest on the left because players go there most, for seeds;
+Hush Atoll closest on the right as the first beacon after Beacon One. Beacons Three and Four lie in
+opposite directions, so either can come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
 
 **Rules that keep it easy:**
 
 1. **Manual left and right, always.** Right leads on toward Hush Atoll and Coralcourt, left toward
-   Fernwick and Spireback, and both come round to the same places. There is no
+   Fernwick and Saltmarrow, and both come round to the same places. There is no
    autopilot, no "Sail here", no "toward home" and no junction to choose at: you hold a direction and
    you get there, or you turn round.
 2. **Every place is reachable both ways once the ring is open**, so the furthest stop is never more
@@ -66,13 +67,13 @@ come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
 6. **Each arc has its own name banner on entry, sea colour, sky and music.**
 7. Running out of fuel or energy still means a friendly tow, as today.
 
-**Dark towns, not locked towns (decided 10 December 2026).** Like Stardew's town before the Community
-Center is restored, every town **exists and can be visited from day one**; its beacon changes it.
-Hush Atoll, Fernwick, Coralcourt and Saltmarrow are **dark towns** until their beacon is lit: the
-player can sail there, dock, meet people, trade a little, fish and dive. The full picture is in
-`docs/design/world.md`, Dark towns, not locked towns. Without a lit beacon an arc has no current, so
-with the first engine a far town costs real time and fuel: the engine ladder and the beacons make the
-trip easy, never a wall.
+**Quiet towns, not locked towns (decided 10 December 2026; first called "dark towns").** Like
+Stardew's town before the Community Center is restored, every town **exists and can be visited from
+day one**; its beacon wakes it. Hush Atoll, Fernwick, Coralcourt and Saltmarrow are **quiet towns**
+until their beacon is lit: the player can sail there, dock, meet people, trade a little, fish, dive
+and buy a can of fuel. The full picture is in `docs/design/world.md`, Quiet towns, not locked towns.
+Without a lit beacon an arc has no current, so with the first engine a far town costs real time and
+fuel: the engine ladder and the beacons make the trip easy, never a wall.
 
 **Fog only around the secrets.** The fog is what is left of the Long Dark, and it now wraps only the
 three places nobody believes in: the Tidefolk village (Beacon Six), Spireback (Beacon Seven) and the
@@ -98,7 +99,7 @@ any time.
 
 | When | Open |
 |---|---|
-| Day one | The home waters (the harbor, Beacon One, the Mesas lagoon, Moonglass Flats, the breakwater); the sea **left to Fernwick** and on to an unnamed fog (Spireback), and **right past Hush Atoll, Coralcourt and Saltmarrow** to an unnamed fog (the Tidefolk village); the four towns dark |
+| Day one | The home waters (the harbor, Beacon One, the Mesas lagoon, Moonglass Flats, the breakwater); the sea **left past Fernwick and Saltmarrow** to an unnamed fog (Spireback), and **right past Hush Atoll and Coralcourt** to an unnamed fog (the Tidefolk village); the four towns quiet |
 | Beacon Two lit | Hush Atoll wakes; the Moon Observatory, the forge and the Deep Caves in the home waters |
 | Beacons Three and Four | Fernwick and Coralcourt wake, in either order |
 | Beacon Five | Saltmarrow wakes; Beacon Six's supplies appear |
@@ -137,9 +138,9 @@ Atoll comes in 0.7.4, led by Wren's letters; the Deep Caves after Beacon Two (0.
 The ring is one coordinate that wraps round (position modulo the ring's length), with zones and docks
 laid along it and each fog an edge the Kettle turns back from. That is simpler than separate routes
 and junctions. Unbuilt parts of the ring simply stay in fog until their version ships, so every
-release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to dark
+release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to quiet
 Hush Atoll and its waking on Beacon Night, and the building fog on both sides; the owner checks on a phone: "can I reach
-Beacon Two and sail back without getting confused, does dark Hush feel cozy, and does its waking feel
+Beacon Two and sail back without getting confused, does quiet Hush feel cozy, and does its waking feel
 like a reward?"
 
 ### Exploration and repeat visits
