@@ -13,16 +13,17 @@ const ZONES = [
 const PHASES = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter'];
 const LIT = [0.06, 0.28, 0.5, 0.76, 1, 0.76, 0.5];
 
+// easy: 1 marks a common fish (under 75 coins): a longer bite and a line that never snaps (0.6.2)
 const FISH = [
-  { id: 'glassfin', name: 'Glassfin', zones: [0, 1, 2], d: [0, 22], time: 'any', price: 12, w: 10, size: [8, 16], pull: .7, shape: 'slim', c: ['#e2fcff', '#7fd6ee', '#3d9fc0'] },
-  { id: 'puffcod', name: 'Puffcod', zones: [0], d: [6, 32], time: 'day', price: 24, w: 8, size: [18, 34], pull: 1, shape: 'round', c: ['#ffeeb4', '#f5b04a', '#c97a2a'] },
-  { id: 'ribbon', name: 'Ribbon minnow', zones: [0], d: [0, 16], time: 'twilight', price: 22, w: 6, size: [10, 18], pull: .9, shape: 'slim', c: ['#ffe3f1', '#f59ac8', '#c25a95'] },
-  { id: 'mossback', name: 'Mossback', zones: [0, 1], d: [14, 42], time: 'any', price: 34, w: 5, size: [24, 40], pull: 1.15, shape: 'round', c: ['#e0f4bc', '#7cb85a', '#4a7f3a'] },
-  { id: 'lanterneel', name: 'Lantern eel', zones: [0, 1], d: [28, 70], time: 'night', price: 62, w: 5, size: [40, 80], pull: 1.3, shape: 'eel', c: ['#c4d4ff', '#5262b0', '#2a3070'], glow: '#ffe48a' },
-  { id: 'wrasse', name: 'Coral wrasse', zones: [1], d: [8, 32], time: 'day', price: 46, w: 7, size: [16, 28], pull: 1.1, shape: 'slim', c: ['#ffdccf', '#f08a6c', '#3fb8b0'], stripes: 1 },
+  { id: 'glassfin', name: 'Glassfin', zones: [0, 1, 2], d: [0, 22], time: 'any', price: 12, easy: 1, w: 10, size: [8, 16], pull: .7, shape: 'slim', c: ['#e2fcff', '#7fd6ee', '#3d9fc0'] },
+  { id: 'puffcod', name: 'Puffcod', zones: [0], d: [6, 32], time: 'day', price: 24, easy: 1, w: 8, size: [18, 34], pull: 1, shape: 'round', c: ['#ffeeb4', '#f5b04a', '#c97a2a'] },
+  { id: 'ribbon', name: 'Ribbon minnow', zones: [0], d: [0, 16], time: 'twilight', price: 22, easy: 1, w: 6, size: [10, 18], pull: .9, shape: 'slim', c: ['#ffe3f1', '#f59ac8', '#c25a95'] },
+  { id: 'mossback', name: 'Mossback', zones: [0, 1], d: [14, 42], time: 'any', price: 34, easy: 1, w: 5, size: [24, 40], pull: 1.15, shape: 'round', c: ['#e0f4bc', '#7cb85a', '#4a7f3a'] },
+  { id: 'lanterneel', name: 'Lantern eel', zones: [0, 1], d: [28, 70], time: 'night', price: 62, easy: 1, w: 5, size: [40, 80], pull: 1.3, shape: 'eel', c: ['#c4d4ff', '#5262b0', '#2a3070'], glow: '#ffe48a' },
+  { id: 'wrasse', name: 'Coral wrasse', zones: [1], d: [8, 32], time: 'day', price: 46, easy: 1, w: 7, size: [16, 28], pull: 1.1, shape: 'slim', c: ['#ffdccf', '#f08a6c', '#3fb8b0'], stripes: 1 },
   { id: 'sunsnapper', name: 'Sunsnapper', zones: [1, 2], d: [4, 26], time: 'twilight', price: 88, w: 4, size: [22, 38], pull: 1.35, shape: 'round', c: ['#fff2b8', '#ffb340', '#e0602a'] },
   { id: 'velvetray', name: 'Velvet ray', zones: [1], d: [26, 62], time: 'any', price: 125, w: 3, size: [50, 90], pull: 1.5, shape: 'ray', c: ['#ebdcff', '#8a6ad0', '#4e3a96'] },
-  { id: 'prismsmelt', name: 'Prism smelt', zones: [2], d: [8, 40], time: 'day', price: 70, w: 6, size: [12, 22], pull: 1.05, shape: 'slim', c: ['#f4fbff', '#a6e6ff', '#c79cf0'], stripes: 1 },
+  { id: 'prismsmelt', name: 'Prism smelt', zones: [2], d: [8, 40], time: 'day', price: 70, easy: 1, w: 6, size: [12, 22], pull: 1.05, shape: 'slim', c: ['#f4fbff', '#a6e6ff', '#c79cf0'], stripes: 1 },
   { id: 'moonbream', name: 'Moonscale bream', zones: [2], d: [18, 56], time: 'night', price: 140, w: 5, size: [28, 44], pull: 1.45, shape: 'round', c: ['#f6fbff', '#bccff2', '#6a7fc0'], glow: '#d8f6ff' },
   { id: 'glassjelly', name: 'Glass jelly', zones: [2], d: [40, 96], time: 'night', price: 175, w: 3, size: [20, 36], pull: 1.2, shape: 'jelly', c: ['#ffe9f7', '#f5a6d8', '#c070b0'], glow: '#ffc6ec' },
   { id: 'starback', name: 'Starback tuna', zones: [2], d: [50, 112], time: 'any', price: 260, w: 2.2, size: [70, 120], pull: 1.8, shape: 'tuna', c: ['#d4e3ff', '#3a4f9a', '#1c2660'] },

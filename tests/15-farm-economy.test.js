@@ -61,4 +61,32 @@ module.exports = async (t, H) => {
   await H.shot(q, 'garden-economy-landscape');
   await q.getByRole('button', { name: 'Show 18 covered plots' }).tap();
   t.eq(await q.locator('.plot[data-g=raft]').count(), 24, 'covered plots remain available for clearing');
+
+  // "Buy what's missing" (0.6.2): moored at Lantern Harbor, a recipe short only of shop materials gets
+  // one gold Buy · N button that buys exactly the missing amount; at sea the row says where it is sold.
+  const b = await t.open(H.PHONE);
+  await H.restoredKettle(b);
+  await b.evaluate(() => { Object.assign(HD.S, { coins: 100, boatX: HARBOR_X + 40 }); HD.B.v = 0; HD.S.items = { kelp: 4 }; openCraft(); });
+  t.eq(await b.textContent('#rc-kelprug button'), 'Buy · 9', 'one kelp short: the kelp rug offers Buy · 9');
+  t.eq(await b.locator('#rc-kelprug button').count(), 1, 'one button per row');
+  await b.locator('#rc-kelprug button').tap();
+  t.eq(await b.evaluate(() => [HD.S.items.kelp, HD.S.coins]), [5, 91], 'it buys exactly the missing kelp');
+  t.eq(await b.textContent('#rc-kelprug button'), 'Craft', 'and the button becomes Craft');
+  t.ok((await b.locator('#pB h3').first().textContent()) === 'Ready to craft', 'ready rows come first');
+  await H.shot(b, 'buy-missing-workbench');
+  await H.closePanels(b);
+  await b.evaluate(() => { HD.S.coins = 5; HD.S.items = { kelp: 4 }; openCraft(); });
+  t.eq(await b.evaluate(() => document.querySelector('#rc-kelprug button').disabled), true, 'with too few coins the Buy button waits');
+  await H.closePanels(b);
+  await b.evaluate(() => { HD.S.coins = 100; HD.S.boatX = HARBOR_X + 900; openCraft(); });
+  t.eq(await b.locator('#rc-kelprug button').count(), 0, 'at sea there is no Buy button');
+  t.ok((await b.textContent('#rc-kelprug')).includes("Kelp sold at Marisol's"), 'the row says where kelp is sold');
+  await H.closePanels(b);
+  // Tobi's upgrades too
+  await b.evaluate(() => { Object.assign(HD.S, { coins: 2000, boatX: HARBOR_X + 40 }); HD.S.items = { driftwood: 2 }; HD.S.upg.hold = 0; HD.openHarbor('tobi'); });
+  const holdBuy = b.locator('[data-act=buymat][data-id=hold]');
+  t.eq(await holdBuy.textContent(), 'Buy · 48', 'the wide hold, four driftwood short, offers Buy · 48');
+  await holdBuy.tap();
+  t.eq(await b.evaluate(() => [HD.S.items.driftwood, HD.S.coins]), [6, 1952], 'it buys the four driftwood');
+  t.eq(await b.locator('[data-act=upg][data-id=hold]').isDisabled(), false, 'and the upgrade can be bought');
 };

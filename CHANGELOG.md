@@ -39,6 +39,13 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
   missing and the Kettle is moored at Lantern Harbor, one gold button buys exactly the missing amount
   (Marisol's fallback prices: kelp 9, driftwood 12, scrap metal 30 coins). At sea the row says where
   it is sold.
+- **Fishing that forgives.** The seven common fish (under 75 coins) give a longer moment to hook
+  (1.6 s instead of 0.95 s) and never snap the line: its tension stops just short and reeling stalls
+  until you ease off. Rare fish and Ama's Daughter keep their challenge. **Relaxed fishing** (helm or
+  Settings) treats every fish but Ama's Daughter as common, and a runaway pulls at half speed. After
+  the third lost fish a one-time tip points to it.
+- Buy · N also on Tobi's restoration jobs and upgrades.
+- `tests/19-voyages-and-settings.test.js` and `tests/20-fishing.test.js`.
 - **Settings** (from the helm): Voyages, Sound, Comfort (Reduce motion, Relaxed fishing, Text size)
   and More (Export and Import save, Full screen, Show tips again, How to play).
 - **Three voyages** (save slots) per browser. Your current save is Voyage 1, unchanged. Each voyage
@@ -52,6 +59,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ### Changed
 
+- Glow bait is used when a fish is landed, not when it is hooked, so a lost fish costs nothing.
 - Reset save is now Delete on the voyage being played, in Settings.
 - The Map and Log buttons are gone: the map opens from the porthole or the ribbon (or `M`), the Logbook
   from the helm (or `L`).

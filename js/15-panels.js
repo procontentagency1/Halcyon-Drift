@@ -154,7 +154,7 @@ function openHarbor(tab = 'sell', focus = null) {
         const done = S.leg.rest[r.id],
           pend = S.leg.pend === r.id,
           cst = disc(r.cost);
-        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} ${unlock ? esc(unlock) + ' ' : ''}Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : `<button class="btn" data-act="rest" data-id="${r.id}" ${S.leg.pend || unlock || S.coins < cst || !haveNeed(r.mat) ? 'disabled' : ''}>${fmt(cst)} coins</button>`}</div>`;
+        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} ${unlock ? esc(unlock) + ' ' : ''}Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : jobBtn('rest', r.id, cst, r.mat, S.leg.pend || unlock)}</div>`;
       }
       h += `<h3>Upgrades</h3>`;
     }
@@ -162,7 +162,7 @@ function openHarbor(tab = 'sell', focus = null) {
       const lv = S.upg[key],
         cur = u.lv[lv],
         nxt = u.lv[lv + 1];
-      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? `<button class="btn" data-act="upg" data-id="${key}" ${S.coins < disc(nxt.cost) || !haveNeed(nxt.mat) ? 'disabled' : ''}>${fmt(disc(nxt.cost))} coins</button>` : ''}</div>`;
+      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? jobBtn('upg', key, disc(nxt.cost), nxt.mat, false) : ''}</div>`;
     }
     const hm = hullMax(),
       rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
@@ -230,6 +230,9 @@ function openHarbor(tab = 'sell', focus = null) {
       S.seeds[id] = (S.seeds[id] || 0) + n;
       S.gd.sel = id;
       toast(`${n} ${cr.name} seed${n > 1 ? 's' : ''} in your Bag. Tap the roof pots or the raft to plant.`);
+    } else if (a === 'buymat') {
+      const need = b.dataset.job === 'rest' ? REST.find(x => x.id === id).mat : UPG[id].lv[S.upg[id] + 1].mat;
+      buyMissing(need);
     } else if (a === 'rest') {
       const r = REST.find(x => x.id === id);
       if (S.leg.pend || jobUnlock(r.id) || S.coins < disc(r.cost) || !haveNeed(r.mat)) return;
@@ -527,6 +530,14 @@ function buyMissing(need) {
   S.coins -= cost;
   toast(`Bought what was missing at Marisol's · ${cost} coins`);
   return true;
+}
+// Tobi's jobs and upgrades: the price button, or Buy · N when only shop materials are missing.
+function jobBtn(act, id, cost, mat, blocked) {
+  const lack = missing(mat),
+    m = missingCost(mat);
+  if (!blocked && lack.length && m !== null && moored())
+    return `<button class="btn buy" data-act="buymat" data-job="${act}" data-id="${id}" ${S.coins < m ? 'disabled' : ''}>Buy · ${m}</button>`;
+  return `<button class="btn" data-act="${act}" data-id="${id}" ${blocked || S.coins < cost || lack.length ? 'disabled' : ''}>${fmt(cost)} coins</button>`;
 }
 // One row per recipe with one button: Cook or Craft when ready, Buy · N when only shop goods are missing,
 // otherwise a note on what is missing. Ready rows come first.
