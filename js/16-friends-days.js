@@ -606,7 +606,7 @@ function daySummary(td, day) {
       ? `Beacon One: ${beaconSetsDone()}/3 supplies.`
       : 'Old Pell is waiting at Beacon One.';
   const fullIn = (4 - phase() + 7) % 7;
-  let h = `<h3>Day ${day} in the logbook</h3><div class="sumg"><div><b>${td.fish}</b><span>fish caught</span></div><div><b>+${fmt(td.coins)}</b><span>coins earned</span></div><div><b>+${td.fx}</b><span>Fishing XP · Lv ${slv('fishing')}</span></div><div><b>+${td.sx}</b><span>Sailing XP · Lv ${slv('sailing')}</span></div></div>`;
+  let h = `<h3>Day ${day} in the logbook</h3><div class="sumg"><div><b>${td.fish}</b><span>fish caught</span></div><div><b>+${fmt(td.coins)} · −${fmt(td.spent || 0)}</b><span>coins earned · spent</span></div><div><b>+${td.fx}</b><span>Fishing XP · Lv ${slv('fishing')}</span></div><div><b>+${td.sx}</b><span>Sailing XP · Lv ${slv('sailing')}</span></div></div>`;
   if (td.best) h += `<p>Best catch: ${esc(td.best)}.</p>`;
   h += `<p>${bn}</p><h3>Kettle radio, this morning</h3><p>${esc(weatherName())} · ${esc(PHASES[phase()])}${fullIn ? `, full moon in ${fullIn} day${fullIn > 1 ? 's' : ''}` : ''}. Fish are gathering at hotspots in ${esc(hot)}.</p>`;
   if (S.req && !S.req.done) h += `<p>${esc(reqText(S.req))}.</p>`;
@@ -618,6 +618,10 @@ function daySummary(td, day) {
       `The season turned. ${nw.withered} crop${nw.withered > 1 ? 's' : ''} withered and became sea moss for compost.`
     );
   if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
+  if (nw.fuelGift)
+    gl.push(
+      `Marisol topped up the fuel tank, free while you settle in${S.day < FREE_FUEL_DAYS ? ` (${FREE_FUEL_DAYS - S.day} more morning${FREE_FUEL_DAYS - S.day > 1 ? 's' : ''})` : ' (the last time)'}.`
+    );
   if (nw.rainWatered) gl.push('Rain watered the roof pots and raft.');
   if (nw.coilWatered) gl.push('The roof sprinkler watered the pots.');
   if (S.leg.tarp && S.ev) gl.push(`Today’s surprise: ${SURPRISES[S.ev.id].name}. Check the Log for details.`);

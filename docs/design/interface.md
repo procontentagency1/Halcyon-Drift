@@ -28,7 +28,7 @@ differ, this section wins.
    sailing or reaches a new stop, then shrinks to a chip with the current stop's name (the owner's
    idea, "muncul sebentar lalu minimized"). A tap on the chip opens the full bar for 6 seconds; a tap on
    the full bar opens Wren's chart. It never sits in the action column.
-5. **Bottom row:** the lever and Bag on one side, Cabin, Cast and Dock on the other. Sizes upright:
+5. **Bottom row:** the lever on one side, Bag, Cabin, Cast and Dock on the other (Bag above Cabin since 0.6.3.2). Sizes upright:
    Dock 84, buttons 50, lever 136 by 60; sideways: Dock 76, buttons 46, lever 150 by 52.
 6. **Settings → Screen layout** (device settings in `SETS`, like Text size): Button size (Small 0.85,
    Normal 1, Large 1.18, scaling every HUD size through `--hs`), Hand (Left mirrors the bottom row),

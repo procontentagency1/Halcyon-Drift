@@ -88,12 +88,16 @@ function tips() {
     scene === 'sea' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
     "The ring bar shows what lies either way. Tap it to open Wren's chart."
   );
-  once('fuel', S.fuel < 25, "Fuel is getting low. Refill at Marisol's, or the Kettle will only putter along.");
+  once(
+    'fuel',
+    S.fuel < 25,
+    "Fuel is getting low. Refill at Marisol's; if the tank runs dry, Old Pell tows you home for free."
+  );
   once('tired', S.stamina < 20, "You're getting tired. Eat something from your Bag, or head to bed.");
   once(
     'hull',
     S.hull < 40,
-    'The hull is worn and slows the boat. Patch it with driftwood (tap the Kettle) or ask Tobi.'
+    'The hull is getting worn. Patch it with driftwood (tap the Kettle) or ask Tobi to mend it.'
   );
   once(
     'scrape',

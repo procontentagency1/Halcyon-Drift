@@ -11,7 +11,7 @@ module.exports = async (t, H) => {
     Object.assign(S.items, { kelp: 10, scales: 6, driftwood: 8, glass: 3, scrap: 3, fillet: 2 }); S.coins = 3000; S.boatX = 470; HD.dock(); });
   await H.wait(p, 400);
   const c0 = await ev(() => HD.S.coins);
-  await p.click('[data-act=sellg][data-id=puffcod]'); await H.wait(p, 200);
+  await p.locator('[data-act=sellf][data-id=puffcod]').first().click(); await H.wait(p, 200);
   t.ok((await ev(() => HD.S.coins)) > c0, 'selling puffcod adds coins');
   await p.click('[data-tab=buy]'); await p.click('[data-act=buyf][data-id=sofa]'); await H.wait(p, 200);
   t.ok(await ev(() => (HD.S.furn.sofa || 0) >= 1), 'bought a sofa at the shop');

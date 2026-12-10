@@ -54,8 +54,8 @@ function advanceFogTurn(dt, dir) {
 function seaCruiseSpeed(route, dolphins = false, eng = UPG.engine.lv[S.upg.engine], ls = slv('sailing')) {
   let speed = 92 * eng.spd * (1 + 0.02 * (ls - 1)) * (route ? (ls >= 8 ? 1.7 : 1.5) : 1);
   if (dolphins) speed *= DOLPHIN_SPEED;
-  if (S.fuel <= 0 && !route && !dolphins) speed = 22;
-  if (S.hull < 30) speed *= 0.75;
+  // an empty tank stops the engine; the action button offers a free tow (towHome)
+  if (S.fuel <= 0 && !route && !dolphins) speed = 0;
   if (!S.leg.rest.engine) speed *= 0.8;
   const load = barnN();
   if (load >= 7) speed *= 0.9;
@@ -71,6 +71,7 @@ function ringCruiseTime(from, to, distance) {
 }
 
 function cruiseLabel(seconds) {
+  if (!isFinite(seconds)) return 'no fuel'; // an empty tank: the engine is stopped until a tow or a refill
   if (seconds < 1) return '< 1 s';
   if (seconds <= 60) return Math.ceil(seconds) + ' s';
   return Math.ceil(seconds / 60) + ' min';
@@ -125,6 +126,21 @@ function ringNeighbors() {
     right: side(1)
   };
 }
+
+// An empty tank (0.6.3.2): no crawling home. Old Pell tows the Kettle to Lantern Harbor, where Marisol sells
+// fuel, for free; it takes half an hour of the day.
+function towHome() {
+  const home = DOCKS[0];
+  B.v = 0;
+  fogTurn.active = false;
+  S.boatX = home.x;
+  camX = seaCameraX();
+  S.time = Math.min(S.time + 30, 26 * 60 - 1);
+  AU.sfx('dock');
+  toast('Old Pell towed the Kettle to Lantern Harbor. Marisol sells fuel by the dock.');
+  save();
+}
+const needsTow = () => scene === 'sea' && S.fuel <= 0 && !inRoute() && !(nearDock() && nearDock().id === 'harbor');
 
 let arrivalStop = null;
 function ringArrival() {
