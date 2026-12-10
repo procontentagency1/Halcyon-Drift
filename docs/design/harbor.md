@@ -444,9 +444,10 @@ of the slipway and old sanctuary, then compare the same pier at dawn, dusk and a
   844×390, 560×283 and 1280×720, including both hand settings and Reduce motion. The owner checks
   legibility, walking feel and sound on a physical phone before the single 0.7.2 release.
 
-### 0.7.2.1 A harbor worth walking: promenade rebuild and building kit (proposed spec, 10 December 2026)
+### 0.7.2.1 A harbor worth walking: promenade rebuild and building kit (spec, approved 10 December 2026)
 
-Status: **proposed**, waiting for the owner's approval. The owner played 0.7.2 on a phone and found the
+Status: **approved by the owner** on 10 December 2026 with every recommendation (see the answered
+questions at the end). The owner played 0.7.2 on a phone and found the
 boardwalk "very small and cramped", the buildings "too small, very plain". Their reference was a
 side-view harbor game with a close camera and rich shopfronts (composition only: we take none of its
 art, names or pixel style). A one-screen mock-up of the rebuilt harbor was made in code and shown to
@@ -505,6 +506,30 @@ places share about two screens. Upright, half the screen is empty water.
   lantern light; plank quay and stone wall; a row of shops). Each other town gets its pack in the
   version that builds it (Hush Atoll in 0.7.4), and each has a **quiet** and an **awake** state.
 
+#### Materials and texture
+
+Every surface is a **material** of the shared core, usable on any wall, roof or floor. Textures stay
+light and soft (the owner's taste: pastel with a light texture, never photo-real or chunky pixels),
+are painted once into the cached sprite, follow `palette(time)`, and are seeded so a wall keeps its
+own grain, cracks and moss on every visit. Front buildings carry the most detail; the back row is
+simpler.
+
+| Material | Detail |
+|---|---|
+| Wooden planks | Fine grain, an occasional knot, nail heads, board joints, a slight shade change per board, peeling paint when old |
+| Brick | Running bond, lighter mortar lines, a shade change per brick, a few chipped or mossy bricks |
+| Field stone (the quay) | Rounded irregular stones, moss in the joints, a damp band near the water |
+| Plaster or painted wall | Soft blotches, hairline cracks, faded paint under the eaves, rain streaks |
+| Shingles and tiles | Overlapping rows, one or two crooked or off-colour, moss at the edges |
+| Corrugated metal | Ridges and rust runs from the nails (for Saltmarrow later) |
+| Awning canvas | A fine weave, folds, slightly worn edges |
+| Glass | A slanted gleam, the sky's reflection, warm light from inside at night |
+
+Each material takes a **wear** setting from new and tidy to old and mossy: Marisol's store is kept up,
+the boarded Guild house is very old, and in the quiet towns wear eases when a town wakes. Part A
+starts with a **material sheet**: every material at three levels of wear in one picture, for the
+owner to judge before Marisol's store uses them.
+
 #### Layers and life
 
 - Back: sky and Lumora's moon, the far islands with Beacon One, big trees and the back-row roofs.
@@ -548,20 +573,21 @@ by day and at night. Compare screenshots before and after any speed-up.
 
 #### Build checkpoints
 
-1. **A. Kit and one place:** the shared core parts and Marisol's store, matching the mock-up in the
-   game's real style. Show the owner phone screenshots before going on.
+1. **A. Kit and one place:** the material sheet (shown to the owner first), the shared core parts and
+   Marisol's store, matching the mock-up in the game's real style. Show the owner phone screenshots
+   before going on.
 2. **B. The promenade:** all places, one level, the new layout and camera, save mapping.
 3. **C. Life and progress:** people at their places, live details, night, visible progress.
 4. **D. Panel headers.**
 5. **E.** Tests, performance, screenshots, documentation, then the release with the owner's go.
 
-#### Questions for the owner
+#### Answered by the owner (10 December 2026)
 
-1. Release it as **0.7.2.1** (a rebuild of 0.7.2 before 0.7.3's festivals use the square), or as the
-   first part of 0.7.3? Recommended: 0.7.2.1.
-2. One level without the upper walk? Recommended: yes.
-3. The musholla and the chapel on a quiet rise behind the square? Their look is shown before release.
-4. About five screens long? Recommended: start with five and tune after a phone playtest.
+1. Released as **0.7.2.1**, before 0.7.3's festivals use the square.
+2. One level, without the upper walk.
+3. The musholla and the chapel on a quiet rise behind the square; their look is shown to the owner
+   before release.
+4. About five screens long, tuned after a phone playtest.
 
 ## Shops and convenience (decided 8 December 2026)
 

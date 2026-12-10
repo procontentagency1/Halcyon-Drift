@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2 boardwalk released; the owner found it too small and plain, so the 0.7.2.1 promenade rebuild spec waits for approval, then the 0.7.3 spec).
+**Last updated: 10 December 2026** (0.7.2 boardwalk released; the owner found it too small and plain, so the 0.7.2.1 promenade rebuild spec was approved; next: build 0.7.2.1 part A in a new conversation, then the 0.7.3 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -144,6 +144,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
+| **0.7.2.1 (next)** | A harbor worth walking | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
@@ -241,10 +242,6 @@ well beat many flat ones; every tap gives something back; new art goes through t
 and letters work in every season. Play each version yourself before calling it fun.
 
 ## Open questions for the owner
-
-- **The 0.7.2.1 promenade rebuild** (blocks building it): approve the [spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-proposed-spec-10-december-2026)
-  and its four questions (version number, one level, the musholla and chapel on a rise, about five
-  screens). The mock-up is the Claude artifact "Halcyon Drift harbor promenade mock-up".
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA) comes later, at the owner's

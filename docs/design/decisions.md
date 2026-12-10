@@ -432,3 +432,8 @@ gets its own **style pack** on top (materials, palette, layout shape, landmark, 
 states). No image files for now; PNG or SVG would be a separate decision. The rebuilt promenade's spec
 is in `docs/design/harbor.md` (0.7.2.1 proposed spec), written after a mock-up shown to the
 owner.
+
+**10 December 2026, by the owner:** approved the 0.7.2.1 promenade spec with every recommendation:
+version 0.7.2.1, one level, the musholla and chapel on a rise behind the square, about five screens,
+and textured materials (wood, brick, stone, plaster, shingles, metal, canvas, glass) with a wear
+setting, starting with a material sheet for the owner to judge.
