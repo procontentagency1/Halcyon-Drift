@@ -443,6 +443,157 @@ of the slipway and old sanctuary, then compare the same pier at dawn, dusk and a
   844×390, 560×283 and 1280×720, including both hand settings and Reduce motion. The owner checks
   legibility, walking feel and sound on a physical phone before the single 0.7.2 release.
 
+### 0.7.3 Festivals and friendship spec
+
+**Proposed 10 December 2026.** Build the festival system in one release with internal checkpoints.
+The release also adds the Calendar, birthdays, pet celebrations, friendship writing, dialogue
+portraits, the night fishing lamp and year-end lanterns.
+
+#### Calendar and annual festivals
+
+Use the existing 21-day seasons. Dates below are days within each season. Time windows include the
+beginning and exclude the end. Activities are optional, and missing them leaves the next event available.
+
+| ID and date | Stop and hours | Activity and reward | Host and sound |
+|---|---|---|---|
+| kite · Spring 7 · Beacon Kite Day | Beacon One, 10:00–17:00 | Follow five flight prompts with the lever. Three clean turns earn a Beacon ribbon. Retry during the event. | Pell and Kiki. Wood flute, string hum and soft clicks. |
+| flower · Spring 14 · Flower Festival | Lantern Harbor, 10:00–18:00 | Catch eight petals in 25 seconds with the lever. The boat show gives one point per living roof pot (up to four) and per distinct exterior decoration (up to two). Three points earn a commendation. Join to learn Petal rice. The stall sells Pearlberry and the Petal mat. | Marisol and the twins. Plucked strings and petal chimes. |
+| lagoon · Summer 11 · Lagoon Day | Coral Mesas Lagoon, 10:00–17:00 | Follow three prompts along the jetty with one pet, Pip, or on a solo walk. Each option earns a Beacon ribbon if still unclaimed. The stall offers the Petal mat. | Mira. Reed melody, gentle percussion and rope bells. |
+| glass · Autumn 15 · Moonglass Evening | Moonglass Flats, 17:00–23:00 | Match three glass pairs. Repeat freely. Finish to learn Moonleaf poached fruit. The stall offers the Petal mat. | Ondo. Glass tones and a soft brush. |
+| watch · Winter 8 · Beacon Watch | Beacon One, 17:00–23:00 | Identify three flash patterns at your own pace. A numbered sequence is available with Reduce motion. Pell shares the Warm kelp rice recipe. | Pell and Tobi. Slow bass and three harbor bells. |
+| lantern · Winter 21 · Lantern Festival | Lantern Harbor, 17:00–01:00 | View year-end lanterns and claim any earned gifts. Leave whenever ready. | Marisol and the night cook. Warm strings and a fixed four-note lantern phrase. |
+
+Use existing Harbor and Beacon One landings, Mira's lagoon jetty and a temporary float at the known
+Flats stop. The eastern visits require the restored engine. Show that requirement in Calendar and
+Chart. The float makes a safe return berth throughout its event. The Observatory opens in its own
+release. The version uses the five known stops, with the next ring arc and new towns in their
+scheduled chapters.
+
+**Roadmap decisions for review.** Use the Depth plan's six annual festivals in 0.7.3. Allocate two
+to Spring, one to Summer, one to Autumn and two to Winter. The second Summer date is for the 0.9
+regatta, and the second Autumn date is for the 0.10 harvest and catch show. Both moon events and
+Sharing Moon have separate calendar entries and do not count toward six. The older Harbor text ties
+the first Lantern Festival to Beacon Two. The Build plan assigns Beacon Two to 0.7.4 and year-end
+lanterns to 0.7.3. Proposed: hold the small Harbor celebration even before Beacon Two and add its
+story and new light in 0.7.4. Keep the Memories page in 0.7.5.
+
+#### Moon days, suppers and year-end lights
+
+- **Full moon, Moon Market:** Lantern Harbor, 18:00–01:00. The night cook and Ondo share a stall.
+  Each of the seven friends can greet the player there. Sell items with existing sale prices
+  through the same handlers and limits, and use existing tea and food prices. The market stocks
+  one Petal mat per occurrence. It uses a plucked bass and a bell motif.
+- **New moon, Fishing Contest:** Beacon One, 06:00–12:00. The times and phases follow the existing
+  clock. Enter at the board and score the heaviest fish landed that morning in Beacon One waters
+  after entry. Estimate weight in grams as rounded length in centimeters cubed divided by 80.
+  At 200 g show a ribbon on the results card, and at 600 g award the cabin trophy. One claim per
+  occurrence and one trophy per voyage. Claim through Pell or the next Log summary. Participation
+  neither spends a fee nor takes a fish. Use a two-note registration cue.
+- **Sharing Moon:** Autumn 4–10 at the Harbor square, 18:00–22:00. All players can sit and hear a
+  greeting. Sharing one existing meal is optional. The first meal of the year earns the community
+  lantern and unlocks Sharing broth. Separate the supper interaction from Market commerce on
+  shared evenings. The music is a quiet variation on the boardwalk theme.
+- **Winter lanterns:** Eight named lights for joining an annual festival, sharing a meal, harvesting
+  three crops, placing three distinct furnishings, cooking three distinct meals, discovering
+  three fish, gaining a new heart and lighting a beacon during the year. Credit legacy saves when
+  that year's achievement can be established. Show other lights as clear invitations for the year
+  ahead. At 4 give two teas and one soup; at 8 unlock a Winter color for the existing Beacon
+  ribbon, granting the ribbon if the player lacks it. Record each reward once per year and
+  ownership once per voyage. Celebrate every lit lantern and show its name on tap.
+
+#### Items, birthdays and portraits
+
+| Addition ID | Source | Numbers |
+|---|---|---|
+| petalmat | Festival stalls and Moon Market | Rug, +2 comfort, 180 coins, one per event |
+| beaconribbon | Kite Day, Lagoon parade or 8-lantern gift | Wall, +2 comfort, unique free reward |
+| catchtrophy | Fishing Contest | Small, +3 comfort, unique free reward |
+| shopledger | Marisol's 10-heart scene | Small, +3 comfort, unique |
+| planeiron | Tobi's 10-heart scene | Wall, +3 comfort, unique |
+| watchmug | Pell's 10-heart scene | Small, +3 comfort, unique |
+| sanctuarytile | Mira's 10-heart scene | Wall, +3 comfort, unique |
+| kiteframe | Kiki's 10-heart scene | Wall, +3 comfort, unique |
+| fishstorybox | Bas's 10-heart scene | Small, +3 comfort, unique |
+| ondoatlas | Ondo's 10-heart scene | Small, +3 comfort, unique |
+| petalrice | Flower Festival | Sea wheat ×1, radish ×1. +38 energy, sale 40 coins |
+| poachedfruit | Glass match | Sweet potato ×1, Moonleaf tea ×1. +42 energy, sale 43 coins |
+| warmkelprice | Beacon Watch | Rice ball ×1, kelp ×1. +45 energy, sale 28 coins |
+| sharingbroth | Sharing Moon | Kelp ×1, sea corn ×1, fillet ×1. +47 energy, sale 48 coins |
+| nightFishingLamp | Pell's tackle, after Beacon One and mast lamps | 180 coins, 3 scrap and 1 sea glass. Equip from tackle. At night, adds soft illumination and a clearer line marker with existing bite odds. |
+| Pearlberry seed packet | Flower Festival stall | Two packets on Spring 14, at 90 coins per seed. Preserve Ondo's fallback until the first Flower Festival stall visit, then move that year's remaining stock. |
+
+Run the new recipes through the item web and shop-loop checks. **Content totals:** 7 friendship
+profiles, the night cook as venue host, 13 fish, 20 cooking recipes, 15 crafting recipes,
+44 furnishings and 6 annual festivals.
+
+**Birthday proposal:** Marisol Spring 4, Pell Spring 18, Mira Summer 8, Tobi Autumn 3, Kiki and Bas
+Autumn 13, and Ondo Winter 12. Apply the approved triple gift points and weekly-limit exemption
+while enforcing one gift per friend per day. For an off-route Ondo, accept a gift addressed to her
+through Penny that day using the same transaction and cap. For pets, use the first day aboard.
+The birthday gives a greeting in Pets and one existing Rice ball as a treat at Mira's, once per
+pet per year. Existing pets with unknown dates get a labeled anniversary from the migration day,
+and their first reward one game year later. Boarding and reclaiming never reset dates.
+
+**Writing batch:** Follow the [World character sheets](world.md#year-one-character-sheets-073-proposal) and preserve played scene flags. Treat
+Marisol, Tobi, Pell, Mira, Kiki and Bas as core for this batch. Per core friend aim for 24 daily
+lines (2 per season/heart-band pair), 6 time/place, 4 weather, 3 moon/birthday, 4 gift, 6 festival,
+4 story, 6 progress, 3 kindness and 2 letters. Complete the 2, 4, 6, 8 and 10-heart scenes,
+roughly 10 lines each. Ondo gets 8 daily, 3 place, 3 weather/moon, 4 gift, 2 festival, 2 progress,
+1 kindness, 1 letter and scenes at 2, 6 and 10, preserving any extra scenes she already has.
+Use neutral, warm and thoughtful portraits for each of the seven, with the speaker named in text.
+Select lines by matching conditions, specificity and seven-day repeat avoidance, with a general
+fallback. Keep future story revelations at their scheduled milestones.
+
+#### Screens, save migration and checkpoints
+
+**Calendar and controls.** Add a tab to the Log. Use a three-row grid of seven day buttons plus
+previous/next season and a day detail view with location, hours, reward and Show on chart. In the
+sailing scene, use Menu → Log → Calendar; L still opens the Log on PC. Keep the quick Dock services
+usable aboard. Open land events from their sign or venue. Explicit start for games, with keyboard
+and tap parity, mirrored HUD controls, pause when the panel leaves focus and retry within the event.
+An untimed prompt mode gives equal rewards. One first-event lesson, a Calendar hint, and an optional
+line two days ahead in the morning summary. These hints use the available game date and reachability.
+
+**Save and migration.** Add a validated yearEvents record for occurrence results, reward and stock
+claims, active contest best catch, dated lantern milestones, pet anniversaries, last gift day per
+friend and recent line history. Annual IDs use year index; recurring IDs use absolute game day;
+unique rewards use stable item IDs. Keep the current and previous year's history plus lifetime
+unique ownership. Persist active contest best catch and committed grants. Apply item, payment,
+friendship and claim writes together. Old voyages start with empty event claims and preserve
+inventory, crop stock, existing equipment, friendships and beacon progress. Reject future
+claim IDs on import and verify isolation across voyages. Open panels, timers and selected
+Calendar day belong to the view.
+
+**Art and sound.** Compare the ordinary Harbor, Flower Festival, temporary Flats landing, year-end
+square at 4/8 lights and Calendar/portraits at 390×844, 844×390, 560×283 and desktop. Give each venue
+its mood and short action cues. Use the current volume controls, cached decor, visible status with
+text, and Reduce motion. Physical-phone playtest checks sound, controls and reminder cadence.
+
+**Internal checkpoints.**
+1. Calendar, phase/date engine, map and save defaults. Test 21/22, 42/43, 63/64 and 84/85,
+   midnight, new/full moon, overlapping events, year rollover, eastern access and aboard services.
+2. Six annual venues, moon events, suppers, rewards and Pearlberry. Test reachability, back aboard,
+   retries and untimed mode, date and clock boundaries, contest catch qualification, duplicate claims,
+   stock migration, and market purchases and sales.
+3. Birthdays and writing, portraits, lamp and year-end lights. Test same-day and weekly caps,
+   absent Ondo, pet migration, unique keepsakes, line history, legacy festivals, 4/8 thresholds,
+   equipping and removing the gear, visible night lighting without an odds change, and save round-trip.
+   Check all inventories and quotas, then run the full suite and economy simulation.
+
+**Phone wireframe**
+```text
+Wren’s Log                         ×
+Goals       Friends        Calendar
+‹ Spring · Year 1                 ›
+ 1  2  3  4  5  6  7
+ 8  9 10 11 12 13 [14]
+15 16 17 18 19 20 21
+
+Flower Festival
+Lantern Harbor · 10:00–18:00
+[Show on chart]
+```
+
 ## Shops and convenience (decided 8 December 2026)
 
 The four places to upgrade (`docs/design/building.md`) are only for upgrades; ordinary shops stay many,

@@ -442,12 +442,13 @@ const LOG_BAR = [
   ['fish', 'Fish', '<path d="M3 12c3-4 8-5 12-3l5-3v12l-5-3c-4 2-9 1-12-3z"/><circle cx="7.5" cy="11" r=".8"/>'],
   ['more', 'More', '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']
 ];
-const LOG_MORE = ['skills', 'mail', 'pets', 'help'];
+const LOG_MORE = ['skills', 'mail', 'pets', 'calendar', 'help'];
 function openLog(tab = 'goals') {
   const more = [
     ['skills', 'Skills'],
     ['mail', unreadMail() ? `Letters · ${unreadMail()}` : 'Letters'],
     ['pets', 'Pets'],
+    ['calendar', 'Calendar'],
     ['help', 'How to play']
   ];
   const group = LOG_MORE.includes(tab) || tab === 'more' ? 'more' : tab === 'allgoals' ? 'goals' : tab;
@@ -492,7 +493,7 @@ function openLog(tab = 'goals') {
       h += `<h3>Today</h3><p class="today">${esc(reqText(S.req))} · Visit the harbor board.</p>`;
     if (nearDock()?.id !== 'harbor' && S.year.requests.length)
       h += S.year.requests.map(q => `<p>${esc(reqText(q))} · ${requestStock(q)}/${q.n}</p>`).join('');
-    h += surpriseHTML() + ondoNotice();
+    h += surpriseHTML() + ondoNotice() + '<button class="btn alt" data-tab="calendar">Calendar</button>';
     if (tab === 'allgoals') h += `<h3>All goals</h3>` + GOALS.map(goalRow).join('');
     else {
       const next = GOALS.filter(g => !S.goals[g.id]).slice(0, 4),
@@ -500,7 +501,8 @@ function openLog(tab = 'goals') {
       h += `<h3>Next up</h3>${next.length ? next.map(goalRow).join('') : '<p>Every goal is done. Well sailed!</p>'}`;
       h += `<button class="btn alt wide" data-tab="allgoals">Show all goals · ${done} of ${GOALS.length} done</button>`;
     }
-  } else if (tab === 'pets') h += petLogHTML();
+  } else if (tab === 'calendar') h += calendarHTML();
+  else if (tab === 'pets') h += petLogHTML();
   else if (tab === 'mail') h += mailHTML();
   else if (tab === 'kettle') h += kettleHTML();
   else if (tab === 'fish') {
@@ -518,6 +520,9 @@ function openLog(tab = 'goals') {
       openLog(t.dataset.tab);
       return;
     }
+    if (festivalLink(e)) return;
+    const choice = e.target.closest('button');
+    if (choice && !choice.disabled && tab === 'calendar' && calendarAct(choice)) return;
     const requestButton = e.target.closest('[data-act]');
     if (requestButton && !requestButton.disabled && atLanternHarbor() && boardAct(requestButton)) return openLog(tab);
     if (e.target.closest('[data-act=ondo]')) return openOndo();
@@ -686,7 +691,7 @@ const cookList = () => {
     .flatMap(([id, , crops, binder]) =>
       crops.map(crop => ({ id, key: id + '-' + crop, need: { [crop]: 1, [binder]: 1 } }))
     );
-  return [...old, ...learned].map(r => ({
+  return [...old, ...learned, ...FEST_RECIPES.filter(row => S.yearEvents.learned[row.id])].map(r => ({
     id: r.key || r.id,
     output: r.id,
     need: r.need,
@@ -727,6 +732,7 @@ function openCook(experimentCrop = '', experimentBinder = 'kelp') {
   }
   const make = id => {
     S.items[id] = (S.items[id] || 0) + 1;
+    festivalFact('cooked', id);
     goal('cook');
     toast(`Cooked ${ITEMS[id].name}`);
     save();
@@ -798,6 +804,7 @@ function openSlot(s) {
     const id = b.dataset.id;
     if (id) {
       S.placed[s.id] = id;
+      festivalFact('placed', id);
       goal('decor');
     } else delete S.placed[s.id];
     if (comfort() >= 20) goal('homey');

@@ -47,6 +47,7 @@ function newState() {
     hull: 60,
     boatX: HARBOR_X + 40,
     shore: null,
+    yearEvents: newFestivalState(),
     shorePet: null,
     lagoonVisited: false,
     miraMoveNotice: false,
@@ -172,6 +173,7 @@ function load(d) {
     if (typeof S.pip?.follow !== 'boolean') S.pip = { fed: 0, find: null, ...S.pip, follow: false };
     S.hull = Math.min(S.hull, hullMax());
   }
+  migrateFestivalState();
   stateReady = true;
   if (imported) save();
 }
@@ -210,7 +212,8 @@ function validImportedSave(data) {
   if (!Number.isFinite(data.time) || data.time < 360 || data.time > 1560 || !validSailingPosition(data.boatX))
     return false;
 
-  if (!validShoreSave(data)) return false;
+  if (!validShoreSave(data) || (data.yearEvents !== undefined && !validFestivalState(data.yearEvents, data.day)))
+    return false;
   // Older saves may omit whole fields. Fields that are present must be safe for the game to use.
   const defaults = newState();
   for (const [key, value] of Object.entries(data)) {

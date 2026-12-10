@@ -216,6 +216,14 @@ function renderShore(P) {
   const z = shoreZoom();
   c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (oy + 224 - SHORE_FLOORS[S.shore.floor].y * z) * k);
   drawShoreScenery(c, P);
+  const event = localFestivals()[0];
+  if (event) {
+    const count = event.id === 'lantern' ? lanternLights().filter(([, lit]) => lit).length : 9;
+    cached(c, 'shore-festival-' + event.id, count, 483, 178, 121, 34, c => {
+      shoreSign(c, event.name, 551, 188, 93);
+      festivalBunting(c, 512, 197, event, count);
+    });
+  }
   if (Math.abs(S.shore.x - GANGWAY_X) < 145) {
     c.save();
     c.translate(GANGWAY_X - 23, 252 - WL * 0.35);

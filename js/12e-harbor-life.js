@@ -76,7 +76,8 @@ function openOndo(gifting = false) {
       if (!offer?.left || S.coins < CROPS[offer.id].seed) return;
       S.coins -= CROPS[offer.id].seed;
       S.seeds[offer.id] = (S.seeds[offer.id] || 0) + 1;
-      S.year.rareStock[offer.id] = { day: S.day, taken: 3 - offer.left };
+      if (offer.id === 'pearlberry') festivalFacts().pearls = pearlFestivalUsed() + 1;
+      else S.year.rareStock[offer.id] = { day: S.day, taken: 3 - offer.left };
     } else if (kind === 'seed' && spring && (S.items.shell || 0) >= shells) {
       S.items.shell -= shells;
       S.seeds[seed] = (S.seeds[seed] || 0) + 2;

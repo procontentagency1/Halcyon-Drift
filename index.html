@@ -208,7 +208,7 @@ body.calm #toast div{animation:none}
 .btn.wide{display:block;width:100%;margin-top:10px}
 .btn.buy{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
 .chart-services details{border-bottom:1px solid #9b77843e;padding:6px 0}.chart-services summary{min-height:44px;align-content:center;cursor:pointer}
-.cost-hint{display:block;margin-top:3px}
+.festival-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}.festival-grid .btn{min-width:0;padding:0;min-height:44px;position:relative;font-size:14px}.festival-grid i{position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:currentColor}.festival-grid [aria-pressed=true]{outline:2px solid currentColor}.festival-lights{columns:2}.festival-portrait{float:left;width:64px;height:78px;margin:0 12px 5px 0}.cost-hint{display:block;margin-top:3px}
 .lack{color:#f9b6c8}.paper .lack{color:#a3365f}
 /* Settings, Text size (--ts 1, 1.15, 1.3): panels zoom as a whole and shrink their box to keep fitting;
    the HUD's words grow on their own, the buttons keep their size */
@@ -391,6 +391,8 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 <script src="js/03d-ring-data.js?v=0.7.2"></script>
 <script src="js/03e-year-one.js?v=0.7.2"></script>
 <script src="js/03f-shore-data.js?v=0.7.2"></script>
+<script src="js/03g-festival-data.js?v=0.7.2"></script>
+<script src="js/03h-friend-writing.js?v=0.7.2"></script>
 <script src="js/04-state.js?v=0.7.2"></script>
 <script src="js/05-canvas.js?v=0.7.2"></script>
 <script src="js/06-world.js?v=0.7.2"></script>
@@ -404,6 +406,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 <script src="js/11-cabin.js?v=0.7.2"></script>
 <script src="js/11b-boardwalk.js?v=0.7.2"></script>
 <script src="js/11c-draw-shore.js?v=0.7.2"></script>
+<script src="js/11d-festival-clock.js?v=0.7.2"></script>
 <script src="js/12-legacy.js?v=0.7.2"></script>
 <script src="js/12b-life.js?v=0.7.2"></script>
 <script src="js/12c-surprises.js?v=0.7.2"></script>
@@ -413,6 +416,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 <script src="js/14-hud.js?v=0.7.2"></script>
 <script src="js/15-panels.js?v=0.7.2"></script>
 <script src="js/15b-shore-services.js?v=0.7.2"></script>
+<script src="js/15c-festival-panels.js?v=0.7.2"></script>
 <script src="js/16-friends-days.js?v=0.7.2"></script>
 <script src="js/17-guide.js?v=0.7.2"></script>
 <script src="js/18-sound.js?v=0.7.2"></script>

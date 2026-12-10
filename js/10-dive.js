@@ -285,6 +285,7 @@ function catchFish() {
     return;
   }
   S.hold.push({ id: f.id, size: sz, stars });
+  festivalCatch(f.id, sz, !S.fishLog[f.id]);
   const log = S.fishLog[f.id] || (S.fishLog[f.id] = { n: 0, best: 0 });
   log.n++;
   log.best = Math.max(log.best, sz);
@@ -327,6 +328,13 @@ function renderDive(P) {
   g.addColorStop(1, 'rgb(7,20,46)');
   c.fillStyle = g;
   c.fillRect(0, Math.max(0, Y(0)), VW, VH);
+  if (S.yearEvents.lamp && night > 0.2) {
+    const light = c.createRadialGradient(cx, lureY, 4, cx, lureY, 70);
+    light.addColorStop(0, '#ffdfa455');
+    light.addColorStop(1, '#ffdfa400');
+    c.fillStyle = light;
+    c.fillRect(cx - 70, lureY - 70, 140, 140);
+  }
   // light rays
   if (night < 0.8) {
     c.globalCompositeOperation = 'lighter';

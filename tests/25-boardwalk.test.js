@@ -104,7 +104,7 @@ module.exports = async (t, H) => {
   await H.closePanels(pc);
   t.eq(await pc.evaluate(() => [nightStallOpen(1019), nightStallOpen(1020), nightStallOpen(1439), nightStallOpen(1440)]),
     [false, true, true, false], 'hours switch at 17:00 and midnight');
-  t.eq(await pc.evaluate(() => Object.keys(FURN).length), 34, 'six new pieces reach the furniture target');
+  t.eq(await pc.evaluate(() => Object.keys(SHORE_FURN).length), 6, 'all six boardwalk furnishings are present');
   await pc.evaluate(() => { S.coins = 500; openHarbor('buy'); });
   await pc.locator('[data-act=buyf][data-id=wharflamp]').click();
   t.eq(await pc.evaluate(() => [S.furn.wharflamp, S.coins]), [1, 230], 'Marisol sells a new lamp at its listed price');

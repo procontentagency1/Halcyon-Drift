@@ -83,6 +83,13 @@ const SHORE_POINTS = [
   { id: 'stairs', x: STAIR_X, label: 'Go up', run: changeShoreFloor },
   { id: 'houseboat', x: 472, label: 'Visit Kiki and Bas', run: () => openTwins() },
   { id: 'stall', x: 534, label: 'Visit night stall', run: () => openNightStall() },
+  {
+    id: 'festival',
+    x: 580,
+    label: 'Festival square',
+    show: () => localFestivals().some(event => event.stop === 'harbor'),
+    run: () => openFestivalSquare()
+  },
   { id: 'down', floor: 'upper', x: STAIR_X, label: 'Go down', run: changeShoreFloor },
   { id: 'guild', floor: 'upper', x: 463, label: 'Read Guild sign', run: () => toast('Beacon Guild house · Boarded') },
   { id: 'musholla', floor: 'upper', x: 506, label: 'Read musholla sign', run: () => toast('Harbor musholla') },

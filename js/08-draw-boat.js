@@ -1164,6 +1164,21 @@ function drawFurn(c, id, x, y, P) {
     c.restore();
     return;
   }
+  if (FEST_FURNISHINGS[id]) {
+    const art = FEST_FURNISHINGS[id];
+    c.fillStyle = id === 'beaconribbon' && S.yearEvents.ribbonWinter ? '#b6cae6' : art.tint;
+    const box = art.type === 'rug' ? [-19, -4, 38, 5] : art.type === 'wall' ? [-6, -12, 12, 14] : [-8, -10, 16, 10];
+    rr(c, ...box, 2);
+    c.fill();
+    c.stroke();
+    c.strokeStyle = '#ffeace';
+    c.beginPath();
+    c.moveTo(box[0] + 3, box[1] + 3);
+    c.lineTo(box[0] + box[2] - 3, box[1] + 3);
+    c.stroke();
+    c.restore();
+    return;
+  }
   switch (id) {
     case 'pierbookend':
       c.fillStyle = '#a48168';

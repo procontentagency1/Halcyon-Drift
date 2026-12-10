@@ -108,6 +108,8 @@ function tips() {
     S.year.tools && !!nearbyYearSource(),
     'Slow beside log jams and kelp beds to gather with your new tools.'
   );
+  once('festival-calendar', S.day >= 6 && S.leg.tarp, 'The Calendar in Wren’s Log lists festival hours and landings.');
+  once('festival-arrival', localFestivals().length > 0, 'Look for the festival sign to see today’s activities.');
   once('year-galley', S.leg.rest.upper && !!S.items.radish, 'Try a crop with kelp or a fillet in the galley.');
   once('year-tackle', !!S.items.steadyfloat, 'Visit Pell to fit the Steady float to an upgraded rod.');
   once(

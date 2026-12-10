@@ -221,6 +221,11 @@ function ondoSeasonalSeed() {
   if (![3, 6].includes(dayInSeason)) return null;
   const id = ['pearlberry', null, 'pearlartichoke'][seasonOf(S.day)];
   if (!id) return null;
+  if (id === 'pearlberry') {
+    const flowerDay = S.day - festivalDate(S.day) + 14;
+    if (S.yearEvents.results['flower:' + flowerDay]?.visit) return null;
+    return { id, left: 2 - pearlFestivalUsed() };
+  }
   const bought = S.year.rareStock[id];
   return { id, left: 2 - (bought?.day === S.day ? bought.taken : 0) };
 }
@@ -238,9 +243,10 @@ function tackleHTML() {
     S.met.steadyFloat = 1;
     save();
   }
-  return h + '<p>Pell’s Steady float recipe is at your workbench.</p>';
+  return h + fishingLampHTML() + '<p>Pell’s Steady float recipe is at your workbench.</p>';
 }
 function tackleAct(button) {
+  if (fishingLampAct(button)) return true;
   if (button.dataset.act === 'gear-rod') {
     const next = UPG.rod.lv[S.upg.rod + 1];
     if (!next || S.coins < next.cost || !haveNeed(next.mat)) return false;

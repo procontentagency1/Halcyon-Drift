@@ -167,7 +167,14 @@ function actions() {
       });
     if (dk)
       l.unshift({
-        label: dk.id === 'beacon' ? 'Visit Pell' : dk.id === 'lagoon' ? 'Visit Mira' : 'Dock',
+        label:
+          dk.id === 'beacon'
+            ? 'Visit Pell'
+            : dk.id === 'lagoon'
+              ? 'Visit Mira'
+              : dk.id === 'observatory'
+                ? 'Visit festival float'
+                : 'Dock',
         run: () => openDockConfirm(dk)
       });
     if (B.docked && ashore.length) l.splice(1, 0, ...ashore);
@@ -212,7 +219,10 @@ function dock(d = nearDock() || DOCKS[0]) {
   save();
   if (d.id === 'beacon') openBeacon();
   else if (d.id === 'lagoon') openMira();
-  else {
+  else if (d.id === 'observatory') {
+    const event = localFestivals().find(row => row.stop === d.id);
+    if (event) openFestival(event.id);
+  } else {
     finishFisherTow();
     openHarbor();
   }
@@ -220,6 +230,7 @@ function dock(d = nearDock() || DOCKS[0]) {
 function newDay(pass) {
   AU.sfx('morning');
   S.day++;
+  trimFestivalHistory();
   if (S.wx === 'rain') S.year.washDay = S.day;
   S.time = 6 * 60;
   S.sold = {};

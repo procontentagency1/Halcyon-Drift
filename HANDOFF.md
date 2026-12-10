@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2 boardwalk released; next: 0.7.3 spec).
+**Last updated: 10 December 2026** (0.7.2 boardwalk released; 0.7.3 spec drafted).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -106,7 +106,10 @@ on 10 December 2026. The owner approved the public 0.7.2 release.
 The full browser suite passed 622 checks across 26 files. The dusk boardwalk benchmark
 used 571 canvas calls per frame against the harbor budget of 2,400. The economy simulator passed.
 The owner’s phone playtest checks dock-to-pier movement, stairs, the lagoon crossing, panel legibility
-and the two new music cues. Prepare the 0.7.3 festival, calendar, and friendship spec next.
+and the two new music cues. The [0.7.3 festival spec](docs/design/harbor.md#073-festivals-and-friendship-spec)
+and [seven character sheets](docs/design/world.md#year-one-character-sheets-073-proposal) are ready
+for owner review on the work branch. Confirm the six-festival distribution and the small Lantern
+Festival before Beacon Two before implementing.
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:

@@ -18,6 +18,7 @@ function addFr(id, n) {
   f.p = clamp(f.p + n, 0, FR_AT[10]);
   const a = hrt(id);
   if (a > b) {
+    festivalFact('heart');
     toast(`${NPCS[id].name} ♥ ${a}`);
     AU.sfx('goal');
     if (a >= 3) goal('friend3');
@@ -37,7 +38,8 @@ const weekOf = d => Math.floor((d - 1) / 7);
 function giftWhy(id) {
   const f = S.fr[id];
   if (f.g === S.day) return 'Gift given today';
-  if (f.gw && f.gw[0] === weekOf(S.day) && f.gw[1] >= FR_GAIN.gifts) return 'Two gifts this week';
+  if (!friendBirthday(id) && f.gw && f.gw[0] === weekOf(S.day) && f.gw[1] >= FR_GAIN.gifts)
+    return 'Two gifts this week';
   return '';
 }
 // overnight: a friend you haven't chatted with for 3 days drifts a little, never below the hearts earned
@@ -65,7 +67,14 @@ function addXP(id, n) {
 }
 function nearDock() {
   if (scene !== 'sea' || Math.abs(B.v) >= 40) return null;
-  return DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) || (canVisitMira() ? { id: 'lagoon', x: LAGOON_X } : null);
+  return (
+    DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) ||
+    (canVisitMira()
+      ? { id: 'lagoon', x: LAGOON_X }
+      : localFestivals().some(event => event.stop === 'observatory')
+        ? SEA_STOPS.find(stop => stop.id === 'observatory')
+        : null)
+  );
 }
 const inRoute = () => !!S.lit.b1 && S.boatX > ROUTE1[0] && S.boatX < ROUTE1[1];
 const npcAwake = id => (id === 'ondo' ? !!ondoVoyage() : !!routineSlot(id));
@@ -389,7 +398,7 @@ function playScene(title, lines, done) {
     const [who, txt] = lines[i];
     panel(
       title,
-      `<div class="scene"><b>${esc(who)}</b><p>${esc(txt)}</p></div><div class="acts" style="justify-content:flex-end"><button class="btn big" data-act="next">${i < lines.length - 1 ? 'Next' : 'Close'}</button></div>`,
+      `<div class="scene">${friendPortrait(who, i % 3)}<b>${esc(who)}</b><p>${esc(txt)}</p></div><div class="acts" style="justify-content:flex-end"><button class="btn big" data-act="next">${i < lines.length - 1 ? 'Next' : 'Close'}</button></div>`,
       end,
       'paper'
     );
@@ -485,6 +494,7 @@ function npcAct(b, reopen, gift) {
     const ev = nextHeartScene(id);
     if (ev) {
       f.ev.push(ev);
+      if (ev === 10) festivalFurnish(FRIEND_KEEPSAKES[id]);
       if (id === 'tobi' && ev === 4) S.furn.chart = (S.furn.chart || 0) + 1;
       playScene(n.name, n.events[ev], () => {
         if (id === 'pell' && ev === 4) {
@@ -504,8 +514,7 @@ function npcAct(b, reopen, gift) {
       f.t = S.day;
       addFr(id, FR_GAIN.chat);
     }
-    const pool = n.lines[Math.min(3, Math.floor(hrt(id) / 2.5))];
-    f.line = pool[Math.floor(Math.random() * pool.length)];
+    f.line = chooseFriendLine(id);
     reopen();
     return true;
   }
@@ -521,8 +530,6 @@ function npcAct(b, reopen, gift) {
     const k = b.dataset.id,
       wk = weekOf(S.day);
     if (giftWhy(id)) return true;
-    f.g = S.day;
-    f.gw = f.gw && f.gw[0] === wk ? [wk, f.gw[1] + 1] : [wk, 1];
     if (FM[k]) {
       const i = S.hold.findIndex(z => z.id === k);
       if (i < 0) return true;
@@ -531,12 +538,16 @@ function npcAct(b, reopen, gift) {
       if (!(S.items[k] > 0)) return true;
       spendItem(k, 1);
     }
+    const birthday = friendBirthday(id);
+    f.g = S.day;
+    if (!birthday) f.gw = f.gw && f.gw[0] === wk ? [wk, f.gw[1] + 1] : [wk, 1];
     const nm = FM[k] ? FM[k].name : ITEMS[k].name,
       love = n.loves.includes(k),
       like = n.likes.includes(k),
       hate = n.hates.includes(k);
     if (!f.known.includes(k)) f.known.push(k);
-    addFr(id, FR_GAIN[love ? 'love' : like ? 'like' : hate ? 'hate' : 'meh']);
+    addFr(id, FR_GAIN[love ? 'love' : like ? 'like' : hate ? 'hate' : 'meh'] * (birthday ? 3 : 1));
+    save();
     f.line = love
       ? `A ${nm}! How did you know? This is my favourite.`
       : like
@@ -596,9 +607,10 @@ function openBeacon(tab = 'beacon') {
   else if (tab === 'tackle') h += tackleHTML();
   else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
   h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : 'Set sail'}</button></p>`;
-  panel('Beacon One', h);
+  panel('Beacon One', festivalIntroHTML() + h);
   const back = tab.startsWith('gift:') ? 'pell' : tab;
   pB.onclick = e => {
+    if (festivalLink(e)) return;
     const t = e.target.closest('[data-tab]');
     if (t) {
       openBeacon(t.dataset.tab);
@@ -627,6 +639,7 @@ function lightBeacon() {
   playScene('Beacon One', PELL_LIGHT, () => {
     if (S.lit.b1) return;
     S.lit.b1 = S.day;
+    festivalFact('beacon');
     goal('beacon1');
     addFr('pell', 60); // a big moment: about two hearts
     AU.sfx('morning');
@@ -703,6 +716,12 @@ function openMap(opener, serviceStop) {
   let h = `<div class="chart">${svg}</div><ol class="ring-legend" aria-label="Stops from left to right">${names}</ol>
   <p class="note">Kettle · ${esc(where)}. ${notes.map(esc).join(' ')}</p>`;
   h += shoreServiceDetails(serviceStop);
+  h += festivalsOn(S.day)
+    .map(
+      event =>
+        `<p>${event.name} · ${festivalLocation(event)}${festivalReachable(event) ? '' : ' · Engine patch needed'}</p>`
+    )
+    .join('');
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
   h +=
     '<p>Each beacon you light wakes a place and makes the Lantern Festival at the end of the year a little brighter.</p>';

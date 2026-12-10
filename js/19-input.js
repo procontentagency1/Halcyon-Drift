@@ -164,6 +164,18 @@ const KM = {
   S: 'd'
 };
 addEventListener('keydown', e => {
+  const side = ['ArrowLeft', 'ArrowDown', 'ArrowRight'].indexOf(e.key);
+  if (
+    !pnl.hidden &&
+    festivalPlay &&
+    !e.repeat &&
+    side >= 0 &&
+    ['turn', 'petals', 'parade'].includes(festivalPlay.event.game)
+  ) {
+    e.preventDefault();
+    festivalChoice(side);
+    return;
+  }
   if (e.key === 'Escape') {
     if (!pnl.hidden) closePanel();
     else if (!e.repeat && !paused) openHelm(); // with no panel open, Escape is the helm (the Menu)

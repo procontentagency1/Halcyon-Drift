@@ -157,11 +157,25 @@ function openMira(gifting = false) {
       ? giftHTML('mira')
       : `<p>Mira: Take your time. We want them to feel at home.</p><p>${petsAboard().length}/${petLimit()} pets aboard · Pip has his own place.</p>
     ${npcCard('mira')}
-    ${petRows}<h3>Available for adoption</h3>${adoption}
+    ${festivalIntroHTML()}${petRows}${petBirthdayHTML()}<h3>Available for adoption</h3>${adoption}
     ${turtleReady() ? '<p><button class="btn big" data-pet-offer="rescued">Meet the turtle you rescued</button></p>' : ''}
     <button class="btn alt big" data-close>Back to the lagoon</button>`
   );
   pB.onclick = e => {
+    if (festivalLink(e)) return;
+    const treat = e.target.closest('[data-pet-treat]');
+    if (treat && canVisitMira() && petBirthday(treat.dataset.petTreat)) {
+      const claimed = (festivalFacts().petTreats ??= []);
+      if (
+        claimed.includes(treat.dataset.petTreat) ||
+        !S.pets.companions.some(pet => pet.type === treat.dataset.petTreat)
+      )
+        return;
+      claimed.push(treat.dataset.petTreat);
+      S.items.riceball = (S.items.riceball || 0) + 1;
+      save();
+      return openMira();
+    }
     const friendAction = e.target.closest('[data-act]');
     if (friendAction && npcAct(friendAction, openMira, () => openMira(true))) return;
     const offer = e.target.closest('[data-pet-offer]');
@@ -231,6 +245,7 @@ function openPetOffer(type) {
     }
     S.coins -= donation;
     S.pets.companions.push({ type, name, aboard: true });
+    S.yearEvents.pets[type] ??= S.day;
     if (type === 'harbor') S.pets.nextGift = S.day + 3;
     if (type === 'rescued') S.pets.nextTurtleGift = S.day + 4;
     save();
@@ -267,7 +282,10 @@ function petLogHTML() {
     ${pet.type === 'parrot' ? '<p>“Good morning, Kettle!”</p>' : ''}</div>`
     )
     .join('');
-  return `<p>${petsAboard().length}/${petLimit()} pets aboard</p>${shorePetOptions()}${S.leg.tarp ? pip : ''}${pets}`;
+  return `<p>${petsAboard().length}/${petLimit()} pets aboard</p>${shorePetOptions()}${S.pets.companions
+    .filter(pet => petBirthday(pet.type))
+    .map(pet => `<p>Happy birthday, ${esc(pet.name)} · Visit Mira for a treat.</p>`)
+    .join('')}${S.leg.tarp ? pip : ''}${pets}`;
 }
 function petLogClick(e) {
   const choice = e.target.closest('[data-shore-pet]');

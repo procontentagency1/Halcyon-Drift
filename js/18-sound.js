@@ -409,9 +409,23 @@ const AU = (() => {
       hat: 1
     }
   };
+  for (const [id, base, bpm, key] of [
+    ['kite', 'day', 77, 74],
+    ['flower', 'day', 68, 72],
+    ['lagoon', 'lagoon', 59, 69],
+    ['glass', 'night', 52, 77],
+    ['watch', 'lagoon', 50, 62],
+    ['lantern', 'dusk', 55, 72],
+    ['market', 'stall', 72, 65],
+    ['contest', 'morning', 65, 67],
+    ['sharing', 'stall', 51, 60]
+  ])
+    SONGS['festival-' + id] = { ...SONGS[base], bpm, key, motif: id === 'lantern' ? [0, 4, 7, 9] : null };
   function mood() {
     if (scene === 'dive') return 'dive';
     if (scene === 'cabin') return 'cabin';
+    const festival = localFestivals()[0];
+    if (festival) return 'festival-' + festival.id;
     if (scene === 'shore' && nightStallOpen()) return 'stall';
     if (scene === 'sea' && Math.abs(S.boatX - LAGOON_X) < 160) return 'lagoon';
     const h = (S.time / 60) % 24;
@@ -431,6 +445,7 @@ const AU = (() => {
       bd = 60 / s.bpm,
       pos = step % 16,
       ch = s.ch[Math.floor(step / 16) % 4];
+    if (s.motif && pos % 4 === 0) tone(mIn, hz(s.key + s.motif[pos / 4]), t, { dec: bd * 2, g: 0.05 });
     if (pos === 0) {
       pad(ch.slice(1), t, bd * 8 + 0.4, s.pad, s.cut);
       tone(mIn, hz(ch[0]), t, { a: 0.02, dec: bd * 4, g: s.bass });

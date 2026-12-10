@@ -118,6 +118,7 @@ function harvest(cl) {
   if (cr.dbl && Math.random() < cr.dbl) n++;
   if (cl.m && Math.random() < 0.5) n++;
   S.items[id] = (S.items[id] || 0) + n;
+  festivalFact('harvest', n);
   const gradeRoll = Math.random();
   const grade = gradeRoll < 0.02 ? 'gold' : gradeRoll < 0.12 ? 'silver' : null;
   if (grade) {
