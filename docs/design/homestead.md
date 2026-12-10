@@ -329,8 +329,9 @@ Autumn; the farm's share grows from about 20% to about 60%.
 
 1. **Economy simulator**: a script plays 84 days as a farmer, a fisher and a mixed player, and checks
    each milestone lands within 3 days of its target, no loop makes endless money, and no style falls far
-   behind. **Decided** 8 Dec 2026: built with 0.8 at the latest (the Deep Caves add a new money flow), and used to re-check the 0.5.1
-   skill and friendship pacing.
+   behind. Build it in 0.7.1 to balance the crops as they ship and re-check the 0.5.1 skill and
+   friendship pacing. Extend the simulation in 0.8 when the Deep Caves add a new source of income
+   (Decision log, 10 December 2026).
 2. All numbers in data tables.
 3. Hidden playtest tools (0.5.2).
 4. The owner's playtests: "too slow" or "too easy" and the numbers get tuned.

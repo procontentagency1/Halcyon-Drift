@@ -179,7 +179,9 @@ request types. Bring phone-playtest feedback into that spec.
   west edge with weather fog 1,063, east edge at night 1,610, and Ondo with three pets 1,280.
   All were within the existing scene budgets. Numbers are browser measurements.
 - **0.6.3 checks:** full Playwright release suite, 498 passed and 0 failed across 22 files.
-  Format and diff checks passed. The phone views were checked in Chromium emulation. Settings identifies alpha 0.6.3.
+  Format and diff checks passed. The phone views were checked in Chromium emulation. The GitHub
+  Pages deployment of release commit `8f01de8` succeeded, and browser verification found alpha 0.6.3
+  in Settings with no startup errors.
 - **Before 0.7.3** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
   seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
   story's conflicts in Vision to 1.0, and show the owner a sample.
