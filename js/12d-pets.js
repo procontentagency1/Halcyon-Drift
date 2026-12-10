@@ -340,16 +340,32 @@ function drawMiraHouse(c) {
 }
 function drawPets(c, indoors) {
   if (indoors && S.leg.rest.petCorner) {
-    cached(c, 'pet-corner-berth', 0, 50, -46, 30, 19, c => {
-      c.fillStyle = '#795e76';
+    cached(c, 'pet-corner-berth2', 0, 49, -47, 32, 21, c => {
+      // a wicker basket with a cushion and a little bone-shaped toy
+      c.strokeStyle = OUT;
+      c.lineWidth = 0.9;
+      c.fillStyle = '#b07a4e';
       rr(c, 50, -46, 30, 19, 5);
       c.fill();
+      c.stroke();
+      c.strokeStyle = 'rgba(90,55,40,.55)';
+      c.lineWidth = 0.6;
+      for (let wx = 54; wx < 78; wx += 4) {
+        c.beginPath();
+        c.moveTo(wx, -30);
+        c.lineTo(wx, -36);
+        c.stroke();
+      }
+      c.strokeStyle = OUT;
+      c.lineWidth = 0.9;
       c.fillStyle = '#d8a8b5';
-      rr(c, 53, -40, 24, 12, 4);
+      rr(c, 53, -42, 24, 7, 3.5);
       c.fill();
+      c.stroke();
       c.fillStyle = '#ecd5a1';
-      circ(c, 58, -37, 2);
+      rr(c, 56, -45, 6, 2, 1);
       c.fill();
+      c.stroke();
     });
   }
   if (!indoors && S.leg.rest.coil) {
@@ -369,43 +385,200 @@ function drawPets(c, indoors) {
   let i = 0;
   for (const pet of S.pets.companions) {
     if (!pet.aboard) continue;
-    const type = PET_TYPES[pet.type];
-    const x = indoors ? (pet.type === 'harbor' ? 17 : [96, -63, -24][i]) : [-104, 75, 28][i];
-    const y = indoors && pet.type === 'harbor' ? -43 : !indoors && pet.type === 'rescued' ? -140 : -29;
-    cached(c, `pet-${pet.type}`, 0, x - 13, y - 14, 26, 15, c => {
-      c.fillStyle = type.color;
-      ell(c, x, y - 4, 8, 4);
-      c.fill();
-      circ(c, x - 7, y - 5, type.kind === 'turtle' ? 2.7 : 3.8);
-      c.fill();
-      c.fillStyle = type.accent;
-      if (type.kind === 'cat') {
-        c.beginPath();
-        c.moveTo(x - 10, y - 6);
-        c.lineTo(x - 10, y - 12);
-        c.lineTo(x - 6, y - 8);
-        c.lineTo(x - 4, y - 11);
-        c.lineTo(x - 3, y - 7);
-        c.fill();
-      } else if (type.kind === 'dog') {
-        ell(c, x - 5, y - 6, 2, 3.8);
-        c.fill();
-        if (pet.type === 'puppy') c.fillRect(x - 2, y - 7, 3, 4);
-      } else if (type.kind === 'bird') {
-        c.fillRect(x - 12, y - 7, 4, 2);
-        ell(c, x + 4, y - 4, 4, 2);
-        c.fill();
-      } else {
-        ell(c, x + 1, y - 5, 6, 3);
-        c.fill();
-      }
-      circ(c, x - 9, y - 5, 0.7);
-      c.fill();
-      if (pet.type === 'harbor') {
-        c.fillRect(x + 1, y - 7, 1.1, 3);
-        c.fillRect(x + 4, y - 7, 1.1, 2);
-      }
-    });
+    // outdoors the turtle suns itself on the roof beside the pots, wherever it is in the list
+    const x = indoors
+      ? pet.type === 'harbor'
+        ? 17
+        : [96, -63, -24][i]
+      : pet.type === 'rescued'
+        ? -24
+        : [-104, 75, 28][i];
+    const y = indoors && pet.type === 'harbor' ? -43 : !indoors && pet.type === 'rescued' ? -138 : -29;
+    cached(c, `pet2-${pet.type}`, 0, x - 14, y - 15, 28, 17, c => drawPetBody(c, x, y, pet.type));
     i++;
   }
+}
+
+// One pet resting, facing left, feet at (x, y), with the same outline weight as people (0.6.1).
+function drawPetBody(c, x, y, id) {
+  const type = PET_TYPES[id],
+    col = type.color,
+    acc = type.accent,
+    dark = mixcS(hexc(col), [60, 30, 60], 0.3);
+  c.save();
+  c.translate(x, y);
+  c.strokeStyle = OUT;
+  c.lineWidth = 0.9;
+  c.lineJoin = 'round';
+  const blob = (fill, ex, ey, rx, ry) => {
+    c.fillStyle = fill;
+    ell(c, ex, ey, rx, ry);
+    c.fill();
+    c.stroke();
+  };
+  const eye = (ex, ey) => {
+    c.fillStyle = '#2e2246';
+    circ(c, ex, ey, 0.7);
+    c.fill();
+  };
+  if (type.kind === 'cat') {
+    // a loaf with its tail wrapped round the front
+    blob(col, 2, -4, 7.5, 4);
+    if (id === 'harbor' || id === 'tabby') {
+      c.strokeStyle = acc;
+      c.lineWidth = 1;
+      for (const sx of [1, 4, 7]) {
+        c.beginPath();
+        c.moveTo(sx, -7.6);
+        c.lineTo(sx - 0.6, -5);
+        c.stroke();
+      }
+      c.strokeStyle = OUT;
+      c.lineWidth = 0.9;
+    }
+    if (id === 'calico') {
+      c.fillStyle = acc;
+      ell(c, 4, -5.5, 2.4, 1.6);
+      c.fill();
+      c.fillStyle = '#e39a5a';
+      ell(c, 0, -6.4, 1.8, 1.2);
+      c.fill();
+    }
+    c.strokeStyle = OUT;
+    c.lineWidth = 2.6;
+    c.beginPath();
+    c.moveTo(9, -2);
+    c.quadraticCurveTo(6, 0.6, -1, -0.4);
+    c.stroke();
+    c.strokeStyle = col;
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.9;
+    c.fillStyle = col;
+    for (const [e0, e1] of [
+      [-9.2, -4.4],
+      [-4.4, -4.6]
+    ]) {
+      c.beginPath();
+      c.moveTo(e0, -8.4);
+      c.lineTo(e0 + 0.8, -12.6);
+      c.lineTo(e1 + (e0 < -6 ? -1.6 : 0), -9.2);
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
+    blob(col, -6.4, -6.6, 3.9, 3.4);
+    c.fillStyle = '#f2a3b3';
+    circ(c, -9.4, -6, 0.6);
+    c.fill();
+    c.strokeStyle = '#2e2246';
+    c.lineWidth = 0.6;
+    c.beginPath();
+    c.arc(-7.2, -7.4, 0.9, 0.2, Math.PI - 0.2);
+    c.stroke();
+  } else if (type.kind === 'dog') {
+    // lying down, chin up, one floppy ear
+    c.strokeStyle = OUT;
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(8.6, -5);
+    c.quadraticCurveTo(11.5, -8, 11, -10);
+    c.stroke();
+    c.strokeStyle = col;
+    c.lineWidth = 1.2;
+    c.stroke();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.9;
+    blob(col, 2, -3.8, 7.6, 3.8);
+    if (id === 'spotted' || id === 'puppy') {
+      c.fillStyle = acc;
+      ell(c, 4, -4.6, 2.2, 1.6);
+      c.fill();
+      if (id === 'spotted') {
+        ell(c, 0, -2.4, 1.3, 1);
+        c.fill();
+      }
+    }
+    if (id === 'fluffy') {
+      c.fillStyle = mixcS(hexc(col), [255, 255, 255], 0.35);
+      for (const fx of [-1, 3, 7]) {
+        circ(c, fx, -7, 1.5);
+        c.fill();
+      }
+    }
+    blob(col, -6.6, -2, 2.4, 1.3);
+    blob(col, -6, -6.6, 3.8, 3.4);
+    blob(mixcS(hexc(col), [255, 245, 230], 0.4), -9.4, -5.6, 2.2, 1.6);
+    c.fillStyle = '#2e2246';
+    circ(c, -11.2, -6, 0.8);
+    c.fill();
+    eye(-7.4, -7.6);
+    blob(acc, -4.4, -6.4, 1.6, 3);
+    if (id === 'puppy') {
+      c.fillStyle = '#83bbba';
+      c.fillRect(-4.2, -4, 2.2, 2.6);
+    }
+  } else if (type.kind === 'turtle') {
+    // shell with plates, head and flippers out
+    blob(col, -9, -3.2, 2.6, 2.2);
+    eye(-10, -3.8);
+    blob(dark, -4, -0.8, 2.4, 1.2);
+    blob(dark, 6, -0.8, 2.4, 1.2);
+    c.fillStyle = acc;
+    c.beginPath();
+    c.moveTo(-7, -1);
+    c.quadraticCurveTo(-6.6, -9.4, 1, -9.6);
+    c.quadraticCurveTo(8.6, -9.4, 9, -1);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.strokeStyle = mixcS(hexc(col), [255, 255, 255], 0.25);
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.moveTo(-3.5, -1.4);
+    c.lineTo(-2, -6);
+    c.lineTo(4, -6);
+    c.lineTo(5.5, -1.4);
+    c.moveTo(-2, -6);
+    c.lineTo(-0.6, -9.2);
+    c.moveTo(4, -6);
+    c.lineTo(2.6, -9.2);
+    c.stroke();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.9;
+    c.fillStyle = mixcS(hexc(col), [255, 240, 200], 0.3);
+    c.fillRect(-7, -1.8, 16, 1.3);
+  } else {
+    // a sea parrot standing on its perch
+    c.fillStyle = acc;
+    c.beginPath();
+    c.moveTo(3, -4);
+    c.lineTo(9, -1);
+    c.lineTo(8, -4.6);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    blob(col, 1.4, -5.6, 4.6, 4.2);
+    blob(mixcS(hexc(col), [40, 60, 90], 0.25), 2.8, -5.4, 3, 2.4);
+    blob(col, -3, -10, 3.2, 3);
+    c.fillStyle = acc;
+    c.beginPath();
+    c.moveTo(-5.8, -10.8);
+    c.quadraticCurveTo(-9, -10.4, -7.8, -7.8);
+    c.lineTo(-5.4, -8.8);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    eye(-3.8, -10.6);
+    c.strokeStyle = '#d9894f';
+    c.lineWidth = 0.8;
+    c.beginPath();
+    c.moveTo(0, -1.6);
+    c.lineTo(0, 0);
+    c.moveTo(2.6, -1.6);
+    c.lineTo(2.6, 0);
+    c.stroke();
+  }
+  c.restore();
 }

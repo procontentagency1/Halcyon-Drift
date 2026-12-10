@@ -99,6 +99,17 @@ Mira's house is redrawn in 0.7.2, when it moves to the Coral Mesas lagoon, not i
   Pell holds a real fishing rod when he fishes at dusk. Speech bubbles and chat cues follow each head's
   height. The player keeps the overalls and scarf. New test `tests/17-art.test.js`: every two people
   must differ in shape by at least 20% (Marisol and Mira had the same shape before).
+- **Buildings and pets brought up to the old harbor's look** (0.6.1, part C): Auntie Ondo's boat
+  redrawn with outlines, planks, a patched sail, a pennant, cargo, rope fenders and a lantern that glows
+  at dusk (she now stands on deck live, so her idle action plays). Pets have outlines and real shapes:
+  cats curled with their tails round, dogs lying chin up, turtles with plated shells, the parrot on its
+  feet. The Pet Corner is a wicker basket; the mailbox has outlines and a painted gull.
+  **Beacon One is dim, not dark:** a weak, slow blink at its top (steady with Reduce motion).
+
+### Fixed
+
+- The rescued turtle on the roof floated in the air past the roof's end. It now suns itself beside
+  the roof pots.
 
 ## 0.6.0 Friends and Pets (December 2026)
 

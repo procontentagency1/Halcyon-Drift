@@ -705,6 +705,13 @@ function drawBeacon(c, P) {
   if (lit) {
     glows.push({ x: tx, y: tb - th - 10, r: 46, c: [255, 220, 130], a: 0.75 });
     beam = { x: tx, y: tb - th - 10 };
+  } else {
+    // Dim, not dark: Pell has kept a weak, slow blink going for forty years (steady with Reduce motion)
+    const pulse = CALM ? 0.45 : Math.max(0, Math.sin(T * 1.3)) ** 4;
+    c.fillStyle = `rgba(255,214,140,${0.3 + 0.6 * pulse})`;
+    circ(c, tx, tb - th - 10, 2.4);
+    c.fill();
+    glows.push({ x: tx, y: tb - th - 10, r: 20, c: [255, 210, 130], a: 0.1 + 0.35 * pulse });
   }
   // Old Pell on the pier
   drawFriend(c, 'pell', py - 5);

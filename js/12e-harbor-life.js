@@ -86,40 +86,195 @@ function ondoTap(wx, wy) {
   else toast('Sail closer to Ondo’s boat and slow down to trade.');
   return true;
 }
-function drawOndo(c) {
+function drawOndo(c, P) {
   const voyage = ondoVoyage();
   if (!voyage) return;
   const x = voyage.x - camX;
   if (x < -70 || x > VW + 70) return;
   const y = WL - 2 + Math.sin(T * 1.2) * MO(1.6, 0.5);
-  cached(c, 'ondo-boat', 0, x - 58, y - 102, 116, 114, c => {
-    c.strokeStyle = '#503854';
-    c.lineWidth = 1.5;
-    c.fillStyle = '#9d6269';
+  // The boat is cached in local units around (0, 0), so the bob only moves the stamp.
+  c.save();
+  c.translate(x, y);
+  cached(c, 'ondo-boat2', 0, -60, -104, 120, 116, ondoBoat);
+  c.restore();
+  // Ondo stands on deck, live, so her idle action plays; her lantern glows at dusk
+  drawPerson2(c, x - 18, y - 18, -1, 0, false, 0, NPCS.ondo.look);
+  if (P.li > 0.1 && nearS === 1) glows.push({ x: x + 13, y: y - 58, r: 18, c: [255, 210, 130], a: 0.55 * P.li });
+}
+// Auntie Ondo's trading boat, drawn in the old harbor's look: outlines, planks, a patched sail,
+// a hanging lantern, cargo on deck and rope fenders.
+function ondoBoat(c) {
+  c.lineWidth = 1.2;
+  c.strokeStyle = OUT;
+  c.lineJoin = 'round';
+  // mast and rigging behind the sail
+  c.fillStyle = '#7a5a4a';
+  rr(c, -2, -97, 4, 80, 1.5);
+  c.fill();
+  c.stroke();
+  c.strokeStyle = 'rgba(90,70,70,.8)';
+  c.lineWidth = 0.6;
+  c.beginPath();
+  c.moveTo(0, -95);
+  c.lineTo(-52, -19);
+  c.moveTo(0, -95);
+  c.lineTo(52, -21);
+  c.stroke();
+  // pennant
+  c.fillStyle = '#e0a446';
+  c.strokeStyle = OUT;
+  c.lineWidth = 0.9;
+  c.beginPath();
+  c.moveTo(1, -97);
+  c.lineTo(13, -94);
+  c.lineTo(1, -91);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  // sail with seams and one patch
+  c.lineWidth = 1.2;
+  c.fillStyle = '#cfe3d6';
+  c.beginPath();
+  c.moveTo(4, -91);
+  c.quadraticCurveTo(20, -70, 44, -30);
+  c.lineTo(4, -30);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  c.save();
+  c.clip();
+  c.strokeStyle = 'rgba(120,150,140,.55)';
+  c.lineWidth = 0.6;
+  for (let i = 1; i < 5; i++) {
     c.beginPath();
-    c.moveTo(x - 55, y - 17);
-    c.lineTo(x + 55, y - 20);
-    c.quadraticCurveTo(x + 41, y + 8, x + 20, y + 8);
-    c.lineTo(x - 34, y + 8);
-    c.closePath();
+    c.moveTo(4, -91 + i * 12);
+    c.lineTo(46, -91 + i * 12);
+    c.stroke();
+  }
+  c.fillStyle = '#e9c98f';
+  c.fillRect(12, -52, 9, 8);
+  c.strokeStyle = 'rgba(150,110,70,.8)';
+  c.setLineDash([1, 1]);
+  c.strokeRect(12.5, -51.5, 8, 7);
+  c.setLineDash([]);
+  c.restore();
+  c.strokeStyle = OUT;
+  c.fillStyle = '#b48a5a';
+  rr(c, 3, -32, 42, 3, 1);
+  c.fill();
+  c.stroke();
+  // hanging lantern on its hook
+  c.strokeStyle = '#5a4450';
+  c.lineWidth = 0.7;
+  c.beginPath();
+  c.moveTo(2, -68);
+  c.lineTo(13, -68);
+  c.lineTo(13, -63);
+  c.stroke();
+  c.strokeStyle = OUT;
+  c.lineWidth = 0.9;
+  c.fillStyle = '#ffd77a';
+  rr(c, 10.5, -63, 5, 7, 1.5);
+  c.fill();
+  c.stroke();
+  c.fillStyle = '#5a4450';
+  c.fillRect(10, -64, 6, 1.4);
+  // cargo: two crates, a basket of moonbeans, a rolled rug
+  c.lineWidth = 1;
+  c.fillStyle = '#c8945c';
+  rr(c, 18, -33, 13, 13, 1);
+  c.fill();
+  c.stroke();
+  rr(c, 31, -29, 10, 9, 1);
+  c.fill();
+  c.stroke();
+  c.strokeStyle = 'rgba(110,70,45,.7)';
+  c.lineWidth = 0.6;
+  c.beginPath();
+  c.moveTo(18, -26.5);
+  c.lineTo(31, -26.5);
+  c.moveTo(24.5, -33);
+  c.lineTo(24.5, -20);
+  c.moveTo(31, -24.5);
+  c.lineTo(41, -24.5);
+  c.stroke();
+  c.strokeStyle = OUT;
+  c.lineWidth = 1;
+  c.fillStyle = '#d9b479';
+  c.beginPath();
+  c.moveTo(-46, -27);
+  c.lineTo(-34, -27);
+  c.lineTo(-35.5, -19);
+  c.lineTo(-44.5, -19);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  for (const [bx, col] of [
+    [-43, '#8fc27a'],
+    [-40, '#f2c94c'],
+    [-37, '#8fc27a']
+  ]) {
+    c.fillStyle = col;
+    circ(c, bx, -28, 2);
     c.fill();
     c.stroke();
-    c.fillStyle = '#f4d6a6';
-    c.fillRect(x - 48, y - 16, 93, 4);
-    c.fillStyle = '#876073';
-    c.fillRect(x - 1, y - 95, 4, 77);
-    c.fillStyle = '#a9cfc9';
+  }
+  c.fillStyle = '#a45d6e';
+  rr(c, -32, -24, 9, 5, 2.5);
+  c.fill();
+  c.stroke();
+  c.fillStyle = '#e8c36a';
+  c.fillRect(-29, -24, 1.2, 5);
+  // hull
+  c.lineWidth = 1.5;
+  c.fillStyle = '#9d6269';
+  c.beginPath();
+  c.moveTo(-55, -17);
+  c.lineTo(55, -20);
+  c.quadraticCurveTo(41, 8, 20, 8);
+  c.lineTo(-34, 8);
+  c.closePath();
+  c.fill();
+  c.save();
+  c.clip();
+  c.fillStyle = 'rgba(70,30,50,.18)';
+  c.fillRect(-60, 0, 120, 10);
+  c.strokeStyle = 'rgba(70,35,50,.45)';
+  c.lineWidth = 0.6;
+  for (const py of [-5, 1]) {
     c.beginPath();
-    c.moveTo(x + 3, y - 91);
-    c.quadraticCurveTo(x + 16, y - 74, x + 42, y - 32);
-    c.lineTo(x + 3, y - 32);
-    c.closePath();
+    c.moveTo(-60, py);
+    c.lineTo(60, py - 1.5);
+    c.stroke();
+  }
+  if (STY.tex)
+    for (let px = -50; px < 52; px += 16) {
+      c.beginPath();
+      c.moveTo(px, -5);
+      c.lineTo(px, 1);
+      c.moveTo(px + 8, 1);
+      c.lineTo(px + 8, 8);
+      c.stroke();
+    }
+  c.fillStyle = '#e0a446';
+  c.fillRect(-60, -10, 120, 1.6);
+  c.restore();
+  c.strokeStyle = OUT;
+  c.stroke();
+  // gunwale
+  c.fillStyle = '#f4d6a6';
+  c.lineWidth = 1;
+  rr(c, -51, -19, 103, 4, 1.5);
+  c.fill();
+  c.stroke();
+  // rope fenders over the side
+  c.fillStyle = '#d8c39a';
+  for (const fx of [-30, -6, 18]) {
+    c.beginPath();
+    c.ellipse(fx, -9, 2.6, 3.4, 0, 0, TAU);
     c.fill();
     c.stroke();
-    c.fillStyle = '#efdca6';
-    c.fillRect(x + 10, y - 42, 23, 3);
-    drawPerson2(c, x - 18, y - 18, -1, 0, false, 0, NPCS.ondo.look);
-  });
+  }
 }
 
 function openTwins(focus, gift) {

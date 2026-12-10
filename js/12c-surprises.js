@@ -466,21 +466,40 @@ function readLetter(index) {
 function drawMailbox(c) {
   const { x, y } = MAILBOX;
   const unread = S.mail.inbox.some(entry => !entry.read);
-  cached(c, 'mailbox', unread, x - 18, y - 22, 36, 42, c => {
+  cached(c, 'mailbox2', unread, x - 18, y - 22, 36, 42, c => {
     c.save();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.9;
     c.fillStyle = '#9a6236';
     c.fillRect(x - 2, y, 4, 19);
+    c.strokeRect(x - 2, y, 4, 19);
     c.fillStyle = '#91c9bc';
-    c.strokeStyle = '#3b3458';
     c.lineWidth = 1;
     rr(c, x - 11, y - 7, 22, 14, 4);
     c.fill();
     c.stroke();
+    // a lighter lid, the letter slot and a little painted gull
+    c.fillStyle = 'rgba(255,255,255,.28)';
+    rr(c, x - 10, y - 6, 20, 4, 3);
+    c.fill();
     c.fillStyle = '#476d75';
-    c.fillRect(x - 7, y - 3, 13, 2);
+    c.fillRect(x - 7, y - 1, 13, 2);
+    c.strokeStyle = '#f6f2fa';
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.moveTo(x - 6, y + 4);
+    c.quadraticCurveTo(x - 4.5, y + 2.6, x - 3, y + 4);
+    c.quadraticCurveTo(x - 1.5, y + 2.6, x, y + 4);
+    c.stroke();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.8;
     c.fillStyle = unread ? '#ef9cad' : '#a2767a';
     c.fillRect(x + 7, y - (unread ? 15 : 3), 2, unread ? 12 : 4);
-    if (unread) c.fillRect(x + 8, y - 15, 7, 5);
+    c.strokeRect(x + 7, y - (unread ? 15 : 3), 2, unread ? 12 : 4);
+    if (unread) {
+      c.fillRect(x + 8, y - 15, 7, 5);
+      c.strokeRect(x + 8, y - 15, 7, 5);
+    }
     c.restore();
   });
 }
