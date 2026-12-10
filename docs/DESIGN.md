@@ -15,7 +15,7 @@ When you change a design file, update its date here and add a line to the Decisi
 | File | Sections |
 |---|---|
 | `docs/DESIGN.md` (this file) | The game in one paragraph, Five pillars, Vision to 1.0, Phones and PC, Online co-op, Art direction, **Build plan**, Decision log (a pointer) |
-| `docs/design/world.md` | World and story, Seasons and acts, People (with the body kit and the cast), Every place worth returning to, The Tidefolk, Wren's writings, Story steps in later versions, Faith and kindness |
+| `docs/design/world.md` | World and story, The shape of the world (places, people, homes, beacons as our Community Center), Seasons and acts, People (with the body kit and the cast), Every place worth returning to, The Tidefolk, Wren's writings, Story steps in later versions, Faith and kindness |
 | `docs/design/harbor.md` | The first season, Progression, Lively Harbor (0.5 to 0.7, festivals), Walking Lantern Harbor, Shops and convenience, A day, Resources |
 | `docs/design/homestead.md` | Homestead: land aboard, crops, processing, ranching, tools, crafting recipes, Farming skill, farming and ranching like Stardew, pacing, balance |
 | `docs/design/building.md` | Upgrading and building (who makes what, material ladder), Build catalogue, Ship building, **Visible progress**, Rooms and decor, Boat upkeep |
@@ -159,8 +159,7 @@ the player's work feel wrong. Lighting a beacon is now **always good**.
 - **Beacon Night: every beacon is a celebration** (like the Junimo scene after a Community Center room):
   the light runs along the route, the calf sings and her family answers from far away; at once a new
   town, new shop goods, new seeds and fish, a gift from the keeper, and the calf grows. **People gain
-  too:** the lit route is fast and needs no fuel, trade returns with better goods and prices, a new
-  resident moves to the harbor, more boats moor, houses light their windows, fish come back, and a bond
+  too:** the lit route is fast and needs no fuel, trade returns with better goods and prices, a visitor from the newly joined town starts coming to the home waters (a visitor, not a new resident: decided 10 December 2026), more boats moor, houses light their windows, fish come back, and a bond
   between towns is mended. The next morning's summary shows the harbor changed ("Lantern Harbor: two
   new boats moored"), a lantern is added for the Lantern Festival, and a letter from Wren points to the
   next beacon with one more clue.
@@ -190,6 +189,8 @@ the player's work feel wrong. Lighting a beacon is now **always good**.
 
 ### Chapters
 
+**The player never sees chapters (decided 10 December 2026).** The player sees beacons ("Beacons 3/7"); each is lit by filling its supplies, whenever they choose, and Beacons Three and Four come in either order. Chapters stay the working names for the design and the releases (`docs/design/world.md`, The shape of the world).
+
 | Chapter | Beacon and place | Key people | Story | New play |
 |---|---|---|---|---|
 | Prologue (built; 0.6.1 polishes it) | Beacon One, Lantern Harbor | Marisol, Tobi, Pell | Restore the Kettle, light Beacon One | Fishing, garden, friends, pets |
@@ -197,7 +198,7 @@ the player's work feel wrong. Lighting a beacon is now **always good**.
 | 2 | The Deep Caves under the harbor | Tobi, the blacksmith | Tobi rebuilds Wren's hidden submarine, the **Teacup**; the calf senses song-stones and guides it; dark-touched creatures | Submarine combat, sea companions, tool upgrades |
 | 3 | Beacon Three, Fernwick Floats | Nell, Director Vale | The Guild arrives, kind and cautious; Fernwick says Wren left his family; Tobi admits his resentment; the calf tows the raft | The homestead aboard, coral trees, processing, ranch |
 | 4 | Beacon Four, Coralcourt | Sora and Ilo | Glass for the beacon's lens; a frightened Tidefolk child who becomes a friend; the calf finds a hidden route | The Kettle's third floor, free decorating, customising |
-| 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | Wren's first boat and journal: the mother's rescue and Wren's promise; the calf sings her mother's song | Crane, dive bell, deeper caves |
+| 5 (midpoint) | Beacon Five, Saltmarrow Wrecks | Juno | Wren's first boat and journal: the mother's rescue and Wren's promise; the calf sings her mother's song | Crane, the Teacup's salvage drill, deeper caves |
 | 6 | Beacon Six, Kelp Cathedral | Hum | Earning the Tidefolk's trust; Hum teaches the Wayfin song; her family answers for the first time | Tidefolk barter, songs, the seabed farm |
 | 7 (all is lost) | Beacon Seven, Spireback Atolls | The last keeper, Vale | The worst storm; the calf strands at the harbor and everyone keeps her company; Vale confesses | Rough-sea days, long routes |
 | Finale | The Moonwell | Everyone | Tobi tows the Kettle; Vale lights the last beacon; the Wayfins come; letting her go; Wren's last letter | The ending |
@@ -254,7 +255,7 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
    the ★ and the daily request first, the logbook pages in 0.7.5, harbor orders and Collections later.
 4. **Daily requests of five kinds** (0.7.1): a fish, a crop, a meal, a craft, or "take this to someone".
    One a day from the board, never more than two open.
-5. **A chapter goal is a short checklist** of three to five steps with a count ("supplies 2/3"), never a
+5. **A beacon's goal is its supplies**, a short list with a count ("supplies 2/3"), filled when the player chooses (The shape of the world), never a
    vague task (0.7.4).
 6. **At least one logbook page a chapter opens something useful** (a current shortcut, a new dock, a
    ferry), not only decoration, like Stardew's minecarts and greenhouse.
@@ -440,7 +441,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen for the homestead's buildings, with parts and deck decorations; dock streets built in tiers | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
 | 0.11 | Chapter 4, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
-| 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, crane and dive bell, deeper caves, the midpoint | Planned |
+| 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, the crane and the Teacup's salvage drill, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, their village under the sea, songs, the seabed farm | Planned |
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, Spireback's dock street, rough-sea days, the stranded Wayfin calf | Planned |
 | 0.15 | Polish: a full year balanced with the economy simulator, visuals and animation polished, tutorials checked end to end, credits, accessibility, and every content target (`docs/design/depth.md`, Content targets per version) met | Planned |

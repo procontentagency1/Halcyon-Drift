@@ -75,6 +75,9 @@ Recorded the approved 0.9 garden plan and 0.10 ranch design: walk-up care panels
 animals, a cabin dive ladder and habitat-specific underwater work. Added comparisons for the phone playtests.
 Design (10 December 2026): three layers of exploration, dive sites, diving and the Teacup, easier fishing,
 and the Tidefolk living under the sea (`docs/design/sea.md`, `docs/design/world.md`).
+The shape of the world (10 December 2026): the Kettle as home with no centre, the essentials spread over
+the home waters, beacons lit like Stardew's Community Center, every place with its people and homes, fog
+on each route's far half, three levels of mystery, one dive site per place (`docs/design/world.md`).
 
 ## 0.6.0 Friends and Pets (December 2026)
 

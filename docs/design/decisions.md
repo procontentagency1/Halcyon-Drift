@@ -311,3 +311,16 @@ from the rod, and fishing becomes easier for common fish with a Relaxed fishing 
 Tidefolk live under the sea and come on land, with a village under Kelp Cathedral (0.13), clues from
 0.8, and a named Tidefolk child from chapter 4 (26 people and Vale); the old octopus helps at the
 Tidefolk barter instead of being a shop (`docs/design/sea.md`, `docs/design/world.md`).
+
+**10 December 2026, by the owner, after an audit of the whole world:** the shape of the world
+(`docs/design/world.md`). The Kettle is home and there is no centre: the essentials are spread over the
+home waters from day one (Pell's tackle shop at Beacon One instead of Marisol; Mira's sanctuary at the
+Coral Mesas lagoon from 0.7.2; the library and museum in a Moon Observatory at Moonglass Flats; the
+forge at the breakwater by the caves). Beacons are our Community Center: lit by filling their supplies
+when the player chooses; the player never sees chapters; Beacons Three and Four in either order. Every
+route has a lit half open from the start and a fog bank its beacon clears. Mystery in three levels;
+the Tidefolk village, Spireback and the Moonwell are secret; Beacon Seven on the tallest spire above
+the storm clouds; the Moonwell where the beams cross. Every person has a home (the night cook is the
+twins' mother; Vale lives in the Beacon Guild house, boarded up until chapter 3; the Tidefolk child
+is the song teacher's grandchild). A visitor, not a resident, on each Beacon Night. A story animal per
+town. One dive site per place. The dive bell is dropped; sea companions come through Mira.

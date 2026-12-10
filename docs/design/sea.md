@@ -15,9 +15,9 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
 | Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
 | Fernwick Reeds | A beacon | Low tide shows the mudflats | Puffcod, clams, seeds |
-| Saltmarrow Wrecks | Crane | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
-| Kelp Cathedral | Dive bell | Dark below | Lantern eels, song-pearls |
-| Spireback Atolls | Beacon 5 | Rough-sea days are rich | Starback tuna, storm glass |
+| Saltmarrow Wrecks | Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
+| Kelp Cathedral | Beacon Six | Dark below | Lantern eels, song-pearls |
+| Spireback Atolls | Beacon Seven | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | Story | Only at the year's end | The Wayfins, the ending |
 
 ### The chart: a network of routes (decided 8 December 2026)
@@ -59,7 +59,7 @@ the harbor and Beacon One, so a dive needs no long trip. Positions are a proposa
 **Not only left and right:** fishing, the homestead's underwater layer and the cave floors go down;
 tides open shortcuts through reefs; wrecks, tidal caves and Wren's secret notes hide at route edges.
 
-**What opens when (decided 8 December 2026).** As in Stardew, the home waters are open from the start and
+**What opens when (decided 8 December 2026; beacons in the order of The shape of the world, `docs/design/world.md`, 10 December 2026).** Every route's first half is open from the start; its fog clears with its beacon. As in Stardew, the home waters are open from the start and
 special places are locked behind progress. Main places open with the story; side places open with
 tools and upgrades, so an upgrade is rewarded with somewhere new.
 
@@ -68,12 +68,12 @@ tools and upgrades, so an upgrade is rewarded with somewhere new.
 | Lantern Shallows, the harbor, Beacon One | From the start |
 | Coral Mesas, Moonglass Flats | When the Kettle's engine is patched (in the game) |
 | The tidal cave, Hush Atoll, Beacon Two | Chapter 1 (0.7.4), led by Wren's letters |
-| The Deep Caves | Chapter 2 (0.8), with the Teacup; deeper bands by depth and material |
-| Fernwick | Chapter 3, after Beacon Two is lit |
-| Coralcourt | Chapter 4 |
-| Saltmarrow Wrecks | Chapter 5, with the crane |
-| Kelp Cathedral | Chapter 6, with the dive bell |
-| Spireback Atolls | Chapter 7, after Beacon Five is lit |
+| The Deep Caves | After Beacon Two (0.8), with the Teacup; deeper bands by depth and material |
+| Fernwick | Beacon Three (Three and Four in either order, after Beacon Two) |
+| Coralcourt | Beacon Four |
+| Saltmarrow Wrecks | Beacon Five |
+| Kelp Cathedral | Beacon Six |
+| Spireback Atolls | Beacon Seven |
 | The Moonwell | The ending, only at the year's end |
 | Side places (one or two per new route, designed in each chapter's spec) | Tools and upgrades: a reef gap for the Copper scraper, a wreck against the current for the Current engine, a hidden islet reached under sail |
 
@@ -231,7 +231,7 @@ is a calm stop on the surface route.
 - **Submarine upgrades:** stronger Hull, faster engine, brighter lamps, more cargo. Paid with coins and
   cave materials, at Tobi's or a new submarine dock. The loop: go deeper, better materials, a stronger
   submarine and weapons.
-- **Sea companions, bought** at an aquarium shop (a new person to design), and they level up as they
+- **Sea companions, bought** through Mira (decided 10 December 2026; earlier an aquarium shop), and they level up as they
   come along. They ride in the submarine; how they relate to the pet places aboard (0.6) is settled
   when the version is planned.
 
@@ -372,7 +372,7 @@ successful activation does not charge a second time.
 Cast, and the camera drops into an underwater cross-section: lower the line through depth bands, watch
 silhouettes that move in their own ways, then reel against a tension bar. On a full moon fish fight
 harder and rare ones rise. Every species has size and quality stars in the logbook. *Later:* overnight
-nets and crab pots, spear dives with the dive bell, an anchor mode where nets fill slowly. The legendary
+nets and crab pots, spear dives, an anchor mode where nets fill slowly. The legendary
 fish is Ama's Daughter (abyss, full moon, once a year).
 
 **Fish come only from the rod (decided 10 December 2026),** from the Kettle or from the Teacup at deep

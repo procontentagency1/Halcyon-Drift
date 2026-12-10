@@ -28,6 +28,136 @@ home. The **Tidefolk**, a shy amphibious people, keep the Wayfin songs and have 
 Long Dark. The ending is no fight: the beacons sing, the Wayfins come home, and the festival lights the
 whole sea.
 
+### The shape of the world (decided 10 December 2026)
+
+The foundation every other section builds on. Written after an audit with the owner showed that the
+relation between beacons, routes and towns was never stated, that the start was too narrow and too
+centred on the harbor, and that "seven chapters in order" felt like an RPG campaign, not Stardew.
+
+**Two principles:**
+
+1. **The Kettle is home; there is no centre.** The player sleeps, cooks, farms and works aboard,
+   wherever they anchor (sleeping in the cabin's bed already works anywhere). Every place is a port of
+   call with its own job. Lantern Harbor is the first and largest town, like Pelican Town, but not the
+   one place that matters. Where the Kettle anchors tonight gives a bonus tomorrow
+   (`docs/design/homestead.md`); Penny's letters reach her anywhere; the shipping crate (0.7.5) sells
+   from anywhere at the base price, while towns that want a good pay more.
+2. **Beacons are our Community Center.** A beacon is lit by filling its **supplies** (Wren's logbook
+   pages: fish, crops, meals, cave materials), whenever the player chooses. Full supplies bring
+   **Beacon Night**: the fog on that route clears for good, its current lights, its town opens, the
+   calf grows, and the story scenes for it play. Story scenes come by themselves (arriving in a town,
+   lighting a beacon, hearts), as Stardew's events do, never as a chain of tasks. The player sees
+   **"Beacons 3/7"**, never the word "chapter", which stays a working term for the design and the
+   releases. No time pressure: a relaxed player may take two or three years; the calf always waits.
+
+**Order:** Beacon One → Beacon Two → **Beacon Three and Four in either order** → Five → Six → Seven →
+the Moonwell. Only the climax is fixed, because its secrets build on each other. Scenes in Fernwick
+and Coralcourt are written so they make sense in either order. Build versions do not change (Fernwick
+is built in 0.9, Coralcourt in 0.11).
+
+**How the world fits together:**
+
+```
+WORLD (Lumora)
+ └─ SEA ROUTES ...... 2D stretches sailed left and right, with fishing zones
+     ├─ SIDE PLACES ... tidal caves, rock pools, wrecks, dive sites, islets
+     └─ DESTINATIONS .. at the end of a route, three kinds:
+          ├─ the first town: Lantern Harbor
+          ├─ a beacon with a town (4): Fernwick, Coralcourt, Saltmarrow, the Tidefolk village
+          └─ a beacon with an outpost (3): Beacon One, Hush Atoll, Spireback
+               └─ BUILDINGS inside a town: homes, shops, workshops, a square, the musholla and chapel
+THE DEEP CAVES ...... under the breakwater, like Stardew's mines
+THE KETTLE + RAFT ... the player's home, which travels everywhere
+THE MOONWELL ........ the end of the story
+```
+
+**Every route has a lit half and a dark half.** From the start the player can sail the first part of
+every route (fishing spots, rock pools, wrecks, dive sites). Midway lies a **fog bank**: the Kettle
+turns back gently, without any cost. Lighting the route's beacon clears the fog for good. Reaching a
+beacon through the fog the first time is that beacon's big moment, with one way through (Wren's safe
+passage in a letter, the calf leading, a new tool), so the crossing is an adventure, never a wall
+to grind.
+
+**Mystery in three levels:**
+
+| Level | What the player knows | Places |
+|---|---|---|
+| Known | Visited | The home waters |
+| Heard of | Name, a silhouette on the horizon, stories, goods from there (Ondo, Penny's letters) | Hush Atoll, Fernwick, Coralcourt, Saltmarrow |
+| Secret | Not on the chart at all | The Tidefolk village (the "singers under the sea" are a fairy tale), Spireback (the seventh circle on Wren's chart is blotted with ink), the Moonwell, the sunken town of the bell legend |
+
+**The twist at the top:** Beacon Seven stands on Spireback's tallest sea spire, above the storm clouds,
+and the last chapter is a climb (the "up" layer at its peak; no flying, no magic). From the top the
+player sees the Moonwell where the seven beacons' beams cross: the point Wren marked "?" on his
+chart, where the lines between his seven circles meet, from day one.
+
+**The home waters, open from day one, with the essentials spread out** (as Stardew spreads Willy,
+Marnie and Robin around the town's edges; a few seconds to a minute of sailing apart):
+
+| Stop | Essentials | Anchoring bonus |
+|---|---|---|
+| **Lantern Harbor** | Marisol (this season's seeds, basics, buys fish), Tobi's slipway (big builds: the Kettle berths there), the request board, the night cook's stall, festivals, fuel | Near friends and festivals |
+| **Beacon One** | **Pell's tackle shop:** rods, tackle, bait, fuel | Near the dawn fishing spots |
+| **Coral Mesas lagoon** | **Mira's animal sanctuary** (pets now, sea animals later); **Ondo anchors here** twice a moon cycle | Tropical crops grow faster |
+| **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded up from day one, opened after Beacon Two); night fishing | Glowing crops |
+| **The breakwater** | The blacksmith's forge (boarded up from day one) and the Deep Caves' mouth, after Beacon Two | — |
+
+Fuel is sold in two places, so no day needs a refuelling errand. Mira moves from the harbor to the
+lagoon in 0.7.2, when the harbor is redrawn as the boardwalk; Pell's tackle shop opens in 0.7.1, when
+the rod leaves Tobi's.
+
+**Every place, its people, their homes and work** (26 people and Director Vale):
+
+| Place | Kind | Opens | People | Homes | Work |
+|---|---|---|---|---|---|
+| Lantern Harbor | First town (3 screens, 2 tiers) | Start | Marisol, Tobi, Kiki and Bas, the night cook, Vale | Marisol above her shop; Tobi in the slipway loft; **the night cook is the twins' mother**, and the three live on a houseboat moored at the pier; Vale in the **Beacon Guild house** | General store, slipway, the evening stall, Vale's harbor orders (the Guild house is boarded up from day one and opens in chapter 3; Vale confesses there in chapter 7) |
+| Beacon One | Outpost | Start | Pell | In his beacon tower (climbable) | Tackle shop |
+| Coral Mesas | Lagoon stop | Start | Mira | Her house at the sanctuary | Pets, sea companions, ranch animals |
+| Moonglass Flats | Stop | Start (the Observatory after Beacon Two) | The library and museum keeper | Above the Observatory | Collections donations, Wren's writings, teaches the twins |
+| The breakwater | Stop | After Beacon Two | The blacksmith | Behind the forge | Tools, weapons, smelting |
+| Hush Atoll | Outpost (B2) | Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
+| Fernwick Floats | Town (B3) | Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
+| Coralcourt | Town (B4) | Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |
+| Saltmarrow | Town (B5) | Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
+| The Tidefolk village | Town under the sea (B6) | Beacon Six | Hum, the song teacher, the Tidefolk child | Coral houses; **the child is the song teacher's grandchild** | The barter (an old octopus helps), the songs |
+| Spireback | Outpost (B7) | Beacon Seven | The last keeper, the storm fisher | The beacon tower, a hut | Legendary fish, the rough-sea contest |
+| At sea | — | Start | Auntie Ondo | Her boat | Travelling trader; anchors at Coral Mesas, later visits open towns |
+
+Each place adds only two to four new people, so names never pile up. **Every town has one big job the
+player needs again and again** (seeds, decor, salvage, research), and **better prices for its own
+wants**, while the home waters keep the basics: growing means sailing.
+
+**A visitor, not a resident, on each Beacon Night** (replaces "a new resident moves to the harbor"):
+someone from the newly joined town starts visiting the home waters on a set day (Nell brings seeds to
+the Moon Market), and more boats moor, so the sea fills up without shallow new people.
+
+**A story animal in each town:** for example a cat with a glass-bead collar at Coralcourt, an old dog
+guarding the wrecks at Saltmarrow. It lives in its town, can be befriended, and comes aboard only when
+there is a free pet place, through Mira as always.
+
+**Under the sea, one rule:** every place has one dive site, opened with its beacon; diving reaches the
+shallow ones (0.10), the Teacup the deep ones (from 0.8).
+
+| Dive site | Kind |
+|---|---|
+| The harbor seabed | Shallow, the first one |
+| Coral Mesas reef | Shallow |
+| Moonglass Flats glass gardens | Deep |
+| Hush Atoll research reef | Shallow |
+| Fernwick reed beds | Shallow |
+| Coralcourt drop-off | Shallow and deep |
+| Saltmarrow wreck field (Wren's first boat) | Deep |
+| The kelp forest and the Tidefolk village | Deep |
+| Spireback cliffs | The deepest |
+
+**The Teacup** is Wren's hidden submarine, kept in an old boathouse at the harbor; Tobi restores it
+after Beacon Two (0.8). It is lowered from the Kettle and works in the Deep Caves and at deep dive sites.
+
+**Fixes from the same audit:** Juno teaches the crane and the Teacup's salvage drill (the dive bell is
+dropped: diving and the Teacup cover it); the sunken town of the bell legend is reached by the Teacup
+with the pressure hull; sea companions come through Mira, not a new aquarium shop; the zone table in
+`docs/design/sea.md` follows the beacon order.
+
 ### Seasons and acts
 
 Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
@@ -48,23 +178,23 @@ need to finish an act within its season.
 |---|---|---|---|
 | **Marisol** | Lantern Harbor | Runs the general store; Wren's old friend; first buyer of your fish | In the game |
 | **Tobi** | Lantern Harbor | Gruff shipwright; every repair and upgrade goes through his slipway. Wren towed him home after the Quiet | In the game |
-| **Old Pell** | Beacon One | Wren's friend, keeper of the first beacon, tows you home | In the game |
+| **Old Pell** | Beacon One | Wren's friend, keeper of the first beacon, tows you home; runs the tackle shop (0.7.1) | In the game |
 | **Pip** | The Kettle | Grandpa Wren's lantern crab: breakfast, finds, follows you | In the game (0.5.1) |
 | The harbor cat | Lantern Harbor | Naps on the crates; becomes a story pet | In the game (0.5.1); pet in 0.6 |
 | **Rusty**, Tobi's dog | Tobi's shed | Dozes by the shed; later has puppies | 0.5.2 |
 | **Penny**, the gull postie | Lantern Harbor | Brings a letter to the Kettle's mailbox each morning | 0.5.2 |
 | **Auntie Ondo** | At sea | Travelling trader boat twice a moon cycle: recipes, rare seeds, furniture, barter | 0.6 |
 | **Kiki and Bas** | Lantern Harbor | Twins with dock challenges, prizes of stickers and boat decorations; now and then mischievous; they host the festival games, and their sticker album becomes the Collections book | 0.6 |
-| **Mira** | Lantern Harbor | Cheerful animal lover; runs the adoption house; every animal comes through her: pets, sea companions (0.8) and ranch animals (0.10), like Marnie | 0.6 |
+| **Mira** | Coral Mesas lagoon (from 0.7.2; the harbor until then) | Cheerful animal lover; runs the animal sanctuary; every animal comes through her: pets, sea companions (0.8) and ranch animals (0.10), like Marnie | 0.6 |
 | **Nell** | Fernwick Floats | Botanist on the farm rafts: seeds for every season, garden tips, fabric | Chapter 3 |
 | **Sora and Ilo** | Coralcourt | Glassmakers, an old master and her young apprentice (not twins: the harbor already has Kiki and Bas): windows, lamps, the aquarium | Chapter 4 |
-| **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and dive bell | Chapter 5 |
+| **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and the Teacup's salvage drill | Chapter 5 |
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The Tidefolk child (named in the 0.11 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
 | The blacksmith (to design in the 0.8 spec) | Lantern Harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
-| The keeper of the library and museum (to design) | Lantern Harbor | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
-| The night cook (to design) | Lantern Harbor | A noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
+| The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
+| The night cook (to design) | Lantern Harbor | Kiki and Bas's mother; a noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
@@ -119,7 +249,7 @@ chapter's character sheet; names of new people come later):
 | Kiki | Lantern Harbor | Child | Pigtails and a cap, shorts | Peach | Kite · hops |
 | Bas | Lantern Harbor | Child, round | Short hair, goggles on the forehead, vest | Sea green | Hand net · skips a pebble |
 | The blacksmith | Lantern Harbor | Adult, medium, broad | Bald with a bandana, leather apron | Ember orange | Tongs · wipes their brow |
-| The library and museum keeper | Lantern Harbor | Elder, tall, slim | Glasses, long cardigan | Plum | A stack of books · reads |
+| The library and museum keeper | Moonglass Flats | Elder, tall, slim | Glasses, long cardigan | Plum | A stack of books · reads |
 | The night cook | Lantern Harbor | Adult, short, round | Hijab, apron over a long dress | Warm red | Ladle · stirs the pot |
 | Pell | Beacon One | Elder, medium, slim, stooped | White hair and beard, keeper's coat | Navy | Lantern · leans on it |
 | Auntie Ondo | At sea | Elder, medium, round | Head wrap, long coat and scarf | Ochre | Ledger · counts coins |
@@ -153,7 +283,7 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 
 | Place | People by 1.0 | Own missions and weekly reason | Chapter |
 |---|---|---|---|
-| Lantern Harbor | 8: Marisol, Tobi, Mira, Kiki and Bas, the blacksmith, the keeper of the library and museum, the night cook | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
+| The home waters (Lantern Harbor, Coral Mesas, Moonglass Flats, the breakwater) | 8: Marisol, Tobi, Mira, Kiki and Bas, the blacksmith, the keeper of the library and museum, the night cook (where each lives: The shape of the world) | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
 | Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
 | Hush Atoll | 2: Anwen and the radio operator (weather and tide forecasts, radio shows with recipes, like Stardew's TV) | Anwen's fish research: requests for rare fish, seasonal data | 1 |
 | Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
@@ -246,7 +376,7 @@ turns out to be true. About ten legends, each in four steps, kept on a **Legends
 | The Wayfins, the great guiding fish | Wren | The calf and her family (the main story) |
 | Ama's Daughter, the full-moon fish | Pell | The legendary fish |
 | Singers under the sea | Wren's journal | The Tidefolk (chapter 6) |
-| The drowned bell that rings in fog | The salvage captain | An old sunken town, reached with the dive bell |
+| The drowned bell that rings in fog | The salvage captain | An old sunken town, reached by the Teacup with the pressure hull |
 | The glass whale | A Coralcourt children's tale | A clear whale that passes the Flats once a year in Winter |
 | The lantern crabs' parade | Pip and Mira | Pip's kin march on the longest night; after the ending they help in the garden (the crab helpers' hut) |
 | The floating garden | Nell | A drifting islet that shows in fog, with rare seeds |

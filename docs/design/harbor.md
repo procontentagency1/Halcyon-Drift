@@ -207,7 +207,7 @@ Built the way the cabin is (0.5.3): its own scene and camera, the same walking (
 people and buildings, the same action buttons.
 
 - **Stage A, the boardwalk (0.7.2):** step off the Kettle when docked and walk left and right along a
-  boardwalk about three screens long: Marisol's shop, Tobi's slipway, Mira's house, the request board,
+  boardwalk about three screens long: Marisol's shop, Tobi's slipway, the twins' houseboat, the boarded-up Beacon Guild house, the request board,
   Penny's post nest, the musholla, the chapel and the festival square. Friends stand and walk there on
   their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
   opens them.
@@ -247,7 +247,7 @@ The four places to upgrade (`docs/design/building.md`) are only for upgrades; or
 one per trade, like Stardew's. What Stardew's supermarket gives (one stop for everything) is taken
 without its corporate villain, which would fight the cozy tone and the story:
 
-1. **Marisol's general store** is the one stop at the harbor: this season's seeds, basic materials at
+1. **Marisol's general store** is the one stop for basics (the essentials are spread over the home waters: `docs/design/world.md`, The shape of the world): this season's seeds, basic materials at
    the fallback price, fuel, bait and simple food (0.7.1).
 2. **"Buy what's missing":** when a recipe or an upgrade lacks something a shop sells, one tap buys all
    of it (0.6.2). Made for phones.
@@ -261,8 +261,8 @@ without its corporate villain, which would fight the cozy tone and the story:
 | General store and seeds (Pierre) | Marisol; Nell's rare seeds; Ondo |
 | Builder (Robin) | Tobi |
 | Blacksmith (Clint) | The blacksmith (0.8) |
-| Fish shop (Willy) | Marisol (the rod moves there in 0.7.1) |
-| Animals (Marnie) | Mira |
+| Fish shop (Willy) | Pell's tackle shop at Beacon One (the rod moves there in 0.7.1); Marisol buys fish |
+| Animals (Marnie) | Mira, at the Coral Mesas lagoon from 0.7.2 |
 | Travelling cart | Ondo |
 | Saloon | The night cook (0.7.2) |
 | Clothes | The tailor at Fernwick (0.11) |

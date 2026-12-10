@@ -18,15 +18,15 @@ both), so they are folded into four:
 |---|---|---|
 | **Tobi**, shipwright (the job board) | Everything built: the Kettle's floors and rooms, the **Refits**, raft sections, coops and pens, the Teacup and its modules | Robin |
 | **The blacksmith** (a new harbor resident; their character sheet is written in the 0.8 spec) | Tools and weapons, five tiers each | Clint |
-| **Shops**, three tiers each | Gear: the rod and line (Marisol), the lamp and bag space (Ondo), the sonar (Hush Atoll) | Pierre, Willy |
+| **Shops**, three tiers each | Gear: the rod and line (Pell's tackle shop at Beacon One), the lamp and bag space (Ondo), the sonar (Hush Atoll) | Pierre, Willy |
 
 **One rule tells them apart:** what is fixed to the Kettle (engine, hull, fish hold, rooms) is Tobi's;
 what you carry in your hands (tools, rod, lamp, bag, sonar, weapons) comes from a shop or the
-blacksmith. The rod is at Tobi's in the game today; it moves to Marisol with a line from Tobi ("Marisol
-sells rods now: she knows fish better than I do"). The fish hold stays with Tobi.
+blacksmith. The rod is at Tobi's in the game today; it moves to Pell's tackle shop (decided 10 December 2026; earlier Marisol) with a line from Tobi ("Pell
+sells rods now: he knows fish better than I do"). The fish hold stays with Tobi.
 
 **Gear in year one** (so there is always something to save for before the caves): the bag and the rod's
-move to Marisol with the first tackle in 0.7.1 (the rod's three tiers are in the game), the lamp for night fishing in 0.7.3, the sonar in 0.7.4 when Hush Atoll opens.
+move to Pell's tackle shop with the first tackle in 0.7.1 (the rod's three tiers are in the game), the lamp for night fishing in 0.7.3, the sonar in 0.7.4 when Hush Atoll opens.
 Tools and Refits start in 0.8 with the caves' metals.
 | **You**, at the workbench | Small things from recipes: chests, processing machines, the Furnace, sprinklers, scarecrows, rings, bait, furniture | Crafting |
 
@@ -159,7 +159,7 @@ gets a phone mock-up, upright and sideways, before it is built.
 | Roof glasshouse | 12 pots safe from season change | Year two |
 
 Upgrade tracks (folded into the four places above, 8 December 2026): engine and hull plating are the
-Refits; rod and line, lamp, sonar and bag space are gear from shops; crane and dive bell (0.12) and nets
+Refits; rod and line, lamp, sonar and bag space are gear from shops; crane and the Teacup's salvage drill (0.12) and nets
 and anchor (catch while idle, 0.9) are Tobi's jobs; the wind sail is a craft.
 
 ## Visible progress (decided 8 December 2026)

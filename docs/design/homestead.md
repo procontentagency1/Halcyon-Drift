@@ -216,7 +216,7 @@ the upgraded watering can's reach and apply the wider action with a tap. Each ti
 | Brush and pail | One animal at a time | Faster, more hearts |
 
 Five tools, five tiers each, all at the blacksmith (decided 8 December 2026). Planting uses the seed
-selected in the garden panel. The rod is gear from Marisol's shop (old
+selected in the garden panel. The rod is gear from Pell's tackle shop (old
 rod, reinforced, deepline; tackle is crafted: no slot, then one, then two), and the submarine drill is a
 module built by Tobi (soft coral and rock, then every ore band).
 
