@@ -106,7 +106,9 @@ on 10 December 2026. The owner approved the public 0.7.2 release.
 The full browser suite passed 622 checks across 26 files. The dusk boardwalk benchmark
 used 571 canvas calls per frame against the harbor budget of 2,400. The economy simulator passed.
 The owner’s phone playtest checks dock-to-pier movement, stairs, the lagoon crossing, panel legibility
-and the two new music cues. Prepare the 0.7.3 festival, calendar, and friendship spec next.
+and the two new music cues. **Next is 0.7.2.1** (the promenade rebuild, spec approved), then the 0.7.3
+festival, calendar, and friendship spec. A 0.7.3 draft spec and character sheets from another session were
+never pushed; if they turn up, keep them on a `work/0.7.3-…` branch and adapt them to the rebuilt promenade.
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:
