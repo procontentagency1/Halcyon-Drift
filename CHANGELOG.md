@@ -27,7 +27,21 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
   fishing and Save now, with the voyage and when it last saved.
 - **Paper toasts**: a torn cream slip over the water on an upright phone (two at most); sideways and on
   PC the newest message takes the goal ribbon's place for a moment.
-- `tests/18-interface.test.js`, and `tests/tools/shots.js` for before and after pictures of the HUD.
+- **Paper and night glass panels.** Records (the Logbook, letters, Wren's chart, the day's summary,
+  Wren's notes and scenes) are cream logbook paper with a page-turn sound; shops, the galley, the
+  workbench, the garden, the Bag, the helm and Settings are night glass with a thin brass edge. On
+  phones every panel is a bottom sheet with a grab handle: swipe it down, tap ✕ or press Escape.
+- **The Logbook's icon bar** at the bottom: Goals, Kettle, Friends, Fish and More (Skills, Letters, Pets,
+  How to play). The Goals tab is calmer: the pinned goal, Today, the next four goals with their
+  rewards as small labels, and Show all goals.
+- **The galley stove and the workbench** show one button per row, "Ready to cook" first, then
+  "Missing something" with what is missing. **Buy · N**: when only kelp, driftwood or scrap metal is
+  missing and the Kettle is moored at Lantern Harbor, one gold button buys exactly the missing amount
+  (Marisol's fallback prices: kelp 9, driftwood 12, scrap metal 30 coins). At sea the row says where
+  it is sold.
+- A soft wooden tap for buttons. Escape opens the helm when no panel is open.
+- `tests/18-interface.test.js`, and `tests/tools/shots.js` and `tests/tools/panels.js` for before and
+  after pictures of the HUD and the panels.
 
 ### Changed
 

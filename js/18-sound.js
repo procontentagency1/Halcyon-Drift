@@ -535,8 +535,13 @@ const AU = (() => {
     const t = ac.currentTime,
       o = bus.sfx;
     switch (n) {
-      case 'tap':
-        tone(o, 1300, t, { dec: 0.04, g: 0.05, f2: 900, ft: 0.03 });
+      case 'tap': // a soft wooden knock (0.6.2)
+        burst(o, t, { f: 760 + R() * 80, q: 5, dec: 0.045, g: 0.11 });
+        tone(o, 230, t, { dec: 0.06, g: 0.06, f2: 150, ft: 0.05 });
+        break;
+      case 'page': // a page turning, for paper panels (0.6.2)
+        burst(o, t, { type: 'highpass', f: 1800, a: 0.04, dec: 0.16, g: 0.05, f2: 4200, white: true });
+        burst(o, t + 0.12, { type: 'bandpass', f: 2600, q: 0.7, a: 0.02, dec: 0.12, g: 0.035, f2: 1500, white: true });
         break;
       case 'cast':
         burst(o, t, { f: 2200, q: 0.8, a: 0.05, dec: 0.28, g: 0.14, f2: 500, white: true });
@@ -635,7 +640,7 @@ const AU = (() => {
     'click',
     e => {
       const b = e.target.closest('button');
-      if (b && !['bAct', 'bL', 'bR'].includes(b.id)) sfx('tap');
+      if (b && b.id !== 'bAct') sfx('tap');
     },
     true
   );

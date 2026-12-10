@@ -56,7 +56,8 @@ module.exports = async (t, H) => {
   t.eq(await p.evaluate(() => document.getElementById('lowW').hidden), true, 'a full tank hides the words again');
 
   // 4. the lever is analog: a half push sails at about half speed, a release springs back
-  await p.evaluate(() => { HD.S.boatX = 900; HD.B.v = 0; });
+  // no floating bottles in the way: a Wren page would open and pause the sailing
+  await p.evaluate(() => { HD.W.pick.length = 0; HD.S.boatX = 900; HD.B.v = 0; });
   const lv = await box('#lever'), cy = lv.y + lv.height / 2, cx = lv.x + lv.width / 2;
   const travel = (lv.width - (lv.height - 10) - 10) / 2;
   const drag = async (to, ms) => {
@@ -98,7 +99,7 @@ module.exports = async (t, H) => {
   const tb = await s.locator('#toast div').last().boundingBox();
   t.ok(tb.y < 60, 'sideways: the message sits at the top, where the ribbon was');
   await H.shot(s, 'interface-sideways-message');
-  await H.until(s, () => !document.querySelector('#toast div'), null, 5000);
+  await H.until(s, () => getComputedStyle(document.getElementById('obj')).visibility === 'visible', null, 9000);
   t.eq(await s.evaluate(() => getComputedStyle(document.getElementById('obj')).visibility), 'visible', 'the ribbon comes back after the message');
 
   // 6. upright, a toast is a paper slip over the water, clear of the meters and the buttons

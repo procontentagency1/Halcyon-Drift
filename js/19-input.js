@@ -155,6 +155,7 @@ const KM = {
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!pnl.hidden) closePanel();
+    else if (!e.repeat && !paused) openHelm(); // with no panel open, Escape is the helm (the Menu)
     return;
   }
   if (!pnl.hidden) return;

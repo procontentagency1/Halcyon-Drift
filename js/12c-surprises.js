@@ -457,7 +457,9 @@ function readLetter(index) {
   panel(
     letter.title,
     `<div class="wren">${esc(letter.text)}${letter.id.startsWith('wren-') ? '<br>· Grandpa Wren' : ''}</div>
-    <button class="btn big" data-act="back-to-mail">Back to letters</button>`
+    <button class="btn big" data-act="back-to-mail">Back to letters</button>`,
+    null,
+    'paper'
   );
   pB.onclick = e => {
     if (e.target.closest('[data-act="back-to-mail"]')) openLog('mail');

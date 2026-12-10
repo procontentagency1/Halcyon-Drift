@@ -122,6 +122,53 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .save-code{display:block;width:100%;min-height:90px;margin:4px 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--hud);color:var(--ink);font:16px/1.4 monospace;resize:vertical}
 .save-code:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .x{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:0;font-size:20px}
+/* 0.6.2 panels: night glass (the default: shops, galley, Bag, helm, Settings) with a thin brass rope edge,
+   and logbook paper (records: the Log, letters, the chart, the day's summary, scenes). On phones a panel
+   is a bottom sheet with a grab handle; a swipe down closes it. */
+.sheet{--sheet:#26225f;border-color:rgba(226,192,126,.42);animation:rise .22s ease-out}
+.grab{display:none}
+.sheet.paper{--sheet:#f6e6be;--ink:#3e2818;--mute:#6a4428;--line:rgba(90,51,32,.22);color:var(--ink);border-color:#c49a64;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 40px rgba(170,120,60,.16)}
+.paper h3{color:#8a4320}
+.paper .btn.alt{background:rgba(90,51,32,.1);color:var(--ink)}
+.paper .btn{box-shadow:0 2px 0 rgba(120,60,90,.35)}
+.paper .x{background:rgba(90,51,32,.1);color:var(--ink)}
+.paper .row,.paper .goal{border-bottom-color:rgba(90,51,32,.14)}
+.paper .goal i{color:var(--ink)}
+.paper .hearts{color:#d24e83}
+.paper .wren{background:#efd9a6;box-shadow:inset 0 0 0 1px rgba(90,51,32,.18)}
+.paper .sumg div{background:rgba(90,51,32,.07)}
+.paper .set{border-color:var(--line)}
+.paper .kbd,.paper kbd{border-color:var(--line)}
+.paper .scene{background:#fbf1dc;box-shadow:inset 0 0 0 1px rgba(90,51,32,.16)}
+.paper .cell{background:rgba(90,51,32,.07)}
+.paper .perk.on{color:#2f7a2a}
+.paper .xpbar{background:rgba(90,51,32,.14)}
+.paper .npc .say{background:#fbf1dc;box-shadow:inset 0 0 0 1px rgba(90,51,32,.16)}
+.paper .tabs button{background:rgba(90,51,32,.08);border-color:var(--line);color:var(--ink)}
+.paper .tabs button[aria-pressed=true]{background:#f29ac0;border-color:#f29ac0;color:#2a1f55}
+.logbar{position:sticky;bottom:-16px;margin:12px -18px -16px;padding:6px 8px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--sheet);border-top:1px solid var(--line);z-index:1}
+.logbar button{min-height:54px;border:0;border-radius:12px;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px Fredoka,sans-serif}
+.logbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.logbar button[aria-pressed=true]{color:var(--ink);background:rgba(242,154,192,.28)}
+.logbar button[aria-pressed=true] svg{stroke:#b8487c}
+.pinned{display:flex;align-items:center;gap:10px;background:#fbf1dc;border-radius:10px;padding:10px 14px;margin:4px 0 6px;box-shadow:0 2px 0 #c49a64;font:800 15px/1.3 Nunito,sans-serif}
+.pinned svg{flex:none}
+.today{color:var(--ink)!important}
+.goal .rw{flex:none;margin-left:auto;font-style:normal;font-size:12px;padding:1px 8px;border-radius:9px;background:rgba(90,51,32,.1);color:var(--mute);white-space:nowrap}
+.btn.wide{display:block;width:100%;margin-top:10px}
+.btn.buy{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
+.lack{color:#f9b6c8}.paper .lack{color:#a3365f}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+body.calm .sheet{animation:none}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media (max-width:600px),(max-height:430px){
+  #panel{place-items:end center;padding:max(10px,env(safe-area-inset-top)) 0 0}
+  .sheet{border-radius:20px 20px 0 0;border-bottom:0;max-height:calc(100% - 24px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .sheet header{flex-wrap:wrap;padding-top:20px;touch-action:none}
+  .grab{display:block;position:absolute;top:7px;left:calc(50% - 22px);width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+  .paper .grab{background:rgba(90,51,32,.3)}
+  @keyframes rise{from{transform:translateY(60px);opacity:.4}}
+}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .tabs button{min-height:40px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .tabs button[aria-pressed=true]{background:var(--pink);color:#2a1f55;border-color:var(--pink)}
@@ -258,7 +305,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
     <div id="zone"><b></b><span></span></div>
     <div id="banner"><img alt=""><div><b></b><span></span></div></div>
   </div>
-  <div id="panel" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pT"><header><h2 id="pT"></h2><button class="x" id="pX" aria-label="Close">✕</button></header><div id="pB"></div></div></div>
+  <div id="panel" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pT"><header><i class="grab" aria-hidden="true"></i><h2 id="pT"></h2><button class="x" id="pX" aria-label="Close">✕</button></header><div id="pB"></div></div></div>
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->

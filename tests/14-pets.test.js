@@ -43,6 +43,7 @@ module.exports = async (t, H) => {
   await p.locator('#bCabin').click();
   await H.until(p, () => HD.scene === 'cabin');
   await H.helm(p, 'log');
+  await p.locator('[data-tab=more]').click();
   await p.getByRole('button', { name: 'Pets', exact: true }).click();
   await p.getByRole('button', { name: 'Follow me', exact: true }).click();
   t.eq(await p.evaluate(() => HD.S.pip.follow), true, 'Follow me enables following');

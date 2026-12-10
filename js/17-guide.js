@@ -19,7 +19,7 @@ const TUT = [
   },
   {
     t: 'Sail',
-    txt: 'Hold ▶ (or D) to sail east. Float over driftwood and kelp to scoop them up.',
+    txt: 'Push the brass lever right (or hold D) to sail east. Float over driftwood and kelp to scoop them up.',
     done: () => S.picked.length > 0 || S.day > 2
   },
   {
@@ -107,7 +107,7 @@ function intro() {
     'A letter from Grandpa Wren',
     `<div class="wren">If you're reading this, the Kettle is yours. I'm sorry to leave her in such a state.<br><br>She's under a tarp at Lantern Harbor. The engine coughs, the hull weeps a little, and my roof garden has surely given up. But she floats, and she was always kind to me. Pip the lantern crab still expects breakfast.<br><br>Long ago seven beacons lit the Lantern Routes, and every year the sea towns sailed to one another for the Lantern Festival. Old Pell still keeps Beacon One. Help him light it, and the first route will glow again.<br><br>Marisol will look after you. Tobi will grumble, then fix anything.<br>· Grandpa Wren</div>
   <p>Bring the Kettle back to life, grow a garden, fish and make friends. There's no rush and no game over. If you run out of energy or fuel, someone tows you home.</p>
-  <p><b>Sail</b> with ◀ ▶ · <b>Cast</b> to fish · <b>Cabin</b> to go inside · tap things on the Kettle to tend them, and tap friends to chat. On a keyboard: <kbd>A</kbd> <kbd>D</kbd>, <kbd>Space</kbd>, <kbd>E</kbd>, <kbd>M</kbd>.</p>
+  <p><b>Sail</b> with the brass lever · <b>Cast</b> to fish · <b>Cabin</b> to go inside · tap things on the Kettle to tend them, and tap friends to chat. On a keyboard: <kbd>A</kbd> <kbd>D</kbd>, <kbd>Space</kbd>, <kbd>E</kbd>, <kbd>M</kbd>.</p>
   <button class="btn big" data-close>Take the key</button>`,
     () =>
       playScene('Lantern Harbor', MARISOL_MEET, () => {
@@ -117,6 +117,7 @@ function intro() {
         S.seeds.radish = (S.seeds.radish || 0) + 10;
         toast("Marisol gave you 10 bubble radish seeds and Grandpa's old scraper.");
         save();
-      })
+      }),
+    'paper'
   );
 }

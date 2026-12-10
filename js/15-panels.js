@@ -13,9 +13,10 @@ function panel(title, html, close, kind = 'glass') {
   pnl.querySelector('.sheet').classList.toggle('paper', kind === 'paper');
   pB.onclick = null;
   pB.oninput = null;
+  const fresh = pnl.hidden;
+  if (kind === 'paper' && (fresh || pT.textContent !== title)) AU.sfx('page');
   pT.textContent = title;
   pB.innerHTML = html;
-  const fresh = pnl.hidden;
   pnl.hidden = false;
   if (fresh) pnl.querySelector('.sheet').scrollTop = 0; // a newly opened panel starts at the top; a redraw keeps its place
   paused = true;
@@ -31,6 +32,31 @@ function closePanel() {
   if (f) f();
 }
 $('#pX').addEventListener('click', closePanel);
+// A bottom sheet (phones) closes with a swipe down on its header; it follows the finger on the way.
+{
+  const sh = pnl.querySelector('.sheet'),
+    hd = sh.querySelector('header');
+  let y0 = null;
+  hd.addEventListener('pointerdown', e => {
+    if (e.target.closest('button') || getComputedStyle(sh.querySelector('.grab')).display === 'none') return;
+    y0 = e.clientY;
+    try {
+      hd.setPointerCapture(e.pointerId);
+    } catch (er) {}
+  });
+  hd.addEventListener('pointermove', e => {
+    if (y0 !== null) sh.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`;
+  });
+  const end = e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0;
+    y0 = null;
+    sh.style.transform = '';
+    if (dy > 70) closePanel();
+  };
+  hd.addEventListener('pointerup', end);
+  hd.addEventListener('pointercancel', end);
+}
 pnl.addEventListener('click', e => {
   if (e.target === pnl) closePanel();
   const b = e.target.closest('[data-close]');
@@ -335,18 +361,36 @@ function openBag(tab = 'fish') {
     openBag(tab);
   };
 }
+// The Log's icon bar (at the bottom, in reach of the thumb): four tabs and More, which holds the rest.
+const LOG_BAR = [
+  ['goals', 'Goals', '<path d="M12 3v18M12 4h7l-2 3 2 3h-7"/><circle cx="12" cy="21" r="1"/>'],
+  ['kettle', 'Kettle', '<path d="M3 15h18l-3 5H6z"/><path d="M6 15V9h8v6M9 9V6h3"/>'],
+  [
+    'friends',
+    'Friends',
+    '<circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14 14c3.5-.6 7 1.2 7 5"/>'
+  ],
+  ['fish', 'Fish', '<path d="M3 12c3-4 8-5 12-3l5-3v12l-5-3c-4 2-9 1-12-3z"/><circle cx="7.5" cy="11" r=".8"/>'],
+  ['more', 'More', '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']
+];
+const LOG_MORE = ['skills', 'mail', 'pets', 'help'];
 function openLog(tab = 'goals') {
-  const tabs = [
-    ['goals', 'Goals'],
-    ['kettle', 'Kettle'],
-    ['friends', 'Friends'],
+  const more = [
     ['skills', 'Skills'],
-    ['fish', 'Fish log'],
     ['mail', unreadMail() ? `Letters · ${unreadMail()}` : 'Letters'],
     ['pets', 'Pets'],
     ['help', 'How to play']
   ];
-  let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
+  const group = LOG_MORE.includes(tab) || tab === 'more' ? 'more' : tab === 'allgoals' ? 'goals' : tab;
+  if (tab === 'more') tab = 'skills';
+  const bar = `<nav class="logbar" aria-label="Logbook sections">${LOG_BAR.map(
+    ([id, n, d]) =>
+      `<button aria-pressed="${id === group}" data-tab="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${id === 'more' && unreadMail() ? `More · ${unreadMail()}` : n}</span></button>`
+  ).join('')}</nav>`;
+  let h =
+    group === 'more'
+      ? `<div class="tabs">${more.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`
+      : '';
   if (tab === 'friends') {
     for (const id of Object.keys(NPCS)) {
       if (id === 'pell' && !S.met.pell) {
@@ -368,14 +412,21 @@ function openLog(tab = 'goals') {
       h += `<div class="npc"><div class="npch"><b>${sk.name}</b><span>Level ${l}${l < 10 ? ` · ${S.sk[id] - a}/${b - a} XP` : ' · max'}</span></div><div class="xpbar"><i style="width:${pc.toFixed(1)}%"></i></div><p class="note">Every level: ${esc(sk.each)}.</p><p class="perk ${l >= 5 ? 'on' : ''}">Level 5 · ${esc(sk.p5)}</p><p class="perk ${l >= 8 ? 'on' : ''}">Level 8 · ${esc(sk.p8)}</p></div>`;
     }
     h += `<p class="note">Fishing grows with every catch. Sailing grows with distance and things you scoop up.</p>`;
-  } else if (tab === 'goals') {
-    const ob = objective();
-    h += `<div class="wren" style="font-style:normal"><b>${esc(ob.t)}</b>${S.req && !S.req.done ? `<br>Today: ${esc(reqText(S.req))}.` : ''}</div>`;
+  } else if (tab === 'goals' || tab === 'allgoals') {
+    // Calm by default: the pinned goal, today's request, the next four goals; everything behind a button.
+    const ob = objective(),
+      goalRow = g =>
+        `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)}</span><em class="rw">${g.coins ? g.coins + ' coins' : g.bait + ' glow bait'}</em></div>`;
+    h += `<div class="pinned"><svg width="12" height="16" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#f29ac0" stroke="#b8708f" stroke-width="1.2"/><path d="M8 11v8" stroke="#8a6a50" stroke-width="1.6"/></svg><b>${esc(ob.t.replace(/^★\s*/, ''))}</b></div>`;
+    if (S.req && !S.req.done) h += `<h3>Today</h3><p class="today">${esc(reqText(S.req))}.</p>`;
     h += surpriseHTML() + ondoNotice();
-    h += GOALS.map(
-      g =>
-        `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)} <span class="note">· ${g.coins ? g.coins + ' coins' : g.bait + ' glow bait'}</span></span></div>`
-    ).join('');
+    if (tab === 'allgoals') h += `<h3>All goals</h3>` + GOALS.map(goalRow).join('');
+    else {
+      const next = GOALS.filter(g => !S.goals[g.id]).slice(0, 4),
+        done = GOALS.filter(g => S.goals[g.id]).length;
+      h += `<h3>Next up</h3>${next.length ? next.map(goalRow).join('') : '<p>Every goal is done. Well sailed!</p>'}`;
+      h += `<button class="btn alt wide" data-tab="allgoals">Show all goals · ${done} of ${GOALS.length} done</button>`;
+    }
   } else if (tab === 'pets') h += petLogHTML();
   else if (tab === 'mail') h += mailHTML();
   else if (tab === 'kettle') h += kettleHTML();
@@ -387,7 +438,7 @@ function openLog(tab = 'goals') {
     }
     h += `</div>`;
   } else h += helpHTML();
-  panel("Wren's logbook", h);
+  panel("Wren's logbook", h + bar, null, 'paper');
   pB.onclick = e => {
     const t = e.target.closest('[data-tab]');
     if (t) {
@@ -417,9 +468,9 @@ function openLog(tab = 'goals') {
   };
 }
 function helpHTML() {
-  return `<h3>Buttons and taps</h3><p>The big button does the nearest thing. When two things are in reach, the small pink button beside it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap.</p>
-  <h3>Sailing</h3><p>Hold ◀ ▶ (or <kbd>A</kbd> <kbd>D</kbd>) to sail. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses fuel; refill at Marisol's.</p>
-  <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move up or down with ▲ ▼, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
+  return `<h3>Buttons and taps</h3><p>The pink life ring does the nearest thing. When two things are in reach, the small button above it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap. The porthole clock and the goal ribbon open the chart (<kbd>M</kbd>); the brass helm holds the Logbook (<kbd>L</kbd>), the chart and Settings (<kbd>Esc</kbd>).</p>
+  <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses fuel; refill at Marisol's.</p>
+  <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
   <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
   <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
   <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
@@ -454,42 +505,121 @@ function openSleep() {
     });
   };
 }
-function openCook() {
-  let h = `<p>Cooked food gives much more energy than raw fillets.</p>`;
-  for (const r of RECIPES_COOK) {
-    if (r.id === 'broth' && !S.met.ondoBroth) continue;
-    const it = ITEMS[r.id];
-    h += `<div class="row"><img src="${icon('item', r.id)}" alt=""><div><div class="nm">${it.name}</div><div class="sub">+${it.food} energy · needs ${needStr(r.need)}</div></div><button class="btn" data-id="${r.id}" ${haveNeed(r.need) ? '' : 'disabled'}>Cook</button></div>`;
-  }
-  h += `<p class="note">Get fillets by filleting fish in your Bag.</p>`;
-  panel('Galley stove', h);
-  pB.onclick = e => {
-    const b = e.target.closest('[data-id]');
-    if (!b || b.disabled) return;
-    const r = RECIPES_COOK.find(x => x.id === b.dataset.id);
-    useNeed(r.need);
-    S.items[r.id] = (S.items[r.id] || 0) + 1;
-    goal('cook');
-    toast(`Cooked ${ITEMS[r.id].name}`);
-    openCook();
-  };
+/* "Buy what's missing": Marisol sells basic materials at a fallback price (ITEMS[id].fallback, about three
+   times what she pays), so a recipe short of only those can be finished with one tap while the Kettle
+   is moored at Lantern Harbor. At sea the row says where the missing thing is sold instead. */
+const moored = () => Math.abs(S.boatX - (HARBOR_X + 40)) < 150 && still();
+function missing(need) {
+  return Object.entries(need)
+    .map(([id, n]) => [id, id === 'rare' ? (S.hold.some(f => FM[f.id].price >= 120) ? 0 : n) : n - (S.items[id] || 0)])
+    .filter(([, n]) => n > 0);
 }
-function openCraft() {
-  let h = `<p>Turn what you gather into furniture.</p>`;
-  for (const id of RECIPES_CRAFT) {
-    const f = FURN[id];
-    h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">+${f.comfort} comfort · needs ${needStr(f.craft)}</div></div><button class="btn" data-id="${id}" ${haveNeed(f.craft) ? '' : 'disabled'}>Craft</button></div>`;
+// coins to buy what is missing, or null when something missing is not sold
+function missingCost(need) {
+  const m = missing(need);
+  if (!m.length || m.some(([id]) => !ITEMS[id]?.fallback)) return null;
+  return m.reduce((sum, [id, n]) => sum + ITEMS[id].fallback * n, 0);
+}
+function buyMissing(need) {
+  const cost = missingCost(need);
+  if (cost === null || !moored() || S.coins < cost) return false;
+  for (const [id, n] of missing(need)) S.items[id] = (S.items[id] || 0) + n;
+  S.coins -= cost;
+  toast(`Bought what was missing at Marisol's · ${cost} coins`);
+  return true;
+}
+// One row per recipe with one button: Cook or Craft when ready, Buy · N when only shop goods are missing,
+// otherwise a note on what is missing. Ready rows come first.
+function recipeRows(list, verb) {
+  const ready = [],
+    short = [];
+  for (const r of list) {
+    const lack = missing(r.need),
+      cost = missingCost(r.need);
+    let btn;
+    if (!lack.length) btn = `<button class="btn" data-id="${r.id}">${verb}</button>`;
+    else if (cost !== null && moored())
+      btn = `<button class="btn buy" data-buy="${r.id}" ${S.coins < cost ? 'disabled' : ''}>Buy · ${cost}</button>`;
+    else btn = '';
+    const where =
+      lack.length && cost !== null && !moored()
+        ? ` · ${esc(lack.map(([id]) => ITEMS[id].name).join(' and '))} sold at Marisol's`
+        : '';
+    const row = `<div class="row" id="rc-${r.id}"><img src="${r.img}" alt=""><div><div class="nm">${esc(r.name)}</div><div class="sub">${r.gain} · needs ${needStr(r.need)}${lack.length ? `<br><span class="lack">Missing ${esc(needStr(Object.fromEntries(lack)))}${where}</span>` : ''}</div></div>${btn}</div>`;
+    (lack.length ? short : ready).push(row);
   }
-  panel('Workbench', h);
-  pB.onclick = e => {
-    const b = e.target.closest('[data-id]');
-    if (!b || b.disabled) return;
-    const id = b.dataset.id;
-    useNeed(FURN[id].craft);
-    S.furn[id] = (S.furn[id] || 0) + 1;
-    toast(`Crafted ${FURN[id].name}`);
-    openCraft();
-  };
+  return (
+    (ready.length ? `<h3>Ready to ${verb.toLowerCase()}</h3>${ready.join('')}` : '') +
+    (short.length ? `<h3>Missing something</h3>${short.join('')}` : '')
+  );
+}
+function recipeClick(e, list, make, reopen) {
+  const buy = e.target.closest('[data-buy]');
+  if (buy && !buy.disabled) {
+    if (buyMissing(list.find(r => r.id === buy.dataset.buy).need)) reopen();
+    return;
+  }
+  const b = e.target.closest('[data-id]');
+  if (!b || b.disabled) return;
+  const r = list.find(x => x.id === b.dataset.id);
+  if (!haveNeed(r.need)) return;
+  useNeed(r.need);
+  make(r.id);
+  reopen();
+}
+function keepScroll(open) {
+  const sh = pnl.querySelector('.sheet'),
+    y = sh.scrollTop;
+  open();
+  sh.scrollTop = y;
+}
+const cookList = () =>
+  RECIPES_COOK.filter(r => r.id !== 'broth' || S.met.ondoBroth).map(r => ({
+    id: r.id,
+    need: r.need,
+    name: ITEMS[r.id].name,
+    img: icon('item', r.id),
+    gain: `+${ITEMS[r.id].food} energy`
+  }));
+function openCook() {
+  const list = cookList();
+  panel(
+    'Galley stove',
+    `<p>Cooked food gives much more energy than raw fillets.</p>${recipeRows(list, 'Cook')}<p class="note">Get fillets by filleting fish in your Bag.</p>`
+  );
+  pB.onclick = e =>
+    recipeClick(
+      e,
+      list,
+      id => {
+        S.items[id] = (S.items[id] || 0) + 1;
+        goal('cook');
+        toast(`Cooked ${ITEMS[id].name}`);
+      },
+      () => keepScroll(openCook)
+    );
+}
+const craftList = () =>
+  RECIPES_CRAFT.map(id => ({
+    id,
+    need: FURN[id].craft,
+    name: FURN[id].name,
+    img: icon('furn', id),
+    gain: `+${FURN[id].comfort} comfort`
+  }));
+function openCraft() {
+  const list = craftList();
+  panel('Workbench', `<p>Turn what you gather into furniture.</p>${recipeRows(list, 'Craft')}`);
+  pB.onclick = e =>
+    recipeClick(
+      e,
+      list,
+      id => {
+        S.furn[id] = (S.furn[id] || 0) + 1;
+        toast(`Crafted ${FURN[id].name}`);
+      },
+      () => keepScroll(openCraft)
+    );
 }
 function openSlot(s) {
   const cur = S.placed[s.id];
@@ -533,7 +663,9 @@ function openWalls(room) {
 function openNote(n) {
   panel(
     "A page from Wren's logbook",
-    `<div class="wren">${esc(NOTES[n])}<br>· W.</div><button class="btn big" data-close>Keep it</button>`
+    `<div class="wren">${esc(NOTES[n])}<br>· W.</div><button class="btn big" data-close>Keep it</button>`,
+    null,
+    'paper'
   );
 }
 function openSaveTransfer(exporting, pastedCode = '') {

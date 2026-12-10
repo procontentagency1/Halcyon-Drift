@@ -31,7 +31,7 @@ const FM = Object.fromEntries(FISH.map(f => [f.id, f]));
 const LOVES = ['sunsnapper', 'moonbream', 'wrasse'];
 
 const ITEMS = {
-  driftwood: { name: 'Driftwood', sell: 4 }, kelp: { name: 'Kelp', sell: 3 }, scrap: { name: 'Scrap metal', sell: 10 },
+  driftwood: { name: 'Driftwood', sell: 4, fallback: 12 }, kelp: { name: 'Kelp', sell: 3, fallback: 9 }, scrap: { name: 'Scrap metal', sell: 10, fallback: 30 },
   glass: { name: 'Sea glass', sell: 18 }, scales: { name: 'Fish scales', sell: 2 },
   fillet: { name: 'Raw fillet', sell: 6, food: 8 }, grilled: { name: 'Grilled fillet', sell: 18, food: 28 },
   soup: { name: 'Kelp soup', sell: 30, food: 50 }, riceball: { name: 'Rice ball', sell: 10, food: 30, buy: 30 },

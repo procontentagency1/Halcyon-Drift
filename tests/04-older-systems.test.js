@@ -88,7 +88,7 @@ module.exports = async (t, H) => {
   await H.shot(p, 'older-map'); await H.closePanels(p);
   await ev(() => { HD.addXP('fishing', 300); HD.addFr('marisol', 70); });
   await H.helm(p, 'log'); await p.click('[data-tab=friends]'); await H.shot(p, 'older-log-friends');
-  await p.click('[data-tab=skills]'); await H.shot(p, 'older-log-skills');
+  await p.click('[data-tab=more]'); await p.click('[data-tab=skills]'); await H.shot(p, 'older-log-skills');
   await p.click('[data-tab=kettle]'); t.ok((await p.textContent('#pB')).length > 20, 'the logbook has a Kettle tab');
   await H.closePanels(p);
 

@@ -18,6 +18,7 @@ module.exports = async (t, H) => {
   await p.reload();
   await p.waitForFunction(() => !document.querySelector('#loading'));
   await p.keyboard.press('l');
+  await p.getByRole('button', { name: 'More · 1' }).click();
   await p.getByRole('button', { name: 'Letters · 1' }).click();
   t.eq(await p.getByRole('button', { name: 'Read The second circle' }).count(), 1, 'read story letters remain available in the Log after reload');
   await H.closePanels(p);
