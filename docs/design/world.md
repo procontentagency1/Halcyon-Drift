@@ -15,7 +15,7 @@ Wren (he/him) was a beacon keeper who never stopped trying. The Kettle has sat u
 His logbook has blank pages and a chart with seven circles.
 
 **The goal:** relight the seven beacons with the keepers, one at a time, so the Lantern Routes glow and
-the towns can visit again. Each beacon brings a town within reach. No deadline, no way to fail. A lit
+the towns can visit again. Each beacon wakes a town (Quiet towns, below). No deadline, no way to fail. A lit
 route is a current that makes the boat faster and uses no fuel.
 
 **The Lantern Festival** is held at the end of each year (end of Winter), and every beacon you have
@@ -89,7 +89,8 @@ one, and **its beacon wakes it**.
 boats stopped, families stopped visiting, regular trade dried up. Two threads never broke: **Auntie
 Ondo**, who kept sailing her rounds all forty years, and **Penny**, whose gulls still carry letters.
 That is how the player hears of the towns before seeing them, and it gives Ondo a warm part in the
-story: the one sailor who never stopped. The Kettle is the first **visiting boat** in years.
+story: the trader who never stopped (Grandpa Wren was the only one **from the harbor** who kept
+sailing out, as Marisol says). The Kettle is the first **visiting boat** in years.
 
 **Quiet is sleepy and cozy, never sad and never horror.** The art is **as bright as anywhere else**
 (soft pastel, readable on a phone in sunlight); only the bustle differs:
@@ -205,7 +206,7 @@ the rod leaves Tobi's.
 | Saltmarrow | Town (B5) | Day one, quiet; wakes with Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
 | The Tidefolk village | Town under the sea (B6) | Beacon Six (behind fog) | Hum, the song teacher, the Tidefolk child | Coral houses; **the child is the song teacher's grandchild** | The barter (an old octopus helps), the songs |
 | Spireback | Outpost (B7) | Beacon Seven (behind fog) | The last keeper, the storm fisher | The beacon tower, a hut | Legendary fish, the rough-sea contest |
-| At sea | — | Start | Auntie Ondo | Her boat | Travelling trader, the one sailor who never stopped during the Long Dark; anchors at Coral Mesas, and her rounds take in every town |
+| At sea | — | Start | Auntie Ondo | Her boat | Travelling trader, the trader who never stopped sailing through the Quiet; anchors at Coral Mesas, and her rounds take in every town |
 
 Each place adds only two to four new people, so names never pile up. **Every town has one big job the
 player needs again and again** (seeds, decor, salvage, research), and **better prices for its own
@@ -332,7 +333,7 @@ chapter's character sheet; names of new people come later):
 | Mira | Lantern Harbor | Young adult, short, slim | Curly ponytail, knitted jumper | Lilac | Treat tin · kneels to pet an animal |
 | Kiki | Lantern Harbor | Child | Pigtails and a cap, shorts | Peach | Kite · hops |
 | Bas | Lantern Harbor | Child, round | Short hair, goggles on the forehead, vest | Sea green | Hand net · skips a pebble |
-| The blacksmith | Lantern Harbor | Adult, medium, broad | Bald with a bandana, leather apron | Ember orange | Tongs · wipes their brow |
+| The blacksmith | The breakwater | Adult, medium, broad | Bald with a bandana, leather apron | Ember orange | Tongs · wipes their brow |
 | The library and museum keeper | Moonglass Flats | Elder, tall, slim | Glasses, long cardigan | Plum | A stack of books · reads |
 | The night cook | Lantern Harbor | Adult, short, round | Hijab, apron over a long dress | Warm red | Ladle · stirs the pot |
 | Pell | Beacon One | Elder, medium, slim, stooped | White hair and beard, keeper's coat | Navy | Lantern · leans on it |
@@ -356,6 +357,125 @@ chapter's character sheet; names of new people come later):
 | Director Vale | The Beacon Guild | Elder, tall, slim, very upright | Long Guild coat with silver trim | Midnight blue | Pocket watch · checks it |
 
 Spread: 3 children and a teenager, 7 elders, 3 Tidefolk (one elder, one child), 2 hijabs, 3 beards, every height and build.
+
+### 0.6.1 spec: the Art pass (written 10 December 2026, waiting for the owner's yes)
+
+**Why.** The owner's feedback (8 December 2026): the people look too much alike and the new buildings
+are not as beautiful as the old harbor. A check on 10 December 2026 confirms it: all seven people and the
+player share one body (`personRaw`), the same height, the same overalls and scarf, so their silhouettes
+are almost identical; Kiki and Bas, who are children, stand as tall as Tobi; Auntie Ondo, an elder, looks
+young; Mira's house is flat colour without the outlines and plank texture of Marisol's shop and Tobi's
+shed. 0.6.1 fixes the look before 0.7 adds more people and buildings, and brings the game's words in
+line with the decisions (clearer names, supplies, Beacon One dim).
+
+**Not in 0.6.1:** the interface look (0.6.2), new people (0.7 on), the player's own customising
+(0.11.2), the body kit's parts for people who are not in the game yet (each arrives with its person).
+
+#### What changes
+
+1. **The body kit, for the people in the game.** `personRaw` is driven by a look record instead of one
+   fixed body. Only the parts the seven need are built now; later people add their parts in their own
+   version.
+
+   | Part | Built in 0.6.1 |
+   |---|---|
+   | Height | child (about 0.75 of medium), short (0.92), medium, tall (1.08) |
+   | Build | slim, round, broad (torso and shoulder width) |
+   | Age | adult; elder (a slight stoop, slower idle); child (bigger head for the body) |
+   | Hair and headwear | bun with a scarf, fisher's cap with a beard, white hair and beard, curly ponytail, pigtails with a cap, short hair with goggles, head wrap |
+   | Clothes | apron over a shirt, overalls, keeper's coat, knitted jumper, shorts and shirt, vest, long coat with a scarf |
+   | Props | coffee pot, hammer, lantern, treat tin, kite, hand net, ledger |
+   | Idle actions | wipes a cup, taps the hull, leans on the lantern, kneels to pet, hops, skips a pebble, counts coins |
+
+2. **The seven people redrawn** as in the cast table above: Marisol (medium, round, bun and scarf,
+   apron, teal, coffee pot), Tobi (tall, broad, cap and beard, overalls, rust, hammer), Pell (elder,
+   stooped, white hair and beard, keeper's coat, navy, leans on his lantern), Mira (short, slim, curly
+   ponytail, knitted jumper, lilac, treat tin), Kiki (child, pigtails and cap, shorts, peach, kite), Bas
+   (child, round, goggles on the forehead, vest, sea green, hand net), Auntie Ondo (elder, round, head
+   wrap, long coat and scarf, ochre, ledger). **The player keeps today's look** (overalls and scarf);
+   no one else wears that pair, so the player is still known at a glance.
+
+3. **Idle actions without motion sickness or lost speed.** Standing people keep today's slow breath.
+   Every 8 to 14 seconds a person plays their idle action once (about a second, a few cached frames);
+   with Reduce motion it is shorter and smaller (`MO`). Props are part of the cached sprite.
+
+4. **People's sprite cache per person.** Today's cache key is the breathing phase (`'pp' + ph…`);
+   it becomes the person's id plus pose and frame, so two people can never share a picture.
+
+5. **Height-aware details:** speech bubbles and the "…" chat cue sit above each person's real head;
+   **tap areas stay as big as today** for everyone (children are not harder to tap: phones first).
+
+6. **New buildings brought up to the old harbor's look.** First an audit with before screenshots on a
+   phone and PC of everything drawn since 0.5.2: Mira's house, Ondo's boat, the mailbox and Penny,
+   Rusty and Tobi's shed, the Pet Corner aboard, the twins' things, the turtle. Each that falls short
+   gets the old harbor's touches: dark outlines, plank, shingle or canvas texture, one or two
+   lived-in details (a flower box, a lantern, a rope, a sign), and windows that glow at night. **Mira's
+   house is drawn as one piece that can be placed anywhere**, because it moves to the Coral Mesas lagoon
+   in 0.7.2. All of it stays in cached sprites. **Pets in the cabin** look faint next to people in the
+   PC screenshot (`pets-cabin-pc.png`): give them the same outline weight as people.
+
+7. **Beacon One dim, not dark.** The unlit beacon shows a weak, slow blink at its top (a small live
+   glow; with Reduce motion a steady dim light). Pell's first-meeting line "Forty years dark." becomes
+   **"Forty years I've kept her blinking. Barely."**
+
+8. **Clearer names in the game's text** (Decision log, 8 December 2026): Bloomtide, Glimmertide,
+   Driftfall, Stillwater → **Spring, Summer, Autumn, Winter**; TM → **coins** (the chip reads
+   "150 coins", prices "Buy · 180 coins"); Moonglass shard → **Sea glass**; drip coil → **sprinkler**
+   (the roof sprinkler); Beacon One's **offerings → supplies** ("★ Relight Beacon One · 2/3 supplies",
+   "Supplies complete: …"). **Only text changes:** item ids, upgrade ids and saved fields keep their
+   names, so every save keeps working.
+
+9. **One line brought in line with the story:** Marisol's "When the beacons went dark he was the only
+   one who kept sailing out" becomes **"…he was the only one from the harbor who kept sailing out"**,
+   because Auntie Ondo also kept sailing her rounds through the Quiet (Quiet towns, above).
+
+10. **Fixes from the owner's phone playtest of 0.6.0**, as soon as the owner has played it. If the
+    report comes late, they join before the release; anything big moves to 0.6.2.
+
+#### Phone and PC
+
+Nothing new to tap or press: every control stays as it is. Check every change on a small phone in
+portrait and landscape and on PC, at morning, midday, dusk and night (people move; Lessons from past
+bugs).
+
+#### Saving
+
+No new saved field and no migration: the looks live in the data (`NPCS[id].look`), names are text only.
+A save from 0.6.0 loads unchanged (checked in `02-save-migration`).
+
+#### Tests
+
+- **New `tests/17-art.test.js`:**
+  - **The silhouette test:** draw everyone in a row as flat dark shapes into `tests/out/silhouettes.png`,
+    and check that every pair of silhouettes differs by a clear margin of pixels (the number is set in
+    part A from today's lineup, which fails it).
+  - Children are shorter than every adult; Pell and Ondo are drawn as elders.
+  - Speech bubbles sit above each head; taps on Kiki and Bas still open them on a small phone.
+  - No old name is left in the visible text (Bloomtide and the other season names, TM, Moonglass
+    shard, drip coil, offering), checked on the HUD and the main panels.
+- Existing tests that read the old words are updated to the new ones (seven files today).
+- **Performance:** `npm run test:perf` stays inside today's budgets (harbor 2,400, sea 2,200, cabin
+  3,800 canvas calls).
+- The full suite before the release; it adds to 340 passed, 0 failed.
+
+#### Parts (internal checkpoints, tests green after each)
+
+| Part | Contents | What the owner sees |
+|---|---|---|
+| A | The body kit in `personRaw`, the cache per person, the silhouette test (failing) | — |
+| B | The seven people redrawn; idle actions; bubbles and taps by height; silhouette test passes | **A lineup screenshot of the seven, before and after, for the owner's yes before part C** |
+| C | The building audit and the redrawn buildings; pets' outlines in the cabin; Beacon One's blink | Before and after screenshots on a phone |
+| D | Clearer names, supplies, Pell's and Marisol's lines; tests updated | — |
+| E | Fixes from the owner's playtest; performance check; full suite; release | The release on Pages |
+
+#### Content targets, music, tutorial, visible change
+
+- **Content targets:** none for 0.6.1 (`docs/design/depth.md`): it changes looks, not counts.
+- **Music and sound:** none new.
+- **Tutorial:** no new tips; the existing tips use the new words.
+- **Visible change:** every person, the new buildings and Beacon One, shown before and after on a phone.
+
+**Size:** one big system (the body kit) and seven other items, within the rule (How a version is built).
 
 ### Every place worth returning to (decided 8 December 2026)
 
