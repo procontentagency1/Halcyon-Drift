@@ -67,6 +67,8 @@ Four kinds of animals with separate roles; pets become "who stays" and grow from
 How a version is built (a spec first), a prompt to build the next version, product rules for values
 and feel-good progress in `AGENTS.md`, and the handoff brought up to date.
 0.7.4 split in two (0.7.5 holds the logbook pages, skill branches, shipping crate, Today list and Memories).
+Design (10 December 2026): three layers of exploration, dive sites, diving and the Teacup, easier fishing,
+and the Tidefolk living under the sea (`docs/design/sea.md`, `docs/design/world.md`).
 
 ## 0.6.0 Friends and Pets (December 2026)
 

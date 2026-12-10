@@ -37,8 +37,9 @@ in the game today, and the roof pots stay the first little garden.
   own (the same approach as the 0.5.3 interior): tap a plot to act, swipe along a row to water, a small
   tool bar at the bottom. The garden panel stays as a shortcut ("Water all").
 - **Underwater layer** under each section: kelp lines, oyster and pearl cages, pens for water animals,
-  reached by a dive ladder with a simple helmet. The deeper seabed is reached by submarine and belongs
-  to the Deep Caves, not the daily farm.
+  reached by a dive ladder with a simple helmet. The same ladder takes the player diving at the dive
+  sites (0.10); the deeper seabed is the Teacup's (`docs/design/sea.md`, Under the sea), not the daily
+  farm.
 - **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days) and laid
   out freely (plots, coops, machines, chests, decorations). Grandpa's raft (24 spots in the game today)
   is the first; a Glasshouse section, safe from season change, comes in year two. At most 4 or 5

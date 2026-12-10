@@ -264,3 +264,16 @@ once unlocked and new parts as rewards: paint and flag in 0.7.5, buildings and t
 the horizon, no empty stretches (something every 30 to 60 seconds of sailing), small stories at sea,
 experimenting in the galley to discover recipes, side caves with a whole shape, rumours at the night
 cook's stall (`docs/design/sea.md`).
+
+**10 December 2026, by the owner:** exploration in three layers: climbable beacon towers that fill in
+the chart and a crow's nest on the Kettle's mast (0.7.4), towns built in tiers (from 0.9). Under the
+sea, bounded dive sites instead of a second world (one or two per route and one at the harbor, about 10
+to 12 by 1.0, closed by reef walls); every dive starts and ends at the Kettle, so she can't be lost.
+Diving (0.10) is the hands: shallow, a hand net, shells, pearls and seaweed, never fish, no oxygen
+meter. The Teacup (0.8) is the reach: deep shoals fished with the rod, scans, deep salvage; its claw arm
+is dropped; one Diving skill for both. Depth in bands (shallow, twilight, midnight, the Trench after
+1.0). Sites built from location kits with Wayfin song-stones as the repeated monument. Fish come only
+from the rod, and fishing becomes easier for common fish with a Relaxed fishing option (0.6.2). The
+Tidefolk live under the sea and come on land, with a village under Kelp Cathedral (0.13), clues from
+0.8, and a named Tidefolk child from chapter 4 (26 people and Vale); the old octopus helps at the
+Tidefolk barter instead of being a shop (`docs/design/sea.md`, `docs/design/world.md`).
