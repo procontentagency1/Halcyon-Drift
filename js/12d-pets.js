@@ -4,7 +4,7 @@ const petLimit = () => (S.leg.rest.petCorner ? 3 : 2);
 const PET_DONATION = 250;
 const CAT_VISITS = 3;
 const CAT_TRUST_DAYS = 7;
-const MIRA_HOUSE = { x: HARBOR_X + 142, y: WL - 23 };
+const MIRA_HOUSE = { x: MIRA_HOUSE_X, y: WL - 24 };
 const PET_TYPES = {
   harbor: { kind: 'cat', label: 'Harbor cat', color: '#d38953', accent: '#764557' },
   puppy: { kind: 'dog', label: "Rusty's puppy", color: '#d4a977', accent: '#733f45' },
@@ -76,14 +76,17 @@ const petOfferLines = {
 };
 const ownsPet = type => S.pets.companions.some(pet => pet.type === type);
 const adoptionStock = () => ADOPTION_PAIRS[weekOf(S.day) % ADOPTION_PAIRS.length].filter(type => !ownsPet(type));
-const canVisitMira = () => scene === 'sea' && Math.abs(S.boatX - DOCKS[0].x) < 150 && Math.abs(B.v) < 40;
+const atLanternHarbor = () =>
+  scene === 'shore' || (scene !== 'dive' && Math.abs(S.boatX - DOCKS[0].x) < 150 && Math.abs(B.v) < 40);
+const canVisitMira = () =>
+  scene === 'sea' && !!S.leg.rest.engine && Math.abs(S.boatX - LAGOON_X) < 150 && Math.abs(B.v) < 40;
 const canAdopt = () => S.leg.tarp && S.leg.rest.upper;
 const catReady = () => S.pets.catVisits >= CAT_VISITS && S.day - S.pets.firstVisit >= CAT_TRUST_DAYS - 1;
 const catFish = () =>
   S.hold.reduce((best, fish, i) => (best === -1 || FM[fish.id].price < FM[S.hold[best].id].price ? i : best), -1);
 
 function feedHarborCat() {
-  if (!catAround() || !canVisitMira() || catReady() || S.pets.lastVisit === S.day) return;
+  if (!catAround() || !atLanternHarbor() || catReady() || S.pets.lastVisit === S.day) return;
   if (S.pets.catVisits === CAT_VISITS) return;
   const fish = catFish();
   if (fish < 0) return;
@@ -95,7 +98,7 @@ function feedHarborCat() {
   openHarborCat();
 }
 function openHarborCat() {
-  if (!catAround() || !canVisitMira()) return;
+  if (!catAround() || !atLanternHarbor()) return;
   B.v = 0;
   if (catReady()) {
     openPetOffer('harbor');
@@ -126,6 +129,10 @@ function openHarborCat() {
 
 function openMira(gifting = false) {
   if (!canVisitMira()) return;
+  if (!S.lagoonVisited) {
+    S.lagoonVisited = true;
+    save();
+  }
   B.v = 0;
   const petRows = S.pets.companions
     .map(
@@ -152,8 +159,7 @@ function openMira(gifting = false) {
     ${npcCard('mira')}
     ${petRows}<h3>Available for adoption</h3>${adoption}
     ${turtleReady() ? '<p><button class="btn big" data-pet-offer="rescued">Meet the turtle you rescued</button></p>' : ''}
-    ${catAround() ? '<p><button class="btn alt big" data-visit-cat>Visit the harbor cat</button></p>' : ''}
-    <button class="btn alt big" data-close>Back to the harbor</button>`
+    <button class="btn alt big" data-close>Back to the lagoon</button>`
   );
   pB.onclick = e => {
     const friendAction = e.target.closest('[data-act]');
@@ -161,7 +167,6 @@ function openMira(gifting = false) {
     const offer = e.target.closest('[data-pet-offer]');
     const move = e.target.closest('[data-pet-move]');
     if (offer) return openPetOffer(offer.dataset.petOffer);
-    if (e.target.closest('[data-visit-cat]')) return openHarborCat();
     if (!move || move.disabled || !canVisitMira()) return;
     const pet = S.pets.companions.find(pet => pet.type === move.dataset.petMove);
     if (!pet || (!pet.aboard && petsAboard().length >= petLimit())) return;
@@ -175,9 +180,9 @@ function openMira(gifting = false) {
 function petOfferAvailable(type) {
   if (ownsPet(type)) return false;
   if (type === 'parrot') return canVisitOndo() && canAdopt() && ondoVoyage().rare;
+  if (type === 'harbor') return atLanternHarbor() && catAround() && catReady();
+  if (type === 'puppy') return atLanternHarbor() && puppyReady() && rustyAround();
   if (!canVisitMira()) return false;
-  if (type === 'harbor') return catAround() && catReady();
-  if (type === 'puppy') return puppyReady() && rustyAround();
   if (type === 'rescued') return turtleReady();
   return canAdopt() && adoptionStock().includes(type);
 }
@@ -189,19 +194,19 @@ function openPetOffer(type) {
   const info = full
     ? 'The Kettle is full. Mira can look after a pet to make a little room.'
     : S.coins < donation
-      ? 'You can come back when you have enough coins.'
+      ? 'The Kettle has room for this pet.'
       : story
         ? petOfferLines[type]
         : `Suggested donation · ${donation} coins`;
   panel(
     PET_TYPES[type].label,
-    `<p>${esc(info)}</p>
+    `<p>${esc(info)}${full ? '' : costHint(donation)}</p>
     <p>${petsAboard().length}/${petLimit()} places used</p>
     ${
       full
         ? canVisitMira()
           ? '<button class="btn big" data-mira>Visit Mira</button>'
-          : '<p>Dock at Lantern Harbor to make room with Mira.</p>'
+          : '<p>Visit Mira at Coral Mesas Lagoon to make room.</p>'
         : `<label for="pet-name">Name</label>
       <input class="pet-name" id="pet-name" maxlength="24" value="${esc({ harbor: 'Marmalade', puppy: 'Button', rescued: 'Ripple', parrot: 'Echo' }[type] || PET_TYPES[type].label)}">
       <button class="btn big" data-pet-accept ${S.coins < donation ? 'disabled' : ''}>Bring aboard</button>`
@@ -262,9 +267,19 @@ function petLogHTML() {
     ${pet.type === 'parrot' ? '<p>“Good morning, Kettle!”</p>' : ''}</div>`
     )
     .join('');
-  return `<p>${petsAboard().length}/${petLimit()} pets aboard</p>${S.leg.tarp ? pip : ''}${pets}`;
+  return `<p>${petsAboard().length}/${petLimit()} pets aboard</p>${shorePetOptions()}${S.leg.tarp ? pip : ''}${pets}`;
 }
 function petLogClick(e) {
+  const choice = e.target.closest('[data-shore-pet]');
+  if (choice) {
+    const id = choice.dataset.shorePet;
+    if (['pip', 'stay'].includes(id) || petAboard(id)) {
+      S.shorePet = id;
+      save();
+      openLog('pets');
+    }
+    return true;
+  }
   if (e.target.closest('[data-pip-command]') && S.leg.tarp) {
     S.pip.follow = !S.pip.follow;
     PIP.wait = 0;
@@ -297,47 +312,6 @@ function petLogClick(e) {
   return false;
 }
 
-function drawMiraHouse(c) {
-  const x = MIRA_HOUSE.x - camX;
-  const y = MIRA_HOUSE.y;
-  cached(c, 'mira-house', 0, x - 36, y - 82, 77, 94, c => {
-    c.fillStyle = '#59415a';
-    c.fillRect(x - 9, y - 4, 4, 14);
-    c.fillRect(x + 23, y - 4, 4, 14);
-    c.fillStyle = '#b18262';
-    rr(c, x - 32, y - 6, 66, 7, 2);
-    c.fill();
-    c.fillStyle = '#9acaba';
-    rr(c, x - 25, y - 57, 50, 51, 4);
-    c.fill();
-    c.fillStyle = '#5a4969';
-    c.beginPath();
-    c.moveTo(x - 31, y - 56);
-    c.lineTo(x - 2, y - 79);
-    c.lineTo(x + 31, y - 56);
-    c.closePath();
-    c.fill();
-    c.fillStyle = '#fff0bc';
-    rr(c, x - 19, y - 49, 18, 15, 2);
-    c.fill();
-    c.fillStyle = '#654c63';
-    rr(c, x + 5, y - 40, 15, 34, 2);
-    c.fill();
-    c.fillStyle = '#f3c3bf';
-    rr(c, x - 18, y - 29, 16, 13, 3);
-    c.fill();
-    c.fillStyle = '#654c63';
-    for (const [dx, dy] of [
-      [-13, -25],
-      [-10, -26],
-      [-7, -25],
-      [-10, -21]
-    ]) {
-      circ(c, x + dx, y + dy, 1.3);
-      c.fill();
-    }
-  });
-}
 function drawPets(c, indoors) {
   if (indoors && S.leg.rest.petCorner) {
     cached(c, 'pet-corner-berth2', 0, 49, -47, 32, 21, c => {
@@ -383,6 +357,7 @@ function drawPets(c, indoors) {
   }
 
   let i = 0;
+  const walkingPet = scene === 'shore' ? shoreCompanion()?.type : null;
   for (const pet of S.pets.companions) {
     if (!pet.aboard) continue;
     // outdoors the turtle suns itself on the roof beside the pots, wherever it is in the list
@@ -394,7 +369,8 @@ function drawPets(c, indoors) {
         ? -24
         : [-104, 75, 28][i];
     const y = indoors && pet.type === 'harbor' ? -43 : !indoors && pet.type === 'rescued' ? -138 : -29;
-    cached(c, `pet2-${pet.type}`, 0, x - 14, y - 15, 28, 17, c => drawPetBody(c, x, y, pet.type));
+    if (pet.type !== walkingPet)
+      cached(c, `pet2-${pet.type}`, 0, x - 14, y - 15, 28, 17, c => drawPetBody(c, x, y, pet.type));
     i++;
   }
 }

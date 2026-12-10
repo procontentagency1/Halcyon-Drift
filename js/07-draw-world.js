@@ -517,8 +517,7 @@ function drawHarbor(c, P) {
     glows.push({ x: lx + 1, y: py - 54, r: 34, c: [255, 210, 120], a: 0.55 * P.li });
     glows.push({ x: sx + 120, y: sy + 34, r: 40, c: [255, 200, 110], a: 0.35 * P.li });
   }
-  drawMiraHouse(c);
-  for (const id of ['mira', 'kiki', 'bas']) drawFriend(c, id, py - 5);
+  for (const id of ['kiki', 'bas']) drawFriend(c, id, py - 5);
   drawCat(c);
   drawRusty(c);
   drawFriend(c, 'marisol', py - 5); // where their routine has them (12b-life.js)

@@ -427,10 +427,12 @@ function drawWeather(c) {
 }
 
 /* Penny keeps unread letters in delivery order. Harbor notes may recur; Wren's letters are unique. */
-const LETTERS = Object.fromEntries([...WREN_LETTERS, ...HARBOR_MAIL].map(letter => [letter.id, letter]));
+const LETTERS = Object.fromEntries(
+  [...WREN_LETTERS, ...HARBOR_MAIL, MIRA_MOVE_LETTER].map(letter => [letter.id, letter])
+);
 function deliverMail() {
-  if (S.mail.inbox.at(-1)?.day === S.day) return;
-  const count = S.mail.inbox.length;
+  if (S.mail.inbox.at(-1)?.day === S.day || notifyMiraMove()) return;
+  const count = S.mail.inbox.filter(entry => entry.id !== MIRA_MOVE_LETTER.id).length;
   const wrenSequence = WREN_LETTERS.length * 2;
   const harborIndex = count < wrenSequence ? Math.floor(count / 2) : count - WREN_LETTERS.length;
   const harborNote = HARBOR_MAIL[harborIndex % HARBOR_MAIL.length];

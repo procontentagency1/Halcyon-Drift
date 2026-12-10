@@ -10,6 +10,7 @@ const pnl = $('#panel'),
 let onClose = null;
 // kind: 'glass' (shops, galley, Bag, helm, settings) or 'paper' (the Log, letters, the chart, the day's summary, scenes)
 function panel(title, html, close, kind = 'glass') {
+  if (scene === 'shore') cancelShoreWalk();
   pnl.querySelector('.sheet').classList.toggle('paper', kind === 'paper');
   pB.onclick = null;
   pB.oninput = null;
@@ -18,6 +19,7 @@ function panel(title, html, close, kind = 'glass') {
   pT.textContent = title;
   pB.innerHTML = html;
   pnl.hidden = false;
+  if (fresh && scene === 'shore') $('#pX').focus({ preventScroll: true });
   if (fresh) pnl.querySelector('.sheet').scrollTop = 0; // a newly opened panel starts at the top; a redraw keeps its place
   paused = true;
   onClose = close || null;
@@ -30,6 +32,7 @@ function closePanel() {
   onClose = null;
   save();
   if (f) f();
+  else if (scene === 'shore' && shoreActions().length) el.act.focus({ preventScroll: true });
 }
 $('#pX').addEventListener('click', closePanel);
 // A bottom sheet (phones) closes with a swipe down on its header; it follows the finger on the way.
@@ -107,18 +110,19 @@ function bulkCostHint(price) {
   return [1, 5, 10].map(n => costHint(price * n, {}, '', n === 1 ? '' : `For ×${n}`)).join('');
 }
 function openHarbor(tab = 'sell', focus = null) {
-  if (tab === 'mira') return openMira();
+  if (tab === 'mira') return openMiraMove();
   if (!tab.startsWith('gift:')) harborBack = tab;
   const tabs = [
     ['sell', 'Sell'],
     ['buy', 'Shop'],
     ['tobi', 'Slipway'],
-    ...(canVisitMira() ? [['mira', 'Adoption']] : []),
+    ...(atLanternHarbor() && !S.lagoonVisited ? [['mira', 'Adoption']] : []),
     ['friends', 'Friends'],
     ['requests', 'Requests']
   ];
   const disc = tobiDisc;
   let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
+  if (canStepAshore() && B.docked) h = '<button class="btn big wide" data-act="step-ashore">Step ashore</button>' + h;
   if (tab === 'sell') {
     const groups = {};
     S.hold.forEach(f => {
@@ -207,10 +211,10 @@ function openHarbor(tab = 'sell', focus = null) {
     if (rustyAround()) h += '<p><button class="btn alt big" data-act="rusty">Pat Rusty</button></p>';
   } else if (tab === 'requests') h += requestsHTML();
   else if (tab === 'friends') {
-    if (canVisitMira()) h += '<p><button class="btn alt" data-act="twins">Visit Kiki and Bas</button></p>';
+    if (atLanternHarbor()) h += '<p><button class="btn alt" data-act="twins">Visit Kiki and Bas</button></p>';
     h += npcHTML('marisol') + npcHTML('tobi');
   } else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
-  h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : 'Set sail'}</button></p>`;
+  h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : scene === 'shore' ? 'Back to the pier' : 'Set sail'}</button></p>`;
   panel('Lantern Harbor', h);
   focusIn(focus);
   pB.onclick = e => {
@@ -232,6 +236,7 @@ function openHarbor(tab = 'sell', focus = null) {
       )
     )
       return;
+    if (a === 'step-ashore') return stepAshore();
     if (boardAct(b)) return openHarbor('requests');
     if (a === 'learn-tools' && !S.year.tools && S.leg.tarp && (S.deb.length < 4 || S.leg.rest.engine)) {
       S.year.tools = true;
@@ -514,8 +519,7 @@ function openLog(tab = 'goals') {
       return;
     }
     const requestButton = e.target.closest('[data-act]');
-    if (requestButton && !requestButton.disabled && nearDock()?.id === 'harbor' && boardAct(requestButton))
-      return openLog(tab);
+    if (requestButton && !requestButton.disabled && atLanternHarbor() && boardAct(requestButton)) return openLog(tab);
     if (e.target.closest('[data-act=ondo]')) return openOndo();
     if (tab === 'pets' && petLogClick(e)) return;
     const mail = e.target.closest('[data-letter]');
@@ -549,7 +553,7 @@ function helpHTML() {
   <h3>Days</h3><p>A day runs from 6 AM to 2 AM. Sleep before 2 AM or you'll be towed home. Different fish appear by zone, depth, time and moon.</p>`;
 }
 function openDockConfirm(destination) {
-  const name = destination.id === 'beacon' ? 'Beacon One' : 'Lantern Harbor';
+  const name = SEA_STOPS.find(stop => stop.id === destination.id)?.name || 'Lantern Harbor';
   panel(
     `Dock at ${name}?`,
     '<div class="acts"><button class="btn alt big" data-close>Keep sailing</button><button class="btn big" data-act="dock">Dock</button></div>'
@@ -579,7 +583,7 @@ function openSleep() {
 /* "Buy what's missing": Marisol sells basic materials at a fallback price (ITEMS[id].fallback, about three
    times what she pays), so a recipe short of only those can be finished with one tap while the Kettle
    is moored at Lantern Harbor. At sea the row says where the missing thing is sold instead. */
-const moored = () => Math.abs(S.boatX - (HARBOR_X + 40)) < 150 && still();
+const moored = () => scene === 'shore' || (Math.abs(S.boatX - (HARBOR_X + 40)) < 150 && still());
 function missing(need) {
   return Object.entries(need)
     .map(([id, n]) => [id, id === 'rare' ? (S.hold.some(f => FM[f.id].price >= 120) ? 0 : n) : n - (S.items[id] || 0)])
@@ -1031,7 +1035,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.7.1 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.7.2 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

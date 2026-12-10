@@ -12,6 +12,8 @@ function start(data) {
   if (!S.req || S.req.day !== S.day) makeReq();
   lastCoinsT = S.coins;
   camX = seaCameraX();
+  if (S.shore) startShore();
+  notifyMiraMove();
   fx = S.boatX - camX - 28;
   fy = WL - 76;
   lastZone = zoneAt(S.boatX);

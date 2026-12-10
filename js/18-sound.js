@@ -277,6 +277,39 @@ const AU = (() => {
   }
   // ---- songs (one per mood; the HUD names them) ----
   const SONGS = {
+    stall: {
+      bpm: 68,
+      ch: [
+        [43, 59, 62, 69],
+        [48, 55, 64, 67],
+        [45, 55, 60, 64],
+        [50, 57, 60, 66]
+      ],
+      sc: [0, 2, 4, 7, 9],
+      key: 67,
+      pl: 0.27,
+      v: 'kal',
+      pad: 0.02,
+      cut: 1300,
+      bass: 0.09,
+      shake: 1
+    },
+    lagoon: {
+      bpm: 54,
+      ch: [
+        [45, 57, 60, 64],
+        [41, 57, 60, 67],
+        [48, 55, 62, 64],
+        [43, 55, 59, 62]
+      ],
+      sc: [0, 2, 4, 7, 9],
+      key: 60,
+      pl: 0.22,
+      v: 'kal',
+      pad: 0.034,
+      cut: 1150,
+      bass: 0.075
+    },
     morning: {
       bpm: 58,
       ch: [
@@ -379,6 +412,8 @@ const AU = (() => {
   function mood() {
     if (scene === 'dive') return 'dive';
     if (scene === 'cabin') return 'cabin';
+    if (scene === 'shore' && nightStallOpen()) return 'stall';
+    if (scene === 'sea' && Math.abs(S.boatX - LAGOON_X) < 160) return 'lagoon';
     const h = (S.time / 60) % 24;
     return h < 6 ? 'night' : h < 9 ? 'morning' : h < 17 ? 'day' : h < 20 ? 'dusk' : 'night';
   }
@@ -608,6 +643,16 @@ const AU = (() => {
       case 'buy':
         tone(o, 880, t, { dec: 0.12, g: 0.05 });
         tone(o, 660, t + 0.07, { dec: 0.2, g: 0.05 });
+        break;
+      case 'plank':
+        burst(o, t, { type: 'lowpass', f: 450, dec: 0.035, g: 0.04 });
+        break;
+      case 'gangway':
+        burst(o, t, { f: 550, q: 4, a: 0.018, dec: 0.21, g: 0.055, f2: 310 });
+        break;
+      case 'cup':
+        tone(o, 1250, t, { dec: 0.14, g: 0.035 });
+        tone(o, 1860, t, { dec: 0.08, g: 0.018 });
         break;
       case 'dock':
         tone(o, 95, t, { dec: 0.25, g: 0.18, f2: 60, ft: 0.2 });

@@ -59,7 +59,7 @@ function drawBoat(c, P) {
     drawDebris(c, 0, 1);
     drawMailbox(c);
   }
-  drawPip(c, P, false);
+  if (scene !== 'shore' || shoreCompanion()?.type !== 'pip') drawPip(c, P, false);
   drawPets(c, false);
   const fw = Math.sin(T * 4) * 2;
   c.fillStyle = R.mast ? '#f5c6e7' : '#a9a2b4';
@@ -80,7 +80,7 @@ function drawBoat(c, P) {
     pane(bx + 107, by - 120, 6, 5, 1.5);
     if (P.li > 0.1) glows.push({ x: bx + 110, y: by - 118, r: 30, c: [255, 220, 130], a: 0.7 * P.li });
   }
-  drawPerson(c, 92, -29, 1, STY.chr ? 0 : B.v * 0.05, true, 0);
+  if (scene !== 'shore') drawPerson(c, 92, -29, 1, STY.chr ? 0 : B.v * 0.05, true, 0);
   c.restore();
 }
 function boatBody(c, P, glass) {
@@ -1165,6 +1165,73 @@ function drawFurn(c, id, x, y, P) {
     return;
   }
   switch (id) {
+    case 'pierbookend':
+      c.fillStyle = '#a48168';
+      c.fillRect(-10, -2, 20, 2);
+      for (const [i, color] of ['#56839a', '#c08875', '#d8b575'].entries()) {
+        c.fillStyle = color;
+        rr(c, i * 4 - 6, -9 - i * 1.5, 4, 8 + i * 1.5, 0.5);
+        c.fill();
+        c.stroke();
+      }
+      break;
+    case 'awningrunner':
+      c.fillStyle = '#ba747e';
+      rr(c, -20, -3, 40, 5, 2.5);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#ebd2b4';
+      for (const stripe of [-15, -7, 1, 9]) c.fillRect(stripe, -2.5, 3, 3.5);
+      break;
+    case 'harborchartframe':
+      c.fillStyle = '#b08c6c';
+      rr(c, -10, -12, 20, 15, 1.4);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#f4dfb8';
+      c.fillRect(-8, -10, 16, 11);
+      c.strokeStyle = '#6993a1';
+      c.beginPath();
+      c.ellipse(0, -4.5, 5.5, 3.5, 0, 0, TAU);
+      c.stroke();
+      c.fillStyle = '#ac6b6d';
+      c.fillRect(2, -2, 1.5, 1.5);
+      break;
+    case 'jettypot':
+      c.fillStyle = '#6ca99e';
+      rr(c, -6, -8, 12, 8, 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#d4e1bc';
+      c.fillRect(-5, -6, 10, 1);
+      c.fillStyle = '#6c927a';
+      for (const leaf of [-3, 0, 3]) {
+        ell(c, leaf, -11 - (leaf === 0 ? 3 : 0), 2.2, 5);
+        c.fill();
+      }
+      break;
+    case 'teatray':
+      c.fillStyle = '#ae795d';
+      rr(c, -10, -4, 20, 4, 1.5);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#e5c49c';
+      for (const cup of [-4, 4]) {
+        rr(c, cup - 2.5, -8, 5, 5, 1.5);
+        c.fill();
+        c.stroke();
+      }
+      break;
+    case 'wharflamp':
+      c.fillStyle = '#916750';
+      rr(c, -4.5, -11, 9, 15, 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = li > 0.2 ? '#ffdf92' : '#ebcb95';
+      rr(c, -3, -8, 6, 8, 1.5);
+      c.fill();
+      c.stroke();
+      break;
     case 'bench':
       c.fillStyle = '#8a5a3a';
       c.fillRect(-17, -9, 3, 9);

@@ -65,7 +65,7 @@ function addXP(id, n) {
 }
 function nearDock() {
   if (scene !== 'sea' || Math.abs(B.v) >= 40) return null;
-  return DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) || null;
+  return DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) || (canVisitMira() ? { id: 'lagoon', x: LAGOON_X } : null);
 }
 const inRoute = () => !!S.lit.b1 && S.boatX > ROUTE1[0] && S.boatX < ROUTE1[1];
 const npcAwake = id => (id === 'ondo' ? !!ondoVoyage() : !!routineSlot(id));
@@ -88,7 +88,8 @@ const friendNear = id =>
 function visitFriend(id, focus) {
   const sp = FRIEND_SPOTS.find(f => f.id === id),
     n = NPCS[id];
-  if ((id === 'kiki' || id === 'bas') && !canVisitMira()) return toast('Sail closer and slow down to visit the twins.');
+  if ((id === 'kiki' || id === 'bas') && !atLanternHarbor())
+    return toast('Sail closer and slow down to visit the twins.');
   if (!friendNear(id)) return toast(`Sail closer to ${n.name} to say hello.`);
   if (!npcAwake(id)) {
     const hrs = {
@@ -204,7 +205,12 @@ function giveOffering(set, nd) {
 // ---- daily request ----
 function makeReq() {
   const r = rng(S.day * 131 + 7);
-  const recipients = ['marisol', 'tobi', ...(S.met.pell ? ['pell'] : [])];
+  const recipients = [
+    'marisol',
+    'tobi',
+    ...(S.met.pell ? ['pell'] : []),
+    ...(S.leg.rest.engine && S.lagoonVisited ? ['mira'] : [])
+  ];
   const q = { day: S.day, npc: recipients[Math.floor(r() * recipients.length)], n: 1, done: 0 };
   const crops = Object.keys(CROPS).filter(id => cropInSeason(id, S.day) && (!CROPS[id].rare || S.items[id]));
   const meals = [
@@ -350,7 +356,7 @@ function objective() {
   if (q)
     return {
       t: `★ Deliver ${requestName(q)} to ${NPCS[q.npc].name}`,
-      x: q.npc === 'pell' ? BEACON_X + 40 : HARBOR_X + 40
+      x: q.npc === 'pell' ? BEACON_X + 40 : q.npc === 'mira' ? LAGOON_X : HARBOR_X + 40
     };
   const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id && !jobUnlock(r.id));
   if (nr) return { t: `★ Restore the Kettle: ${nr.name.toLowerCase()} at Tobi's`, x: HARBOR_X + 40 };
@@ -636,7 +642,7 @@ function lightBeacon() {
   });
 }
 // ---- Wren's chart (map) ----
-function openMap(opener) {
+function openMap(opener, serviceStop) {
   // The chart is schematic. Along the bottom arc, the marker positions still follow sailing distance.
   const angle = x => ((25 + ((x - HOME_WEST) / (HOME_EAST - HOME_WEST)) * 130) * Math.PI) / 180;
   const point = x => [500 - 424 * Math.cos(angle(x)), 140 + 153 * Math.sin(angle(x))];
@@ -696,6 +702,7 @@ function openMap(opener) {
   const where = ringNeighbors().center.name;
   let h = `<div class="chart">${svg}</div><ol class="ring-legend" aria-label="Stops from left to right">${names}</ol>
   <p class="note">Kettle · ${esc(where)}. ${notes.map(esc).join(' ')}</p>`;
+  h += shoreServiceDetails(serviceStop);
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
   h +=
     '<p>Each beacon you light wakes a place and makes the Lantern Festival at the end of the year a little brighter.</p>';
@@ -709,6 +716,7 @@ function openMap(opener) {
     'paper'
   );
   $('#pX').focus();
+  if (serviceStop) focusIn('#service-' + serviceStop);
 }
 // ---- end of day ----
 function daySummary(td, day) {

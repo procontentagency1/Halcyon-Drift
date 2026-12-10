@@ -125,6 +125,7 @@ const TALK = [
 /* ================= story, friends, beacons, skills ================= */
 const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const BEACON_X = 1900;
+const LAGOON_X = 3600, MIRA_HOUSE_X = LAGOON_X + 167;
 const DOCKS = [{ id: 'harbor', x: HARBOR_X + 40 }, { id: 'beacon', x: BEACON_X + 40 }];
 const ROUTE1 = [HARBOR_X + 150, BEACON_X - 60];
 const GIFTABLE = ['driftwood', 'kelp', 'scrap', 'glass', 'scales', 'fillet', 'grilled', 'soup', 'riceball', 'tea'];

@@ -90,6 +90,7 @@ js/                   the game, split by topic; loaded in file-name order
   03c-surprises-data.js  0.5.2 weather odds, daily events, Penny’s letters
   03d-ring-data.js    0.6.3 home-water stops, ring distances and saved coordinate bounds
   03e-year-one.js     0.7.1 dishes, gear, sources and shared inventory rules
+  03f-shore-data.js   0.7.2 boardwalk bounds, stall hours and furnishings
   04-state.js         the saved state S: newState(), save(), load() and migrations
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
@@ -101,6 +102,8 @@ js/                   the game, split by topic; loaded in file-name order
   09-draw-sea.js      fish art, composing the sea scene, ambient life
   10-dive.js          the fishing mini-game
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
+  11b-boardwalk.js    pier movement, interactions and shore save validation
+  11c-draw-shore.js   cached boardwalk and lagoon art
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
   12c-surprises.js    0.5.2 weather, events, mailbox, Penny, Rusty and playtest tools
@@ -109,6 +112,7 @@ js/                   the game, split by topic; loaded in file-name order
   13-loop.js          update loop (sailing, new day, docking), render loop, adaptive quality
   14-hud.js           HUD and item icons
   15-panels.js        the modal panel and most panels (harbor, bag, cook, craft, sleep, helm, settings)
+  15b-shore-services.js  night stall, service statuses and Mira’s relocation notice
   16-friends-days.js  friends, skills, logbook, Beacon One, map, day summary, dialogue scenes
   17-guide.js         first-voyage guide and one-time tips
   18-sound.js         generative music, ambience, sound effects
@@ -142,6 +146,7 @@ tests/                browser tests (Playwright); run with `npm test`
   22-hud-layout       0.6.3.1 Screen layout: Button size, Hand, Ring bar, Minimal screen, the one-time hint
   23-economy          0.6.3.2 fuel and hull use, the free tow, first-week fuel, quantity buttons, earned · spent, Bag place
   24-year-one         crops, shop, galley, requests, sources and save transfer
+  25-boardwalk        shore entry and exit, touch walking, reload, stall and furniture
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file

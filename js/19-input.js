@@ -136,6 +136,8 @@ const cvUp = e => {
   }
   if (scene === 'cabin' && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 12 && !paused)
     cabinTap(e.clientX, e.clientY);
+  else if (scene === 'shore' && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 12 && !paused)
+    shoreTap(e.clientX, e.clientY);
   else if (scene === 'sea' && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 12 && !paused)
     seaTap(e.clientX, e.clientY);
   downAt = null;
@@ -181,7 +183,8 @@ addEventListener('keydown', e => {
     e.preventDefault();
   } else if (e.key === 'g' || e.key === 'G') onAction(true);
   else if (e.key === 'e' || e.key === 'E') {
-    scene === 'cabin' ? leaveCabin() : enterCabin();
+    if (scene === 'cabin') leaveCabin();
+    else if (scene === 'sea') enterCabin();
   } else if (e.key === 'm' || e.key === 'M') openMap(e.target instanceof HTMLButtonElement ? e.target : undefined);
   else if (e.key === 'b' || e.key === 'B') openBag();
   else if (e.key === 'l' || e.key === 'L') openLog();

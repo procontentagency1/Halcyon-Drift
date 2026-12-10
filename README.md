@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.7.1 "Year one complete, part 1"**.
+A personal side project by Ardy. Current version: **alpha 0.7.2 "The harbor boardwalk"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -12,6 +12,12 @@ A personal side project by Ardy. Current version: **alpha 0.7.1 "Year one comple
 - **How the code works and the rules for changing it:** `AGENTS.md`
 - **What changed in each version:** `CHANGELOG.md`
 - **Design (the full game plan and every decision):** `docs/DESIGN.md`
+
+## Walking Lantern Harbor
+
+Dock at Lantern Harbor and choose **Step ashore**. Move with the lever, tap the pier, or use A/D or
+the arrow keys. F or Space uses the closest action and G uses the secondary action. Return to the
+gangway and choose **Board the Kettle**.
 
 ## Run it
 

@@ -236,11 +236,11 @@ function pipIndoors() {
   PIP.x = S.pip.follow ? clamp(CH.x + 18, FLOORS[CH.f].x0 + 4, FLOORS[CH.f].x1 - 4) : 47;
 }
 // drawn in boat-local units, inside drawBoat's transform
-function drawPip(c, P, cut) {
-  if (!S.leg.tarp) return;
+function drawPip(c, P, cut, ashore) {
+  if (!S.leg.tarp && !ashore) return;
   const indoor = cut && scene === 'cabin',
-    x = indoor ? PIP.x : PIP.rx,
-    y0 = indoor ? FLOORS[PIP.f].y : -140,
+    x = ashore?.x ?? (indoor ? PIP.x : PIP.rx),
+    y0 = ashore?.y ?? (indoor ? FLOORS[PIP.f].y : -140),
     hop = PIP.cheer > 0 ? Math.abs(Math.sin(T * 9)) * MO(4, 1.5) : PIP.amt ? Math.abs(Math.sin(PIP.walk * 3)) * 0.8 : 0,
     y = y0 - hop,
     sleep = pipAsleep(),
@@ -518,7 +518,7 @@ function drawCat(c) {
 }
 function catTap(wx, wy) {
   if (!catAround() || Math.abs(wx - CAT.x) > 13 || wy < CAT.y - 13 || wy > CAT.y + 5) return false;
-  if (canVisitMira()) openHarborCat();
+  if (atLanternHarbor()) openHarborCat();
   else toast('Sail closer and slow down to visit the harbor cat.');
   return true;
 }

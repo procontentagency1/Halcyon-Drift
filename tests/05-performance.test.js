@@ -10,6 +10,7 @@ const SCENES = [['harbor', { t: 20 * 60, x: 470 }], ['sea', { t: 21 * 60, x: 150
   ['weather fog at the west edge', { t: 8 * 60, x: -595, weather: 'fog', budget: BUDGET.sea }],
   ['right edge at night', { t: 23 * 60, x: 6075, budget: BUDGET.flats }],
   ['Ondo in the Shallows with three pets', { t: 11 * 60, x: 900, day: 3, pets: true, budget: BUDGET.sea }],
+  ['boardwalk with rain at dusk', { t: 19 * 60, x: 470, weather: 'rain', shore: true, budget: BUDGET.harbor }],
   ['cabin with the third berth', { t: 11 * 60, x: 470, day: 4, pets: true, cabin: 1, budget: BUDGET.cabin }]];
 // counts every CanvasRenderingContext2D method call on the page
 const COUNT = `(() => { window.CC = { n: 0 }; const P = CanvasRenderingContext2D.prototype;
@@ -35,11 +36,14 @@ module.exports = async (t, H) => {
       }
       S.wx = o.weather || 'clear';
       S.ev = o.surprise ? { id: o.surprise, day: S.day, x: o.x + 160, stage: 'ready', passenger: false } : null;
-      if (HD.scene === 'dive') HD.setScene('sea'); if (o.cabin && HD.scene !== 'cabin') HD.enterCabin(); if (!o.cabin && HD.scene === 'cabin') HD.leaveCabin(); if (o.dive) HD.startDive(); }, sc);
+      if (scene === 'shore') boardKettle();
+      if (HD.scene === 'dive') HD.setScene('sea'); if (o.cabin && HD.scene !== 'cabin') HD.enterCabin(); if (!o.cabin && HD.scene === 'cabin') HD.leaveCabin(); if (o.dive) HD.startDive();
+      if (o.shore) { S.intro = 1; stepAshore(); }
+    }, sc);
     // A scene swap can also move and zoom the camera. Wait for the actual scene and view to settle
     // before warming their caches, even when browser scheduling makes the transition take longer.
-    await p.waitForFunction(({ cabin, dive }) => {
-      const expected = cabin ? 'cabin' : dive ? 'dive' : 'sea';
+    await p.waitForFunction(({ cabin, dive, shore }) => {
+      const expected = shore ? 'shore' : cabin ? 'cabin' : dive ? 'dive' : 'sea';
       const target = cabin ? HD.S.boatX + CABIN_CENTER - VW / 2 : seaCameraX();
       return HD.scene === expected && !fadeTo && Math.abs(zoomT - (cabin ? 1 : 0)) < 0.01 &&
         Math.abs(camX - target) < 2;

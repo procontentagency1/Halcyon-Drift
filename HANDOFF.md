@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.1 released; next: the 0.7.2 boardwalk spec).
+**Last updated: 10 December 2026** (0.7.2 boardwalk released; next: 0.7.3 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,11 +94,19 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.1 Year one complete, part 1**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.2 The harbor boardwalk**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
+
+The [0.7.2 boardwalk spec](docs/design/harbor.md#072-lantern-harbor-boardwalk-spec)
+and [night cook sheet](docs/design/world.md#night-cook-character-sheet-072-proposal) were approved
+on 10 December 2026. The owner approved the public 0.7.2 release.
+The full browser suite passed 622 checks across 26 files. The dusk boardwalk benchmark
+used 571 canvas calls per frame against the harbor budget of 2,400. The economy simulator passed.
+The owner’s phone playtest checks dock-to-pier movement, stairs, the lagoon crossing, panel legibility
+and the two new music cues. Prepare the 0.7.3 festival, calendar, and friendship spec next.
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:
@@ -135,7 +143,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.2 (released) | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
-| **0.7.2 (next)** | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
+| 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
@@ -160,7 +168,9 @@ the canvas budgets. Shop and galley captures were checked at 390×844, 360×640,
 The owner’s 0.6.3 phone screenshot showed that a disabled Slipway job displayed its total cost
 without the coin and material shortfalls. The 0.7.1 follow-up adds these hints to shop, Slipway,
 Pell and Ondo panels. The release includes the HUD and running-cost fixes through 0.6.3.3.
-The owner approved the public 0.7.1 release. Physical phone feedback on the new economy is still open.
+The owner approved the public 0.7.1 release. GitHub Pages deployed commit `4670e8b`. A public
+browser check confirmed the menu version, Screen layout and engine purchase hints. Physical phone
+feedback on the new economy is still open.
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
@@ -261,19 +271,12 @@ here, each with the version it blocks.
   a distinct silhouette, palette, clothes, hair, age and a prop from their job, using the body kit and
   the cast table (`docs/design/world.md`, How people look); bring the new buildings
   (Ondo's boat and the like; Mira's house in 0.7.2, when it moves) up to the soft, textured look of the old harbor.
-  **Done in 0.6.1** except Mira's house (0.7.2).
+  **Done in 0.6.1** for the harbor cast and in 0.7.2 for Mira’s house.
 
 ## Known issues and limits
 
 Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
 
-- **The twins and Mira's house hide behind the Kettle when she is docked at Lantern Harbor** (found
-  10 December 2026, since 0.6.0): their spots (`HARBOR_X + 97`, `MIRA_HOUSE`) fall behind her hull,
-  so a tap there hits the Kettle or her mailbox. Sailing a little east or west of the dock shows them,
-  and the harbor panel's "Visit Kiki and Bas" button still works. Fix when Mira moves to the Mesas lagoon (0.7.2) and the
-  harbor boardwalk is laid out; ask the owner if it should be fixed sooner.
-
-- Only Spring crops exist. In the other seasons the seed stall says seeds arrive with the next update.
 - On a very short view (about 560×283, the game inside another app), the first-voyage tip card can
   cover the Bag button until it is closed (0.6.2). Normal phones are clear.
 - `backdrop-filter` blurs behind the glass HUD pieces; check on a slow phone that it costs nothing

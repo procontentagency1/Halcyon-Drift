@@ -36,6 +36,7 @@ function update(dt) {
   updateSurprise();
   if (scene === 'sea') updateSea(dt);
   else if (scene === 'dive') updateDive(dt);
+  else if (scene === 'shore') updateShore(dt);
   else updateCabin(dt);
   const tgt = scene === 'cabin' ? S.boatX + CABIN_CENTER - VW / 2 : seaCameraX();
   camX = lerp(camX, tgt, 1 - Math.exp(-dt * MO(4, 2.4)));
@@ -151,8 +152,10 @@ function collect(p) {
    the big button runs the first, the small one beside it the second. Taps on the
    picture (19-input.js) reach everything else, so nothing hides behind anything. */
 function actions() {
+  if (scene === 'shore') return shoreActions();
   if (scene === 'sea') {
-    if (!S.leg.tarp) return [{ label: 'Uncover', run: uncover }];
+    const ashore = canStepAshore() ? [{ label: 'Step ashore', run: stepAshore }] : [];
+    if (!S.leg.tarp) return [{ label: 'Uncover', run: uncover }, ...ashore];
     if (fogTurn.active) return [];
     const source = nearbyYearSource();
     const dk = nearDock(),
@@ -162,7 +165,12 @@ function actions() {
         label: source.tool ? 'Gather ' + ITEMS[source.item].name : 'Collect wash-up',
         run: () => gatherYearSource(source)
       });
-    if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: () => openDockConfirm(dk) });
+    if (dk)
+      l.unshift({
+        label: dk.id === 'beacon' ? 'Visit Pell' : dk.id === 'lagoon' ? 'Visit Mira' : 'Dock',
+        run: () => openDockConfirm(dk)
+      });
+    if (B.docked && ashore.length) l.splice(1, 0, ...ashore);
     if (needsTow()) l.unshift({ label: 'Call a tow', run: towHome });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
     if ((S.pip.find || pipHungry()) && Math.abs(B.v) < 40)
@@ -203,6 +211,7 @@ function dock(d = nearDock() || DOCKS[0]) {
   S.boatX = d.x;
   save();
   if (d.id === 'beacon') openBeacon();
+  else if (d.id === 'lagoon') openMira();
   else {
     finishFisherTow();
     openHarbor();
@@ -245,9 +254,14 @@ function newDay(pass) {
   save();
 }
 function passOut() {
+  const wasAshore = scene === 'shore';
+  if (wasAshore) {
+    cancelShoreWalk();
+    S.shore = null;
+  }
   const pellTow = hrt('pell') >= 3;
   let lost = 0;
-  if (S.hold.length && !pellTow) {
+  if (S.hold.length && !pellTow && !wasAshore) {
     lost = Math.ceil(S.hold.length * 0.1);
     S.hold.splice(0, lost);
   }
@@ -261,8 +275,10 @@ function passOut() {
   B.v = 0;
   newDay(true);
   panel(
-    'Towed home',
-    `<div class="wren">You fell asleep at the wheel. ${pellTow ? 'Old Pell spotted the Kettle drifting and towed you home, careful as anything. Nothing spoiled.' : atHome ? 'Marisol found you snoring at the dock.' : 'Old Pell spotted the Kettle drifting and towed you home.'}</div><p>${lost ? `${lost} fish spoiled overnight. ` : ''}You wake up a little stiff with ${S.stamina} energy. Try to sleep in your bed before 2 AM.</p><button class="btn big" data-close>Start the day</button>`
+    wasAshore ? 'Back aboard' : 'Towed home',
+    wasAshore
+      ? '<p>Marisol walked you back to the Kettle after you nodded off on the pier.</p><button class="btn big" data-close>Start the day</button>'
+      : `<div class="wren">You fell asleep at the wheel. ${pellTow ? 'Old Pell spotted the Kettle drifting and towed you home, careful as anything. Nothing spoiled.' : atHome ? 'Marisol found you snoring at the dock.' : 'Old Pell spotted the Kettle drifting and towed you home.'}</div><p>${lost ? `${lost} fish spoiled overnight. ` : ''}You wake up a little stiff with ${S.stamina} energy. Try to sleep in your bed before 2 AM.</p><button class="btn big" data-close>Start the day</button>`
   );
 }
 function transition(fn) {
@@ -278,6 +294,7 @@ function render() {
   spBudget = 3;
   if (scene === 'dive') renderDive(P);
   else if (scene === 'cabin') renderCabin(P);
+  else if (scene === 'shore') renderShore(P);
   else renderSea(P);
   if (fade > 0) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);

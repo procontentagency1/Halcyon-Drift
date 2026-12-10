@@ -84,6 +84,16 @@ function tips() {
     }
   };
   once(
+    'step-ashore',
+    canStepAshore() && B.docked && S.leg.tarp && !G.el?.matches(':not([hidden])'),
+    'At the harbor berth, choose Step ashore to walk the pier.'
+  );
+  once(
+    'shore-walk',
+    scene === 'shore' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
+    'Use the lever or tap to walk. Return to the gangway to board the Kettle.'
+  );
+  once(
     'ring',
     scene === 'sea' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
     "The ring bar shows what lies either way. Tap it to open Wren's chart."

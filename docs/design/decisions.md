@@ -414,3 +414,8 @@ free tow stays as a choice (0.6.3.3).
 Sea corn and Sea wheat carry into Autumn and count once each. Ondo supplies Pearlberry until the
 Flower Festival begins in 0.7.3. The item-web check covers inventory commodities. Seed packets,
 equipment, and furniture are checked through planting, equipping, and placement.
+
+**10 December 2026, approved by the owner:** build the 0.7.2 boardwalk spec. The night cook joins the
+visible cast alongside the seven friendship profiles. Her first menu is Kelp soup and Moonleaf tea;
+the recipe count stays at sixteen. Mira moves to Coral Mesas Lagoon while the harbor cat and Rusty
+keep their existing homes.

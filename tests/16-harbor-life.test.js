@@ -58,17 +58,18 @@ module.exports = async (t, H) => {
   const beforePets = await p.evaluate(() => HD.S.coins);
   await p.getByRole('button', { name: 'Meet Rusty’s puppy' }).tap();
   await p.locator('[data-pet-accept]').tap();
-  await p.evaluate(() => openHarbor('mira'));
+  await p.evaluate(() => { HD.S.leg.rest.engine = 1; HD.S.boatX = LAGOON_X; lastZone = S.zone = zoneAt(LAGOON_X); openMira(); });
   await p.locator('[data-pet-offer=rescued]').tap();
   await p.locator('[data-pet-accept]').tap();
   t.eq(await p.evaluate(() => [petsAboard().length, HD.S.coins]), [2, beforePets], 'the puppy and turtle use the two starter places and cost no donation');
-  await p.evaluate(() => openHarbor('tobi'));
+  await p.evaluate(() => { HD.S.boatX = DOCKS[0].x; openHarbor('tobi'); });
   await p.locator('#rest-petCorner button').tap();
   t.eq(await p.evaluate(() => [HD.S.leg.pend, petLimit()]), ['petCorner', 2], 'Pet Corner takes overnight to finish');
   await p.evaluate(() => {
     HD.newDay(false);
     HD.S.time = 600;
-    openHarbor('mira');
+    HD.S.boatX = LAGOON_X;
+    openMira();
   });
   t.eq(await p.evaluate(() => petLimit()), 3, 'the finished berth opens slot three');
   await p.locator('[data-pet-offer=tabby]').tap();
@@ -80,6 +81,7 @@ module.exports = async (t, H) => {
     W.pick = [];
     HD.S.hold = [{ id: 'glassfin', stars: 1, size: 10 }];
     HD.S.time = 600;
+    HD.S.boatX = DOCKS[0].x;
     openHarbor('friends');
   });
   await p.getByRole('button', { name: 'Visit Kiki and Bas' }).tap();

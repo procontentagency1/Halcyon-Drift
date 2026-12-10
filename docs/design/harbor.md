@@ -212,13 +212,7 @@ people and buildings, the same action buttons.
   Penny's post nest, the musholla, the chapel and the festival square. Friends stand and walk there on
   their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
   opens them.
-- **Stage A arrival and controls, proposed for the 0.7.2 spec.** Approach the dock and confirm
-  Dock as usual. Once the Kettle is moored, an explicit Step ashore action starts the boardwalk
-  scene at her gangway. Reuse the cabin movement controls (lever on phone, left and right on
-  keyboard) and walk-to for taps on the pier. A visible prompt or a tap near a person or shop
-  entrance opens their interaction sheet. Close it to resume at the same point on the pier.
-  Return to the gangway and choose Board the Kettle to get back. The boat remains moored until
-  the player boards, and daily routines continue while walking.
+- **Stage A details:** see the [0.7.2 boardwalk spec](#072-lantern-harbor-boardwalk-spec).
 - **Stage B, interiors (0.11.1):** two or three buildings to walk into, Marisol's shop first; the others
   stay panels with a picture.
 - **Watch:** the canvas budget (cache the boardwalk like the cabin), tap targets for doors and people
@@ -248,6 +242,206 @@ the moon instead of named days.
   Try one optional sea cave and trial Throttle Up on the new stretch. See
   [Exploration and repeat visits](sea.md#exploration-and-repeat-visits) and [Sailing speed](sea.md#sailing-speed).
   The cave is optional for the main story. Keep the festival and Beacon Two milestones in scope.
+
+### 0.7.2 Lantern Harbor boardwalk spec
+
+**Approved by the owner on 10 December 2026.**
+
+One new playable system: a walkable harbor. The other pieces are the sanctuary move, a walking
+pet, visible town progress, the night stall, map hours, rumours, and six pieces of furniture.
+Scope follows the [Build plan](../DESIGN.md#build-plan), [the home waters](world.md#the-shape-of-the-world-decided-10-december-2026),
+[Visible progress](building.md#visible-progress-decided-8-december-2026) and [Content targets](depth.md#content-targets-per-version).
+
+#### Arrival, walking and leaving
+
+1. Sail into the existing Lantern Harbor berth and choose **Dock**. Confirming moors the Kettle and
+   opens the harbor sheet with a prominent **Step ashore** button. After closing the sheet,
+   the same action remains available while moored. Treat the starting berth as moored once the
+   opening letter closes. Offer the same secondary action there while keeping Uncover as the
+   primary action until the tarp comes off. Keep the direct service tabs available while moored.
+2. **Step ashore** spawns the player at the gangway on the lower pier. Keep the Kettle visible at
+   its berth from the gangway. The walkable space uses its own side-on camera and local coordinates.
+   Use a lower pier from x=0 to x=600, the gangway at x=300, and an upper walk from x=420 to
+   x=560 linked by stairs at x=430. At the default phone scale, aim for roughly 200 world units
+   in view. Start with the cabin’s 40 world units per second walking speed, so the full pier takes
+   roughly 15 seconds to cross. The camera scrolls through all three connected sections.
+
+   | West to east | Landmarks and what they do |
+   |---|---|
+   | West pier | Tobi's slipway opens the existing job sheet. Rusty and Tobi use their current interactions. Put a repaired skiff and lamps in view here. |
+   | Central pier | The Kettle gangway, Marisol's shop, the existing request board and Penny's post nest. The board opens the same Requests tab. Tapping Penny's nest opens existing mail, without redelivering it. |
+   | East pier | Kiki and Bas's moored houseboat, their usual play spot, the evening stall and the festival square. A short upper walkway reached by one signed staircase holds the boarded Beacon Guild house, the musholla and the chapel. The scenery and signs establish the places through ordinary daily life. The square is a walkable meeting spot ahead of the festivals in 0.7.3. |
+
+3. On phone, move with the left lever and act with the right ring. Tap the path to walk there,
+   or tap a door or person to approach them and interact on arrival. PC uses A/D or left/right
+   and click-to-walk. F or Space operates the primary action, and G operates the secondary. At the stairs offer **Go up** / **Go down**.
+   The camera follows horizontally, stops at both ends and frames the stairs and landings. A new tap,
+   steering, a panel or a scene change cancels a queued interaction. Validate the target again on
+   arrival so a resident who has moved or a shop that has closed cannot be opened from stale input.
+4. Use one primary action and one secondary where eligible. At the gangway, **Board the Kettle**
+   has priority. When two services overlap, the direct tap chooses the intended service and the
+   secondary action remains reachable. Use the existing bottom sheets for shops, conversation,
+   gifts and requests. Close the sheet to the same position and return keyboard focus to the
+   interaction when possible. Door signs show where the service is and when it opens if closed.
+   Save an indoor camera and navigable shop rooms for Stage B in 0.11.1.
+5. Walk back to the gangway and choose **Board the Kettle**. Resume aboard, stationary at the same
+   berth. Walking uses the existing day clock while sheets pause it. Walking carries no fuel,
+   hull wear or stamina charge. At 2:00 the existing late-night recovery handles the player once
+   and clears any queued walk or interaction. The gangway remains usable at every hour and while
+   Tobi has an upgrade pending. The Menu, Bag, Log and Map still work with their existing shortcuts.
+
+Phone layout sketch, landscape. The labels below identify the corresponding controls and world art.
+
+```text
+╭─────────────────────────────────────────────────────────╮
+│ [11:40 AM]         [energy · fuel · hull]         [Menu] │
+│                                                         │
+│          Tobi's          Marisol's         Request board│
+│                            ▾                            │
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━👤━━🐾━━━━━━━━━━━━━━━ pier ━━━━━━ │
+│    Kettle ← gangway            [Talk to Marisol]         │
+│    [◀ lever ▶]                            [Open shop]   │
+╰─────────────────────────────────────────────────────────╯
+```
+
+Keep the existing safe-area HUD and settings for left-hand play, large controls, text size and
+Minimal screen. Give interactive objects touch targets of at least 44 CSS pixels and prioritize them
+above the path, scenery and pets. At 360×640 stack action labels if needed and keep the walkable
+strip visible. At 844×390 and 560×283 keep both thumbs clear of the sheet close control. Provide a
+text name for each action and use the same focus and Escape rules as the existing sheets.
+
+#### Services and people
+
+- **Existing routines.** Marisol, Tobi and the twins keep their daily work, weather and heart
+  scene data. Map their existing routine stops onto boardwalk positions, including sheltered ones.
+  Conversations follow the resident. Service availability follows the business, using one schedule
+  to decide both chart status and commerce. In Stage A, preserve unrestricted hours already offered
+  by existing shops. Mark the request board and fuel service as available whenever their current
+  game rules allow access. Keep breakwater and Observatory signs as **Boarded** until their scheduled
+  versions. Keep the harbor's favor, gifting and quest progress tied to the existing resident IDs.
+- **Mira at Coral Mesas Lagoon.** Use the existing stop at sea coordinate 3600 and give it a visible
+  short jetty with a safe centered berth. The restored engine is still required to reach the eastern
+  home waters. Open her adoption and care sheet from that berth, with the same pet roster, capacity,
+  adoption dates, prices and conditions. Move her meeting, gifts and request delivery there.
+  Split the current shared proximity rule so Harbor cat visits, Rusty’s puppy and the twins
+  continue at Lantern Harbor. Keep a prior Mira request in the accepted list and route it to the
+  lagoon when the engine is ready. Give the old Harbor Adoption entry a location marker and
+  **Show on chart** route until the first lagoon visit. Start offering new Mira requests when
+  the engine patch is complete. Redraw her house with plank texture, shingled roof, window
+  glow, a shallow fenced run and a shelter by the dock. Keep a clear passage for Ondo on her
+  existing visit days. Ondo keeps her earlier Shallows stops until the first sanctuary visit, then
+  trades west of the new jetty on the same schedule. This version adds a landing and adoption
+  sheet at the lagoon.
+- **One companion ashore.** The first aboard adopted pet follows by default. The player can choose
+  one aboard pet, Pip or Stay aboard from the existing Pets panel. If a chosen pet is with Mira,
+  use the next aboard companion or Pip when his existing Follow me setting is enabled. With
+  Stay aboard or with no eligible companion the player walks alone. After stair transitions the
+  companion catches up from offscreen. It stays out of hit areas and residents can greet it by name. Rate-limit those
+  greetings with the existing daily conversation rules. Reuse hunger, care and placement data.
+- **Visible progress.** When Tobi's first overnight restoration completes, add a finished skiff and
+  clear the slipway's work clutter. When the engine patch completes, hang lanterns at the gangway and
+  along the east pier. At Beacon One's lighting, switch on a second row of warm lamps on the upper
+  walk and set out a communal bench. Read those existing milestones directly, including after
+  importing an old save. Unlock no trade or route through the decorations. Named giving projects and
+  their giving box follow the existing 0.9 rollout.
+
+#### Evening stall and chart
+
+- **Evening service.** The night cook lives on the houseboat with Kiki and Bas. Her
+  [proposed character sheet](world.md#night-cook-character-sheet-072-proposal) is in World. The stall
+  serves from 17:00 inclusive to 00:00 exclusive, including rain under its canvas. During opening hours
+  an exterior **Visit night stall** panel offers existing Moonleaf tea for 12 coins (+15 energy)
+  and Kelp soup for 65 (+50). Buying adds one existing item to the Bag. Its price exceeds the sale
+  price, and purchases grant no cooking unlock. The menu sign shows the next opening when closed.
+  World describes a noodle stall. Offer the existing soup as its first hot bowl and schedule noodles
+  and recipe gifts with a later recipe batch. This preserves the cooking recipe count.
+- **Rumours.** While the stall is open, ask once per game day for a free hint from a small eligible
+  pool. Select deterministically by voyage and day. Store the day and ID so repeated visits and
+  reloads show that day's answer. The six starting topics cover Shallows fishing after the opening,
+  Pell’s tackle at Beacon One,
+  full-moon fish on the Flats after the engine patch, log jams and kelp beds as separate tips once
+  the player has the tools, and the lagoon adoption stop once reachable. Validate the
+  truth of each hint at writing time. Show a place or a fish name only when the player can learn it
+  in the current story. A rumour makes no purchase, map reveal, tracked goal or unlock. The later
+  Legends page can use the stable IDs. Write the actual lines after character review.
+- **Chart.** On Wren's chart, each discovered stop gets a compact service list with **Open**,
+  **Closed · opens [time]**, **Only on [visit days]**, or **Boarded**. Use text as well as a color
+  cue. Calculate next opening and local signs from the same service record. Show the known Mira
+  destination as soon as the old adoption sign points to it and keep the chart's manual sailing.
+  Show the full status in the expanded stop detail and keep the ring bar focused on navigation.
+  Update at the clock boundary and when a sheet is reopened. A closed shop leaves the corresponding
+  harbor gangway, roaming conversations and other services accessible.
+
+#### Content, presentation and first visit
+
+| Count | 0.7.2 target |
+|---|---:|
+| Existing friendship profiles | 7 |
+| Distinct people visible, including the new stallkeeper | 8 |
+| Fish | 13 |
+| Cooking recipes | 16 |
+| Crafting recipes | 15 |
+| Furniture | 34 |
+| Festivals | 0 |
+
+The Depth plan currently says 7 people and World introduces the twins' mother here. Count the 7 friendship profiles and record the stallkeeper as an eighth person on screen, with her
+friendship arc scheduled separately. The terrain
+and content use the five shipped home-water stops. New ring arcs, side places and quiet/awake town
+builds begin in their scheduled chapter releases. Lantern Harbor already offers a staffed harbor,
+fuel and a notice board. Its first festival follows in 0.7.3.
+
+| Furniture ID and label | Slot | Price | Comfort | Shop |
+|---|---|---:|---:|---|
+| `pierbookend` · Pier bookends | small | 120 | +1 | Marisol |
+| `awningrunner` · Awning runner | rug | 175 | +2 | Marisol |
+| `harborchartframe` · Framed harbor chart | wall | 180 | +2 | Marisol |
+| `jettypot` · Glazed jetty pot | plant | 190 | +2 | Marisol |
+| `teatray` · Stall tea tray | small | 145 | +2 | Marisol |
+| `wharflamp` · Wharf wall lamp | wall | 270 | +3 | Marisol |
+
+All six use compatible cabin slots, one purchase per tap and the existing price shortfall hints.
+The wharf lamp adds one light. Add an inventory icon and a placed sprite for each.
+
+Use existing harbor music as the base boardwalk cue, blending to a short brushed-plank and kettle
+motif while the evening stall is open. Give the lagoon a soft water-and-reed motif in the zone music
+because the landing is new. Compose both motifs in the existing sound system and preserve the user's
+volume settings. Add a short wood step on direction changes at walking cadence, a gangway creak at
+transition and a cup clink when opening the stall. Reduce motion uses steady lantern lights, cuts
+idle movement and snaps camera recenters. Keep any decorative panning out of required interactions.
+
+First-time tips use the existing guide with one at each first encounter: after mooring (walk ashore),
+on the pier (move, interact, and reboard) and at the first closed door (hours on the chart). Show
+Mira's move through the existing adoption entry and a short note from her for prior Harbor visitors.
+Gate tips so day-one restoration prompts still come first. Record one clear before/after phone view
+of the slipway and old sanctuary, then compare the same pier at dawn, dusk and after the milestones.
+
+#### Save, validation and build sequence
+
+- Save an optional `shore: { berth: "harbor", floor, x }` record with a stable berth ID and
+  finite local x. The saved boat position continues to use the existing field. Reload ashore only
+  when the record names Lantern Harbor and the saved boat position resolves to its berth. Clamp the local x to the floor bounds and fall back to
+  the gangway for an unknown floor in an otherwise valid harbor save. With invalid mooring data,
+  clear shore state and use normal boat resume. Save no open sheets, pending tap path or camera state.
+- Save the optional chosen companion ID, first lagoon visit / move notice state and
+  `stallRumour: { day, id }` in each voyage. Default new fields when loading older saves, keep
+  existing adoption dates and location-independent progress, and validate day, floor, IDs and
+  values on import. If the rumour or selected pet is absent or unavailable, resume with today's
+  eligible list or the companion fallback. Verify separate voyages do not share any of these flags.
+- **Part A, movement.** Moor, disembark, walk both tiers, interact with existing services, reboard
+  and reload. Test a new voyage and a pre-0.7.2 save, near and far taps, two overlapping targets,
+  resize, keyboard, leaving while an upgrade is pending, and passing out close to 2:00.
+- **Part B, harbor life.** Move Mira, run her adoption and request flow, add the follower and the
+  visible milestones. Test the early engine gate, old saves with all pet slots occupied, companion
+  fallback, shelter routines, cat and puppy events at the harbor, existing heart scenes and every
+  map-to-dock route. Compare screenshots
+  before and after all three harbor milestones.
+- **Part C, stall, hours and content.** Test 16:59/17:00/23:59/00:00 and rain, closed chart text,
+  one rumour per day including reload/export/import, shortfalls, two meals added to the Bag one at
+  a time, furniture placement and save. Run the item-web and the full Playwright suite at internal
+  checkpoints. Keep each active boardwalk view under the existing harbor budget of 2,400 canvas
+  calls per frame, using cached architecture, people and pet poses. Test 390×844, 360×640,
+  844×390, 560×283 and 1280×720, including both hand settings and Reduce motion. The owner checks
+  legibility, walking feel and sound on a physical phone before the single 0.7.2 release.
 
 ## Shops and convenience (decided 8 December 2026)
 

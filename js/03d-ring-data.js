@@ -12,7 +12,7 @@ const SEA_STOPS = [
   { id: 'breakwater', name: 'Breakwater', short: 'Breakwater', x: -260, zone: 0, mark: '⌂' },
   { id: 'harbor', name: 'Lantern Harbor', short: 'Harbor', x: DOCKS[0].x, zone: 0, mark: '⚓' },
   { id: 'beacon', name: 'Beacon One', short: 'Beacon One', narrow: 'Beacon', x: DOCKS[1].x, zone: 0, mark: '✧' },
-  { id: 'lagoon', name: 'Coral Mesas Lagoon', short: 'Mesas Lagoon', narrow: 'Mesas', x: 3600, zone: 1, mark: '≈' },
+  { id: 'lagoon', name: 'Coral Mesas Lagoon', short: 'Mesas Lagoon', narrow: 'Mesas', x: LAGOON_X, zone: 1, mark: '≈' },
   { id: 'observatory', name: 'Moonglass Flats', short: 'Flats', x: 5650, zone: 2, mark: '☾' }
 ];
 

@@ -46,6 +46,11 @@ function newState() {
     fuel: 100,
     hull: 60,
     boatX: HARBOR_X + 40,
+    shore: null,
+    shorePet: null,
+    lagoonVisited: false,
+    miraMoveNotice: false,
+    stallRumour: null,
     zone: 0,
     hold: [],
     items: { driftwood: 2, kelp: 1, riceball: 2, bait: 3 },
@@ -121,6 +126,7 @@ function load(d) {
     const friends = fresh.fr;
     S = Object.assign(fresh, o);
     S.boatX = resumeSailingPosition(S.boatX, !o.leg || !!S.leg?.rest?.engine);
+    S.shore = shorePosition(S);
     S.fr = { ...friends, ...S.fr };
     if (!validYearState(S)) S.year = yearState();
     if (!o.year && S.req?.fish && !S.req.done && S.req.day === S.day && validYearRequest(S.req)) {
@@ -204,6 +210,7 @@ function validImportedSave(data) {
   if (!Number.isFinite(data.time) || data.time < 360 || data.time > 1560 || !validSailingPosition(data.boatX))
     return false;
 
+  if (!validShoreSave(data)) return false;
   // Older saves may omit whole fields. Fields that are present must be safe for the game to use.
   const defaults = newState();
   for (const [key, value] of Object.entries(data)) {

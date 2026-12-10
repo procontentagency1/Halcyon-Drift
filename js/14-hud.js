@@ -244,7 +244,7 @@ function hud() {
   }
   const idle =
     !!SETS.minimal &&
-    scene === 'sea' &&
+    (scene === 'sea' || (scene === 'shore' && !SHORE_WALK.moving)) &&
     !paused &&
     !msg &&
     Math.abs(B.v) < 3 &&
@@ -272,17 +272,21 @@ function hud() {
   const hk = scene + '|' + deco + '|' + hot + '|' + dis + '|' + !label + '|' + !alt;
   if (hudKey !== hk) {
     hudKey = hk;
+    el.hudEl.classList.toggle('ashore', scene === 'shore');
     el.act.classList.toggle('hot', hot);
     el.act.disabled = dis;
     el.act.style.visibility = label ? '' : 'hidden'; // in the cabin, only when something is in reach
     el.act2.hidden = !alt;
-    el.cab.style.display = scene === 'dive' ? 'none' : '';
+    el.cab.style.display = scene === 'dive' || scene === 'shore' ? 'none' : '';
     setTxt(el.cab, scene === 'cabin' ? 'Go out' : 'Cabin');
     el.deco.style.display = scene === 'cabin' ? '' : 'none';
     el.deco.classList.toggle('on', deco);
     setTxt(el.deco, deco ? 'Done' : 'Decorate');
     el.lever.classList.toggle('dive', scene === 'dive');
-    el.lever.setAttribute('aria-label', scene === 'dive' ? 'Move the line up or down' : 'Sail left or right');
+    el.lever.setAttribute(
+      'aria-label',
+      scene === 'dive' ? 'Move the line up or down' : scene === 'shore' ? 'Walk left or right' : 'Sail left or right'
+    );
     el.bag.style.display = scene === 'dive' ? 'none' : '';
   }
 }

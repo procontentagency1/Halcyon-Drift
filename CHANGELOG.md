@@ -13,6 +13,28 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.7.2 The harbor boardwalk (December 2026)
+
+The spec is in `docs/design/harbor.md`.
+
+### Added
+
+- Step ashore at Lantern Harbor and walk the two levels of the boardwalk. Visit shops, the request
+  board and Penny’s post from the pier, then reboard at the gangway.
+- A selectable walking companion, harbor upgrades visible at the pier and six pieces of furniture.
+- The Night Stall with food and a daily rumour, and service availability on Wren’s chart.
+- Save and restore the player’s position on the pier, choice of companion and current rumour.
+
+### Changed
+
+- Mira’s adoption and boarding services moved to a new landing at Coral Mesas Lagoon. Existing
+  pets, their care state and requests carry forward.
+
+### Fixed
+
+- When the moored Kettle hid the twins or Mira’s entrance, the hull intercepted taps. The twins
+  now have boardwalk interactions and Mira has a separate lagoon berth.
+
 ## 0.7.1 Year one complete, part 1 (December 2026)
 
 The spec is in `docs/design/homestead.md`.

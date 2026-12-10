@@ -151,6 +151,7 @@ function paintNear(x, cvs, s, P) {
   } else x.clearRect(0, y0, cvs.width, y1 - y0);
   view(x, s);
   drawHarbor(x, P);
+  paintLagoonSanctuary(x, P);
   drawRingLandmarks(x);
   drawYearSources(x);
   drawRaft(x, P);

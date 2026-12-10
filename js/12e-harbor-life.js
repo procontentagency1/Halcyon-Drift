@@ -20,7 +20,10 @@ function ondoVoyage() {
   const routes = [900, 1340, 1110, 1550];
   const week = weekOf(S.day);
   return {
-    x: routes[(week * 2 + (moonDay === 6 ? 1 : 0)) % routes.length],
+    x:
+      S.leg.rest.engine && S.lagoonVisited
+        ? LAGOON_X - 150
+        : routes[(week * 2 + (moonDay === 6 ? 1 : 0)) % routes.length],
     seed: moonDay === 3 ? 'moonbean' : 'cauli',
     rare: week % 3 === 2 && moonDay === 6
   };
@@ -289,7 +292,7 @@ function ondoBoat(c) {
 }
 
 function openTwins(focus, gift) {
-  if (!canVisitMira()) return;
+  if (!atLanternHarbor()) return;
   const around = npcAwake('kiki');
   const blue = S.hold.some(fish => fish.id === 'glassfin' || fish.id === 'wrasse');
   const status =
@@ -320,7 +323,7 @@ function openTwins(focus, gift) {
     )
       return;
     const b = e.target.closest('[data-twin]');
-    if (!b || b.disabled || !canVisitMira() || !npcAwake('kiki')) return;
+    if (!b || b.disabled || !atLanternHarbor() || !npcAwake('kiki')) return;
     if (b.dataset.twin === 'race') {
       S.boatX = HARBOR_X + 40;
       B.v = 0;

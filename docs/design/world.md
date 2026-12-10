@@ -280,7 +280,7 @@ need to finish an act within its season.
 | The Tidefolk child (named in the 0.11.2 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
 | The blacksmith (to design in the 0.8 spec) | The breakwater, behind the forge, a short sail from the harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
 | The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 1 (0.7.5) |
-| The night cook (to design) | Lantern Harbor | Kiki and Bas's mother; a noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
+| The night cook | Lantern Harbor | Kiki and Bas's mother; runs the evening stall for soup, tea and rumours. Noodles and recipes follow with a cooking batch; she hosts the Sharing Moon | 0.7.2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
 | The last keeper (to design) | Spireback Atolls | Keeper of Beacon Seven | Chapter 7 |
@@ -295,6 +295,22 @@ residents over the chapters), and each new town gets 3 or 4. Every person gets a
 (silhouette, palette, clothes, hair, age, a prop from their work), a flaw and an arc. Fewer, deeper
 people beat many shallow ones. People are of more than one faith, living well together (see Faith and
 kindness).
+
+#### Night cook character sheet (0.7.2 proposal)
+
+| Field | Proposal |
+|---|---|
+| Role and place | The twins' mother runs the evening stall beside her family's houseboat at Lantern Harbor. Her roles are food service, a source of local rumours, recipe teaching as the roster expands, and hosting the later Sharing Moon. The stall sign uses Night Stall. Her name is a writing decision before implementation. |
+| Voice | Dry, attentive and matter-of-fact. She asks short questions and notices who else has come in. |
+| Vocabulary | Kitchen and pier words, especially broth, tide and bowl. She avoids grand speeches and formal titles. |
+| Want and need | She wants regular customers through the cold months and needs to let the neighbors help when the stall gets busy. |
+| Private weight and secret | The stall is financed by a rainy-day fund she thought she would need to leave town. She keeps the old folded passage ticket in her apron pocket. A later heart scene can tell that story. |
+| Ties | Mother of Kiki and Bas. Marisol sends her produce and Tobi repairs the stove when he can. |
+| Daily life | From 06:00 to 15:00 she is at home with her household or getting supplies. Prepares the stall from 15:00 to 17:00, serves from 17:00 to midnight, then heads home. Moves behind the awning when raining and leaves the service prompt reachable. |
+| Gift tastes for the later friendship arc | Loves Moonleaf tea for a slow evening, likes Sea wheat for noodles, feels neutral about Driftwood, and dislikes Scrap metal near food. |
+| Faith | She serves neighbors of both faiths, including people who arrive alone, through ordinary acts of hospitality. |
+| Later heart arc | Moves from doing every closing shift herself to asking a neighbor to run the kettle at the Sharing Moon. |
+| Look | Adult, short and broad, deep indigo headscarf and ochre apron with rolled sleeves. The silhouette reads by a ladle and apron pocket. Her idle motion is setting out a cup. |
 
 ### How people look: the body kit and the cast (decided 8 December 2026)
 

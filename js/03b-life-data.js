@@ -78,7 +78,7 @@ const PIP_FOOD = ['kelp'];
 Object.assign(NPCS, {
   mira: {
     name: 'Mira',
-    role: 'Looks after the animals at the end of the pier.',
+    role: 'Looks after the animals at Coral Mesas Lagoon.',
     loves: ['lettuce', 'tea'],
     likes: ['shell', 'radish'],
     hates: [],
@@ -212,7 +212,7 @@ Object.assign(NPCS, {
   }
 });
 Object.assign(ROUTINE, {
-  mira: [{ h: [8, 20], x: HARBOR_X + 166, pose: 'stand', dir: -1 }],
+  mira: [{ h: [8, 20], x: MIRA_HOUSE_X, pose: 'stand', dir: -1 }],
   kiki: [
     { h: [9, 15], x: HARBOR_X + 97, pose: 'stand' },
     { h: [15, 18], x: HARBOR_X + 61, pose: 'stand' }
