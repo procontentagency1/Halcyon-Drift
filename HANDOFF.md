@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.3.2 Easier running costs built on the work branch; next: the owner's go to release it, the phone playtest, then the 0.7.1 spec).
+**Last updated: 10 December 2026** (0.6.3.2 Easier running costs released; next: the owner's phone playtest, then the 0.7.1 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.3.2 Easier running costs** (a fix release after 0.6.3.1 A quieter screen, both on top of 0.6.3 The ring sea foundation, 10 December 2026; 0.6.3.2 waits for the owner's go to reach `main`). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.3.2 Easier running costs** (a fix release after 0.6.3.1 A quieter screen, both on top of 0.6.3 The ring sea foundation, 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -131,8 +131,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
 | 0.6.2 (released) | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
 | 0.6.3 (released) | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
-| 0.6.3.1 | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
-| 0.6.3.2 | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
+| 0.6.3.1 (released) | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
+| 0.6.3.2 (released) | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
 | **0.7.1 (next)** | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
