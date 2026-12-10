@@ -80,6 +80,8 @@ the home waters, beacons lit like Stardew's Community Center, every place with i
 on each route's far half, three levels of mystery, one dive site per place (`docs/design/world.md`).
 The sea as one ring sailed left and right by hand, fog around every dark beacon, and the way to the
 Moonwell in its middle (10 December 2026; `docs/design/sea.md`, `docs/design/world.md`).
+Dark towns, not locked towns: four towns open from day one and wake when their beacon is lit; fog
+only around the three secrets (10 December 2026; `docs/design/world.md`, `docs/design/sea.md`).
 
 ## 0.6.0 Friends and Pets (December 2026)
 

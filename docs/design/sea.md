@@ -14,8 +14,8 @@ planned for later. The sea cave is a proposal for testing tidal access at one lo
 | Lantern Shallows | Start | Always open | Glassfin, kelp, driftwood |
 | Coral Mesas | In the game | Warm lagoons | Velvet ray, coral |
 | Moonglass Flats | In the game | Glass blooms at night | Moonscale bream |
-| Fernwick Reeds | Beacon Three | Low tide shows the mudflats | Puffcod, clams, seeds |
-| Saltmarrow Wrecks | Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
+| Fernwick Reeds | Day one (Fernwick dark until Beacon Three) | Low tide shows the mudflats | Puffcod, clams, seeds |
+| Saltmarrow Wrecks | Day one; the old wrecks with Beacon Five | Low tide exposes the old wrecks, Wren's first boat among them | Scrap, engine parts, relics |
 | Kelp Cathedral | Beacon Six | Dark below | Lantern eels, song-pearls |
 | Spireback Atolls | Beacon Seven | Rough-sea days are rich | Starback tuna, storm glass |
 | The Moonwell | The first full moon after Beacon Seven | Behind an eternal storm until then | The Wayfins, the ending |
@@ -66,34 +66,47 @@ come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
 6. **Each arc has its own name banner on entry, sea colour, sky and music.**
 7. Running out of fuel or energy still means a friendly tow, as today.
 
-**The fog around every dark beacon.** The fog is what is left of the Long Dark. Every unlit beacon
-(from Beacon Two on) is wrapped in thick fog, which is why the towns lost each other for forty
-years. Sailing into it: the sky dims, the music softens, the view turns white, Pip or the player says
-a line ("Too thick to see. Grandpa never sailed this blind."), and the Kettle slows and turns back
-gently. No damage, no fuel lost, no cost of any kind; the player may sail to a fog edge any time.
+**Dark towns, not locked towns (decided 10 December 2026).** Like Stardew's town before the Community
+Center is restored, every town **exists and can be visited from day one**; its beacon changes it.
+Hush Atoll, Fernwick, Coralcourt and Saltmarrow are **dark towns** until their beacon is lit: the
+player can sail there, dock, meet people, trade a little, fish and dive. The full picture is in
+`docs/design/world.md`, Dark towns, not locked towns. Without a lit beacon an arc has no current, so
+with the first engine a far town costs real time and fuel: the engine ladder and the beacons make the
+trip easy, never a wall.
 
-- **Crossing it:** when a beacon's supplies are complete, the Wayfin calf leads the Kettle through
-  the fog. That first crossing is the beacon's adventure; on arrival the beacon lights, Beacon Night
-  begins, and that fog is gone for good.
+**Fog only around the secrets.** The fog is what is left of the Long Dark, and it now wraps only the
+three places nobody believes in: the Tidefolk village (Beacon Six), Spireback (Beacon Seven) and the
+Moonwell's storm. Sailing into it: the sky dims, the music softens, the view turns white, Pip or the
+player says a line ("Too thick to see. Grandpa never sailed this blind."), and the Kettle slows and
+turns back gently. No damage, no fuel lost, no cost of any kind; the player may sail to a fog edge
+any time.
+
+- **Crossing it:** when Beacon Six's or Seven's supplies are complete, the Wayfin calf leads the
+  Kettle through the fog. That first crossing is the beacon's adventure; on arrival the beacon
+  lights, Beacon Night begins, and that fog is gone for good.
 - **The order keeps itself.** A beacon's supplies (Wren's logbook pages) appear only once the beacons
   before it are lit, so no wall or rule is needed: Saltmarrow's supplies appear after Fernwick and
-  Coralcourt are lit, and so on.
-- **Beacon One is dim, not dark.** Pell kept it blinking weakly through all forty years, so it has no
-  fog and sits in the open home waters; relighting it with its first supplies in Spring is how the
-  player learns how beacons work. Pell is the one keeper who never gave up.
-- **Secret places stay secret:** the fog in front of the Tidefolk village and Spireback carries no
-  name on the ring bar or the chart until the player has heard of them.
+  Coralcourt are lit, and so on. A player can visit dark Saltmarrow in the first week, but lights it
+  fifth.
+- **Beacon One is dim, not dark.** Pell kept it blinking weakly through all forty years; relighting
+  it with its first supplies in Spring is how the player learns how beacons work. Pell is the one
+  keeper who never gave up.
+- **Secret places stay secret:** their fog carries no name on the ring bar or the chart until the
+  player has heard of them.
 
 **What the player can reach, step by step:**
 
 | When | Open |
 |---|---|
-| Day one | The home waters (the harbor, Beacon One, the Mesas lagoon, Moonglass Flats, the breakwater) and the open sea **left to Fernwick's fog** and **right to Hush Atoll's fog**, with fishing spots, rock pools, wrecks and dive sites on both arcs |
-| Beacon Two lit | Hush Atoll; the open sea on to Coralcourt's fog; the Moon Observatory, the forge and the Deep Caves in the home waters |
-| Beacons Three and Four | Fernwick and the left arc on to an unnamed fog; Coralcourt and the right arc on to Saltmarrow's fog |
-| Beacon Five | Saltmarrow and the sea on to an unnamed fog (the Tidefolk village) |
-| Beacon Six | Kelp Cathedral and the Tidefolk village; the last fog, around Spireback, can be reached from both sides |
+| Day one | The home waters (the harbor, Beacon One, the Mesas lagoon, Moonglass Flats, the breakwater); the sea **left to Fernwick** and on to an unnamed fog (Spireback), and **right past Hush Atoll, Coralcourt and Saltmarrow** to an unnamed fog (the Tidefolk village); the four towns dark |
+| Beacon Two lit | Hush Atoll wakes; the Moon Observatory, the forge and the Deep Caves in the home waters |
+| Beacons Three and Four | Fernwick and Coralcourt wake, in either order |
+| Beacon Five | Saltmarrow wakes; Beacon Six's supplies appear |
+| Beacon Six | The calf leads the way through the fog to Kelp Cathedral and the Tidefolk village; the last fog, around Spireback, can be reached from both sides |
 | Beacon Seven | Spireback: the ring is whole, and the seven beams cross above the storm in the middle |
+
+**While the game is built,** a town that has not shipped yet stays behind fog (Fernwick until 0.9,
+Coralcourt until 0.11, Saltmarrow until 0.12): a building scaffold, not the design.
 
 **The Moonwell, in the middle of the ring.** The middle is hidden by an eternal storm from day one:
 the "?" on Wren's chart, where the lines between his seven circles meet. Inside is calm water, the
@@ -124,9 +137,10 @@ Atoll comes in 0.7.4, led by Wren's letters; the Deep Caves after Beacon Two (0.
 The ring is one coordinate that wraps round (position modulo the ring's length), with zones and docks
 laid along it and each fog an edge the Kettle turns back from. That is simpler than separate routes
 and junctions. Unbuilt parts of the ring simply stay in fog until their version ships, so every
-release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to Hush
-Atoll through its fog, and Fernwick's fog on the left; the owner checks on a phone: "can I reach
-Beacon Two and sail back without getting confused, and does the fog feel like a promise, not a wall?"
+release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to dark
+Hush Atoll and its waking on Beacon Night, and the building fog on both sides; the owner checks on a phone: "can I reach
+Beacon Two and sail back without getting confused, does dark Hush feel cozy, and does its waking feel
+like a reward?"
 
 ### Exploration and repeat visits
 

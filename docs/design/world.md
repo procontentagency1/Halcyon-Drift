@@ -44,7 +44,7 @@ centred on the harbor, and that "seven chapters in order" felt like an RPG campa
    from anywhere at the base price, while towns that want a good pay more.
 2. **Beacons are our Community Center.** A beacon is lit by filling its **supplies** (Wren's logbook
    pages: fish, crops, meals, cave materials), whenever the player chooses. Full supplies bring
-   **Beacon Night**: the fog around it clears for good, its current lights, its town opens, the
+   **Beacon Night**: its town wakes up, its current lights, the
    calf grows, and the story scenes for it play. Story scenes come by themselves (arriving in a town,
    lighting a beacon, hearts), as Stardew's events do, never as a chain of tasks. The player sees
    **"Beacons 3/7"**, never the word "chapter", which stays a working term for the design and the
@@ -71,21 +71,62 @@ THE KETTLE + RAFT ... the player's home, which travels everywhere
 THE MOONWELL ........ the end of the story
 ```
 
-**The sea is one ring, and every dark beacon is wrapped in fog** (decided 10 December 2026, replacing
-"a lit half and a dark half" on each route; details in `docs/design/sea.md`, The chart: one ring of
-sea). From day one the player sails the home waters and the open sea left to Fernwick's fog and right
-to Hush Atoll's fog, with fishing spots, rock pools, wrecks and dive sites on the way. At a fog edge
-the Kettle turns back gently, without any cost. When a beacon's supplies are complete, the Wayfin
-calf leads the first crossing through its fog: that is the beacon's big moment, never a wall to
-grind, and the fog is gone for good. Each lit beacon opens the sea on to the next fog, until the ring
-is whole. Beacon One is dim, not dark: Pell kept it blinking for forty years, so it has no fog.
+**The sea is one ring, sailed left and right by hand** (decided 10 December 2026, replacing "a lit
+half and a dark half" on each route; details in `docs/design/sea.md`, The chart: one ring of sea).
+From day one the player can sail to the home waters and to **four dark towns**: Fernwick on the left;
+Hush Atoll, Coralcourt and Saltmarrow on the right. Fog wraps only the three secrets: the Tidefolk
+village, Spireback and the Moonwell. At a fog edge the Kettle turns back gently, without any cost;
+once Beacon Six's or Seven's supplies are complete, the Wayfin calf leads the first crossing.
+
+### Dark towns, not locked towns (decided 10 December 2026)
+
+The Kettle's promise is "sail anywhere", so towns are never locked away. As Pelican Town is there
+before the Community Center is restored, every town can be visited from day one, and **its beacon
+changes it**. Without the beacons nobody dared the long crossings, so the towns stopped visiting each
+other; the Kettle is the first boat in years to tie up at their docks.
+
+**Dark is sleepy and cozy, never sad and never horror.** A dark town is a town that goes to bed
+early: warm lamps and candles in the windows, laundry on the lines, cats on the steps, a soft
+lullaby version of the town's music, a few people about. They are kind but shy of strangers ("A
+boat? From Lantern Harbor? Well, come in, come in"). No ruins, no ghosts, no gloomy music, no
+empty-eyed windows: the town is waiting, not dying. The player feels "this place could shine", never
+"this place is lost". (Product rule: a sad moment only sparks a happier one.)
+
+**What a dark town has:** its dock, its fishing spots and its dive site; one or two people out and
+about, who can be befriended from the first visit; a small stall with a few of the town's goods (Nell
+sells this season's seeds only; Juno buys a little scrap). Its other people, homes, big job and
+heart scenes from four hearts wait for its beacon.
+
+**What lighting the beacon brings (the reward and the motivation):**
+
+| Every beacon | |
+|---|---|
+| The town wakes | Beacon Night: lanterns on every roof, music in full, everyone out on the dock to welcome the Kettle |
+| A current | The arc to the town gets a current, about 1.5× faster and no fuel |
+| The town's big job | Its full shop, its people, homes and heart scenes |
+| A visitor | Someone from the town starts visiting the home waters |
+| The calf grows | And sings a new note of her mother's song |
+| Story and mystery | The Beacon Night scene, a piece of Wren's secret, the next beacon's supplies |
+
+| Beacon | The town wakes with | Something new to find |
+|---|---|---|
+| Two: Hush Atoll | Anwen's research station: the sonar, forecasts, fish research | In the home waters, the Moon Observatory, the forge and the Deep Caves open |
+| Three: Fernwick | Seeds for every season and trees, the tailor, the mill | The low-tide mudflats' rare clams |
+| Four: Coralcourt | Glass, lamps and windows, the painter, the aquarium | The aquarium's back room and Wren's sketches |
+| Five: Saltmarrow | Salvage contracts and the crane, the engine parts, the relic market | The old wrecks at low tide, Wren's first boat among them |
+| Six: the Tidefolk village | (behind fog until lit) | The singers under the sea are real |
+| Seven: Spireback | (behind fog until lit) | The climb above the clouds and the Moonwell's light |
+
+**The mystery stays.** Three places stay hidden in fog (the Tidefolk village, Spireback, the
+Moonwell), and every dark town keeps one secret that only its beacon reveals (the right-hand column
+above). Wren's secret and Vale's are told a piece per Beacon Night, as before.
 
 **Mystery in three levels:**
 
 | Level | What the player knows | Places |
 |---|---|---|
-| Known | Visited | The home waters |
-| Heard of | Name, a silhouette on the horizon, stories, goods from there (Ondo, Penny's letters) | Hush Atoll, Fernwick, Coralcourt, Saltmarrow |
+| Known | Visited | The home waters, and every dark town once the player has docked there |
+| Heard of | Name, a silhouette on the horizon, stories, goods from there (Ondo, Penny's letters); reachable as a dark town from day one | Hush Atoll, Fernwick, Coralcourt, Saltmarrow |
 | Secret | Not on the chart at all | The Tidefolk village (the "singers under the sea" are a fairy tale), Spireback (the seventh circle on Wren's chart is blotted with ink), the Moonwell, the sunken town of the bell legend |
 
 **The twist at the top:** Beacon Seven stands on Spireback's tallest sea spire, above the storm clouds,
@@ -120,12 +161,12 @@ the rod leaves Tobi's.
 | Coral Mesas | Lagoon stop | Start | Mira | Her house at the sanctuary | Pets, sea companions, ranch animals |
 | Moonglass Flats | Stop | Start (the Observatory after Beacon Two) | The library and museum keeper | Above the Observatory | Collections donations, Wren's writings, teaches the twins |
 | The breakwater | Stop | After Beacon Two | The blacksmith | Behind the forge | Tools, weapons, smelting |
-| Hush Atoll | Outpost (B2) | Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
-| Fernwick Floats | Town (B3) | Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
-| Coralcourt | Town (B4) | Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |
-| Saltmarrow | Town (B5) | Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
-| The Tidefolk village | Town under the sea (B6) | Beacon Six | Hum, the song teacher, the Tidefolk child | Coral houses; **the child is the song teacher's grandchild** | The barter (an old octopus helps), the songs |
-| Spireback | Outpost (B7) | Beacon Seven | The last keeper, the storm fisher | The beacon tower, a hut | Legendary fish, the rough-sea contest |
+| Hush Atoll | Outpost (B2) | Day one, dark; wakes with Beacon Two | Anwen, the radio operator | The research station | Fish research, the sonar, forecasts |
+| Fernwick Floats | Town (B3) | Day one, dark; wakes with Beacon Three | Nell, the tailor, the miller | Above or behind their work | Seeds for every season and trees, clothes, the mill (flour, buys harvests) |
+| Coralcourt | Town (B4) | Day one, dark; wakes with Beacon Four | Sora, Ilo, the painter | Ilo lives with Sora | Glass, lamps, windows, the aquarium; furniture, wallpaper, paint |
+| Saltmarrow | Town (B5) | Day one, dark; wakes with Beacon Five | Juno, the mechanic, the salvage captain | The captain in a beached hull | Salvage contracts and the crane, engine parts, the relic market |
+| The Tidefolk village | Town under the sea (B6) | Beacon Six (behind fog) | Hum, the song teacher, the Tidefolk child | Coral houses; **the child is the song teacher's grandchild** | The barter (an old octopus helps), the songs |
+| Spireback | Outpost (B7) | Beacon Seven (behind fog) | The last keeper, the storm fisher | The beacon tower, a hut | Legendary fish, the rough-sea contest |
 | At sea | — | Start | Auntie Ondo | Her boat | Travelling trader; anchors at Coral Mesas, later visits open towns |
 
 Each place adds only two to four new people, so names never pile up. **Every town has one big job the

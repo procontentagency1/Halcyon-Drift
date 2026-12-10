@@ -334,3 +334,9 @@ supplies are complete (replacing the fog bank midway on each route); Beacon One 
 has no fog. The Moonwell lies in the middle behind an eternal storm: a path of light opens on the
 first full moon after Beacon Seven (replacing "only at the year's end"), paths from every beacon after
 the ending, Moonwell Night yearly; the Trench proposed under it. The 0.7.4 prototype becomes the ring.
+
+**10 December 2026, by the owner:** **dark towns, not locked towns.** Hush Atoll, Fernwick, Coralcourt
+and Saltmarrow can be visited from day one as dark towns (sleepy and cozy, never sad or horror); a
+beacon wakes its town (full shop and people, a current, a visitor, the calf grows, the story, one
+hidden find per town), like Stardew's Community Center. Fog wraps only the three secrets: the Tidefolk
+village, Spireback and the Moonwell. Supplies still keep the beacon order.
