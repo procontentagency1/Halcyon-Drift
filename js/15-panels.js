@@ -1036,7 +1036,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.7.2.1 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.7.2.2 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

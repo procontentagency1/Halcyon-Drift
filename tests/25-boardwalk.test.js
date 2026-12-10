@@ -64,6 +64,12 @@ module.exports = async (t, H) => {
   t.eq(await phone.evaluate(() => shorePosition({ ...S, shore: { berth: 'harbor', floor: 'pier', x: 210 } })), { berth: 'harbor', floor: 'promenade', x: 346 }, 'old pier saves resume at the nearest landmark');
   t.ok(await phone.evaluate(() => readSaveCode(exportSaveCode()).shore.floor === 'promenade'), 'HD1 round-trips promenade data');
   t.ok(await phone.evaluate(() => validImportedSave({ ...S, shore: { ...S.shore, floor: 'unknown' } }) === false), 'HD1 rejects an unknown floor');
+  await setPier('shop');
+  t.eq(await phone.evaluate(() => shoreActions().slice(0, 2).map(action => action.label)), ['Open shop', 'Board the Kettle'], 'Board the Kettle stays one button away from the gangway');
+  await setPier('requests');
+  await phone.locator('#bAct2').tap();
+  t.eq(await phone.evaluate(() => [scene, S.shore, S.boatX, B.docked]), ['sea', null, 470, true], 'boarding from the far end of the promenade returns to the same berth');
+  await phone.evaluate(() => { S.shore = { berth: 'harbor', floor: 'promenade', x: GANGWAY_X }; startShore(); });
   await setPier('board');
   await phone.keyboard.press('KeyF');
   t.eq(await phone.evaluate(() => [scene, S.shore, S.boatX, B.docked]), ['sea', null, 470, true], 'keyboard Board the Kettle returns to the same berth');

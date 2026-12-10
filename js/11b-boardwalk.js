@@ -111,10 +111,14 @@ function shorePoints() {
     });
   return points;
 }
+// Boarding is always one button away (owner, 10 December 2026): away from the gangway it takes the
+// second button, so the first stays with whatever is in reach.
 function shoreActions() {
-  return shorePoints()
+  const list = shorePoints()
     .filter(p => Math.abs(p.x - S.shore.x) <= SHORE_REACH)
     .sort((a, b) => (b.id === 'board') - (a.id === 'board') || Math.abs(a.x - S.shore.x) - Math.abs(b.x - S.shore.x));
+  if (!list.some(p => p.id === 'board')) list.splice(Math.min(1, list.length), 0, SHORE_POINTS[0]);
+  return list;
 }
 function visitShoreResident(id) {
   const pet = shoreCompanion();

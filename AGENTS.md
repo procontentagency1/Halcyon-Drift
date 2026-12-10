@@ -373,6 +373,7 @@ only to see which checks ran.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
 - The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
+- The 0.7.2.2 release suite passed **642 checks across 27 files** with no failures.
 - Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
   1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge
   at night 1,643. All scenarios were within their existing budgets.

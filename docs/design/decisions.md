@@ -437,3 +437,9 @@ owner.
 version 0.7.2.1, one level, the musholla and chapel on a rise behind the square, about five screens,
 and textured materials (wood, brick, stone, plaster, shingles, metal, canvas, glass) with a wear
 setting, starting with a material sheet for the owner to judge.
+
+**10 December 2026, by the owner:** the 0.7.2.1 promenade was far from the mock-up, and the mock-up
+itself was not good enough, so the visual rebuild is done directly in the game, one area at a time,
+with phone screenshots after each round (0.7.2.2 starts with Marisol's store). The moored Kettle is
+not drawn on the promenade, because at that scale it looks too small; Board the Kettle is always one
+button away instead.

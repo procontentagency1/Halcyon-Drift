@@ -13,6 +13,27 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.7.2.2 A warmer harbor (December 2026)
+
+The owner found the 0.7.2.1 promenade plain and far from the approved mock-up. This release is the
+first round of the visual rebuild, done directly in the game; the other buildings follow.
+
+### Changed
+
+- Rebuilt Marisol's store as a two-storey shopfront: an open stall with stocked shelves, drying
+  herbs, produce baskets, a scale and a sweet jar, a striped scalloped awning that casts shade,
+  shuttered windows with flower boxes, a carved sign, a dormer, a chimney, a lean-to store, crates,
+  sacks, potted plants and wall lanterns.
+- Added a terrace street of varied houses behind the quay, on a stone retaining wall with a hedge,
+  and a hill town that drifts slowly behind it. Upright phones see a second, higher street.
+- Evenings glow: window panes turn amber after dusk, the shop's lanterns light up, and warm light
+  spills across the boards.
+- New camera framing: sideways screens frame the shop under the HUD; upright phones zoom closer and
+  fill the space above the roofs with the hill town.
+- The quay's tall posts, which stood in front of people, became small iron bollards and mooring rings.
+- The tiny moored Kettle is no longer drawn beside the gangway. **Board the Kettle** is now always
+  one button away anywhere on the promenade (the second action button away from the gangway).
+
 ## 0.7.2.1 A harbor worth walking (December 2026)
 
 ### Changed

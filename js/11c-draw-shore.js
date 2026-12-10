@@ -499,16 +499,6 @@ function renderShore(P) {
   const z = shoreZoom();
   c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (shoreScreenY() - SHORE_Y * z) * k);
   drawShoreScenery(c, P);
-  if (Math.abs(S.shore.x - GANGWAY_X) < 145) {
-    c.save();
-    c.translate(GANGWAY_X - 23, 252 - WL * 0.35);
-    c.scale(0.42, 0.35);
-    const camera = camX;
-    camX = S.boatX;
-    drawBoat(c, P);
-    camX = camera;
-    c.restore();
-  }
   {
     for (const id of SHORE_NEIGHBORS.filter(npcAwake)) {
       const a = npcAt[id];

@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2.1 release; next, adapt the saved 0.7.3 festival work).
+**Last updated: 10 December 2026** (0.7.2.2 release: Marisol's shopfront and the terrace town, the first round of the promenade's visual rebuild; next, the other buildings in the same style, then adapt the saved 0.7.3 festival work).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,11 +94,24 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.2.1 A harbor worth walking**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.2.2 A warmer harbor**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
+
+**0.7.2.2 (10 December 2026).** The owner judged the 0.7.2.1 promenade far from the mock-up and the
+reference (small boxes, big wall labels, flat colour, an empty upright view). The rebuild now happens
+in the game itself, one area at a time, with phone screenshots to the owner after each round.
+Round one is Marisol's store (`paintStorefront` in `js/07d-harbor-buildings.js`, `kit: 'storefront'`
+in `HARBOR_PACK`), the terrace and hill streets (`HARBOR_TERRACE`, `HARBOR_HILLTOWN`,
+`HARBOR_HILLTOP`, `drawShoreTerrace`), amber night windows, lantern glow and the new framing
+(`shoreZoom`, `shoreScreenY`). Pictures: `node tests/tools/shore.js <name> 2 <place> <hour>`.
+**Next round:** bring Tobi's slipway, the twins' houseboat, the Guild house, the Night Stall, the
+musholla and the chapel, and the Requests, Penny's post and square signs up to the same level (small
+hanging signs instead of wall labels); add string lights and lamp posts; fill the upright view's hill
+more densely. The owner asked not to draw the moored Kettle on the promenade; Board the Kettle is
+always one button away instead.
 
 The 0.7.2.1 promenade has a single walkable level, an east festival square, and shop and
 service entry points in the shared Harbor layout. Docking still opens Lantern Harbor’s quick
@@ -153,7 +166,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
-| 0.7.2.1 (released) | A harbor worth walking | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
+| 0.7.2.1 and 0.7.2.2 (released) | A harbor worth walking, then a warmer harbor (Marisol's shopfront, the terrace town) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
 | **0.7.3 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
