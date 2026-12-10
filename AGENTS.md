@@ -359,6 +359,35 @@ the preinstalled Playwright cannot use), and you do not need `npm install` to ru
 
 Screenshots for your own checks belong in `tests/out/` or a scratch folder, never in the repository root.
 
+## Working efficiently (without losing quality)
+
+Agreed with the owner on 10 December 2026, after 0.6.1 cost more time and tokens than it needed.
+The savings come from less repeated work, never from fewer checks.
+
+**Save here:**
+
+- **One conversation per version.** A long conversation re-sends everything said before on every
+  turn. Start each version in a new conversation (the prompts in `HANDOFF.md`). Nothing is lost if
+  `HANDOFF.md` is updated at the end of every session with every decision the owner made in chat.
+- **Screenshots for your own checks are small.** Use `deviceScaleFactor: 1` and crop to the part you
+  check; zoom into a crop only where a fine detail matters. Screenshots the owner sees stay sharp
+  (`deviceScaleFactor: 2`, phone sizes).
+- **One reusable before/after screenshot script.** The first version that needs one adds it under
+  `tests/tools/` (not a test: it only takes pictures into `tests/out/`); later versions reuse it.
+- **Read the code you change before changing it** (`Reading the code cheaply`): a few dozen lines
+  read first are cheaper than several render-and-fix rounds.
+- **While building, run only the tests for what you touch** plus the new test (Testing, When to run what).
+- **Small versions get a short spec**: what changes, the tests, the parts.
+
+**Never save here:**
+
+- The full suite passes **after the last code change** and before anything reaches `main`.
+- Before and after screenshots on a phone for the owner, for every visible change.
+- A full spec and a check for conflicts with the design documents for every version that brings a
+  new system (0.6.3, 0.7.x, 0.8 and on).
+- After a release, open the Pages URL and check the version and the console.
+- Nothing reaches `main` without the owner's go.
+
 ## Lessons from past bugs
 
 Each of these cost a round trip with the owner. Details per bug are in `CHANGELOG.md`.

@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.1 Art Pass built on `work/0.6.1-art`, waiting for the owner's go to release). Update this date and
+**Last updated: 10 December 2026** (0.6.1 Art Pass released; working efficiently agreed). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -22,7 +22,7 @@ so the owner's progress there stays there; the owner starts fresh on Pages (deci
 
 ## Starting a new conversation
 
-1. Read `AGENTS.md` and this file. Read the rest (`CHANGELOG.md`, `docs/DESIGN.md`, code) only as the
+1. **Start each version in a new conversation** (`AGENTS.md`, Working efficiently). Read `AGENTS.md` and this file. Read the rest (`CHANGELOG.md`, `docs/DESIGN.md`, code) only as the
    task needs it, the way `AGENTS.md` says at the top.
 2. Check the repository is clean and current: `git status`, `git log --oneline -5`, and whether any
    `work/…` branch holds unfinished work (`git branch -a`).
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.1 Art Pass**, on the branch `work/0.6.1-art` and waiting for the owner's go (until then 0.6.0 Friends and Pets is live on Pages). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.1 Art Pass**, live on Pages (released 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -128,7 +128,7 @@ housing capacity and Deep Caves progression still apply.
 
 | Version | Chapter and theme | Main contents |
 |---|---|---|
-| 0.6.1 (built) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
+| 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
 | **0.6.2 (next)** | Interface | Fixes from the owner's phone playtest, the interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
 | 0.6.3 | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
@@ -188,8 +188,6 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **0.6.1 release:** built on `work/0.6.1-art` (all parts, 360 tests green); it reaches `main` and
-  Pages only when the owner says go.
 - **Blocks 0.6.2's spec:** the owner has not played 0.6.0 or 0.6.1 on a phone yet (10 December 2026:
   the build is not final, so no playtest for now). The playtest fixes moved from 0.6.1 to 0.6.2.
 

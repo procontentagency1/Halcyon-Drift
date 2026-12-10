@@ -11,6 +11,9 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+No change to the game. `AGENTS.md`: Working efficiently (without losing quality), agreed with the
+owner: one conversation per version, small screenshots for own checks, and what is never saved on.
+
 ## 0.6.1 Art Pass (December 2026)
 
 The game changes are under Changed and Fixed below. Documentation since 0.6.0: current test and performance numbers in `AGENTS.md`;
