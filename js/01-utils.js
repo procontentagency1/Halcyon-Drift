@@ -5,19 +5,46 @@
 
 /* ================= utils ================= */
 const $ = s => document.querySelector(s);
-let CALM = (() => {
+// Device-wide settings (not part of a voyage): Reduce motion, Relaxed fishing and text size.
+const SETS_KEY = 'halcyon-drift-settings';
+const SETS = (() => {
+  let o = {};
   try {
-    const v = JSON.parse(localStorage.getItem('halcyon-drift-settings') || '{}').calm;
-    if (v !== undefined) return !!v;
+    o = JSON.parse(localStorage.getItem(SETS_KEY) || '{}') || {};
   } catch (e) {}
-  return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return o;
 })();
+function setPref(k, v) {
+  SETS[k] = v;
+  try {
+    localStorage.setItem(SETS_KEY, JSON.stringify(SETS));
+  } catch (e) {}
+}
+let CALM =
+  SETS.calm !== undefined
+    ? !!SETS.calm
+    : !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function setCalm(v) {
   CALM = v;
   document.body.classList.toggle('calm', v);
-  try {
-    localStorage.setItem('halcyon-drift-settings', JSON.stringify({ calm: v ? 1 : 0 }));
-  } catch (e) {}
+  setPref('calm', v ? 1 : 0);
+}
+// Relaxed fishing: every fish but the legends forgives a late hook and never snaps the line.
+let RELAXED = !!SETS.relaxed;
+function setRelaxed(v) {
+  RELAXED = !!v;
+  setPref('relaxed', v ? 1 : 0);
+}
+// Text size scales the panels and the HUD's words (Normal 1, Large 1.15, Larger 1.3).
+const TEXT_SIZES = [
+  ['Normal', 1],
+  ['Large', 1.15],
+  ['Larger', 1.3]
+];
+function setTextSize(v) {
+  if (!TEXT_SIZES.some(t => t[1] === v)) v = 1;
+  setPref('text', v);
+  document.documentElement.style.setProperty('--ts', v);
 }
 const MO = (full, calm) => (CALM ? calm : full);
 const STY = (() => {

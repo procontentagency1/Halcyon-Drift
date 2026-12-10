@@ -4,27 +4,60 @@
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= input ================= */
-function hold(btn, key) {
-  const on = e => {
-    e.preventDefault();
-    I[key] = 1;
-    btn.classList.add('on');
-    try {
-      btn.setPointerCapture(e.pointerId);
-    } catch (er) {}
-  };
-  const off = () => {
-    I[key] = 0;
-    btn.classList.remove('on');
-  };
-  btn.addEventListener('pointerdown', on);
-  btn.addEventListener('pointerup', off);
-  btn.addEventListener('pointercancel', off);
-  btn.addEventListener('lostpointercapture', off);
-  btn.addEventListener('contextmenu', e => e.preventDefault());
+/* The sailing lever: drag the brass knob left or right; the further it goes, the faster the boat sails
+   (I.l and I.r hold a strength from 0 to 1). It springs back to the middle when let go. A short tap on
+   one end gives a gentle nudge that way. While fishing, left moves the line up and right moves it down. */
+const LEVER_DEAD = 0.12;
+let leverId = null,
+  leverDown = null,
+  nudgeT = 0;
+function leverSet(v) {
+  // v is −1 … 1 from the knob; below the dead zone the boat drifts, above it the speed runs 0.3 … 1
+  const a = Math.abs(v),
+    s = a < LEVER_DEAD ? 0 : 0.3 + (0.7 * (a - LEVER_DEAD)) / (1 - LEVER_DEAD);
+  I.l = v < 0 ? s : 0;
+  I.r = v > 0 ? s : 0;
 }
-hold(el.L, 'l');
-hold(el.R, 'r');
+function leverRead(e) {
+  const r = el.lever.getBoundingClientRect(),
+    half = (r.width - el.knob.offsetWidth - 10) / 2;
+  return clamp((e.clientX - (r.left + r.width / 2)) / Math.max(1, half), -1, 1);
+}
+el.lever.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (leverId !== null) return;
+  leverId = e.pointerId;
+  leverDown = { x: e.clientX, t: performance.now(), v: leverRead(e) };
+  nudgeT = 0;
+  try {
+    el.lever.setPointerCapture(e.pointerId);
+  } catch (er) {}
+});
+el.lever.addEventListener('pointermove', e => {
+  if (e.pointerId !== leverId) return;
+  // A finger that has not moved yet may still be a tap on an end; only a drag steers at once.
+  if (Math.abs(e.clientX - leverDown.x) > 6) leverDown.moved = true;
+  if (leverDown.moved) leverSet(leverRead(e));
+});
+const leverOff = e => {
+  if (e.pointerId !== leverId) return;
+  leverId = null;
+  const quick = !leverDown.moved && performance.now() - leverDown.t < 250;
+  leverSet(0);
+  if (quick && Math.abs(leverDown.v) > 0.35) {
+    leverSet(Math.sign(leverDown.v) * 0.55);
+    nudgeT = 0.6;
+  }
+};
+el.lever.addEventListener('pointerup', leverOff);
+el.lever.addEventListener('pointercancel', leverOff);
+el.lever.addEventListener('lostpointercapture', leverOff);
+el.lever.addEventListener('contextmenu', e => e.preventDefault());
+// A held press that never moved steers after a moment, so a long press on an end still sails.
+function leverTick(dt) {
+  if (leverId !== null && !leverDown.moved && performance.now() - leverDown.t >= 250) leverSet(leverDown.v);
+  if (nudgeT > 0 && (nudgeT -= dt) <= 0 && leverId === null) leverSet(0);
+}
 let fishingPress = false;
 el.act.addEventListener('pointerdown', e => {
   fishingPress = scene === 'dive' && (D.state === 'bite' || D.state === 'reel');
@@ -59,15 +92,14 @@ el.deco.addEventListener('click', () => {
   deco = !deco;
   if (deco) toast('Tap a dotted spot to place furniture, or a wall for wallpaper.');
 });
-$('#bMap').addEventListener('click', () => {
-  if (!paused) openMap();
-});
 $('#obj').addEventListener('click', () => {
   if (!paused) openMap();
 });
 $('#bBag').addEventListener('click', () => openBag());
-$('#bLog').addEventListener('click', () => openLog());
-$('#bMenu').addEventListener('click', openMenu);
+$('#clock').addEventListener('click', () => {
+  if (!paused) openMap();
+});
+$('#bMenu').addEventListener('click', () => openHelm());
 let dragDepth = null,
   dragStart = null,
   downAt = null;
@@ -123,6 +155,7 @@ const KM = {
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!pnl.hidden) closePanel();
+    else if (!e.repeat && !paused) openHelm(); // with no panel open, Escape is the helm (the Menu)
     return;
   }
   if (!pnl.hidden) return;

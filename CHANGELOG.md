@@ -11,7 +11,68 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-No change to the game. `AGENTS.md`: Working efficiently (without losing quality), agreed with the
+Nothing yet.
+
+## 0.6.2 Interface (December 2026)
+
+The spec is in `docs/design/interface.md`.
+
+### Added
+
+- A new HUD in symmetric pairs: a brass **porthole clock** at the top left (time, moon and weather; the
+  day under it; tap for the map) and the **helm** at the top right (Menu). Between them a cream **goal
+  ribbon** with a pink pin (tap for the map) and a slim **meter capsule** with coloured icons; a meter at
+  a quarter or less turns pink and names itself ("Fuel low").
+- The **sailing lever** replaces the arrow buttons: drag the brass knob, and the further it goes the
+  faster the Kettle sails; it springs back when let go, and a quick tap on an end nudges her that way.
+  While fishing it moves the line up and down. The arrow keys work as before.
+- **Dock** (or whatever the main action is) is a pink life ring; Cast sits above it and Cabin to its left.
+- **The helm sheet**: Logbook, Map and Settings, and quick switches for Sound, Reduce motion, Relaxed
+  fishing and Save now, with the voyage and when it last saved.
+- **Paper toasts**: a torn cream slip over the water on an upright phone (two at most); sideways and on
+  PC the newest message takes the goal ribbon's place for a moment.
+- **Paper and night glass panels.** Records (the Logbook, letters, Wren's chart, the day's summary,
+  Wren's notes and scenes) are cream logbook paper with a page-turn sound; shops, the galley, the
+  workbench, the garden, the Bag, the helm and Settings are night glass with a thin brass edge. On
+  phones every panel is a bottom sheet with a grab handle: swipe it down, tap ✕ or press Escape.
+- **The Logbook's icon bar** at the bottom: Goals, Kettle, Friends, Fish and More (Skills, Letters, Pets,
+  How to play). The Goals tab is calmer: the pinned goal, Today, the next four goals with their
+  rewards as small labels, and Show all goals.
+- **The galley stove and the workbench** show one button per row, "Ready to cook" first, then
+  "Missing something" with what is missing. **Buy · N**: when only kelp, driftwood or scrap metal is
+  missing and the Kettle is moored at Lantern Harbor, one gold button buys exactly the missing amount
+  (Marisol's fallback prices: kelp 9, driftwood 12, scrap metal 30 coins). At sea the row says where
+  it is sold.
+- **Fishing that forgives.** The seven common fish (under 75 coins) give a longer moment to hook
+  (1.6 s instead of 0.95 s) and never snap the line: its tension stops just short and reeling stalls
+  until you ease off. Rare fish and Ama's Daughter keep their challenge. **Relaxed fishing** (helm or
+  Settings) treats every fish but Ama's Daughter as common, and a runaway pulls at half speed. After
+  the third lost fish a one-time tip points to it.
+- Buy · N also on Tobi's restoration jobs and upgrades.
+- `tests/19-voyages-and-settings.test.js` and `tests/20-fishing.test.js`.
+- **Settings** (from the helm): Voyages, Sound, Comfort (Reduce motion, Relaxed fishing, Text size)
+  and More (Export and Import save, Full screen, Show tips again, How to play).
+- **Three voyages** (save slots) per browser. Your current save is Voyage 1, unchanged. Each voyage
+  shows its day, coins and how much of the Kettle is mended; Load, New voyage and Delete ask first
+  where it matters. Export and Import act on the voyage being played.
+- **Text size**: Normal, Large and Larger scale the panels, the HUD's words, toasts and the speech
+  bubbles. Settings stay on the device and are not part of a voyage.
+- A soft wooden tap for buttons. Escape opens the helm when no panel is open.
+- `tests/18-interface.test.js`, and `tests/tools/shots.js` and `tests/tools/panels.js` for before and
+  after pictures of the HUD and the panels.
+
+### Changed
+
+- Glow bait is used when a fish is landed, not when it is hooked, so a lost fish costs nothing.
+- Reset save is now Delete on the voyage being played, in Settings.
+- The Map and Log buttons are gone: the map opens from the porthole or the ribbon (or `M`), the Logbook
+  from the helm (or `L`).
+
+### Fixed
+
+- Toasts no longer cover the meters (Known issues since 0.6.0).
+
+Also no change to the game: `AGENTS.md`: Working efficiently (without losing quality), agreed with the
 owner: one conversation per version, small screenshots for own checks, and what is never saved on.
 
 ## 0.6.1 Art Pass (December 2026)

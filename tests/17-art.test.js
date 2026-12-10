@@ -132,7 +132,7 @@ module.exports = async (t, H) => {
   await H.wait(ph, 400);
   const OLD = /\b(TM|Bloomtide|Glimmertide|Driftfall|Stillwater|Moonglass shard|drip coil|offerings?)\b/;
   let seen = await ph.evaluate(() => document.getElementById('hud').innerText);
-  t.ok(!OLD.test(seen) && /coins/.test(seen) && /Spring/.test(seen), 'the HUD says coins and Spring');
+  t.ok(!OLD.test(seen) && /Spring/.test(seen) && /coins$/.test(await ph.getAttribute('#bBag', 'aria-label')), 'the HUD says coins and Spring');
   for (const open of [() => openBag(), () => openHarbor('marisol'), () => openHarbor('tobi'), () => openBeacon()]) {
     await ph.evaluate(open);
     await H.until(ph, H.PANEL);

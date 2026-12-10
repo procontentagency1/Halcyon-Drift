@@ -116,7 +116,7 @@ function endDive() {
 function updateDive(dt) {
   const maxD = rodLv().depth;
   if (D.state === 'aim') {
-    const v = ((I.d || I.r ? 1 : 0) - (I.u || I.l ? 1 : 0)) * 14;
+    const v = leverPos() * 14; // the lever and the arrow keys, analog
     D.depth = clamp(D.depth + v * dt, 1, maxD);
     if (dragDepth !== null) D.depth = clamp(dragDepth, 1, maxD);
   }
@@ -188,7 +188,7 @@ function updateDive(dt) {
     f.x = -f.dir * f.L * 0.45 + Math.sin(T * 14) * 1.2;
     if (D.nib <= 0) {
       D.state = 'bite';
-      D.win = 0.95 * (1 + 0.06 * (slv('fishing') - 1));
+      D.win = (easyFish(f.f) ? 1.6 : 0.95) * (1 + 0.06 * (slv('fishing') - 1));
       AU.sfx('bite');
     }
   } else if (D.state === 'bite') {
@@ -198,7 +198,14 @@ function updateDive(dt) {
     }
   } else if (D.state === 'reel') updateReel(dt);
 }
+// A forgiving fish: common ones always, every fish but the legends with Relaxed fishing on (0.6.2).
+const easyFish = f => !!f.easy || (RELAXED && !f.legend);
+let lostFish = 0; // lost this session, for the one-time Relaxed fishing tip
 function miss(msg) {
+  if (D.eng && ++lostFish === 3 && !RELAXED && !S.tips.relaxed) {
+    S.tips.relaxed = 1;
+    setTimeout(() => toast('Fish keep slipping away? Turn on Relaxed fishing at the helm.'), 2600);
+  }
   const f = D.eng;
   if (f) {
     f.st = 'flee';
@@ -212,9 +219,7 @@ function miss(msg) {
 function hook() {
   if (D.state !== 'bite') return;
   S.stamina = Math.max(0, S.stamina - 3);
-  if ((S.items.bait || 0) > 0) {
-    S.items.bait--;
-  }
+  // glow bait is used when a fish is landed (catchFish), so a lost fish costs nothing
   const f = D.eng.f;
   D.state = 'reel';
   D.reel = { dist: 100, ten: 20, over: 0, burst: 0, bt: 1 + Math.random(), start: D.depth, pull: f.pull };
@@ -236,9 +241,12 @@ function updateReel(dt) {
     S.stamina = Math.max(0, S.stamina - 0.9 * dt);
   } else {
     R.ten -= 45 * dt;
-    R.dist += (3 + 6 * R.pull * bf) * dt;
+    R.dist += (3 + 6 * R.pull * bf) * dt * (RELAXED && !D.eng.f.legend ? 0.5 : 1);
   }
-  R.ten = clamp(R.ten, 0, 100);
+  // A forgiving fish never snaps the line: tension stops just short and reeling stalls until you ease off.
+  const easy = easyFish(D.eng.f);
+  R.ten = clamp(R.ten, 0, easy ? 97 : 100);
+  if (easy && R.ten >= 97 && I.act) R.dist += 30 * pow * (1 + 0.03 * (lf - 1)) * dt;
   if (R.ten >= 99) {
     R.over += dt;
     if (R.over > (lf >= 5 ? 0.85 : 0.5)) {
@@ -259,6 +267,7 @@ function updateReel(dt) {
   if (R.dist <= 0) catchFish();
 }
 function catchFish() {
+  if ((S.items.bait || 0) > 0) S.items.bait--;
   const f = D.eng.f,
     sz = Math.round(lerp(f.size[0], f.size[1], Math.random() ** 1.4)),
     q = (sz - f.size[0]) / (f.size[1] - f.size[0] || 1);

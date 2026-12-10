@@ -371,3 +371,18 @@ the harbor who kept sailing out"; clothes vary in shape and colour, no two peopl
 
 **10 December 2026, by the owner:** the seven people's new look (0.6.1 part B) accepted. Mira's
 house is not redrawn in 0.6.1: it is redrawn once in 0.7.2, when it moves to the Coral Mesas lagoon.
+
+**10 December 2026, by the owner:** the 0.6.2 interface look chosen from a phone mock-up
+(`docs/design/interface.md`, 0.6.2 spec): "symmetric pairs" (the porthole clock and a brass helm as
+twin circles, the goal ribbon in the top centre, one meter capsule under it); three levels so nothing
+competes (only Dock is pink); colours 60-30-10 (night glass, brass and cream, pink as the one accent)
+with coloured meter icons; the Map button goes (the porthole opens the Map), Log moves into the helm
+sheet, Bag stays its own button; a brass sailing lever replaces the arrow buttons (analog: further
+means faster); Cast above Dock and Cabin left of it, as in 0.6.1; panels as bottom sheets on phones;
+sideways, a message takes the goal ribbon's place for a moment instead of covering the Kettle.
+
+**10 December 2026, by the owner:** build 0.6.2 first and play 0.6.1 and 0.6.2 together on a phone
+("Bangun 0.6.2 dulu, nanti playtest sekaligus"). The three other 0.6.2 questions were built with the
+recommended defaults, which the owner may overturn after playing: Marisol's fallback prices for "Buy
+what's missing" (kelp 9, driftwood 12, scrap metal 30; sea glass not sold), three voyages, and Ama's
+Daughter staying a challenge with Relaxed fishing on.

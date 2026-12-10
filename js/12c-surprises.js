@@ -49,7 +49,7 @@ function openPlaytest() {
         ([id, weather]) => `<button data-weather="${id}" aria-pressed="${S.wx === id}">${esc(weather.name)}</button>`
       )
       .join('')}</div>
-    <button class="btn alt" data-debug="menu">Back to menu</button>`
+    <button class="btn alt" data-debug="menu">Back to settings</button>`
   );
   pB.onclick = e => {
     const button = e.target.closest('button');
@@ -71,7 +71,7 @@ function openPlaytest() {
       }
       newDay(false);
       daySummary(td, day);
-    } else if (button.dataset.debug === 'menu') openMenu();
+    } else if (button.dataset.debug === 'menu') openSettings();
   };
 }
 
@@ -457,7 +457,9 @@ function readLetter(index) {
   panel(
     letter.title,
     `<div class="wren">${esc(letter.text)}${letter.id.startsWith('wren-') ? '<br>· Grandpa Wren' : ''}</div>
-    <button class="btn big" data-act="back-to-mail">Back to letters</button>`
+    <button class="btn big" data-act="back-to-mail">Back to letters</button>`,
+    null,
+    'paper'
   );
   pB.onclick = e => {
     if (e.target.closest('[data-act="back-to-mail"]')) openLog('mail');

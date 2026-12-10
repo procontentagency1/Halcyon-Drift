@@ -9,6 +9,20 @@ const el = {
   objT: $('#objT'),
   objD: $('#objD'),
   clock: $('#clock'),
+  clockT: $('#clockT'),
+  clockAP: $('#clockAP'),
+  clockD: $('#clockD'),
+  clockIc: $('#clockIc'),
+  sky: $('#clock .sky'),
+  hudEl: $('#hud'),
+  toast: $('#toast'),
+  lowW: $('#lowW'),
+  mt: { sta: $('#mtSta'), fuel: $('#mtFuel'), hull: $('#mtHull') },
+  lever: $('#lever'),
+  knob: $('#knob'),
+  wake: $('#wake'),
+  bag: $('#baggrp'),
+  actL: $('#bActL'),
   coins: $('#coins'),
   track: $('#track'),
   sta: $('#mSta'),
@@ -17,10 +31,40 @@ const el = {
   act: $('#bAct'),
   act2: $('#bAct2'),
   cab: $('#bCabin'),
-  deco: $('#bDeco'),
-  L: $('#bL'),
-  R: $('#bR')
+  deco: $('#bDeco')
 };
+// The porthole's sky follows the hour: night indigo, a pink dawn and dusk, a pale day.
+function portSky(h) {
+  if (h < 5.5 || h >= 21) return '#2a2570';
+  if (h < 8) return '#b98ad8';
+  if (h < 17) return '#7fb4e6';
+  if (h < 19.5) return '#e59ac4';
+  return '#6a58c0';
+}
+// A tiny moon phase and the weather, drawn into the porthole's 18×9 icon (phase 0 new … 4 full … 6).
+function portIcon() {
+  const ph = phase(),
+    lit = ph <= 4 ? ph / 4 : (7 - ph) / 3,
+    // a dark disc slides off the lit one: waxing lights the right side first
+    sx = 4.5 + (ph <= 4 ? -1 : 1) * 9 * lit,
+    moon =
+      `<clipPath id="mclip"><circle cx="4.5" cy="4.5" r="4"/></clipPath><circle cx="4.5" cy="4.5" r="4" fill="#e9fbff"/>` +
+      `<circle cx="${sx.toFixed(2)}" cy="4.5" r="4.2" fill="#4a3fa8" clip-path="url(#mclip)"/>`,
+    wx = S.wx === 'fog' && !morningFog() ? 'clear' : S.wx,
+    w =
+      wx === 'rain'
+        ? '<path d="M11 2v3M14 3v3M17 2v3" stroke="#9fd8ff" stroke-width="1.3" stroke-linecap="round"/>'
+        : wx === 'cloudy'
+          ? '<path d="M10.5 7h6a2 2 0 0 0-1-3.8a2.6 2.6 0 0 0-4.8.6a1.6 1.6 0 0 0-.2 3.2z" fill="#eef"/>'
+          : wx === 'fog'
+            ? '<path d="M10 3h7M11 5.5h6M10 8h7" stroke="#e6e2f6" stroke-width="1.2" stroke-linecap="round"/>'
+            : '<circle cx="13.5" cy="4.5" r="2.4" fill="#ffd76a"/>';
+  return moon + w;
+}
+// The sailing lever's knob shows how hard the boat is being steered (or the line moved, while fishing).
+function leverPos() {
+  return scene === 'dive' ? clamp((I.d || 0) + (I.r || 0) - (I.u || 0) - (I.l || 0), -1, 1) : clamp(I.r - I.l, -1, 1);
+}
 function clockStr(m) {
   let h = Math.floor(m / 60) % 24,
     mm = Math.floor((m % 60) / 10) * 10;
@@ -43,19 +87,36 @@ function setW(e, v) {
     e.style.width = v + '%';
   }
 }
+// an upright phone shows toasts as slips over the water; otherwise they take the ribbon's place (index.html)
+const UPRIGHT = matchMedia('(orientation:portrait) and (max-width:600px)');
 function hud() {
   guideTick();
   tips();
-  setTxt(
-    el.clock,
-    `${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1} · ${clockStr(S.time)} · ${PHASES[phase()]}`
-  );
+  const dayStr = `${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1}`,
+    [hm, ap] = clockStr(S.time).split(' ');
+  setTxt(el.clockT, hm);
+  setTxt(el.clockAP, ap);
+  setTxt(el.clockD, dayStr);
+  const pk = phase() + '|' + S.wx + '|' + morningFog() + '|' + Math.floor(S.time / 30);
+  if (hudCache.port !== pk) {
+    hudCache.port = pk;
+    el.clockIc.innerHTML = portIcon();
+    el.sky.style.fill = portSky(S.time / 60);
+    el.clock.setAttribute(
+      'aria-label',
+      `${clockStr(S.time)}, ${dayStr}, ${PHASES[phase()]}, ${weatherName()}. Opens the map`
+    );
+  }
   if (el.obj) {
     const ob = objective();
-    setTxt(el.objT, ob.t);
+    setTxt(el.objT, ob.t.replace(/^★\s*/, '')); // the pink pin is the ribbon's star
     setTxt(el.objD, objDist(ob));
   }
-  setTxt(el.coins, `${fmt(S.coins)} coins`);
+  setTxt(el.coins, fmt(S.coins));
+  if (hudCache.bagL !== S.coins) {
+    hudCache.bagL = S.coins;
+    $('#bBag').setAttribute('aria-label', `Bag, ${fmt(S.coins)} coins`); // the coin icon says it on screen
+  }
   const h = S.time / 60;
   setTxt(
     el.track,
@@ -71,9 +132,52 @@ function hud() {
               ? '♫ The Pink Hour'
               : '♫ Lanterns Over Water'
   );
-  setW(el.sta, clamp((S.stamina / maxSta()) * 100, 0, 100));
+  const sta = clamp((S.stamina / maxSta()) * 100, 0, 100);
+  setW(el.sta, sta);
   setW(el.fuel, S.fuel);
   setW(el.hull, S.hull);
+  // A meter at a quarter or less turns pink and names itself under the capsule.
+  const low = [
+    ['sta', sta, 'Energy low'],
+    ['fuel', S.fuel, 'Fuel low'],
+    ['hull', S.hull, 'Hull worn']
+  ].filter(([id, v]) => v <= 25);
+  const lk = low.map(l => l[0]).join();
+  if (hudCache.low !== lk) {
+    hudCache.low = lk;
+    for (const id in el.mt)
+      el.mt[id].classList.toggle(
+        'low',
+        low.some(l => l[0] === id)
+      );
+    el.lowW.hidden = !low.length;
+    el.lowW.textContent = low.map(l => l[2]).join(' · ');
+  }
+  const ml = `Energy ${Math.round(sta)} percent, fuel ${Math.round(S.fuel)} percent, hull ${Math.round(S.hull)} percent`;
+  if (hudCache.ml !== ml) {
+    hudCache.ml = ml;
+    $('#meters').setAttribute('aria-label', ml);
+  }
+  // the lever: knob travel is half the track minus half the knob
+  const lp = Math.round(leverPos() * 20) / 20;
+  if (hudCache.lp !== lp) {
+    hudCache.lp = lp;
+    const travel = (el.lever.clientWidth - el.knob.offsetWidth - 10) / 2;
+    el.knob.style.transform = `translateX(${(lp * travel).toFixed(1)}px)`;
+    el.wake.style.width = Math.abs(lp * travel) + 'px';
+    el.wake.style.left = lp < 0 ? `calc(50% - ${Math.abs(lp * travel)}px)` : '50%';
+    el.wake.classList.toggle('rev', lp < 0);
+    el.lever.setAttribute('aria-valuenow', Math.round(lp * 100));
+  }
+  const msg = el.toast.children.length > 0;
+  el.hudEl.classList.toggle('msg', msg);
+  // Sideways and on PC a message takes the ribbon's place; if it wraps taller, the meters step down.
+  const last = msg && el.toast.lastElementChild,
+    extra = last && !UPRIGHT.matches ? Math.max(0, last.offsetHeight - el.obj.offsetHeight) : 0;
+  if (hudCache.extra !== extra) {
+    hudCache.extra = extra;
+    $('#meters').style.marginTop = extra ? extra + 'px' : '';
+  }
   let label = '',
     alt = '',
     hot = false,
@@ -88,7 +192,7 @@ function hud() {
     label = l[0] ? l[0].label : '';
     alt = l[1] ? l[1].label : '';
   }
-  setTxt(el.act, label);
+  setTxt(el.actL, label);
   setTxt(el.act2, alt);
   const hk = scene + '|' + deco + '|' + hot + '|' + dis + '|' + !label + '|' + !alt;
   if (hudKey !== hk) {
@@ -102,10 +206,9 @@ function hud() {
     el.deco.style.display = scene === 'cabin' ? '' : 'none';
     el.deco.classList.toggle('on', deco);
     setTxt(el.deco, deco ? 'Done' : 'Decorate');
-    setTxt(el.L, scene === 'dive' ? '▲' : '◀');
-    setTxt(el.R, scene === 'dive' ? '▼' : '▶');
-    el.L.setAttribute('aria-label', scene === 'dive' ? 'Up' : 'Left');
-    el.R.setAttribute('aria-label', scene === 'dive' ? 'Down' : 'Right');
+    el.lever.classList.toggle('dive', scene === 'dive');
+    el.lever.setAttribute('aria-label', scene === 'dive' ? 'Move the line up or down' : 'Sail left or right');
+    el.bag.style.display = scene === 'dive' ? 'none' : '';
   }
 }
 let toastQ = 0;

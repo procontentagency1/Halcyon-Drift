@@ -8,6 +8,7 @@ let last = 0,
   saveT = 0;
 function update(dt) {
   T += dt;
+  leverTick(dt);
   for (const f of floats) f.t += dt;
   while (floats.length && floats[0].t > 1.6) floats.shift();
   if (fade > 0) {
@@ -71,7 +72,11 @@ function updateSea(dt) {
   if (nb >= 7) max *= 0.9;
   else if (nb >= 5) max *= 0.95;
   if (dir) {
-    B.v += dir * 130 * dt;
+    // The lever is analog: a half push holds about half speed. Past that pace the boat eases back
+    // instead of stopping hard, so letting the lever slide back feels like a throttle, not a brake.
+    const cap = max * Math.min(1, Math.abs(dir));
+    if (Math.sign(B.v) === Math.sign(dir) && Math.abs(B.v) > cap) B.v *= Math.exp(-dt * 1.4);
+    else B.v += Math.sign(dir) * 130 * dt;
     B.docked = false;
   } else B.v *= Math.exp(-dt * 1.4);
   B.v = clamp(B.v, -max, max);

@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.6.1 "Art Pass"**.
+A personal side project by Ardy. Current version: **alpha 0.6.2 "Interface"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -25,21 +25,23 @@ generated with Web Audio, so there are no image or audio files.
   same way with no build command.
 
 Progress is saved in the browser (`localStorage`), per device and per site: a save on the phone is
-separate from a save on the PC. Use **Menu → Export save** on one device and **Menu → Import save** on
-the other to move your progress.
+separate from a save on the PC. Use **Menu (the helm) → Settings → Export save** on one device and **Import save** on
+the other to move your progress. Settings keeps up to three voyages (save slots) per browser.
 
 ## Controls
 
 | Action | Phone | Keyboard |
 |---|---|---|
-| Sail; move in the cabin | ◀ ▶ buttons | `A` `D` or ← → |
-| Main action (Cast, Dock, Feed Pip, Sleep…) | big pink button | `Space`, `F` or `Enter` |
-| Second action in reach | small pink button above it | `G` |
-| Fishing: line up or down; reel | drag; hold the button | `W` `S` or ↑ ↓; hold `Space` |
+| Sail; move in the cabin | brass lever at the bottom left: push further to go faster | `A` `D` or ← → |
+| Main action (Cast, Dock, Feed Pip, Sleep…) | pink life ring | `Space`, `F` or `Enter` |
+| Second action in reach | small button above it | `G` |
+| Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |
 | Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
-| Map, bag, log | buttons at the top | `M`, `B`, `L` |
+| Map | the porthole clock or the goal ribbon | `M` |
+| Bag | the bag button above the lever | `B` |
+| Logbook, Settings | the helm (top right) | `L`, `Esc` |
 | Decorate (in the cabin) | Decorate button | `Q` |
-| Close a panel | ✕ | `Esc` |
+| Close a panel | ✕ or swipe it down | `Esc` |
 | Tend things, chat with friends | tap them | click them |
 
 Tap or press the action once to open the **Sleep** or **Dock** confirmation. In the garden, each

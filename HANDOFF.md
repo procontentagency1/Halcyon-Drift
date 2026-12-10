@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.1 Art Pass released; working efficiently agreed). Update this date and
+**Last updated: 10 December 2026** (0.6.2 Interface released; next: the owner plays 0.6.1 and 0.6.2 together on a phone). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.1 Art Pass**, live on Pages (released 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.2 Interface**, live on Pages (released 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -129,8 +129,8 @@ housing capacity and Deep Caves progression still apply.
 | Version | Chapter and theme | Main contents |
 |---|---|---|
 | 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
-| **0.6.2 (next)** | Interface | Fixes from the owner's phone playtest, the interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
-| 0.6.3 | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
+| 0.6.2 (released) | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
+| **0.6.3 (next)** | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
 | 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
@@ -188,8 +188,12 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **Blocks 0.6.2's spec:** the owner has not played 0.6.0 or 0.6.1 on a phone yet (10 December 2026:
-  the build is not final, so no playtest for now). The playtest fixes moved from 0.6.1 to 0.6.2.
+- **Phone playtest of 0.6.1 and 0.6.2 together** (owner, 10 December 2026): 0.6.2 is live. Questions
+  2 to 4 of its spec used the recommended defaults (Decision log, 10 December 2026); ask the owner
+  after the playtest whether to keep them.
+- **After the phone playtest:** fixes go into the next version unless they block play. Check
+  especially the sailing lever's feel (dead zone 0.12, speed 0.3 to 1), the helm, the bottom sheets
+  and the swipe down, the Buy · N button, and Relaxed fishing.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log (`docs/design/decisions.md`).
@@ -216,10 +220,10 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
   harbor boardwalk is laid out; ask the owner if it should be fixed sooner.
 
 - Only Spring crops exist. In the other seasons the seed stall says seeds arrive with the next update.
-- Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a
-  long toast hid the Hull meter. Fix with the paper toasts in 0.6.2 (placed clear of the meters).
-- On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests
-  turning the phone sideways; landscape has no overlap.
+- On a very short view (about 560×283, the game inside another app), the first-voyage tip card can
+  cover the Bag button until it is closed (0.6.2). Normal phones are clear.
+- `backdrop-filter` blurs behind the glass HUD pieces; check on a slow phone that it costs nothing
+  visible (0.6.2).
 - Debris and raft taps are small on phones in portrait. Taps snap to the nearest spot within 24 units,
   and the garden is played through a panel of big buttons, which works, but landscape is nicer.
 

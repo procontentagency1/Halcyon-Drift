@@ -6,7 +6,7 @@ function codeFor(data, prefix = 'HD1:') {
 }
 
 async function openTransfer(page, name) {
-  await page.locator('#bMenu').click();
+  await require('./helpers').helm(page, 'settings');
   await page.getByRole('button', { name, exact: true }).click();
   return page.getByRole('textbox', { name: 'Save code' });
 }
@@ -14,7 +14,7 @@ async function openTransfer(page, name) {
 module.exports = async (t, H) => {
   const source = await t.open(H.PC);
   await H.restoredKettle(source);
-  await source.locator('#bMenu').click();
+  await H.helm(source, 'settings');
   const expected = await source.evaluate(() => {
     const s = HD.S;
     Object.assign(s, { day: 17, coins: 812, hull: 90, time: 830 });

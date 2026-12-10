@@ -265,7 +265,8 @@ function playScene(title, lines, done) {
     panel(
       title,
       `<div class="scene"><b>${esc(who)}</b><p>${esc(txt)}</p></div><div class="acts" style="justify-content:flex-end"><button class="btn big" data-act="next">${i < lines.length - 1 ? 'Next' : 'Close'}</button></div>`,
-      end
+      end,
+      'paper'
     );
     pB.onclick = e => {
       if (!e.target.closest('[data-act=next]')) return;
@@ -567,7 +568,7 @@ function openMap() {
   if (surpriseMarker()) h += '<p>The amber mark shows today’s surprise. Check the Log for details.</p>';
   h += `<h3>The seven beacons</h3><div class="beacons">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="bc ${i === 1 && S.lit.b1 ? 'lit' : ''}"><i>${i === 1 ? (S.lit.b1 ? '✦' : '1') : '?'}</i><span>${i === 1 ? 'Beacon One' : 'Unknown'}</span></div>`).join('')}</div>`;
   h += `<p>Each beacon you light brings a sea town back within reach, and makes the Lantern Festival at the end of the year a little brighter.</p>`;
-  panel("Wren's chart", h);
+  panel("Wren's chart", h, null, 'paper');
 }
 // ---- end of day ----
 function daySummary(td, day) {
@@ -602,5 +603,5 @@ function daySummary(td, day) {
     gl.push(`${SEASONS[seasonOf(S.day)]} ends in ${daysLeft(S.day)} day${daysLeft(S.day) > 1 ? 's' : ''}.`);
   if (gl.length) h += `<h3>Home</h3><p>${gl.map(esc).join(' ')}</p>`;
   h += `<button class="btn big" data-close>Good morning</button>`;
-  panel(`${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1}`, h);
+  panel(`${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1}`, h, null, 'paper');
 }
