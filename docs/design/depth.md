@@ -152,6 +152,6 @@ Also:
    and Memories.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
 4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen
-   among the people; two or three walkable interiors in 0.11.1. From chapter 3 every new town gets a
+   among the people; no walkable interiors (dropped 10 December 2026): open shopfronts and panels with a face instead. From chapter 3 every new town gets a
    walkable dock street one screen long (decided 8 December 2026); after 1.0 one town is widened per
    update.

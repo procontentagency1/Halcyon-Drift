@@ -419,3 +419,16 @@ equipment, and furniture are checked through planting, equipping, and placement.
 visible cast alongside the seven friendship profiles. Her first menu is Kelp soup and Moonleaf tea;
 the recipe count stays at sixteen. Mira moves to Coral Mesas Lagoon while the harbor cat and Rusty
 keep their existing homes.
+
+**10 December 2026, by the owner, after playing 0.7.2 on a phone:** no walkable interiors anywhere.
+Shops, the garden, coops and habitats are reached by walking up to the person or place and opening
+their own panel; Stage B harbor interiors (0.11.1) are dropped. Shopfronts are drawn open so each
+trade shows from outside. Exploration comes from places worth walking: a richer harbor promenade,
+later shore landings and the quiet towns.
+
+**10 December 2026, by the owner:** buildings are made with a **building kit** in code (a shared core
+of parts in the game's style plus one hand-drawn hero piece per place, the 80/20 rule), and each town
+gets its own **style pack** on top (materials, palette, layout shape, landmark, life, quiet and awake
+states). No image files for now; PNG or SVG would be a separate decision. The rebuilt promenade's spec
+is in `docs/design/harbor.md` (0.7.2.1 proposed spec), written after a mock-up shown to the
+owner.

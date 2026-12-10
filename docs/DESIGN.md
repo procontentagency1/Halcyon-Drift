@@ -442,7 +442,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.8 | Chapter 2, the Deep Caves: the Teacup (free in four directions; the harbor's dive site and its seabed; first Tidefolk glimpses), auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace; the blacksmith's character sheet | Planned |
 | 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.5: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.4, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
-| 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): walkable harbor interiors (stage B), the Kettle's third floor, free decorating, chosen rooms | Planned |
+| 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): the Kettle's third floor, free decorating, chosen rooms | Planned |
 | 0.11.2 | Chapter 4, part 2, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, the crane and the Teacup's salvage drill, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, their village under the sea, songs, the seabed farm | Planned |
@@ -456,7 +456,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
 next part), not separate releases. The owner plays a version midway only in three places where a
 wrong feel is costly to fix late: the first quiet town on the ring (0.7.4), the cave prototype (0.8)
-and the walkable homestead (0.9). The harbor interiors are their own release (0.11.1). Small fixes go into the next version unless they block play; a fix that blocks play
+and the walkable homestead (0.9). The Kettle's third floor and chosen rooms are their own release (0.11.1); harbor interiors were dropped on 10 December 2026. Small fixes go into the next version unless they block play; a fix that blocks play
 is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **18 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
 December 2026), so about 21 playtests in all.
 

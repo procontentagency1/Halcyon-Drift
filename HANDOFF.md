@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2 boardwalk released; next: 0.7.3 spec).
+**Last updated: 10 December 2026** (0.7.2 boardwalk released; the owner found it too small and plain, so the 0.7.2.1 promenade rebuild spec waits for approval, then the 0.7.3 spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -150,7 +150,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
 | 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
 | 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
-| 0.11.1 | 4, part 1 | Walkable harbor interiors, the Kettle's third floor, free decorating, chosen rooms |
+| 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
@@ -241,6 +241,10 @@ well beat many flat ones; every tap gives something back; new art goes through t
 and letters work in every season. Play each version yourself before calling it fun.
 
 ## Open questions for the owner
+
+- **The 0.7.2.1 promenade rebuild** (blocks building it): approve the [spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-proposed-spec-10-december-2026)
+  and its four questions (version number, one level, the musholla and chapel on a rise, about five
+  screens). The mock-up is the Claude artifact "Halcyon Drift harbor promenade mock-up".
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
 December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA) comes later, at the owner's

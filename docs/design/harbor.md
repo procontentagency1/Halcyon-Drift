@@ -213,8 +213,9 @@ people and buildings, the same action buttons.
   their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
   opens them.
 - **Stage A details:** see the [0.7.2 boardwalk spec](#072-lantern-harbor-boardwalk-spec).
-- **Stage B, interiors (0.11.1):** two or three buildings to walk into, Marisol's shop first; the others
-  stay panels with a picture.
+- **Stage B, interiors (0.11.1):** dropped on 10 December 2026 by the owner. Services stay panels with
+  the person's face, opened at their place; open shopfronts show each trade from outside (see the
+  0.7.2.1 promenade spec below).
 - **Watch:** the canvas budget (cache the boardwalk like the cabin), tap targets for doors and people
   on a small phone, routines at every hour, Reduce motion.
 
@@ -283,7 +284,7 @@ Scope follows the [Build plan](../DESIGN.md#build-plan), [the home waters](world
    secondary action remains reachable. Use the existing bottom sheets for shops, conversation,
    gifts and requests. Close the sheet to the same position and return keyboard focus to the
    interaction when possible. Door signs show where the service is and when it opens if closed.
-   Save an indoor camera and navigable shop rooms for Stage B in 0.11.1.
+   (Stage B interiors were dropped on 10 December 2026; see the 0.7.2.1 promenade spec.)
 5. Walk back to the gangway and choose **Board the Kettle**. Resume aboard, stationary at the same
    berth. Walking uses the existing day clock while sheets pause it. Walking carries no fuel,
    hull wear or stamina charge. At 2:00 the existing late-night recovery handles the player once
@@ -442,6 +443,125 @@ of the slipway and old sanctuary, then compare the same pier at dawn, dusk and a
   calls per frame, using cached architecture, people and pet poses. Test 390×844, 360×640,
   844×390, 560×283 and 1280×720, including both hand settings and Reduce motion. The owner checks
   legibility, walking feel and sound on a physical phone before the single 0.7.2 release.
+
+### 0.7.2.1 A harbor worth walking: promenade rebuild and building kit (proposed spec, 10 December 2026)
+
+Status: **proposed**, waiting for the owner's approval. The owner played 0.7.2 on a phone and found the
+boardwalk "very small and cramped", the buildings "too small, very plain". Their reference was a
+side-view harbor game with a close camera and rich shopfronts (composition only: we take none of its
+art, names or pixel style). A one-screen mock-up of the rebuilt harbor was made in code and shown to
+the owner (Claude artifact "Halcyon Drift harbor promenade mock-up", 10 December 2026).
+
+**Why it looks wrong today.** The whole pier is 600 shore units long and drawn at `shoreZoom()` 2 to
+2.85, so a phone shows about 207 to 270 units. Every building is one `shoreBuilding()` template 34 to 64
+units wide: a box, a triangle roof, one window, one door and a UI-style label. Two levels and nine
+places share about two screens. Upright, half the screen is empty water.
+
+#### What changes
+
+1. **One level, a close camera.** The upper walk goes; the promenade is one quay about five screens
+   long. Hero buildings fill about 60 to 70% of the visible height sideways and the middle band
+   upright, where roofs, a big tree and sky fill the top and the stone quay, reeds and reflections the
+   bottom. No screen is more than a third empty water.
+2. **Open shopfronts instead of interiors.** Every trade shows its work from outside: Marisol's
+   shelves, jars, crates and counter; Tobi's tool wall and a skiff on the cradle. Services stay panels:
+   greet the person at their place, and their panel opens. Stage B interiors are dropped (Decision log,
+   10 December 2026).
+3. **One label at a time.** Names live in the world as painted signs. The only UI label is the prompt
+   near the person or place in reach ("Marisol · Talk"), and the big button names the action.
+4. **People at their places.** Residents stand at counters, doors and benches on their routines;
+   the harbor cat, Rusty, Pip and the companion keep their 0.7.2 rules.
+5. **Places, west to east** (about five screens; exact x in `js/03f-shore-data.js`): Tobi's slipway;
+   the cat and Rusty corner; Marisol's general store; the gangway to the Kettle in the middle; the
+   request board and Penny's post; the twins' houseboat moored at the quay; the boarded Guild house
+   with its old tower; the Night Stall; the festival square at the east end. The musholla and the
+   chapel stand on a quiet rise in the back row above the square, drawn with care and shown to the
+   owner before release; tapping them gives a short, respectful line (Faith and kindness,
+   `docs/design/world.md`).
+
+#### The building kit (two layers)
+
+- **Shared core**, the same in every town: the outline colour and weight of the Kettle, speckle
+  texture, film grain, `palette(time)` shading (sprite versions include `PV` and `LIQ`), reflections,
+  and basic parts. Parts have variants: walls (horizontal or vertical planks, shingle siding, plaster,
+  stone base), roofs (gable, hip, shed, flat with a roof garden, tower), windows (square, arched,
+  round, bay; shutters and flower boxes), doors, awnings (striped scalloped, plain canvas, tarp),
+  shopfront fillings (shelves with jars, crates of fish, seed sacks, tools, counter), signs (hanging,
+  board, painted), props (pots, lanterns, string lights, benches, barrels, ropes, nets, crates) and
+  weathering (moss, patched boards, faded paint, a crooked shingle).
+- **A building is data:** an entry with id, x, width, floors, wall and roof parts, front type,
+  palette family, seed, props, its hero piece and its states (dusk, closed, progress). New buildings
+  are entries, not new drawing code; only hero pieces are drawn by hand.
+- **The 80/20 rule:** about 80% of a place comes from the kit and 20% from one hand-drawn **hero piece**
+  that makes it memorable: Marisol's fish sign and awning, Tobi's half-built skiff, Penny's nest box
+  with the gull, the Guild house tower, the Night Stall's lanterns.
+- **Variety rules:** each building has its own seed, so weathering and small props differ but never
+  change between visits; two neighbours never share both roof type and colour family; every place
+  has its own silhouette (height, roof line, overhang, tower or terrace). A test checks the
+  neighbour rule.
+- **Town style packs** sit on top of the core: materials, roof forms, palette, ground, props, the
+  layout's shape (a row, floating rafts, cliff terraces, a maze of wrecks), landmark, life, night
+  light and sound. 0.7.2.1 builds the core and the **Lantern Harbor** pack (warm mint, coral and
+  lantern light; plank quay and stone wall; a row of shops). Each other town gets its pack in the
+  version that builds it (Hush Atoll in 0.7.4), and each has a **quiet** and an **awake** state.
+
+#### Layers and life
+
+- Back: sky and Lumora's moon, the far islands with Beacon One, big trees and the back-row roofs.
+  Middle: the buildings. Front: the quay's stone wall, posts, ropes, reeds and lily pads. Water with
+  reflections below, as at sea.
+- Live details over the cached sprites: chimney smoke, flags, lantern glow at dusk, string lights,
+  birds, people. All follow Reduce motion.
+- 0.7.2's visible progress stays and becomes part of the buildings: the finished skiff and clean
+  slipway after Tobi's first restoration, gangway and pier lanterns after the engine patch, warm lamps
+  and the bench after Beacon One.
+
+#### Unchanged from 0.7.2
+
+Arrival at the berth, Board the Kettle, walking rules and the day clock, the companion ashore, the
+Night Stall menu and rumour, chart availability, Mira at the lagoon, requests, mail and every service
+panel. **Saves:** `S.shore` keeps its shape; an old position on the 600-unit pier maps to the nearest
+place on the new promenade, and the old `upper` floor maps to the square.
+
+#### Panels with a face (light touch)
+
+The service panels keep their content. Each gets a header with the person at their place and their
+colour family (Marisol, Tobi, the night cook, Penny's post, the twins). Deeper per-person panels are
+later work.
+
+#### Performance
+
+Each building is its own cached sprite, so only those on screen are stamped; the far layer is one
+cached strip. The boardwalk scene must stay within the harbor budget (2,400 canvas calls per frame)
+by day and at night. Compare screenshots before and after any speed-up.
+
+#### Tests
+
+- Update `tests/25-boardwalk.test.js` to the new places and one level.
+- Composition: sideways (844×390) and upright (390×844, 360×640) the hero building at each place
+  fills the target share of the height and no screen is more than a third empty water.
+- Every place can be reached and used by tap and by keyboard; hit targets do not overlap; the prompt
+  names the right person.
+- The neighbour variety rule; buildings draw the same after a reload (seeded).
+- Old saves: a 0.7.2 `S.shore` on the pier and on the upper walk loads to the nearest place.
+- Performance at morning, noon, dusk and night; screenshots at those hours on PC and phone.
+
+#### Build checkpoints
+
+1. **A. Kit and one place:** the shared core parts and Marisol's store, matching the mock-up in the
+   game's real style. Show the owner phone screenshots before going on.
+2. **B. The promenade:** all places, one level, the new layout and camera, save mapping.
+3. **C. Life and progress:** people at their places, live details, night, visible progress.
+4. **D. Panel headers.**
+5. **E.** Tests, performance, screenshots, documentation, then the release with the owner's go.
+
+#### Questions for the owner
+
+1. Release it as **0.7.2.1** (a rebuild of 0.7.2 before 0.7.3's festivals use the square), or as the
+   first part of 0.7.3? Recommended: 0.7.2.1.
+2. One level without the upper walk? Recommended: yes.
+3. The musholla and the chapel on a quiet rise behind the square? Their look is shown before release.
+4. About five screens long? Recommended: start with five and tune after a phone playtest.
 
 ## Shops and convenience (decided 8 December 2026)
 
