@@ -124,7 +124,8 @@ items beats filler, and the owner can move a number.
 | 0.8 | 10 | 23 | 26 | 35 | 52 | 6 |
 | 0.9 | 15 (with Vale) | 28 | 32 | 50 | 67 | 7 |
 | 0.10 | 16 | 32 | 38 | 60 | 75 | 8 |
-| 0.11 | 19 | 36 | 40 | 65 | 115 | 8 |
+| 0.11.1 | 16 | 32 | 38 | 60 | 100 | 8 |
+| 0.11.2 | 19 | 36 | 40 | 65 | 115 | 8 |
 | 0.12 | 22 | 40 | 43 | 70 | 125 | 8 |
 | 0.13 | 24 | 44 | 46 | 74 | 135 | 8 |
 | 0.14 | 26 (25 and Vale) | 48 | 48 | 77 | 142 | 8 |
@@ -134,19 +135,23 @@ Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
 - **Animals and machines:** the Furnace in 0.8, 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
 - **Caves:** creatures, weapons and rings come in 0.8, 0.10, 0.12 and 0.14, reaching 24, 15 and 16.
+- **Town festival days:** one per awake town on top of the eight festivals above, in the version that
+  builds the town (Hush Atoll and Fernwick in 0.9, Coralcourt in 0.11.2, then one per chapter).
 - **Lines:** each person reaches about half their `docs/WRITING.md` target in the version they arrive,
   and the full target by 0.15.
 
 ### Order of work
 
-1. **0.6.1:** the art pass; **0.6.2:** the interface (split from 0.6.1, 8 December 2026).
+1. **0.6.1:** the art pass; **0.6.2:** the interface (split from 0.6.1, 8 December 2026); **0.6.3:** the
+   ring sea's foundation, the home waters (added 10 December 2026).
 2. **0.7 becomes "year one complete"**, built in five parts (decided): 0.7.1 crops for every season (moved
    forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
    Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
-   scenes to the year-one target; 0.7.4 Beacon Two, the ring sea and the
-   Wayfin calf; 0.7.5 the logbook pages, skill branches, the shipping crate, the Today list and Memories.
+   scenes to the year-one target; 0.7.4 Beacon Two, the ring's arc to Hush Atoll, the logbook pages and
+   the Wayfin calf; 0.7.5 the Journal (with Today), the Observatory, skill branches, the shipping crate
+   and Memories.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
 4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen
-   among the people; two or three walkable interiors in 0.11. From chapter 3 every new town gets a
+   among the people; two or three walkable interiors in 0.11.1. From chapter 3 every new town gets a
    walkable dock street one screen long (decided 8 December 2026); after 1.0 one town is widened per
    update.

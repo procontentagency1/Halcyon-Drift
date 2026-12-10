@@ -63,8 +63,8 @@ A prompt to build the next version:
 - **Plans first, then one release per version.** Big ideas get a short plan with options, pros and
   risks, and a recommendation. Once agreed, each version gets a spec, then is built in parts that are
   internal checkpoints (tests green before the next part), and released once for the owner to play on
-  a phone. The owner plays midway only in 0.8 (cave prototype), 0.9 (walkable homestead) and 0.11
-  (harbor interiors). Small fixes go into the next version unless they block play (decided 8 December
+  a phone. The owner plays midway only in 0.7.4 (the first quiet town on the ring), 0.8 (cave
+  prototype) and 0.9 (walkable homestead). Small fixes go into the next version unless they block play (decided 8 December
   2026; `docs/DESIGN.md`, One version, one release).
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
   test (see `tests/06-small-phone` and `07-controls`).
@@ -130,15 +130,17 @@ housing capacity and Deep Caves progression still apply.
 |---|---|---|
 | **0.6.1 (next)** | Art pass | Distinct people (the body kit), more beautiful new buildings, fixes from the owner's phone playtest of 0.6.0, Beacon One's "offerings" renamed "supplies" and Beacon One dim, not dark, the clearer names (Spring to Winter, coins, sea glass, sprinkler) |
 | 0.6.2 | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
-| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook |
-| 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A) |
-| 0.7.3 | Year one, part 3 | Festivals (two a season), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The ring sea prototype (the home waters, the arc to quiet Hush Atoll), the Wayfin calf and the first Beacon Night, the tidal cave |
-| 0.7.5 | 1, continued | Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories, the view at anchor and the Kettle album |
-| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder, economy simulator |
-| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests |
+| 0.6.3 | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
+| 0.7.1 | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
+| 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
+| 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
+| 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
+| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
+| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
 | 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
-| 0.11 to 0.14 | 4 to 7 | Coralcourt (with walkable harbor interiors), Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
+| 0.11.1 | 4, part 1 | Walkable harbor interiors, the Kettle's third floor, free decorating, chosen rooms |
+| 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
 
@@ -164,8 +166,10 @@ housing capacity and Deep Caves progression still apply.
   and income ideas (Decision log, 8 December 2026). Nothing in it has been played on a real phone yet,
   so expect feedback on it before 0.7.
 
-**Exploration plan.** For 0.7.4, build the ring sea prototype (the home waters, the right arc through
-to quiet Hush Atoll and its waking with Beacon Two; `docs/design/sea.md`, The chart: one ring of sea), one optional tidal cave and Throttle Up. Keep the cave optional for
+**Exploration plan.** The ring sea is built in two steps (`docs/design/sea.md`, The chart: one ring
+of sea). **0.6.3** turns today's world into the home waters with its five stops, the ring bar and the
+building fog at both ends. **0.7.4** adds the right arc to quiet Hush Atoll and its waking with Beacon
+Two, one optional tidal cave and Throttle Up; the owner plays it midway. Keep the cave optional for
 story progress and check on a phone that the ring bar, the fog, the landmark, the dock and the
 safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls
 in playtest, then apply the same pattern to Fernwick in 0.9. The full proposal

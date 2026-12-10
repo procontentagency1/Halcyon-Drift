@@ -97,7 +97,7 @@ its effect when it waters the plots. This path works the same after a reload.
 
 Every building, every tier, what it adds, what it costs and when it opens, in one place, like Robin's
 shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgrading and building).
-Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.8) sets the
+Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.7.1) sets the
 real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the material ladder.
 
 **The Kettle** (each stage opens something to do, not only a new look):
@@ -106,10 +106,10 @@ real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the mater
 |---|---|---|---|---|
 | Restoration jobs | Galley, engine, hull, mast lamps, roof sprinkler, Pet Corner | In the game | 1 | In the game |
 | Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 coins, 60 driftwood, 20 scrap bars | 2 | 0.9 |
-| Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 coins, 120 driftwood, 30 scrap bars, 10 sea glass | 3 | 0.11 |
+| Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 coins, 120 driftwood, 30 scrap bars, 10 sea glass | 3 | 0.11.1 |
 | Pantry cellar (in the hull) | Ages cheese and juices for higher quality (no alcohol) | 40,000 coins, 20 Iron bars | 3 | Year two |
 | Roof glasshouse | 12 pots safe from the season | A logbook reward, like Stardew's greenhouse | 2 | Year two |
-| A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 coins to build; changing a purpose later 500 coins | 1 | 0.11 |
+| A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 coins to build; changing a purpose later 500 coins | 1 | 0.11.1 |
 
 **Rooms and their effects:** workshop (crafting uses a little less material), aquarium (live fish you
 caught on show, Comfort), pet room (one more pet place), small glasshouse (pots safe from the season),
@@ -195,7 +195,7 @@ it going to the end.
 | Copper Refit | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
 | Stern deck (Build catalogue) | A longer stern; the engine turning in view | An outdoor workbench and the smoker | 0.9 |
 | Iron Refit | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | 0.10 (floors 11–20) |
-| Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11 |
+| Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11.1 |
 | Silver Refit | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
 | Gold Refit | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
 | Year two | The roof glasshouse | The pantry cellar | After 1.0 |
@@ -227,9 +227,9 @@ logbook-paper look:
   nothing.
 - **New parts are rewards:** from the Refits, Ondo, festivals, logbook pages and Legends.
 - The Kettle is a cached sprite, so a change only redraws it once.
-- **When:** the basic screen (paint for hull, stripe and trim, and the flag) in 0.7.5 with the Kettle
-  album and the view at anchor; in 0.9 the same screen paints the homestead's buildings and gains the
-  Parts and Deck and roof tabs.
+- **When:** the whole screen in 0.9 (moved from 0.7.5 on 10 December 2026): paint for hull, stripe
+  and trim, the flag, the homestead's buildings, and the Parts and Deck and roof tabs. The Kettle
+  album and the view at anchor stay in 0.7.5.
 
 **The garden**
 
@@ -238,7 +238,7 @@ logbook-paper look:
 | Start | Old crates, dry soil, piled driftwood (the raft today) | In the game |
 | Clean | Neat wooden beds, plank paths between rows | 0.7.1 (raft and roof pots) |
 | Tended | Copper sprinklers that visibly sprinkle, scarecrows, rope fences | 0.9 |
-| Lovely | Coral-stone beds, lamps strung over the rows, flowers along the edges, little bridges between sections | 0.11 to 0.12 |
+| Lovely | Coral-stone beds, lamps strung over the rows, flowers along the edges, little bridges between sections | 0.11.1 to 0.12 |
 | Peak | The glasshouse shining; coral trees in fruit; glowing crops lit at night | 0.13 to year two |
 
 **Animal buildings** (the Shell Coop as the example; the others follow the same pattern):

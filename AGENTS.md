@@ -391,9 +391,11 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
 **Version numbers.** `0.x` is a theme (0.5 Lively Harbor, 0.6 Friends and pets…); `0.x.y` is one part of
 it (0.5.1, 0.5.2…). From 0.6.1 on, each Build plan row is one release the owner plays; its parts are
 internal checkpoints with green tests (`docs/DESIGN.md`, One version, one release). A fix-only release
-bumps the last number (0.5.2 → 0.5.3). After 0.9 comes 0.10, then
-0.11 to 0.14 (one chapter each), 0.15 Polish, and 1.0. The plan for each version is in `docs/DESIGN.md`
-(Build plan).
+adds a fourth number (0.6.1 → 0.6.1.1), because the next third number is usually a planned version
+already (decided 10 December 2026; before that, 0.5.2 → 0.5.3); `package.json` needs three numbers, so
+there it is written `0.6.1+fix.1`. 0.6.3 is the ring sea's foundation; after 0.9 comes 0.10, then 0.11
+to 0.14 (one chapter each; 0.11 in two parts, 0.11.1 and 0.11.2), 0.15 Polish, and 1.0. The plan for
+each version is in `docs/DESIGN.md` (Build plan).
 
 **Where the version appears** (change all of them together):
 `js/15-panels.js` (the menu's "Halcyon Drift alpha 0.x.y" line), `package.json` (`version`),

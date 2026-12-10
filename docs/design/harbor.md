@@ -50,7 +50,7 @@ until repaired. Saves from before 0.4 count the Kettle as restored.
   10,000 XP in total; level 5 around day 5 of steady play, level 10 after about two seasons. Each level
   is a small boost; levels 5 and 8 add an ability. Fishing and Sailing now; Diving with the Deep Caves,
   Farming with the homestead, Crafting later; branch choices at 5 and 10 (Vision to 1.0). **Decided**
-  (0.5.1). The numbers are estimates until the economy simulator checks them (0.8).
+  (0.5.1). The numbers are estimates until the economy simulator checks them (0.7.1).
 - **Wren's chart**: a map that fills in as you sail; the harbor, beacons, today's hotspots, lit routes,
   a star on the next goal, a row of seven beacon circles.
 - **Little daily reasons**: three hotspots, one request, a morning summary with the moon and weather.
@@ -157,7 +157,7 @@ and shared spaces as the harbor grows into a floating village.
   - **Space, decided 8 Dec 2026:** 2 pets aboard at first; Tobi can build a **pet corner** (a
     restoration-style job: 450 coins before friendship discounts, 8 driftwood and 3 kelp, after a galley
     repair and four hearts, done overnight) for a 3rd. More space only when the Kettle
-    grows (third floor, 0.11). Extra pets stay with Mira and come back any time. Pip does not count.
+    grows (third floor, 0.11.1). Extra pets stay with Mira and come back any time. Pip does not count.
   - Pets are separate from the ranch animals (0.10), which stay original sea creatures.
 
 **Early income and garden.** Garden sales are the dependable first income loop. Marisol gives ten
@@ -187,7 +187,7 @@ shells, the parrot repeating words) and gains more, step by step:
 | **A pet parade** at one festival and **pets' birthdays** (the day they came aboard: a treat and a line from Mira) | 0.7.3 |
 | **Moments with the calf** on calm days: the cat naps on her back, the puppy swims beside her, the parrot copies her song | 0.7.4 |
 | **Bonds and tricks:** playing grows a bond; each level teaches a trick and opens a bed, collar or scarf (looks only, never an amulet); pets roam the walkable homestead | 0.9 |
-| **The pet room** (Build catalogue) for more space and pet furniture | 0.11 |
+| **The pet room** (Build catalogue) for more space and pet furniture | 0.11.1 |
 
 **In the story** they are who stays: at the player's side on the storm night and comforting them the
 morning after the farewell. **Never a chore:** no hunger or sadness penalties beyond today's small
@@ -197,8 +197,9 @@ taps on a small phone, and respects Reduce motion.
 ### 0.7 Festivals and Beacon Two
 
 **Decided** 8 Dec 2026: 0.7 is built as "year one complete" in five parts (0.7.1 crops and recipes,
-0.7.2 the harbor boardwalk, 0.7.3 festivals and lines, 0.7.4 Beacon Two and the Wayfin calf, 0.7.5 the
-logbook pages, skill branches, shipping crate, Today list and Memories); see the Build plan, the Depth
+0.7.2 the harbor boardwalk, 0.7.3 festivals and lines, 0.7.4 Beacon Two, the logbook pages and the
+Wayfin calf, 0.7.5 the Journal, the Observatory, skill branches, shipping crate and Memories; the ring
+sea's foundation comes before them in 0.6.3); see the Build plan, the Depth
 plan and Walking Lantern Harbor.
 
 ### Walking Lantern Harbor (decided 8 December 2026)
@@ -211,7 +212,7 @@ people and buildings, the same action buttons.
   Penny's post nest, the musholla, the chapel and the festival square. Friends stand and walk there on
   their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
   opens them.
-- **Stage B, interiors (0.11):** two or three buildings to walk into, Marisol's shop first; the others
+- **Stage B, interiors (0.11.1):** two or three buildings to walk into, Marisol's shop first; the others
   stay panels with a picture.
 - **Watch:** the canvas budget (cache the boardwalk like the cabin), tap targets for doors and people
   on a small phone, routines at every hour, Reduce motion.
@@ -252,7 +253,7 @@ without its corporate villain, which would fight the cozy tone and the story:
 2. **"Buy what's missing":** when a recipe or an upgrade lacks something a shop sells, one tap buys all
    of it (0.6.2). Made for phones.
 3. **Penny's catalogue:** basic goods of any shop you have visited can be ordered from the Kettle by mail,
-   about 15% dearer, delivered the next morning (0.7.4, when Hush Atoll is built). Rare and weekly goods
+   about 15% dearer, delivered the next morning (0.9, once Fernwick's shops are built). Rare and weekly goods
    are bought in person only, so every town keeps its reason to visit.
 4. **Open or closed on the map**, so no one sails to a shut door (0.7.2, with the boardwalk).
 
@@ -265,8 +266,8 @@ without its corporate villain, which would fight the cozy tone and the story:
 | Animals (Marnie) | Mira, at the Coral Mesas lagoon from 0.7.2 |
 | Travelling cart | Ondo |
 | Saloon | The night cook (0.7.2) |
-| Clothes | The tailor at Fernwick (0.11) |
-| Furniture | Marisol, then the painter at Coralcourt (0.11) |
+| Clothes | The tailor at Fernwick (0.11.2) |
+| Furniture | Marisol, then the painter at Coralcourt (0.11.2) |
 | Secret shop (Krobus) | Tidefolk barter, in their village under Kelp Cathedral (an old octopus helps behind the counter) |
 | Night market | The Moon Market, every full moon |
 

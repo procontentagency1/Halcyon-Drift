@@ -53,7 +53,7 @@ centred on the harbor, and that "seven chapters in order" felt like an RPG campa
 **Order:** Beacon One → Beacon Two → **Beacon Three and Four in either order** → Five → Six → Seven →
 the Moonwell. Only the climax is fixed, because its secrets build on each other. Scenes in Fernwick
 and Coralcourt are written so they make sense in either order. Build versions do not change (Fernwick
-is built in 0.9, Coralcourt in 0.11).
+is built in 0.9, Coralcourt in 0.11.2).
 
 **How the world fits together:**
 
@@ -144,13 +144,15 @@ Moonwell), and every quiet town keeps one secret that only its beacon reveals (t
 above). Wren's secret and Vale's are told a piece per Beacon Night, as before.
 
 **Festivals are spread out too** (decided 10 December 2026), as Stardew holds its Flower Dance in
-the forest and the Luau on the beach. Year one's eight festivals (two a season, 0.7.3) are spread
-over the home waters: at most half at the harbor (the Flower Festival, the Lantern Festival, the
-Sharing Moon suppers), the rest at the Mesas lagoon, Moonglass Flats and Beacon One; the 0.7.3 spec
-places each. Every town that wakes adds **its own yearly festival day**: Hush Atoll a night of the
-glowing fish count, Fernwick a harvest fair, Coralcourt a lamp-glass night, Saltmarrow a boat race,
-the Tidefolk village a song night, Spireback a storm-fish contest. Each is written in its chapter's
-version.
+the forest and the Luau on the beach. The year's eight festivals (two a season: six in 0.7.3,
+the Summer regatta in 0.9 and the Autumn show in 0.10) are spread over the home waters: at most half
+at the harbor (for example the Flower Festival and the Lantern Festival; the Sharing Moon suppers are
+a moon cycle, not a festival), the rest at the Mesas lagoon, Moonglass Flats and Beacon One; each
+spec places its festivals. Every town that wakes adds **its own yearly festival day**, on top of the
+eight: Hush Atoll a night of the glowing fish count, Fernwick a spring planting fair, Coralcourt a
+glass-blowing fair, Saltmarrow a lantern-lit relic fair, the Tidefolk village a song night,
+Spireback the storm-fish contest. Each is written in the version that builds the town (Hush Atoll's
+with its dock street in 0.9).
 
 **Requests are spread out too.** The request board at the harbor (like Stardew's Help Wanted) and
 Vale's harbor orders (like Special Orders) stay; every awake town adds a **notice post** with its own
@@ -273,9 +275,9 @@ need to finish an act within its season.
 | **Juno** | Saltmarrow | Salvage diver and friendly rival; teaches the crane and the Teacup's salvage drill | Chapter 5 |
 | **Dr. Anwen Ka** | Hush Atoll | Marine biologist; your fish logbook is her research | Chapter 1 |
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
-| The Tidefolk child (named in the 0.11 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
+| The Tidefolk child (named in the 0.11.2 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
 | The blacksmith (to design in the 0.8 spec) | The breakwater, behind the forge, a short sail from the harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
-| The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 2 |
+| The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 1 (0.7.5) |
 | The night cook (to design) | Lantern Harbor | Kiki and Bas's mother; a noodle and tea stall where everyone gathers in the evening, like the saloon; cooking recipes; hosts the Sharing Moon | 0.7.2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
@@ -368,7 +370,7 @@ local fish or forage, a local activity); a part in a festival; and one set of Wr
 | The home waters (Lantern Harbor, Coral Mesas, Moonglass Flats, the breakwater) | 8: Marisol, Tobi, Mira, Kiki and Bas, the blacksmith, the keeper of the library and museum, the night cook (where each lives: The shape of the world) | The request board, harbor orders, hunting goals, giving projects; the Moon Market and festivals | Prologue on |
 | Beacon One | Pell | Beacon upkeep, Wren's old stories | Prologue |
 | Hush Atoll | 2: Anwen and the radio operator (weather and tide forecasts, radio shows with recipes, like Stardew's TV) | Anwen's fish research: a weekly request for rare fish, seasonal data | 1 |
-| Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
+| Fernwick Floats | 3: Nell, the tailor (clothes and character customising, 0.11.2) and the miller (Sea wheat flour, buys harvests in bulk); Director Vale visits | Seed swaps, a rare seed each week, Nell's trial garden | 3 |
 | Coralcourt | 3: Sora, Ilo and the painter (wallpaper, the furniture catalogue, paint for buildings) | Glass commissions built in stages (windows, lamps, the aquarium) | 4 |
 | Saltmarrow | 3: Juno, the engine mechanic (sells engine parts, the materials Tobi fits in the Refits; he builds nothing himself, so the four places to upgrade stay four) and an old salvage captain (wreck relics, the story of Wren's first boat) | Juno's salvage contracts; wreck relics for Collections | 5 |
 | Kelp Cathedral | 3: Hum, a Tidefolk song teacher (the songs) and the Tidefolk child (met in chapter 4) | Song barter with the Tidefolk; song-pearls | 6 |
@@ -410,7 +412,7 @@ They need no helmet and swim freely, which is also why people need one.
   |---|---|
   | 0.8, the harbor seabed | A quick shadow in the distance that darts away; faint singing |
   | 0.10, diving | Wet webbed footprints on the jetty some mornings; small shells left on a song-stone |
-  | Chapter 4 (0.11) | The frightened Tidefolk child; the player helps them home |
+  | Chapter 4 (0.11.2) | The frightened Tidefolk child; the player helps them home |
   | Chapter 6 (0.13) | The village opens; Hum, the barter, the songs |
   | After the ending | They visit the harbor and join the festivals |
 
@@ -440,8 +442,8 @@ three kinds, each placed on purpose:
    wanted item shows where it comes from ("Sunsnapper · Mesas, dawn"); a finished page visibly restores
    something (Vision to 1.0, What ties every system together).
 
-**When:** 0.7.4 secret notes on the first routes and the journal moved to fixed places; 0.7.5 the
-logbook pages with their source hints.
+**When:** 0.7.4 secret notes on the first arc, the journal moved to fixed places, and the logbook
+pages with their source hints (moved from 0.7.5 on 10 December 2026, so Beacon Two is lit with them).
 
 ### Legends of the Lantern Routes (decided 8 December 2026)
 

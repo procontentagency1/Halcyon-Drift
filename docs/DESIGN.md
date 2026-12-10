@@ -252,7 +252,7 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
    ([navigation](design/sea.md#the-chart-a-network-of-routes-decided-8-december-2026)). Test `J` as the direct keyboard
    shortcut for Journal on PC when specifying the controls.
 3. **New kinds of goals arrive one at a time**, each with its version, never several in the first days:
-   the ★ and the daily request first, the logbook pages in 0.7.5, harbor orders and Collections later.
+   the ★ and the daily request first, the logbook pages in 0.7.4, harbor orders and Collections later.
 4. **Daily requests of five kinds** (0.7.1): a fish, a crop, a meal, a craft, or "take this to someone".
    One a day from the board, never more than two open.
 5. **A beacon's goal is its supplies**, a short list with a count ("supplies 2/3"), filled when the player chooses (The shape of the world), never a
@@ -432,15 +432,17 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.6.0 | Friends and Pets: harbor life, companions, early income and garden | Done |
 | 0.6.1 | Art pass: fixes from the owner's phone playtest of 0.6.0; the body kit for people (height, build, age, hair, clothes, prop, idle action) and the silhouette test, redrawing the seven people in the game; more beautiful new buildings; Beacon One's "offerings" renamed "supplies", and Beacon One dim, not dark (Pell's line "Forty years dark" becomes that he kept her blinking, and the unlit beacon shows a weak blink); the clearer names in the game (Spring, Summer, Autumn, Winter; coins; sea glass; sprinkler) | Next |
 | 0.6.2 | Interface: the interface look (porthole clock, life-ring button, instrument plate, logbook paper and night glass panels, paper toasts clear of the meters), after a phone mock-up; save slots and a settings menu (volume, Reduce motion, text size, Relaxed fishing); "Buy what's missing"; forgiving fishing for common fish (a wider hook window, no early snaps, no lost bait) | Planned |
-| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag, and the rod moving to Marisol's with the first tackle; Marisol's general store as the one stop; daily requests of five kinds; the ★ never says "wait"; experimenting in the galley | Planned |
-| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map; rumours at the night cook's stall | Planned |
+| 0.6.3 | The ring sea foundation (added 10 December 2026, so the riskiest design is tested early): today's world becomes the home waters, the bottom arc of the ring (`docs/design/sea.md`, The chart: one ring of sea), with its five stops (the breakwater with its boarded forge and cave mouth, Lantern Harbor, Beacon One, the Mesas lagoon, Moonglass Flats with its boarded Observatory); a position that can wrap round the ring; the ring bar in the HUD; the building fog at both ends of the home waters (the Kettle turns back gently); manual left and right as today; no new town yet | Planned |
+| 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag; Pell's tackle shop at Beacon One (the rod moves there with the first tackle); Marisol's general store as the one stop for basics; daily requests of five kinds; the ★ never says "wait"; experimenting in the galley; the economy simulator (moved from 0.8, so every season's crops are balanced as they arrive) | Planned |
+| 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); Mira's sanctuary moves to the Coral Mesas lagoon; pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map; rumours at the night cook's stall | Planned |
 | 0.7.3 | Year one complete, part 3: festivals (two a season, spread over the home waters), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
-| 0.7.4 | Chapter 1, Beacon Two: the ring sea prototype (the home waters, the right arc to quiet Hush Atoll and its waking on Beacon Night; manual left and right), the Wayfin calf and the first Beacon Night, the tidal cave; wrecks and rock pools; Wren's secret notes on the routes and his journal in fixed places; the sonar at Hush Atoll; Penny's catalogue; chapter goals as short checklists; something on the horizon, no empty stretches, small stories at sea, the tidal cave with a whole shape; climbable beacon towers that fill in the chart, the crow's nest | Planned |
-| 0.7.5 | Chapter 1 continued: Wren's logbook pages, skill branches, the shipping crate, the Today list, Memories; the view at anchor and the Kettle album; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the Journal with four tabs (Today, Goals, Collections, Legends); the Kettle Style screen (paint and flag) | Planned |
-| 0.8 | Chapter 2, the Deep Caves: the Teacup (free in four directions; the harbor's dive site and its seabed; first Tidefolk glimpses), auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace, the economy simulator; the blacksmith's character sheet | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen for the homestead's buildings, with parts and deck decorations; dock streets built in tiers | Planned |
+| 0.7.4 | Chapter 1, Beacon Two (the owner also plays it midway: the first quiet town): the right arc of the ring to quiet Hush Atoll and its waking on Beacon Night, with Throttle Up; **Wren's logbook pages as the beacon supplies** (moved from 0.7.5, so Beacon Two is lit the way every later beacon is); the Wayfin calf and the first Beacon Night; the tidal cave with a whole shape; wrecks and rock pools; Wren's secret notes on the arc and his journal in fixed places; the sonar at Hush Atoll; beacon goals as short checklists; something on the horizon, no empty stretches, small stories at sea; climbable beacon towers that fill in the chart | Planned |
+| 0.7.5 | Chapter 1 continued: the Journal with four tabs (Today, Goals, Collections, Legends); the Moon Observatory at Moonglass Flats opens (the library and museum: Collections donations, Wren's writings) with its keeper; skill branches (with Turbo, the Sailing skill's unlock), the shipping crate, Memories; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the crow's nest (moved from 0.7.4), the view at anchor and the Kettle album | Planned |
+| 0.8 | Chapter 2, the Deep Caves: the Teacup (free in four directions; the harbor's dive site and its seabed; first Tidefolk glimpses), auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace; the blacksmith's character sheet | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.5: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.4, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
-| 0.11 | Chapter 4, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, walkable harbor interiors, the third floor, free decorating, chosen rooms, outside and character customising | Planned |
+| 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): walkable harbor interiors (stage B), the Kettle's third floor, free decorating, chosen rooms | Planned |
+| 0.11.2 | Chapter 4, part 2, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, the crane and the Teacup's salvage drill, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, their village under the sea, songs, the seabed farm | Planned |
 | 0.14 | Chapter 7, Spireback Atolls: Beacon Seven, Spireback's dock street, rough-sea days, the stranded Wayfin calf | Planned |
@@ -452,9 +454,10 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 **One version, one release (decided 8 December 2026).** Each row is one release: built, tested, pushed and
 played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
 next part), not separate releases. The owner plays a version midway only in three places where a
-wrong feel is costly to fix late: the cave prototype (0.8), the walkable homestead (0.9) and the harbor
-interiors (0.11). Small fixes go into the next version unless they block play; a fix that blocks play
-is its own fix release (0.x.y+1). About 16 versions from 0.6.1 to 1.0, so about 19 playtests in all.
+wrong feel is costly to fix late: the first quiet town on the ring (0.7.4), the cave prototype (0.8)
+and the walkable homestead (0.9). The harbor interiors are their own release (0.11.1). Small fixes go into the next version unless they block play; a fix that blocks play
+is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **18 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
+December 2026), so about 21 playtests in all.
 
 **How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
 the next versions; later ones are outlines, because playtests change them. Before building a version:
@@ -475,8 +478,14 @@ the next versions; later ones are outlines, because playtests change them. Befor
    - **Tutorial:** every new system brings its own first-time tips (`tips()` in `js/17-guide.js`).
    - **Visible change:** what visibly changes on the Kettle, the homestead, the harbor or the sea
      (`docs/design/building.md`, Visible progress), with before and after screenshots on a phone.
-   - **Side places:** a chapter's spec designs one or two side places per new route
-     (`docs/design/sea.md`, What opens when).
+   - **Side places:** a chapter's spec designs one or two side places per new arc
+     (`docs/design/sea.md`, The chart: one ring of sea).
+   - **A town's two states:** a version that builds a town builds it quiet and awake
+     (`docs/design/world.md`, Quiet towns): its day-one reason, a can of fuel, then its pump, its
+     notice post and its festival day.
+   - **Size:** one big system and about six to eight other items per version (decided 10 December
+     2026). If a spec grows past that, propose moving items to a neighbouring version, or splitting it
+     in two parts like 0.11.1 and 0.11.2.
 3. Show the owner a short summary in Indonesian and wait for a yes; then build it part by part
    (`AGENTS.md`, Versions, branches and releasing).
 

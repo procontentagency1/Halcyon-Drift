@@ -45,7 +45,7 @@ end. **Three towns on each side** (balanced 10 December 2026, so neither directi
 on day one the left holds Fernwick and Saltmarrow, the right Hush Atoll and Coralcourt, and each side
 ends in a secret's fog. Fernwick sits closest on the left because players go there most, for seeds;
 Hush Atoll closest on the right as the first beacon after Beacon One. Beacons Three and Four lie in
-opposite directions, so either can come first. The exact distances are a proposal to tune in the 0.7.4 prototype.
+opposite directions, so either can come first. The exact distances are a proposal to tune in the 0.6.3 foundation and the 0.7.4 arc.
 
 **Rules that keep it easy:**
 
@@ -107,7 +107,9 @@ any time.
 | Beacon Seven | Spireback: the ring is whole, and the seven beams cross above the storm in the middle |
 
 **While the game is built,** a town that has not shipped yet stays behind fog (Fernwick until 0.9,
-Coralcourt until 0.11, Saltmarrow until 0.12): a building scaffold, not the design.
+Coralcourt until 0.11.2, Saltmarrow until 0.12), and a stop that has not shipped stays boarded up
+(the Observatory until 0.7.5, the forge and the Deep Caves until 0.8): a building scaffold, not the
+design.
 
 **The Moonwell, in the middle of the ring.** The middle is hidden by an eternal storm from day one:
 the "?" on Wren's chart, where the lines between his seven circles meet. Inside is calm water, the
@@ -138,10 +140,11 @@ Atoll comes in 0.7.4, led by Wren's letters; the Deep Caves after Beacon Two (0.
 The ring is one coordinate that wraps round (position modulo the ring's length), with zones and docks
 laid along it and each fog an edge the Kettle turns back from. That is simpler than separate routes
 and junctions. Unbuilt parts of the ring simply stay in fog until their version ships, so every
-release keeps a whole, playable sea. **Prototype in 0.7.4:** the home waters, the right arc to quiet
-Hush Atoll and its waking on Beacon Night, and the building fog on both sides; the owner checks on a phone: "can I reach
-Beacon Two and sail back without getting confused, does quiet Hush feel cozy, and does its waking feel
-like a reward?"
+release keeps a whole, playable sea. **Built in two steps:** **0.6.3** turns today's world into the
+home waters, the bottom arc, with its five stops, the ring bar and the building fog at both ends;
+**0.7.4** adds the right arc to quiet Hush Atoll and its waking. The owner checks on a phone (0.6.3,
+and midway in 0.7.4): "can I find every stop in the home waters, reach Beacon Two and sail back
+without getting confused, does quiet Hush feel cozy, and does its waking feel like a reward?"
 
 ### Exploration and repeat visits
 
@@ -199,7 +202,7 @@ A 2D game can still feel wide. Exploration goes three ways, each small and full,
 
 - **Up:** the **beacon towers** can be climbed; from the top the chart around them fills in and the
   horizon shows the next place to go (from 0.7.4, Beacon Two first; Beacon One gets its stair in the
-  same version). The Kettle's mast gets a **crow's nest** (0.7.4): climb it at sea to see further ahead
+  same version). The Kettle's mast gets a **crow's nest** (0.7.5): climb it at sea to see further ahead
   for a moment. Towns are built in **tiers** with stairs and ladders (upper walkways, a roof garden, a
   lookout), from the first dock street in 0.9 on (`docs/design/world.md`, Every place worth returning
   to).
@@ -347,7 +350,7 @@ material here came from one place: 30 random floating finds a day. From 0.7.1 ev
 - **No stone:** driftwood and scrap bars do stone's job in building (Build catalogue); no new basic
   material is added for it. Cave metals follow the material ladder (`docs/design/building.md`).
 - Numbers (how many per log jam, how fast they return, shop prices) are set in each version's spec and
-  tuned by the economy simulator (0.8).
+  tuned by the economy simulator (0.7.1).
 
 **When:** 0.7.1 the table's first column for the Shallows and the harbor (log jams, barnacles, kelp
 beds), storm wash-ups and the shop fallbacks; 0.7.4 wrecks and rock pools on the first routes; later

@@ -350,3 +350,17 @@ Fernwick). Festivals spread: year one's over the home waters (at most half at th
 yearly festival day per awake town; a notice post with requests in every awake town. The blacksmith
 lives at the breakwater. Saltmarrow's engine mechanic only sells parts, so the four places to upgrade
 stay four. Anwen's research request is weekly. Beacon One is dim in the game too from 0.6.1.
+
+**10 December 2026, by the owner, after an audit of the Build plan:** a new version **0.6.3, the ring
+sea foundation** (the home waters as the ring's bottom arc), so the riskiest design is tested before
+0.7.1 to 0.7.3 place things on it; Wren's logbook pages move to 0.7.4 so Beacon Two is lit with them;
+the economy simulator moves from 0.8 to 0.7.1; the owner also plays 0.7.4 midway; at most one big
+system and about six to eight other items per version: Penny's catalogue moves to 0.9, the crow's
+nest to 0.7.5, the Kettle Style screen to 0.9, and 0.11 splits into 0.11.1 (harbor interiors, the
+third floor, decorating) and 0.11.2 (Coralcourt). Fixes: the rod goes to Pell's tackle shop in 0.7.1;
+Mira moves in 0.7.2; the Moon Observatory opens in 0.7.5; the Guild house in 0.9; "beacon goals",
+not "chapter goals". 18 versions from 0.6.1 to 1.0. Town festival days renamed so none repeats a
+year festival (Fernwick a spring planting fair, Coralcourt a glass-blowing fair, Saltmarrow a relic
+fair). A fix-only release now adds a fourth number (0.6.1 → 0.6.1.1), because the
+next third number is usually a planned version. Throttle Up and Turbo, decided earlier without a
+version, go in 0.7.4 and 0.7.5 (Turbo with the skill branches).
