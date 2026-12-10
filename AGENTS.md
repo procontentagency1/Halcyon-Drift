@@ -139,6 +139,7 @@ tests/                browser tests (Playwright); run with `npm test`
   20-fishing          forgiving common fish, Relaxed fishing, bait on landing
   21-ring-sea         coordinate seam, manual steering, fog turns, HD1, chart, phone HUD and audio gain
   22-hud-layout       0.6.3.1 Screen layout: Button size, Hand, Ring bar, Minimal screen, the one-time hint
+  23-economy          0.6.3.2 fuel and hull use, the free tow, first-week fuel, quantity buttons, earned · spent, Bag place
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
@@ -361,7 +362,7 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The 0.6.3.1 suite passed **529 checks across 23 files** with no failures (0.6.3: 498 across 22).
+- The 0.6.3.2 suite passed **560 checks across 24 files** with no failures (0.6.3.1: 529 across 23).
 - Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
   Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,
   nighttime at the east edge 1,610, and Ondo with three pets 1,280. The HUD is HTML.

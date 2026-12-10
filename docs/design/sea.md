@@ -193,7 +193,7 @@ Record landmark visibility, return travel, fuel and first-attempt docking in the
   an unnamed “Fog” edge and its estimated time. The engine limit reads “Engine limit” when
   applicable. Use arrow glyphs with text and a fixed boat mark. Use full names on the chart and
   readable short names in the bar (for example “Mesas Lagoon”, or “Flats” at larger text sizes).
-- Show a cruise estimate at full lever using the Kettle's engine, skill, hull, load, fuel state
+- Show a cruise estimate at full lever using the Kettle's engine, skill, load, fuel state (a worn hull no longer slows the Kettle since 0.6.3.2)
   and known route current. Use the effective current only for the portion of the trip it covers. Temporary
   dolphin assistance, throttle position, braking and idle time are outside the estimate.
   Round up to seconds below 60, then to whole minutes, with “< 1 s” just before a fog edge.

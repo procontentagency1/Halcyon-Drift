@@ -74,7 +74,7 @@ function newState() {
     lit: {},
     chart: BEACON_X + 400,
     req: null,
-    td: { fish: 0, coins: 0, fx: 0, sx: 0, best: null },
+    td: { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null },
     tips: {},
     leg: newLeg(false),
     gd: newGarden(false),

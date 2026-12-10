@@ -13,6 +13,35 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.6.3.2 Easier running costs (December 2026)
+
+A fix release after the owner's economy audit: fuel ran out too fast at the start, and running costs ate
+most of what a day of fishing earned. Bigger economy work (a shipping crate, a crop ladder per season,
+fish prices, the upgrade curve) waits for the economy simulator in 0.7.1.
+
+### Changed
+
+- **Fuel lasts a third longer and costs less.** One unit carries the Kettle 200 units of sea (was 150),
+  and Marisol sells it at 0.8 coins a unit (was 1.2). Sailing the whole home waters end to end uses about
+  30 fuel instead of 40.
+- **Free fuel in the first week.** For the first 7 mornings Marisol tops up the tank for free; the day
+  summary says so and counts the mornings left.
+- **The hull wears three times slower** (one point per 1,560 units of sea, was 520), and a worn hull no
+  longer slows the Kettle.
+- **An empty tank offers a free tow.** The engine stops instead of crawling home, and the big button
+  becomes **Call a tow**: Old Pell brings the Kettle to Lantern Harbor for nothing, which takes half an
+  hour of the day. The fuel tip says so before the tank is dry.
+- **Buy and sell in quantities.** Fish, crops and materials sell 1, 5 or All; bait, food and seeds buy
+  1, 5 or 10 at a time; fuel comes as +25 or Fill up, each with its price on the button.
+- **The day summary shows coins earned and spent** ("+60 · −25").
+- **The Bag sits above Cabin**, next to Cast and Dock, instead of beside the sailing lever (mirrored with
+  the left hand).
+
+### Fixed
+
+- **The ring bar said "Infinity min"** with an empty tank (found while building this release): the cruise
+  estimate divided by a speed of zero. It now says "no fuel".
+
 ## 0.6.3.1 A quieter screen (December 2026)
 
 A fix release after the owner's first look at 0.6.3 on a phone: the play screen showed too much at once.

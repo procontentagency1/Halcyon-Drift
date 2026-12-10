@@ -398,3 +398,11 @@ the very top, one line for the goal or a message, Menu as a small chip with the 
 (option C), the ring bar shown briefly and then minimized to the stop's name (the owner's idea), and
 Settings → Screen layout (Button size, Hand, Ring bar, Minimal screen) built in the same release.
 Free dragging of buttons waits until the presets have been tried on a phone.
+
+**10 December 2026, by the owner:** easier running costs as the fix release 0.6.3.2, from an economy
+audit ("kerjakan sekarang sesuai rekomendasimu"): fuel lasts a third longer (1 unit per 200 units of sea)
+at 0.8 coins a unit, a free full tank each morning for the first 7 days, the hull wears three times
+slower and never slows the Kettle, an empty tank offers a free tow home instead of crawling, the shop buys
+and sells in quantities (the owner's request), the day summary shows coins earned and spent, and the Bag
+sits above Cabin next to the actions (the owner's request). The shipping crate, a crop ladder per season,
+fish prices and the upgrade curve wait for the economy simulator in 0.7.1.

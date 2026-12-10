@@ -86,6 +86,23 @@ function fishPrice(f) {
 
 let harborBack = 'friends'; // the tab a chat or gift returns to
 // focus: a CSS selector to scroll to and highlight, for panels opened by tapping something (see focusIn)
+// Quantity buttons (0.6.3.2): 1, 5 and All for selling; 1, 5 and 10 for buying. Each carries data-n.
+function qtyBtns(act, id, have, unitPrice, buy) {
+  const ns = buy ? [1, 5, 10] : [1, 5].filter(n => n < have).concat([have]);
+  return `<div class="acts qty">${ns
+    .map((n, i) => {
+      const off = buy && S.coins < unitPrice * n;
+      const label = buy
+        ? n === 1
+          ? `${unitPrice} coins`
+          : `×${n} · ${fmt(unitPrice * n)}`
+        : n === have && n > 1
+          ? `All ${n}`
+          : `Sell ${n}`;
+      return `<button class="btn${i < ns.length - 1 ? ' alt' : ''}" data-act="${act}" data-id="${id}" data-n="${n}" ${off ? 'disabled' : ''}>${label}</button>`;
+    })
+    .join('')}</div>`;
+}
 function openHarbor(tab = 'sell', focus = null) {
   if (tab === 'mira') return openMira();
   if (!tab.startsWith('gift:')) harborBack = tab;
@@ -109,22 +126,24 @@ function openHarbor(tab = 'sell', focus = null) {
     if (!produceValue()) h += '<p class="note">Bring in a harvest and Marisol will buy it here.</p>';
     for (const id of Object.keys(CROPS))
       if (S.items[id])
-        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button><button class="btn" data-act="sellc" data-id="${id}">Sell ${S.items[id]}</button></div></div>`;
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each</div></div>${qtyBtns('sellm', id, S.items[id], ITEMS[id].sell)}</div>`;
     h += `<p>Fish hold ${S.hold.length}/${holdCap()}. Prices drop a little after 10 of one kind in a day.</p>`;
     if (S.hold.length)
       h += `<button class="btn big" data-act="sellall">Sell all fish · ${fmt(S.hold.reduce((a, f) => a + fishPrice(f), 0))} coins</button>`;
     for (const { f, n } of Object.values(groups))
-      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} coins each</div></div><div class="acts"><button class="btn alt" data-act="sell1" data-id="${f.id}" data-st="${f.stars}">Sell 1</button><button class="btn" data-act="sellg" data-id="${f.id}" data-st="${f.stars}">Sell ${n}</button></div></div>`;
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} coins each</div></div>${qtyBtns('sellf', f.id, n, 0).replace(/data-act="sellf"/g, `data-act="sellf" data-st="${f.stars}"`)}</div>`;
     for (const id of ['driftwood', 'kelp', 'scrap', 'glass', 'scales', 'shell', 'moss', 'guano'])
       if (S.items[id])
-        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each · keep some for crafting</div></div><div class="acts"><button class="btn alt" data-act="sellm" data-id="${id}">Sell 1</button></div></div>`;
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each · keep some for crafting</div></div>${qtyBtns('sellm', id, S.items[id], ITEMS[id].sell)}</div>`;
     if (!S.hold.length) h += `<p>No fish to sell yet. Sail out, press Cast, and bring something back.</p>`;
   } else if (tab === 'buy') {
-    const fuelCost = Math.ceil((100 - S.fuel) * 1.2);
-    h += `<h3>Supplies</h3><div class="row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fill the fuel tank</div><div class="sub">${Math.round(S.fuel)}/100 now</div></div><button class="btn" data-act="fuel" ${fuelCost < 1 || S.coins < fuelCost ? 'disabled' : ''}>${fuelCost} coins</button></div>`;
+    const fuelCost = n => Math.ceil(Math.min(n, 100 - S.fuel) * FUEL_PRICE),
+      full = fuelCost(100),
+      some = fuelCost(25);
+    h += `<h3>Supplies</h3><div class="row" id="fuel-row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fuel</div><div class="sub">${Math.round(S.fuel)}/100 now · ${FUEL_PRICE} coins a unit${S.day < FREE_FUEL_DAYS ? ' · free top-up each morning this week' : ''}</div></div><div class="acts qty">${S.fuel < 75 ? `<button class="btn alt" data-act="fuel" data-n="25" ${S.coins < some ? 'disabled' : ''}>+25 · ${some}</button>` : ''}<button class="btn" data-act="fuel" data-n="100" ${full < 1 || S.coins < full ? 'disabled' : ''}>Fill up · ${full}</button></div></div>`;
     for (const id of ['bait', 'riceball', 'tea']) {
       const it = ITEMS[id];
-      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div><button class="btn" data-act="buyi" data-id="${id}" ${S.coins < it.buy ? 'disabled' : ''}>${it.buy} coins</button></div>`;
+      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div>${qtyBtns('buyi', id, 0, it.buy, true)}</div>`;
     }
     const sn = seasonOf(S.day),
       dl = daysLeft(S.day);
@@ -133,7 +152,7 @@ function openHarbor(tab = 'sell', focus = null) {
       h += `<p class="note">Spring seeds. A crop grows one day for each day you water it. Spring has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
       for (const [id, cr] of Object.entries(CROPS)) {
         const late = cr.days > dl - 1;
-        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} coins per seed → ${cr.sell} coins per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Spring ends</b>' : ''}</div></div><div class="acts"><button class="btn alt" data-act="buys" data-id="${id}" data-n="1" ${S.coins < cr.seed ? 'disabled' : ''}>${cr.seed} coins</button><button class="btn" data-act="buys" data-id="${id}" data-n="5" ${S.coins < cr.seed * 5 ? 'disabled' : ''}>×5 · ${cr.seed * 5}</button></div></div>`;
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} coins per seed → ${cr.sell} coins per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Spring ends</b>' : ''}</div></div>${qtyBtns('buys', id, 0, cr.seed, true)}</div>`;
       }
     } else
       h += `<p class="note">${SEASONS[sn]} seeds arrive with the next update. Spring seeds come back next year.</p>`;
@@ -166,7 +185,7 @@ function openHarbor(tab = 'sell', focus = null) {
     }
     const hm = hullMax(),
       rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
-    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' coins' : 'Free'}</button></div>`;
+    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm}${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' coins' : 'Free'}</button></div>`;
     if (puppyReady() && rustyAround())
       h += '<p><button class="btn big" data-act="puppy">Meet Rusty’s puppy</button></p>';
     if (rustyAround()) h += '<p><button class="btn alt big" data-act="rusty">Pat Rusty</button></p>';
@@ -204,24 +223,24 @@ function openHarbor(tab = 'sell', focus = null) {
       for (const f of S.hold.slice()) sum += sellFish(f);
       S.hold = [];
       toast(`Sold for ${fmt(sum)} coins`);
-    } else if (a === 'sell1' || a === 'sellg') {
+    } else if (a === 'sellf') {
       const list = S.hold.filter(f => f.id === id && f.stars === st);
-      const n = a === 'sell1' ? 1 : list.length;
+      const n = Math.min(+b.dataset.n || 1, list.length);
+      let sum = 0;
       for (let i = 0; i < n; i++) {
         const f = list[i];
-        sellFish(f);
+        sum += sellFish(f);
         S.hold.splice(S.hold.indexOf(f), 1);
       }
+      if (n > 1) toast(`Sold ${n} for ${fmt(sum)} coins`);
     } else if (a === 'sellm') {
-      S.items[id]--;
-      S.coins += ITEMS[id].sell;
-      if (CROPS[id] && recordHarvestSale(ITEMS[id].sell)) toast('First harvest sold. Ask Tobi about a roof sprinkler.');
-    } else if (a === 'sellc') {
-      const n = S.items[id];
-      S.items[id] = 0;
+      const n = Math.min(+b.dataset.n || 1, S.items[id] || 0);
+      if (!n) return;
+      S.items[id] -= n;
       S.coins += n * ITEMS[id].sell;
-      const first = recordHarvestSale(n * ITEMS[id].sell);
-      toast(`Sold for ${fmt(n * ITEMS[id].sell)} coins.${first ? ' Tobi can now build a roof sprinkler.' : ''}`);
+      const first = CROPS[id] && recordHarvestSale(n * ITEMS[id].sell);
+      if (first) toast('First harvest sold. Tobi can now build a roof sprinkler.');
+      else if (n > 1) toast(`Sold ${n} for ${fmt(n * ITEMS[id].sell)} coins`);
     } else if (a === 'buys') {
       const n = +b.dataset.n,
         cr = CROPS[id];
@@ -241,13 +260,17 @@ function openHarbor(tab = 'sell', focus = null) {
       S.leg.pend = id;
       toast(`Tobi: "${r.name}? Leave her with me tonight."`);
     } else if (a === 'fuel') {
-      const cst = Math.ceil((100 - S.fuel) * 1.2);
+      const add = Math.min(+b.dataset.n || 100, 100 - S.fuel),
+        cst = Math.ceil(add * FUEL_PRICE);
+      if (add <= 0 || S.coins < cst) return;
       S.coins -= cst;
-      S.fuel = 100;
+      S.fuel = Math.min(100, S.fuel + add);
     } else if (a === 'buyi') {
-      const it = ITEMS[id];
-      S.coins -= it.buy;
-      S.items[id] = (S.items[id] || 0) + (it.pack || 1);
+      const it = ITEMS[id],
+        n = +b.dataset.n || 1;
+      if (S.coins < it.buy * n) return;
+      S.coins -= it.buy * n;
+      S.items[id] = (S.items[id] || 0) + (it.pack || 1) * n;
     } else if (a === 'buyf') {
       S.coins -= FURN[id].price;
       S.furn[id] = (S.furn[id] || 0) + 1;
@@ -472,7 +495,7 @@ function openLog(tab = 'goals') {
 }
 function helpHTML() {
   return `<h3>Buttons and taps</h3><p>The pink life ring does the nearest thing. When two things are in reach, the small button above it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap. The porthole clock and the goal ribbon open the chart (<kbd>M</kbd>); the brass helm holds the Logbook (<kbd>L</kbd>), the chart and Settings (<kbd>Esc</kbd>).</p>
-  <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses fuel; refill at Marisol's.</p>
+  <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, Call a tow and Old Pell brings you home.</p>
   <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
   <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
   <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
@@ -888,7 +911,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.6.3.1 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.6.3.2 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

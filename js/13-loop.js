@@ -24,6 +24,7 @@ function update(dt) {
   updateFX(dt);
   AU.update(dt);
   if (lastCoinsT !== null && S.coins > lastCoinsT) S.td.coins += S.coins - lastCoinsT;
+  else if (lastCoinsT !== null && S.coins < lastCoinsT) S.td.spent = (S.td.spent || 0) + lastCoinsT - S.coins;
   lastCoinsT = S.coins;
   if (paused) return;
   S.time += dt / 0.6;
@@ -88,8 +89,11 @@ function updateSea(dt) {
     toast("The engine coughs and won't go farther than the Shallows. Tobi can patch it.");
   }
   const wear = 1 - 0.04 * (ls - 1);
-  if (S.fuel > 0 && !route && !dolphins) S.fuel = Math.max(0, S.fuel - (dist / 150) * eng.eff * wear);
-  S.hull = Math.max(0, S.hull - (dist / 520) * wear);
+  if (S.fuel > 0 && !route && !dolphins) {
+    S.fuel = Math.max(0, S.fuel - (dist / FUEL_DIST) * eng.eff * wear);
+    if (S.fuel <= 0) toast('Out of fuel. Call a tow and Old Pell will bring the Kettle to Lantern Harbor.');
+  }
+  S.hull = Math.max(0, S.hull - (dist / HULL_DIST) * wear);
   sailAcc += dist;
   if (sailAcc >= 50) {
     const n = Math.floor(sailAcc / 50); // 1 Sailing XP for every 50 units sailed
@@ -152,6 +156,7 @@ function actions() {
     const dk = nearDock(),
       l = [{ label: 'Cast', run: startDive }];
     if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: () => openDockConfirm(dk) });
+    if (needsTow()) l.unshift({ label: 'Call a tow', run: towHome });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
     if ((S.pip.find || pipHungry()) && Math.abs(B.v) < 40)
       l.push({ label: S.pip.find ? "Pip's find" : 'Feed Pip', run: pipTap });
@@ -204,7 +209,7 @@ function newDay(pass) {
   S.picked = [];
   genPickups();
   makeReq();
-  S.td = { fish: 0, coins: 0, fx: 0, sx: 0, best: null };
+  S.td = { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null };
   S.stamina = pass ? Math.round(maxSta() * 0.6) : maxSta();
   friendDrift();
   pipNight();
@@ -222,7 +227,10 @@ function newDay(pass) {
   deliverMail();
   const rainWatered = S.wx === 'rain' && rainWaterGarden();
   const coilWatered = waterRoofCoil();
-  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin, rainWatered, coilWatered };
+  // the first week, Marisol tops up the tank each morning so the home waters are free to explore
+  const fuelGift = S.day <= FREE_FUEL_DAYS && S.fuel < 99.5;
+  if (fuelGift) S.fuel = 100;
+  S.news = { ripe: gd.ripe, withered: gd.withered, sp, fin, rainWatered, coilWatered, fuelGift };
   if (phase() === 4) toast('Tonight is a full moon. Strange fish rise out on the Flats.');
   if (daysLeft(S.day) === 3)
     toast(`${SEASONS[seasonOf(S.day)]} ends in 3 days. Harvest what you can; crops still growing then will wither.`);

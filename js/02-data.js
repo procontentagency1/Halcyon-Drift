@@ -29,6 +29,10 @@ const FISH = [
   { id: 'starback', name: 'Starback tuna', zones: [2], d: [50, 112], time: 'any', price: 260, w: 2.2, size: [70, 120], pull: 1.8, shape: 'tuna', c: ['#d4e3ff', '#3a4f9a', '#1c2660'] },
   { id: 'amadaughter', name: "Ama's Daughter", zones: [2], d: [92, 132], time: 'fullnight', price: 1500, w: 1.4, size: [140, 190], pull: 2.1, shape: 'tuna', c: ['#ffffff', '#c4f0fa', '#7fb8d8'], glow: '#e8fbff', legend: 1 }];
 const FM = Object.fromEntries(FISH.map(f => [f.id, f]));
+// Running costs (0.6.3.2): sailing should cost far less than a catch earns. Fuel: 1 unit per FUEL_DIST
+// world units (about 0.46 a second on the first engine), refilled at FUEL_PRICE coins a unit; the tank is
+// topped up free each morning for the first FREE_FUEL_DAYS days. The hull wears 1 point per HULL_DIST.
+const FUEL_DIST = 200, FUEL_PRICE = 0.8, FREE_FUEL_DAYS = 7, HULL_DIST = 1560;
 const LOVES = ['sunsnapper', 'moonbream', 'wrasse'];
 
 const ITEMS = {

@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.6.3.1 "A quieter screen"**.
+A personal side project by Ardy. Current version: **alpha 0.6.3.2 "Easier running costs"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -38,7 +38,7 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 | Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |
 | Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
 | Wren's chart | the porthole clock, the goal ribbon, or the ring bar (tap its chip first to open it) | `M` |
-| Bag | the bag button above the lever | `B` |
+| Bag | the bag button above Cabin, next to the actions | `B` |
 | Logbook, Settings, Recent messages | the Menu chip (top right); tap a message to read it in full | `L`, `Esc` |
 | Decorate (in the cabin) | Decorate button | `Q` |
 | Close a panel | ✕ or swipe it down | `Esc` |

@@ -29,7 +29,7 @@ module.exports = async (t, H) => {
   }
   await p.getByRole('button', { name: /Harvest all/ }).tap();
   await p.getByRole('button', { name: 'Sell at Marisol’s' }).tap();
-  await p.locator('[data-act=sellc][data-id=radish]').tap();
+  await p.locator('[data-act=sellm][data-id=radish]').last().tap();
   t.eq(await p.evaluate(() => [HD.S.coins, HD.S.leg.farmSold]), [37, true], 'selling the first 32 coins crop recovers the seed budget');
   await p.getByRole('button', { name: 'Shop', exact: true }).tap();
   await p.locator('[data-act=buys][data-id=radish][data-n="1"]').tap();
