@@ -1130,6 +1130,40 @@ function drawFurn(c, id, x, y, P) {
   c.strokeStyle = OUT;
   c.lineWidth = 0.7;
   const li = P ? P.li : 0;
+  const seasonalColors = {
+    harborstool: '#a6785e',
+    shellchime: '#e5c5a0',
+    tulipframe: '#c58fba',
+    tidecloth: '#70a897',
+    shallowsplanter: '#a58c68',
+    cornbasket: '#d5b779',
+    buoylamp: '#99bde3',
+    starflowerjar: '#e5c76c',
+    decklantern: '#dd9f69',
+    tidalcushion: '#809cca'
+  };
+  if (seasonalColors[id]) {
+    const type = FURN[id].type;
+    c.fillStyle = seasonalColors[id];
+    if (type === 'rug') rr(c, -22, -3, 44, 4, 2);
+    else if (type === 'wall') rr(c, -7, -9, 14, 13, 2);
+    else if (type === 'plant') rr(c, -6, -10, 12, 9, 3);
+    else rr(c, -9, -12, 18, 11, 3);
+    c.fill();
+    c.stroke();
+    c.fillStyle = FURN[id].light && li > 0.2 ? '#fff0ae' : '#eedccb';
+    ell(c, 0, type === 'rug' ? -1 : -6, type === 'rug' ? 13 : 4, type === 'rug' ? 0.6 : 2);
+    c.fill();
+    if (type === 'plant') {
+      c.fillStyle = id === 'starflowerjar' ? '#e8c268' : '#82b18a';
+      for (const dx of [-3, 0, 3]) {
+        ell(c, dx, -14 - (dx === 0 ? 2 : 0), 2.2, 4.3);
+        c.fill();
+      }
+    }
+    c.restore();
+    return;
+  }
   switch (id) {
     case 'bench':
       c.fillStyle = '#8a5a3a';

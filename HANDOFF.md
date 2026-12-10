@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.3.3 Crawl home released; next: the owner's phone playtest, then the 0.7.1 spec).
+**Last updated: 10 December 2026** (0.7.1 released; next: the 0.7.2 boardwalk spec).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,7 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.3.3 Crawl home** (a fix release after 0.6.3.2 Easier running costs and 0.6.3.1 A quieter screen, both on top of 0.6.3 The ring sea foundation, 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.1 Year one complete, part 1**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -134,8 +134,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.1 (released) | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
 | 0.6.3.2 (released) | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
-| **0.7.1 (next)** | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
-| 0.7.2 | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
+| 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
+| **0.7.2 (next)** | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
@@ -147,10 +147,20 @@ housing capacity and Deep Caves progression still apply.
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
 | 1.0 | Finale | The Moonwell and the ending |
 
-Start 0.7.1 with a reviewable spec in `docs/design/homestead.md`. Write the four-season crop and
-recipe tables, map each basic material to its tool and fallback, and define the economy simulation
-and item-web checks. Include Pell's tackle shop, Marisol's essentials, the bag, and the five daily
-request types. Bring phone-playtest feedback into that spec.
+The 0.7.1 spec is in `docs/design/homestead.md`. The release includes the extra Autumn crop,
+temporary Pearlberry access through Ondo, and the inventory item-web check. The 0.6.3 physical-phone
+feedback on sailing is still open. Run `npm run sim:economy` for the nine seeded 84-day
+scenarios. The current run reached first harvest and the engine on day 6, the sprinkler on days
+7–12, and Beacon One on days 8–16. These are modeled outcomes. The Stage 0.7.1 phone playtest
+should check seasonal seed warnings, galley input choices, and the first trip to buy a rod from Pell.
+In seed 31, the modeled end-of-year purse was 7,195 coins for farming, 12,137 for fishing, and
+9,747 for mixed play. The Playwright suite passed 593 checks across 25 files after merging the fixes
+through 0.6.3.3, with all scenes within
+the canvas budgets. Shop and galley captures were checked at 390×844, 360×640, 844×390 and 1280×720.
+The owner’s 0.6.3 phone screenshot showed that a disabled Slipway job displayed its total cost
+without the coin and material shortfalls. The 0.7.1 follow-up adds these hints to shop, Slipway,
+Pell and Ondo panels. The release includes the HUD and running-cost fixes through 0.6.3.3.
+The owner approved the public 0.7.1 release. Physical phone feedback on the new economy is still open.
 
 **Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
 
@@ -190,7 +200,7 @@ request types. Bring phone-playtest feedback into that spec.
   hull `HULL_DIST` 1,560, and since 0.6.3.3 `CRAWL_SPEED` 30 on an empty tank (`js/02-data.js`); the 0.6.3 route figures above shrink to about 3.7, 7.4,
   8.3 and 10.3 fuel. Full suite 560 passed, 0 failed across 24 files after the last code change.
   Ask the owner after a phone playtest whether fuel and coins now feel right; the shipping crate, the
-  crop ladder, fish prices and the upgrade curve are for the 0.7.1 economy simulator.
+  crop ladder, fish prices and the upgrade curve are modeled in the 0.7.1 economy simulator.
 - **0.6.3.1 checks (10 December 2026):** full suite 529 passed, 0 failed across 23 files after the last
   code change; canvas calls unchanged (sea 1,407, rain at harbor 1,811; the HUD is HTML). Phone views
   checked in Chromium emulation at 390×844, 844×390, 360×640 and PC, not on a real phone.

@@ -68,10 +68,11 @@ module.exports = async (t, H) => {
     t.ok(await ev(() => (HD.S.items.radish || 0) >= 4), 'Harvest all puts the radishes in the Bag');
     await H.shot(p, `new-${dev}-6-harvest`);
     const money = await ev(() => HD.S.coins);
-    const radishes = await ev(() => HD.S.items.radish);
+    const harvestValue = await ev(() => Object.entries(cropLots('radish')).reduce((total, [grade, count]) => total + cropPrice('radish', grade) * count, 0));
     await p.getByRole('button', { name: 'Sell at Marisol’s' }).click();
-    await p.locator('[data-act=sellm][data-id=radish]').last().click();
-    t.eq(await ev(() => HD.S.coins), money + radishes * 32, 'the opening crop becomes coins at Marisol’s');
+    const sales = p.locator('[data-act=sellm][data-id=radish]');
+    while (await sales.count()) await sales.last().click();
+    t.eq(await ev(() => HD.S.coins), money + harvestValue, 'the opening crop becomes coins at Marisol’s');
     await H.closePanels(p);
   }
 };

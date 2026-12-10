@@ -98,9 +98,9 @@ function gardenDay() {
     withered = 0;
   for (const cl of [...S.gd.pots, ...S.gd.raft]) {
     if (cl.st !== 'crop') continue;
-    if (turned) {
+    if (turned && !cropInSeason(cl.crop, S.day)) {
       withered++;
-      S.items.moss = (S.items.moss || 0) + 1;
+      S.items.compost = (S.items.compost || 0) + 1;
       emptyCell(cl);
       continue;
     }
@@ -118,6 +118,12 @@ function harvest(cl) {
   if (cr.dbl && Math.random() < cr.dbl) n++;
   if (cl.m && Math.random() < 0.5) n++;
   S.items[id] = (S.items[id] || 0) + n;
+  const gradeRoll = Math.random();
+  const grade = gradeRoll < 0.02 ? 'gold' : gradeRoll < 0.12 ? 'silver' : null;
+  if (grade) {
+    const lots = (S.year.quality[id] ||= { silver: 0, gold: 0 });
+    lots[grade] += n;
+  }
   if (cr.regrow) {
     cl.age = cropDays(cl) - cr.regrow;
     cl.wat = 0;
@@ -127,9 +133,10 @@ function harvest(cl) {
 function plant(cl) {
   const id = S.gd.sel;
   if (!id || !(S.seeds[id] > 0)) return "No seeds of that kind. Buy some at Marisol's.";
-  if (seasonOf(S.day) !== 0) return `${CROPS[id].name} only grows in Spring.`;
+  if (!cropInSeason(id, S.day))
+    return `${CROPS[id].name} seeds grow in ${CROPS[id].seasons.map(i => SEASONS[i]).join(' or ')}.`;
   S.seeds[id]--;
-  Object.assign(cl, { st: 'crop', crop: id, age: 0, wat: 0, g: 0, m: 0 });
+  Object.assign(cl, { st: 'crop', crop: id, age: 0, wat: 0, g: cl.g ? 1 : 0, m: 0 });
   if (S.gd.useG && S.items.guano > 0) {
     S.items.guano--;
     cl.g = 1;
@@ -143,7 +150,7 @@ function plant(cl) {
     cl.wat = 1;
     S.leg.watered = 1;
   }
-  return `Planted ${CROPS[id].name}${cl.g ? ' with guano' : ''}${cl.m ? (cl.g ? ' and moss' : ' with moss') : ''}`;
+  return `Planted ${CROPS[id].name}${cl.g ? ' with fertilizer' : ''}${cl.m ? (cl.g ? ' and moss' : ' with moss') : ''}`;
 }
 // one tap does whatever the spot needs most: clear it, harvest, water, or plant
 function plotTap(g, i) {
@@ -194,7 +201,12 @@ function recordHarvestSale(value) {
     return first;
   }
 }
-const produceValue = () => Object.keys(CROPS).reduce((sum, id) => sum + (S.items[id] || 0) * CROPS[id].sell, 0);
+const produceValue = () =>
+  Object.keys(CROPS).reduce(
+    (sum, id) =>
+      sum + Object.entries(cropLots(id)).reduce((value, [grade, count]) => value + count * cropPrice(id, grade), 0),
+    0
+  );
 function waterRoofCoil() {
   if (!S.leg.rest.coil) return 0;
   const dry = S.gd.pots.filter(needsWater);
@@ -210,8 +222,8 @@ function cellInfo(cl) {
   if (cl.moss) return ['Clear moss', 'cov'];
   if (cl.st === 'dead' || cl.st === 'cov') return ['Clear', 'cov'];
   if (cl.st === 'empty') {
-    if (seasonOf(S.day) !== 0) return ['Out of season', 'emp'];
-    return [S.seeds[S.gd.sel] > 0 ? 'Plant' : 'Empty', 'emp'];
+    if (seasonOf(S.day) === 3) return ['Out of season', 'emp'];
+    return [S.seeds[S.gd.sel] > 0 && cropInSeason(S.gd.sel, S.day) ? 'Plant' : 'Empty', 'emp'];
   }
   const days = cropDays(cl);
   const left = days - cl.age;
@@ -241,7 +253,7 @@ function openGarden(keep, bed) {
     st = keep && sh ? sh.scrollTop : 0,
     grp = gardenGroups(),
     cells = grp.flatMap(g => S.gd[g]);
-  const own = Object.keys(CROPS).filter(id => S.seeds[id] > 0);
+  const own = Object.keys(CROPS).filter(id => S.seeds[id] > 0 && cropInSeason(id, S.day));
   if (own.length && !own.includes(S.gd.sel)) S.gd.sel = own[0];
   if (bed) gardenBed = bed;
   if (!grp.includes(gardenBed)) gardenBed = 'pots';
@@ -253,9 +265,9 @@ function openGarden(keep, bed) {
   const covered = plots.filter(cell => cell.st === 'cov').length;
   const panelStatus =
     gmsg ||
-    (seasonOf(S.day) === 0
+    (seasonOf(S.day) < 3
       ? 'Clear a spot, plant a seed, then water. Sell your harvest to Marisol.'
-      : 'These seeds grow in Spring. You can still sell produce or fish at the harbor.');
+      : 'The garden rests in Winter. Fish, forage, or sell the harvest you saved.');
   let h = `<div class="tabs" aria-label="Garden beds">
     <button data-bed="pots" aria-pressed="${gardenBed === 'pots'}">Roof pots</button>
     <button data-bed="raft" aria-pressed="${gardenBed === 'raft'}" ${grp.includes('raft') ? '' : 'disabled'}>Grandpa's raft</button>
@@ -278,10 +290,10 @@ function openGarden(keep, bed) {
       ${grp.includes('raft') ? '<button class="btn big" data-g="sell">Sell at Marisol’s</button>' : '<p class="note">Dock at Lantern Harbor and choose Sell.</p>'}`;
   }
   h += `<p class="note" aria-live="polite">${esc(panelStatus)}</p>`;
-  if (seasonOf(S.day) === 0) {
+  if (seasonOf(S.day) < 3) {
     h += own.length
       ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
-      : `<p class="note">No seeds in your Bag. Marisol sells Bubble radish seeds for ${CROPS.radish.seed} coins.</p>`;
+      : `<p class="note">No seeds for this season in your Bag. Check Marisol’s shop.</p>`;
     if (!own.length && grp.includes('raft')) h += '<button class="btn alt" data-g="seeds">Shop for seeds</button>';
   }
   const fertilizer = [
@@ -298,8 +310,12 @@ function openGarden(keep, bed) {
         .join('')}</div></details>`;
   }
   const dl = daysLeft(S.day);
-  if (seasonOf(S.day) === 0 && dl <= 4)
-    h += `<p class="note">Spring ends in ${dl} day${dl === 1 ? '' : 's'}. Harvest before the season turns.</p>`;
+  if (seasonOf(S.day) < 3 && dl <= 4)
+    h += `<p class="note">${SEASONS[seasonOf(S.day)]} ends in ${dl} day${dl === 1 ? '' : 's'}. Harvest before the season turns.</p>`;
+  if (haveNeed(COMPOST_RECIPE))
+    h += '<button class="btn alt" data-g="compost">Make Compost · 2 Guano + 1 Kelp</button>';
+  if (S.items.compost && plots.some(cell => cell.st === 'empty' && !cell.g))
+    h += '<button class="btn alt" data-g="dress">Apply Compost to the first empty plot</button>';
   panel('Garden', h);
   gmsg = '';
   const extras = pB.querySelector('.garden-extras');
@@ -344,7 +360,19 @@ function openGarden(keep, bed) {
     const g = b.dataset.g;
     if (g === 'sell' && grp.includes('raft')) return openHarbor('sell', '#harvest-sales');
     if (g === 'seeds' && grp.includes('raft')) return openHarbor('buy', '#seed-shop');
-    if (g === 'waterall') {
+    if (g === 'compost' && haveNeed(COMPOST_RECIPE)) {
+      useNeed(COMPOST_RECIPE);
+      S.items.compost = (S.items.compost || 0) + 1;
+      gmsg = 'Made Compost';
+    } else if (g === 'dress' && S.items.compost) {
+      const empty = plots.find(cell => cell.st === 'empty' && !cell.g);
+      if (empty) {
+        spendItem('compost', 1);
+        empty.g = 1;
+        gv();
+        gmsg = 'Compost added';
+      }
+    } else if (g === 'waterall') {
       let n = 0;
       for (const cl of gardenGroups().flatMap(x => S.gd[x]))
         if (needsWater(cl)) {
@@ -381,6 +409,12 @@ function drawPlot(c, cl, x, y) {
   c.fillStyle = cl.st === 'crop' && cl.wat ? '#4a2e26' : '#7a5238';
   rr(c, x - 6.5, y - 1.6, 13, 3.2, 1.6);
   c.fill();
+  if (cl.st === 'crop' || cl.st === 'empty') {
+    c.fillStyle = cl.g ? '#89a579' : '#b7855e';
+    c.fillRect(x - 6.4, y + 0.6, 12.8, 1.3);
+    c.fillStyle = '#d4a980';
+    c.fillRect(x - 5.5, y + 0.6, 10.8, 0.45);
+  }
   if (cl.st === 'crop' && cl.wat) {
     c.fillStyle = 'rgba(160,220,255,.45)';
     c.fillRect(x - 4, y - 1.2, 3, 0.7);
@@ -427,7 +461,8 @@ function drawPlot(c, cl, x, y) {
   if (cl.st === 'crop') {
     const s = plotStage(cl),
       cr = CROPS[cl.crop];
-    if (cl.crop === 'moonbean') {
+    const trellis = cl.crop === 'moonbean' || cl.crop === 'seapea' || cl.crop === 'duskgrape';
+    if (trellis) {
       c.fillStyle = '#8a5a3a';
       c.fillRect(x + 3.6, y - 15, 1, 14);
     }
@@ -439,7 +474,7 @@ function drawPlot(c, cl, x, y) {
       }
     } else {
       const k = s === 1 ? 0.45 : s === 2 ? 0.78 : 1,
-        hgt = (cl.crop === 'moonbean' ? 12 : 7) * k;
+        hgt = (trellis ? 12 : ['seawheat', 'seacorn'].includes(cl.crop) ? 10 : 7) * k;
       c.strokeStyle = cr.l;
       c.lineWidth = 0.9;
       c.beginPath();
@@ -484,8 +519,9 @@ function drawPlot(c, cl, x, y) {
             c.fill();
           }
         } else {
-          c.fillStyle = '#fff0ea';
-          circ(c, x, y - 4, 3.6);
+          c.fillStyle = cl.crop === 'cauli' ? '#fff0ea' : cr.l;
+          const cluster = cr.regrow && cl.crop !== 'seacorn';
+          ell(c, x, y - (cluster ? 5.5 : 3.9), cluster ? 2.3 : 4.1, cluster ? 3.4 : 2.8);
           c.fill();
           c.fillStyle = '#f5a6a0';
           for (const [dx, dy] of [
@@ -932,6 +968,8 @@ function seaTap(px, py) {
     return;
   }
   if (friendTap(px, py)) return; // after the Kettle's own spots, so a friend behind her doesn't steal the tap
+  const source = nearbyYearSource();
+  if (!onBoat && source && Math.abs(wx - source.x) < 28 && Math.abs(wy - WL) < 25) return gatherYearSource(source);
   if (p.x > -92 && p.x < -30 && p.y > -170 && p.y < -134) {
     openGarden(false, 'pots');
     return;
@@ -965,8 +1003,9 @@ function legacyObj() {
   if (L.clutter.length) return { t: `★ Clear out the cabin · ${5 - L.clutter.length}/5`, x: home };
   if (S.day === 1) return { t: "★ Sleep in Grandpa Wren's bed", x: home };
   if (S.gd.pots.some(q => q.st === 'dead')) return { t: "★ Clear Grandpa's roof pots", x: null };
-  if (!L.planted) return { t: '★ Plant seeds in the pots and on the raft', x: home };
-  if (!L.watered) return { t: '★ Water your seedlings', x: null };
+  if (!L.planted && (Object.keys(CROPS).some(id => S.seeds[id] > 0 && cropInSeason(id, S.day)) || seasonOf(S.day) < 3))
+    return { t: '★ Plant seeds in the pots and on the raft', x: home };
+  if (!L.watered && [...S.gd.pots, ...S.gd.raft].some(needsWater)) return { t: '★ Water your seedlings', x: null };
   if (!L.farmSold && produceValue()) return { t: '★ Sell your first harvest to Marisol', x: home };
   return null;
 }

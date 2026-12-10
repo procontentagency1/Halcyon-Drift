@@ -1,5 +1,5 @@
 // Alpha 0.4 systems on a new game: Tobi's restoration jobs, the engine limit, the hull patch,
-// the seed stall and the season turning (crops wither into moss).
+// the seed stall and the season turning (crops wither into Compost).
 module.exports = async (t, H) => {
   const p = await t.open(H.PC);
   const ev = f => p.evaluate(f);
@@ -50,16 +50,16 @@ module.exports = async (t, H) => {
   await H.shot(p, 'kettle-seed-stall');
   await H.closePanels(p);
 
-  // --- season turn: everything still growing withers into sea moss
-  await ev(() => { const S = HD.S; S.day = 20; S.items.moss = 0;
+  // --- season turn: everything still growing withers into Compost
+  await ev(() => { const S = HD.S; S.day = 20; S.items.compost = 0;
     S.gd.pots[0] = { st: 'crop', crop: 'cauli', age: 2, wat: 1, g: 0, m: 0 }; S.gd.pots[1] = { st: 'crop', crop: 'radish', age: 1, wat: 1, g: 0, m: 0 }; });
   await ev(() => HD.sleep()); await H.wait(p, 200); await H.closePanels(p);
   t.eq(await ev(() => HD.S.day), 21, 'day 21: the last day of Spring');
   await ev(() => { HD.S.gd.pots[0].wat = 1; HD.sleep(); }); await H.wait(p, 300);
   t.ok((await p.textContent('#pB')).includes('withered'), 'the morning summary explains the withering');
   t.eq(await ev(() => HD.S.gd.pots.slice(0, 2).map(c => c.st)), ['empty', 'empty'], 'both crops are gone');
-  t.eq(await ev(() => HD.S.items.moss), 2, 'each withered crop became 1 sea moss');
+  t.eq(await ev(() => HD.S.items.compost), 2, 'each withered crop became 1 Compost');
   await H.closePanels(p);
   await ev(() => HD.openHarbor('buy')); await H.wait(p, 200);
-  t.ok(!(await p.$('[data-act=buys]')), 'Summer: no Spring seeds for sale');
+  t.ok(!(await p.$('[data-act=buys][data-id=radish]')), 'Summer: no Spring seeds for sale');
 };

@@ -74,6 +74,7 @@ function newState() {
     lit: {},
     chart: BEACON_X + 400,
     req: null,
+    year: yearState(),
     td: { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null },
     tips: {},
     leg: newLeg(false),
@@ -121,6 +122,11 @@ function load(d) {
     S = Object.assign(fresh, o);
     S.boatX = resumeSailingPosition(S.boatX, !o.leg || !!S.leg?.rest?.engine);
     S.fr = { ...friends, ...S.fr };
+    if (!validYearState(S)) S.year = yearState();
+    if (!o.year && S.req?.fish && !S.req.done && S.req.day === S.day && validYearRequest(S.req)) {
+      S.year.requests.push(S.req);
+      S.req = { ...S.req, done: 1 };
+    }
     if (!o.fr) {
       S.fr.marisol.p = Math.min(200, (o.hearts || 0) * 10);
     }
@@ -207,6 +213,8 @@ function validImportedSave(data) {
     if (record(sample) && !record(value)) return false;
     if (typeof sample === 'number' && !Number.isFinite(value)) return false;
   }
+  if (data.year && !validYearState(data)) return false;
+  if (data.req && !validYearRequest(data.req)) return false;
   for (const key of ['items', 'furn', 'sold', 'bc', 'seeds']) {
     if (data[key] && !numbers(data[key])) return false;
   }
@@ -280,15 +288,6 @@ function validImportedSave(data) {
       return false;
   }
   if (data.deb && !list(data.deb, spot => record(spot) && index(spot.s, DSL) && inTable(DYIELD, spot.t))) return false;
-  if (
-    data.req != null &&
-    (!record(data.req) ||
-      !inTable(NPCS, data.req.npc) ||
-      !inTable(FM, data.req.fish) ||
-      !count(data.req.day) ||
-      !count(data.req.n))
-  )
-    return false;
   if (data.importId != null && (typeof data.importId !== 'string' || !/^[a-f0-9]{32}$/.test(data.importId)))
     return false;
   if (data.wx !== undefined && !inTable(WEATHER, data.wx)) return false;

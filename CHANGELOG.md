@@ -13,6 +13,33 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.7.1 Year one complete, part 1 (December 2026)
+
+The spec is in `docs/design/homestead.md`.
+
+### Added
+
+- A seasonal garden with 24 crops, crop quality, Compost and Summer–Autumn carryover crops.
+- Galley experiments, 12 new recipes, 10 crafts and ten furniture options.
+- Renewable log jams and kelp beds in the Shallows, a boat hook and sickle, and rainy-morning wash-ups.
+- Five types of board requests with up to two active at once.
+- A seeded 84-day economy simulator for farming, fishing and mixed play.
+
+### Changed
+
+- Marisol stocks seasonal basics and buys crops by quality. The Bag separates crops, materials,
+  meals and gear.
+- Rod upgrades moved to Pell at Beacon One. His Steady float lowers line tension when equipped.
+- Saves and HD1 transfers carry crop quality, discoveries, gear, sources and accepted requests.
+
+### Fixed
+
+- Disabled purchases and upgrades explain missing coins, materials and unlocks. Tobi distinguishes
+  buying the missing materials from paying for the job. The material purchase keeps the full job
+  price visible. Shop hints point to sources when known.
+- Cooking, crafting and crop requests preview the grades they will use. Cast stays the primary
+  action at harvest nodes, with Gather on the secondary button when available.
+
 ## 0.6.3.3 Crawl home (December 2026)
 
 ### Changed

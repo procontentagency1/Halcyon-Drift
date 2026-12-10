@@ -131,6 +131,232 @@ Watering costs 1 energy per plot. Crops have star quality like fish; Farming lev
 seed stall warns when a crop cannot ripen in time, a warning 3 days before, and withered crops become
 compost.
 
+### 0.7.1 spec · Year one complete, part 1 (approved for implementation, 10 December 2026)
+
+The player can earn and spend a living through three growing seasons and a winter at sea. The
+release connects the garden, galley and workbench to the harbor economy. All prices, growth times
+and rewards below are starting values for the economy simulation and owner review.
+
+#### Content and scope
+
+| Target | 0.7.1 |
+|---|---:|
+| Outdoor crops across the year | 24 unique seeds |
+| Cooking and crafting recipes | 16 and 15 total |
+| Furniture | 28 total |
+| People, fish and festivals | 7, 13 and 0 |
+
+Build on the existing five home-water stops, raft and roof plots. The changes are the seasonal
+garden and economy, galley experiments, more crafts and furniture, reliable sources and the boat
+hook, shop and Bag changes, daily requests and the actionable star, and the simulator and item
+checks. Wrecks and rock pools ship with the new route in 0.7.4. Machines, the walkable homestead,
+trees, and underwater crops keep their scheduled versions. This release adds no arc or town.
+
+#### Seasonal garden
+
+Seed and sale values are coins. Growth and regrowth count watered nights, and the sale value is
+for one normal harvest unit. Rain and the existing roof sprinkler count as watering. Corn and
+wheat continue across the Summer–Autumn boundary while they are in their valid seasons.
+
+| Season | Crop | Seed | First harvest | Regrow | Sell |
+|---|---|---:|---:|---:|---:|
+| Spring | Bubble radish | 15 | 4 | — | 32 |
+| Spring | Kelp lettuce | 30 | 5 | — | 55 |
+| Spring | Tide potato | 40 | 6 | — | 68 |
+| Spring | Moonbean | 50 | 9 | 3 | 24 |
+| Spring | Coral cauliflower | 70 | 11 | — | 165 |
+| Spring | Pearlberry | 90 | 7 | 4 | 55 |
+| Spring | Sea pea | 36 | 6 | 3 | 22 |
+| Spring | Mist tulip | 24 | 5 | — | 48 |
+| Summer | Sunmelon | 65 | 9 | — | 133 |
+| Summer | Bramble berry | 48 | 7 | 3 | 28 |
+| Summer | Glass tomato | 42 | 6 | 3 | 25 |
+| Summer | Ember pepper | 46 | 7 | 3 | 29 |
+| Summer + Autumn | Sea corn | 55 | 8 | 3 | 30 |
+| Summer + Autumn | Sea wheat | 20 | 4 | — | 39 |
+| Summer | Starflower | 30 | 6 | — | 60 |
+| Summer | Lantern gourd | 58 | 8 | — | 113 |
+| Autumn | Moon pumpkin | 75 | 10 | — | 158 |
+| Autumn | Kelp berry | 50 | 7 | 3 | 28 |
+| Autumn | Dusk grape | 55 | 8 | 3 | 31 |
+| Autumn | Sweet potato | 39 | 6 | — | 75 |
+| Autumn | Red beet | 28 | 5 | — | 55 |
+| Autumn | Ink eggplant | 48 | 7 | 4 | 36 |
+| Autumn | Pearl artichoke | 90 | 10 | — | 188 |
+| Autumn | Autumn shallot | 25 | 4 | — | 50 |
+
+- **Crop count.** The named design list contains 23 unique crops when corn
+  and wheat are counted once. Add Autumn shallot to reach 24. Autumn then stocks eight Autumn
+  crops plus the two carryovers. Winter is for forage and fishing. Underwater crops and a Glasshouse
+  enter in later versions.
+- **Rare seed access.** Until the Flower Festival ships in 0.7.3, Ondo offers
+  Pearlberry on her first two Spring visits (limit two per visit, 90 coins each). Ondo offers
+  Pearl artichoke on her first two Autumn visits (limit two per visit, 90 coins each). Existing
+  seed barter remains available. Visit stock refreshes by voyage/day, independent of shop reopening.
+- Watering costs one energy per manual plot. Keep the current potato’s 25% second crop. At harvest
+  roll 10% silver and 2% gold for regular plants, with sale multipliers 1.25 and 1.5 rounded per
+  unit. Keep the crop quantity by quality in a small separate ledger, with the normal quantity
+  already in inventory. Selling permits selection by quality. Recipes and requests consume normal
+  units first, then silver, then gold, all shown before committing. A seed stores no quality.
+  Farming skill bonuses, giants, and perennial crop systems follow their later upgrade specs.
+- Calendar hints count the remaining watering nights, warn once three days before the change,
+  and flag seeds that cannot ripen in time. An out-of-season standing plant becomes one Compost
+  once at rollover. Already harvested items and bagged seeds persist. Apply one Compost to an
+  empty plot for a one-night head start on the next seed, with a two-night minimum first harvest.
+  Clear the applied flag when used. Manual watering, wither, collection, and the morning summary
+  follow the same plot rules on the roof and raft. Marisol’s Winter seed tab shows stored seed
+  counts and the next growing season. Keep Corn and Wheat listings only in their valid seasons.
+
+#### Galley, workbench and material uses
+
+Keep the four current recipes and their unlocks. Each new recipe row consumes one of the two
+listed crops and the binder, and yields one named dish. Numbers are energy restored and sell value.
+
+| Dish | Choose one crop | Binder | Energy | Sell |
+|---|---|---|---:|---:|
+| Spring slaw | Radish / Kelp lettuce | Kelp | 26 | 34 |
+| Deckhand’s stew | Tide potato / Moonbean | Raw fillet | 44 | 44 |
+| Garden fritter | Coral cauliflower / Sea pea | Kelp | 38 | 42 |
+| Pearl tea | Pearlberry / Mist tulip | Kelp | 28 | 40 |
+| Sunmelon cup | Sunmelon / Bramble berry | Kelp | 32 | 48 |
+| Ember skillet | Glass tomato / Ember pepper | Raw fillet | 46 | 48 |
+| Griddle cake | Sea corn / Sea wheat | Kelp | 34 | 44 |
+| Lantern broth | Starflower / Lantern gourd | Kelp | 41 | 55 |
+| Moon roast | Moon pumpkin / Kelp berry | Raw fillet | 48 | 51 |
+| Dockside bake | Dusk grape / Sweet potato | Kelp | 45 | 57 |
+| Autumn skillet | Red beet / Ink eggplant | Raw fillet | 42 | 48 |
+| Shallot soup | Pearl artichoke / Autumn shallot | Kelp | 43 | 54 |
+
+In the repaired galley, experiment with one crop and one unit of an eligible binder. Preview inputs
+and then confirm. A matching combination adds the recipe identifier to learned recipes and cooks
+one dish. An unmatched combination consumes both ingredients and yields one usable Plain dish
+(18 energy, sells for 8). Plain dish is an experiment result. Keep existing
+recipes accessible and expose one repeatable seasonal recipe at a time in the galley’s hint text so
+players can start experimenting without losing access to known dishes. Repeat cooking uses the
+ready/missing pattern and the same stock count as the Bag. Use harvest quality only for sell prices
+in this release.
+
+Ten new craft recipes add nine furniture entries and the first tackle. Marisol sells the tenth
+furniture entry. Inputs are per craft and every craft yields one unit.
+
+| Craft or shop item | Type | Inputs or cost | Comfort or effect |
+|---|---|---|---|
+| Harbor stool | Small | 4 driftwood + 1 scrap | 2 |
+| Shell wind chime | Wall | 3 shells + 1 driftwood | 2 |
+| Pressed tulip frame | Wall | 1 Mist tulip + 2 driftwood | 2 |
+| Tidecloth mat | Rug | 3 kelp + 2 sea moss | 2 |
+| Shallows planter | Plant | 2 driftwood + 1 Compost | 2 |
+| Corn-braid basket | Small | 1 Sea corn + 2 kelp | 2 |
+| Glass buoy lamp | Small | 2 sea glass + 2 scrap | 3, lights at night |
+| Starflower jar | Plant | 1 Starflower + 1 sea glass | 2 |
+| Deck lantern | Wall | 1 Lantern gourd + 2 fish scales | 3, lights at night |
+| Steady float | Tackle | 2 driftwood + 1 scrap + 1 shell | 10% less tension gain while reeling |
+| Tidal cushion | Small, Marisol | 160 coins | 2 |
+
+For the first item-web check, validate real lookup paths in the released catalog for sales, liked
+gifts, recipe inputs, restoration and upgrade inputs, supplies, and daily requests. Crops have
+sales, an eligible gift recipient, and a reachable galley recipe. Each cooked meal can be sold,
+given to at least one friend, and requested. Cover the remaining inventory ingredients by adding
+sensible real lookup entries where their current uses fall short. For example, sea moss goes in
+the mat and is a gift and sale. For guano, propose a Compost conversion of 2 guano and 1 kelp into
+1 Compost via a repeatable garden action, plus its existing sale and a rotating supply request.
+Compost has plot application, planter crafting, and a supply request. Maintain a dated report of
+later-volume uses separately. **Item-web scope:** equipped gear, seed packets, and placed furnishings
+keep their dedicated ownership and equip/plant/place actions. Do not count those objects as raw
+ingredients or fabricate uses to reach the inventory target. Check the exceptional existing goods
+against the real catalog and list any genuine shortfall before shipping.
+
+#### Sources, shops and requests
+
+| Source | Proposed rule |
+|---|---|
+| Two Shallows log jams | x = 715 and 1,350; boat hook, up to 3 driftwood per jam, renew after 3 dawns |
+| Two Shallows kelp beds | x = 1,040 and 1,680; basic sickle, up to 3 kelp per bed, renew after 2 dawns |
+| Kettle hull barnacles | Existing scraper, one shell per barnacle, existing upkeep renewal |
+| Storm wash-up | On the first morning after storm/rain, add 3 driftwood at x = 760 once per day |
+| Scrap and sea glass | Current floating finds, bottles and existing rewards. Wreck and rock-pool collection enters in 0.7.4 |
+
+Use the existing encounter collision and action conventions. A jam and a bed are reachable on day
+one after uncovering the Kettle. Learn the basic hook and sickle via Tobi’s existing restoration
+UI after clearing the first debris, at no coin cost, with first-use tips when those nodes appear.
+Harvesting a node takes one energy per unit. Show availability and use the existing secondary
+action when Cast and a harvest action coincide. Use fixed nodes with a proposed interaction radius of 85 world units, tested against the
+dock, Ondo and goal targets. Reuse the current rain state for the initial storm wash-up rule. The simulator checks that source renewal
+and fallback costs still leave a viable early repair path.
+
+Marisol sells eligible seasonal seeds, fuel, bait, simple food and the current fallback basics
+(driftwood 12, kelp 9, scrap 30). Keep current food and fuel prices and the 5-for-25 bait pack
+as the first simulation baseline. Shells stay findable. Keep sea glass out of the shop for this
+release, as agreed for 0.6.2; dense stock and the permanent glass supplier are later. “Buy what's
+missing” shows and charges the same totals in the shop, recipe and upgrade panels and checks the
+full purchase before spending anything.
+
+Move Reinforced rod (800 coins) and Deepline rod (2,400 coins and 4 glass) from Tobi to Pell.
+The starter rod and already-owned upgrades remain usable. Pell teaches the Steady float recipe
+on the first tackle-shop visit. The old rod has no slots; Reinforced has one; Deepline has two,
+with only one Steady float equipped at a time. A second craft of the same tackle is inventory
+stock. Keep pole depth and power, common-fish handling and Relaxed fishing behavior. A shaped icon
+and a text label name the slot and equipped tackle.
+
+Daily requests use a board entry in the existing harbor panel, with an equivalent Log shortcut.
+Roll one deterministic offer per day from fish, crop, meal, craft, or parcel. A parcel uses the
+board’s inventory-free delivery state and a reachable recipient. Accept or pass. Up to two accepted
+requests remain open, with voluntary cancellation, and unaccepted offers rotate the next morning.
+Choose only available seasons, known recipes, reachable recipients, and materials the voyage has
+unlocked. Offer 1–3 common fish, 1–2 crops, one meal, craft or existing material-supply substitution
+in its category, or one parcel. Give a parcel 35 coins, and items approximately 1.6 times normal
+sale value plus 20, rounded to a whole coin. Keep equivalent rewards when migrating accepted fish
+requests. Check stock and resolve one delivery plus payout atomically. Mark where to go on the
+chart. If a goal awaits transport, a repair, or morning, keep its progress in the Log and show a
+reachable next action on the HUD. Give priority to opening goals, available Beacon One work, accepted
+requests, and actionable restoration. The star can clear when none is ready. The full Journal with
+player tracking remains on its own roadmap row.
+
+#### Interface, save and verification
+
+- **Tap and keyboard.** Reuse garden, Bag, galley, workbench, harbor and Beacon panels. Garden shows
+  the available seasonal seeds, growth days, and ready actions first. The Bag groups Fish, Crops &
+  Seeds, Materials, and Meals & Gear. Preserve the active group and scroll while buying, eating and
+  selling. Each experiment, harvest, equip/unequip, and request can be reached by Tab and activated
+  with Enter or Space. Keep action-button priorities, porthole/map shortcuts and reduced motion.
+  Use text icons with labels, existing sheet colors and touch targets. Test 390×844, 360×640 and
+  844×390, plus desktop and the 560×283 in-app landscape. The garden keeps direct tap access.
+- **Save.** Keep existing crop IDs, quantities, plot flags and voyage keys. Default old crop quality
+  to normal and clamp the quality ledger to the matching total. Default Compost treatment, source
+  cooldowns and wash-up, seasonal visit stock, learned recipes and equipped tackle to empty or zero
+  as appropriate. Migrate the legacy single fish request without duplicating payouts. An incomplete
+  legacy request for today becomes an accepted fish request and retains progress; completed
+  requests retain their history and cannot be paid again. Test all three voyages, HD1 export/import
+  in both relevant schemas, invalid item IDs and ranges, day/season rollover, and repeated taps.
+- **Sound, tutorial and visible change.** Keep each current location’s music. Reuse the soft
+  harvest pop and add a brief wood sound for log work and a soft chime on recipe discovery. Add one
+  contextual tip each for seasonal seeds, sources, experimenting, tackle and the board, using
+  in-game English and the existing resettable tip flags. Show clean wooden beds on the raft and
+  roof, seasonal crop silhouettes, and visible Shallows harvest nodes. Capture before and after
+  on a phone and check the canvas budget. The owner checks sound and controls on a physical phone.
+
+#### Build checkpoints
+
+1. **Economy model and garden.** Add deterministic shared data and an 84-day runner for farmer,
+   fisher, and mixed play on equal starting conditions. Record daily earnings, fuel and seed burn,
+   days to first harvest, engine patch, sprinkler and Beacon One, and winter income. Calibrate
+   against the pacing targets for shipped milestones, with a three-day tolerance. Run repeatable
+   seeds across all three play styles. Compare repeatable buy/sell and conversion cycles, safe
+   starting cash, request pay, and seasonal income. Keep historical 0.5.1 friendship and skill
+   checks and the 0.6.3.3 running costs, including the free fuel top-ups in week one.
+   Cover crop growth, dry and sprinkler nights, rollover,
+   Winter UI, two-season plants, compost and quality.
+2. **Cooking, crafting and sources.** Add the recipes, furniture, harvest nodes and tool actions.
+   Test matching and fallback experiments, exact debits and one output, crafted placement, renewals,
+   costs, and the item web. Audit any net gain from bought inputs before tuning prices.
+3. **Bag, shops and tasks.** Move the rod, wire tackle and request states, and update the star.
+   Test keyboard and touch, checkout and equip validation, failed payments, all five types of
+   requests, reload and save transfer. Document the 23-to-24 crop reconciliation, temporary
+   Pearlberry source, and item-web scope after owner review.
+4. **Release check.** Run the full browser and performance suites and record simulated milestone
+   dates and all content counts. Review before/after phone screenshots, the 0.6.3 phone feedback if
+   available, and the owner’s approval before the public release.
+
 ### Processing
 
 | Machine | Unlocks at | Makes | Time |

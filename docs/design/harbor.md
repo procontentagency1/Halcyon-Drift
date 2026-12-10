@@ -212,6 +212,13 @@ people and buildings, the same action buttons.
   Penny's post nest, the musholla, the chapel and the festival square. Friends stand and walk there on
   their routines. Buying and selling stay in the panels (they work well on a phone); a door or a talk
   opens them.
+- **Stage A arrival and controls, proposed for the 0.7.2 spec.** Approach the dock and confirm
+  Dock as usual. Once the Kettle is moored, an explicit Step ashore action starts the boardwalk
+  scene at her gangway. Reuse the cabin movement controls (lever on phone, left and right on
+  keyboard) and walk-to for taps on the pier. A visible prompt or a tap near a person or shop
+  entrance opens their interaction sheet. Close it to resume at the same point on the pier.
+  Return to the gangway and choose Board the Kettle to get back. The boat remains moored until
+  the player boards, and daily routines continue while walking.
 - **Stage B, interiors (0.11.1):** two or three buildings to walk into, Marisol's shop first; the others
   stay panels with a picture.
 - **Watch:** the canvas budget (cache the boardwalk like the cabin), tap targets for doors and people

@@ -409,3 +409,8 @@ fish prices and the upgrade curve wait for the economy simulator in 0.7.1.
 
 **10 December 2026, by the owner:** with an empty tank the Kettle crawls slowly again (speed 30) and the
 free tow stays as a choice (0.6.3.3).
+
+**10 December 2026, approved with 0.7.1:** add Autumn shallot to reach 24 distinct outdoor crops.
+Sea corn and Sea wheat carry into Autumn and count once each. Ondo supplies Pearlberry until the
+Flower Festival begins in 0.7.3. The item-web check covers inventory commodities. Seed packets,
+equipment, and furniture are checked through planting, equipping, and placement.

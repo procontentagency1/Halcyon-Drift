@@ -81,7 +81,7 @@ module.exports = async (t, H) => {
   t.ok(!(await q.isVisible('#npc-marisol .perk')), 'the short card has no perk list');
   await q.evaluate(() => HD.openHarbor('tobi'));
   t.ok(await q.isVisible('#npc-tobi.mini'), 'the Slipway starts with Tobi\'s short card');
-  t.ok(await q.isVisible('#pB [data-act=upg] >> nth=0'), 'and the slipway\'s jobs follow right after');
+  t.ok(await q.isVisible('#pB #rest-upper'), 'and the slipway’s restoration jobs follow right after');
   await q.evaluate(() => HD.openHarbor('friends'));
   t.eq(await q.$$eval('#pB .npc:not(.mini)', l => l.length), 2, 'Friends shows full cards');
   t.ok(await q.isVisible('#npc-tobi .perk'), 'with perks');

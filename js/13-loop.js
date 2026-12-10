@@ -154,8 +154,14 @@ function actions() {
   if (scene === 'sea') {
     if (!S.leg.tarp) return [{ label: 'Uncover', run: uncover }];
     if (fogTurn.active) return [];
+    const source = nearbyYearSource();
     const dk = nearDock(),
       l = [{ label: 'Cast', run: startDive }];
+    if (source && !dk)
+      l.push({
+        label: source.tool ? 'Gather ' + ITEMS[source.item].name : 'Collect wash-up',
+        run: () => gatherYearSource(source)
+      });
     if (dk) l.unshift({ label: dk.id === 'beacon' ? 'Visit Pell' : 'Dock', run: () => openDockConfirm(dk) });
     if (needsTow()) l.unshift({ label: 'Call a tow', run: towHome });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
@@ -205,11 +211,11 @@ function dock(d = nearDock() || DOCKS[0]) {
 function newDay(pass) {
   AU.sfx('morning');
   S.day++;
+  if (S.wx === 'rain') S.year.washDay = S.day;
   S.time = 6 * 60;
   S.sold = {};
   S.picked = [];
   genPickups();
-  makeReq();
   S.td = { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null };
   S.stamina = pass ? Math.round(maxSta() * 0.6) : maxSta();
   friendDrift();
@@ -228,6 +234,7 @@ function newDay(pass) {
   deliverMail();
   const rainWatered = S.wx === 'rain' && rainWaterGarden();
   const coilWatered = waterRoofCoil();
+  makeReq();
   // the first week, Marisol tops up the tank each morning so the home waters are free to explore
   const fuelGift = S.day <= FREE_FUEL_DAYS && S.fuel < 99.5;
   if (fuelGift) S.fuel = 100;

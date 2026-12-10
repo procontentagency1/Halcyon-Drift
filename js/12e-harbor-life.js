@@ -43,18 +43,23 @@ function openOndo(gifting = false) {
   const seed = voyage.seed;
   const shells = hrt('ondo') >= 3 ? 2 : 3;
   const spring = seasonOf(S.day) === 0;
+  const rareSeed = ondoSeasonalSeed();
+  const seedOffer = rareSeed
+    ? `<p>${CROPS[rareSeed.id].name} seeds · ${rareSeed.left} left${rareSeed.left ? costHint(CROPS[rareSeed.id].seed) : '<span class="note cost-hint">Sold out for this visit</span>'}
+    <button class="btn" data-ondo-trade="seasonal" ${!rareSeed.left || S.coins < CROPS[rareSeed.id].seed ? 'disabled' : ''}>${CROPS[rareSeed.id].seed} coins</button></p>`
+    : '';
   const h = gifting
     ? giftHTML('ondo')
     : npcCard('ondo') +
       `
-    <div class="npc"><b>${esc(CROPS[seed].name)} seeds</b><p>${spring ? `Two seeds for ${shells} shells. Grows in Spring.` : 'I will bring more seeds in Spring.'}</p>
+    <div class="npc"><b>${esc(CROPS[seed].name)} seeds</b><p>${spring ? `Two seeds for ${shells} shells. Grows in Spring.` : 'I will bring more seeds in Spring.'}${spring ? costHint(0, { shell: shells }) : ''}</p>
     <button class="btn big" data-ondo-trade="seed" ${!spring || (S.items.shell || 0) < shells ? 'disabled' : ''}>Trade shells</button></div>
-    <div class="npc"><b>Shallows broth recipe</b><p>A hot cup of kelp and drift salt.</p>
+    <div class="npc"><b>Shallows broth recipe</b><p>A hot cup of kelp and drift salt.${S.met.ondoBroth ? '' : costHint(90)}</p>
     <button class="btn alt big" data-ondo-trade="recipe" ${S.met.ondoBroth || S.coins < 90 ? 'disabled' : ''}>${S.met.ondoBroth ? 'Recipe learned' : 'Learn · 90 coins'}</button></div>
-    <div class="npc"><b>Stormglass lantern</b><p>A wall decoration for the Kettle.</p>
+    <div class="npc"><b>Stormglass lantern</b><p>A wall decoration for the Kettle.${costHint(180)}</p>
     <button class="btn alt big" data-ondo-trade="lantern" ${S.coins < 180 ? 'disabled' : ''}>Buy · 180 coins</button></div>
     ${voyage.rare && !ownsPet('parrot') ? '<button class="btn big" data-ondo-trade="parrot">Meet the sea parrot</button>' : ''}
-    <button class="btn alt big" data-close>Set sail</button>`;
+    ${seedOffer}<button class="btn alt big" data-close>Set sail</button>`;
   panel('Ondo’s trading boat', h);
   pB.onclick = e => {
     if (!canVisitOndo()) return;
@@ -63,7 +68,13 @@ function openOndo(gifting = false) {
     const b = e.target.closest('[data-ondo-trade]');
     if (!b || b.disabled) return;
     const kind = b.dataset.ondoTrade;
-    if (kind === 'seed' && spring && (S.items.shell || 0) >= shells) {
+    if (kind === 'seasonal') {
+      const offer = ondoSeasonalSeed();
+      if (!offer?.left || S.coins < CROPS[offer.id].seed) return;
+      S.coins -= CROPS[offer.id].seed;
+      S.seeds[offer.id] = (S.seeds[offer.id] || 0) + 1;
+      S.year.rareStock[offer.id] = { day: S.day, taken: 3 - offer.left };
+    } else if (kind === 'seed' && spring && (S.items.shell || 0) >= shells) {
       S.items.shell -= shells;
       S.seeds[seed] = (S.seeds[seed] || 0) + 2;
     } else if (kind === 'recipe' && !S.met.ondoBroth && S.coins >= 90) {

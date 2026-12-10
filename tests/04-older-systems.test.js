@@ -15,8 +15,13 @@ module.exports = async (t, H) => {
   t.ok((await ev(() => HD.S.coins)) > c0, 'selling puffcod adds coins');
   await p.click('[data-tab=buy]'); await p.click('[data-act=buyf][data-id=sofa]'); await H.wait(p, 200);
   t.ok(await ev(() => (HD.S.furn.sofa || 0) >= 1), 'bought a sofa at the shop');
-  await p.click('[data-tab=tobi]'); await p.click('[data-act=upg][data-id=rod]'); await H.wait(p, 200);
-  t.eq(await ev(() => HD.S.upg.rod), 1, 'Tobi upgrades the rod');
+  await ev(() => { HD.S.boatX = BEACON_X + 40; HD.openBeacon(); });
+  await H.closePanels(p);
+  await ev(() => HD.openBeacon('tackle'));
+  await p.click('[data-act=gear-rod]');
+  t.eq(await ev(() => HD.S.upg.rod), 1, 'Pell upgrades the rod');
+  await H.closePanels(p);
+  await ev(() => { HD.S.boatX = HARBOR_X + 40; HD.openHarbor('sell'); });
   await p.click('[data-tab=friends]'); await p.click('[data-act=giftpick][data-npc=marisol]'); await H.wait(p, 200);
   const fp = await ev(() => HD.S.fr.marisol.p);
   await p.click('[data-act=give][data-id=sunsnapper]'); await H.wait(p, 300);

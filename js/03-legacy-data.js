@@ -6,11 +6,31 @@
 
 /* ================= legacy (alpha 0.4): Grandpa Wren's Kettle, upkeep and the garden ================= */
 const CROPS = {
-  radish: { name: 'Bubble radish', seed: 15, days: 4, sell: 32, l: '#6fbf63' },
-  lettuce: { name: 'Kelp lettuce', seed: 30, days: 5, sell: 55, l: '#5ea85e' },
-  potato: { name: 'Tide potato', seed: 40, days: 6, sell: 68, l: '#6fae5a', dbl: .25 },
-  moonbean: { name: 'Moonbean', seed: 50, days: 9, regrow: 3, sell: 24, l: '#5f9a6a' },
-  cauli: { name: 'Coral cauliflower', seed: 70, days: 11, sell: 165, l: '#79b86a' }};
+  radish: { name: 'Bubble radish', seed: 15, days: 4, sell: 32, l: '#6fbf63', seasons: [0] },
+  lettuce: { name: 'Kelp lettuce', seed: 30, days: 5, sell: 55, l: '#5ea85e', seasons: [0] },
+  potato: { name: 'Tide potato', seed: 40, days: 6, sell: 68, l: '#6fae5a', seasons: [0], dbl: .25 },
+  moonbean: { name: 'Moonbean', seed: 50, days: 9, sell: 24, l: '#5f9a6a', seasons: [0], regrow: 3 },
+  cauli: { name: 'Coral cauliflower', seed: 70, days: 11, sell: 165, l: '#79b86a', seasons: [0] },
+  pearlberry: { name: 'Pearlberry', seed: 90, days: 7, sell: 55, l: '#b083bd', seasons: [0], regrow: 4, rare: 1 },
+  seapea: { name: 'Sea pea', seed: 36, days: 6, sell: 22, l: '#7da965', seasons: [0], regrow: 3 },
+  misttulip: { name: 'Mist tulip', seed: 24, days: 5, sell: 48, l: '#be8ab9', seasons: [0] },
+  sunmelon: { name: 'Sunmelon', seed: 65, days: 9, sell: 133, l: '#dfaa5c', seasons: [1] },
+  brambleberry: { name: 'Bramble berry', seed: 48, days: 7, sell: 28, l: '#a96689', seasons: [1], regrow: 3 },
+  glasstomato: { name: 'Glass tomato', seed: 42, days: 6, sell: 25, l: '#df806f', seasons: [1], regrow: 3 },
+  emberpepper: { name: 'Ember pepper', seed: 46, days: 7, sell: 29, l: '#e0805c', seasons: [1], regrow: 3 },
+  seacorn: { name: 'Sea corn', seed: 55, days: 8, sell: 30, l: '#d9ae5f', seasons: [1, 2], regrow: 3 },
+  seawheat: { name: 'Sea wheat', seed: 20, days: 4, sell: 39, l: '#cfb872', seasons: [1, 2] },
+  starflower: { name: 'Starflower', seed: 30, days: 6, sell: 60, l: '#eccd70', seasons: [1] },
+  lanterngourd: { name: 'Lantern gourd', seed: 58, days: 8, sell: 113, l: '#e5a360', seasons: [1] },
+  moonpumpkin: { name: 'Moon pumpkin', seed: 75, days: 10, sell: 158, l: '#d58c62', seasons: [2] },
+  kelpberry: { name: 'Kelp berry', seed: 50, days: 7, sell: 28, l: '#798eb7', seasons: [2], regrow: 3 },
+  duskgrape: { name: 'Dusk grape', seed: 55, days: 8, sell: 31, l: '#9980b2', seasons: [2], regrow: 3 },
+  sweetpotato: { name: 'Sweet potato', seed: 39, days: 6, sell: 75, l: '#ad7554', seasons: [2] },
+  redbeet: { name: 'Red beet', seed: 28, days: 5, sell: 55, l: '#bb6682', seasons: [2] },
+  inkeggplant: { name: 'Ink eggplant', seed: 48, days: 7, sell: 36, l: '#805e99', seasons: [2], regrow: 4 },
+  pearlartichoke: { name: 'Pearl artichoke', seed: 90, days: 10, sell: 188, l: '#a3a8bf', seasons: [2], rare: 1 },
+  autumnshallot: { name: 'Autumn shallot', seed: 25, days: 4, sell: 50, l: '#d59379', seasons: [2] },
+};
 for (const [id, cr] of Object.entries(CROPS)) ITEMS[id] = { name: cr.name, sell: cr.sell, crop: 1 };
 Object.assign(ITEMS, { shell: { name: 'Shells', sell: 5 }, moss: { name: 'Sea moss', sell: 2 }, guano: { name: 'Guano', sell: 1 } });
 GIFTABLE.push('shell', ...Object.keys(CROPS));

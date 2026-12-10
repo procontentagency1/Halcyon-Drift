@@ -75,7 +75,7 @@ function useNeed(need) {
     if (id === 'rare') {
       const i = S.hold.findIndex(f => FM[f.id].price >= 120);
       S.hold.splice(i, 1);
-    } else S.items[id] -= n;
+    } else spendItem(id, n);
   }
 }
 function fishPrice(f) {
@@ -87,7 +87,7 @@ function fishPrice(f) {
 let harborBack = 'friends'; // the tab a chat or gift returns to
 // focus: a CSS selector to scroll to and highlight, for panels opened by tapping something (see focusIn)
 // Quantity buttons (0.6.3.2): 1, 5 and All for selling; 1, 5 and 10 for buying. Each carries data-n.
-function qtyBtns(act, id, have, unitPrice, buy) {
+function qtyBtns(act, id, have, unitPrice, buy, attrs = '') {
   const ns = buy ? [1, 5, 10] : [1, 5].filter(n => n < have).concat([have]);
   return `<div class="acts qty">${ns
     .map((n, i) => {
@@ -99,9 +99,12 @@ function qtyBtns(act, id, have, unitPrice, buy) {
         : n === have && n > 1
           ? `All ${n}`
           : `Sell ${n}`;
-      return `<button class="btn${i < ns.length - 1 ? ' alt' : ''}" data-act="${act}" data-id="${id}" data-n="${n}" ${off ? 'disabled' : ''}>${label}</button>`;
+      return `<button class="btn${i < ns.length - 1 ? ' alt' : ''}" data-act="${act}" data-id="${id}" data-n="${n}" ${attrs} ${off ? 'disabled' : ''}>${label}</button>`;
     })
     .join('')}</div>`;
+}
+function bulkCostHint(price) {
+  return [1, 5, 10].map(n => costHint(price * n, {}, '', n === 1 ? '' : `For ×${n}`)).join('');
 }
 function openHarbor(tab = 'sell', focus = null) {
   if (tab === 'mira') return openMira();
@@ -111,7 +114,8 @@ function openHarbor(tab = 'sell', focus = null) {
     ['buy', 'Shop'],
     ['tobi', 'Slipway'],
     ...(canVisitMira() ? [['mira', 'Adoption']] : []),
-    ['friends', 'Friends']
+    ['friends', 'Friends'],
+    ['requests', 'Requests']
   ];
   const disc = tobiDisc;
   let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
@@ -125,14 +129,17 @@ function openHarbor(tab = 'sell', focus = null) {
     h += '<h3 id="harvest-sales">Garden harvest</h3>';
     if (!produceValue()) h += '<p class="note">Bring in a harvest and Marisol will buy it here.</p>';
     for (const id of Object.keys(CROPS))
-      if (S.items[id])
-        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each</div></div>${qtyBtns('sellm', id, S.items[id], ITEMS[id].sell)}</div>`;
+      for (const [grade, count] of Object.entries(cropLots(id))) {
+        if (!count) continue;
+        const value = cropPrice(id, grade);
+        h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}${grade === 'normal' ? '' : ' · ' + grade}</div><div class="sub">×${count} · ${value} coins each</div></div>${qtyBtns('sellm', id, count, value, false, `data-grade="${grade}"`)}</div>`;
+      }
     h += `<p>Fish hold ${S.hold.length}/${holdCap()}. Prices drop a little after 10 of one kind in a day.</p>`;
     if (S.hold.length)
       h += `<button class="btn big" data-act="sellall">Sell all fish · ${fmt(S.hold.reduce((a, f) => a + fishPrice(f), 0))} coins</button>`;
     for (const { f, n } of Object.values(groups))
-      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} coins each</div></div>${qtyBtns('sellf', f.id, n, 0).replace(/data-act="sellf"/g, `data-act="sellf" data-st="${f.stars}"`)}</div>`;
-    for (const id of ['driftwood', 'kelp', 'scrap', 'glass', 'scales', 'shell', 'moss', 'guano'])
+      h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">×${n} · ${fishPrice(f)} coins each</div></div>${qtyBtns('sellf', f.id, n, 0, false, `data-st="${f.stars}"`)}</div>`;
+    for (const id of Object.keys(ITEMS).filter(key => !CROPS[key] && ITEMS[key].sell !== undefined))
       if (S.items[id])
         h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${ITEMS[id].name}</div><div class="sub">×${S.items[id]} · ${ITEMS[id].sell} coins each · keep some for crafting</div></div>${qtyBtns('sellm', id, S.items[id], ITEMS[id].sell)}</div>`;
     if (!S.hold.length) h += `<p>No fish to sell yet. Sail out, press Cast, and bring something back.</p>`;
@@ -140,30 +147,32 @@ function openHarbor(tab = 'sell', focus = null) {
     const fuelCost = n => Math.ceil(Math.min(n, 100 - S.fuel) * FUEL_PRICE),
       full = fuelCost(100),
       some = fuelCost(25);
-    h += `<h3>Supplies</h3><div class="row" id="fuel-row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fuel</div><div class="sub">${Math.round(S.fuel)}/100 now · ${FUEL_PRICE} coins a unit${S.day < FREE_FUEL_DAYS ? ' · free top-up each morning this week' : ''}</div></div><div class="acts qty">${S.fuel < 75 ? `<button class="btn alt" data-act="fuel" data-n="25" ${S.coins < some ? 'disabled' : ''}>+25 · ${some}</button>` : ''}<button class="btn" data-act="fuel" data-n="100" ${full < 1 || S.coins < full ? 'disabled' : ''}>Fill up · ${full}</button></div></div>`;
-    for (const id of ['bait', 'riceball', 'tea']) {
+    h += `<h3>Supplies</h3><div class="row" id="fuel-row"><img src="${icon('item', 'scrap')}" alt=""><div><div class="nm">Fuel</div><div class="sub">${Math.round(S.fuel)}/100 now · ${FUEL_PRICE} coins a unit${S.day < FREE_FUEL_DAYS ? ' · free top-up each morning this week' : ''}${S.fuel >= 100 ? '<span class="note cost-hint">Tank is full</span>' : costHint(full, {}, '', 'Fill up')}${S.fuel < 75 ? costHint(some, {}, '', '+25 fuel') : ''}</div></div><div class="acts qty">${S.fuel < 75 ? `<button class="btn alt" data-act="fuel" data-n="25" ${S.coins < some ? 'disabled' : ''}>+25 · ${some}</button>` : ''}<button class="btn" data-act="fuel" data-n="100" ${full < 1 || S.coins < full ? 'disabled' : ''}>Fill up · ${full}</button></div></div>`;
+    for (const id of ['bait', 'riceball', 'tea', 'driftwood', 'kelp', 'scrap']) {
+      const price = ITEMS[id].buy ?? ITEMS[id].fallback;
       const it = ITEMS[id];
-      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : 'Fish bite more often'} · you have ${S.items[id] || 0}</div></div>${qtyBtns('buyi', id, 0, it.buy, true)}</div>`;
+      h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name}${it.pack ? ' ×' + it.pack : ''}</div><div class="sub">${it.food ? '+' + it.food + ' energy' : id === 'bait' ? 'Fish bite more often' : 'Basic material'} · you have ${S.items[id] || 0}${bulkCostHint(price)}</div></div>${qtyBtns('buyi', id, 0, price, true)}</div>`;
     }
     const sn = seasonOf(S.day),
       dl = daysLeft(S.day);
     h += `<h3 id="seed-shop">Seeds</h3>`;
-    if (sn === 0) {
-      h += `<p class="note">Spring seeds. A crop grows one day for each day you water it. Spring has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
+    if (sn < 3) {
+      h += `<p class="note">Seasonal seeds grow each night after watering. ${SEASONS[sn]} has ${dl} day${dl > 1 ? 's' : ''} left; crops still growing when it ends will wither.</p>`;
       for (const [id, cr] of Object.entries(CROPS)) {
-        const late = cr.days > dl - 1;
-        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} coins per seed → ${cr.sell} coins per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before Spring ends</b>' : ''}</div></div>${qtyBtns('buys', id, 0, cr.seed, true)}</div>`;
+        if (cr.rare || !cropInSeason(id, S.day)) continue;
+        const usable = cr.seasons.includes(sn + 1) ? dl + SEASON_LEN - 1 : dl - 1;
+        const late = cr.days > usable;
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${cr.name} seeds</div><div class="sub">${cr.days} watering days${cr.regrow ? `, then every ${cr.regrow}` : ''} · ${cr.seed} coins per seed → ${cr.sell} coins per crop · you have ${S.seeds[id] || 0}${late ? ' · <b style="color:#ffb48a">won\'t ripen before the growing season ends</b>' : ''}${bulkCostHint(cr.seed)}</div></div>${qtyBtns('buys', id, 0, cr.seed, true)}</div>`;
       }
-    } else
-      h += `<p class="note">${SEASONS[sn]} seeds arrive with the next update. Spring seeds come back next year.</p>`;
+    } else h += `<p class="note">Winter is a good time to fish and forage. Spring seeds return next season.</p>`;
     h += `<h3>Furniture</h3>`;
     for (const [id, f] of Object.entries(FURN))
       if (f.price)
-        h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">${f.type} · +${f.comfort} comfort${S.furn[id] ? ` · you own ${S.furn[id]}` : ''}</div></div><button class="btn" data-act="buyf" data-id="${id}" ${S.coins < f.price ? 'disabled' : ''}>${f.price} coins</button></div>`;
+        h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${f.name}</div><div class="sub">${f.type} · +${f.comfort} comfort${S.furn[id] ? ` · you own ${S.furn[id]}` : ''}${costHint(f.price)}</div></div><button class="btn" data-act="buyf" data-id="${id}" ${S.coins < f.price ? 'disabled' : ''}>${f.price} coins</button></div>`;
     h += `<h3>Wallpaper</h3>`;
     for (const [id, w] of Object.entries(WALLS))
       if (w.price)
-        h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} coins</button>`}</div>`;
+        h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room${S.ownWalls.includes(id) ? '' : costHint(w.price)}</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} coins</button>`}</div>`;
   } else if (tab === 'tobi') {
     h += npcCard('tobi');
     if (REST.some(r => !S.leg.rest[r.id])) {
@@ -173,23 +182,31 @@ function openHarbor(tab = 'sell', focus = null) {
         const done = S.leg.rest[r.id],
           pend = S.leg.pend === r.id,
           cst = disc(r.cost);
-        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} ${unlock ? esc(unlock) + ' ' : ''}Needs ${needStr(r.mat)}.`}</div></div>${done || pend ? '<span></span>' : jobBtn('rest', r.id, cst, r.mat, S.leg.pend || unlock)}</div>`;
+        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} Needs ${needStr(r.mat)}.`}${
+          done || pend
+            ? ''
+            : costHint(cst, r.mat, S.leg.pend ? 'Tobi has another job in progress. Come back tomorrow.' : unlock)
+        }</div></div>${done || pend ? '<span></span>' : jobBtn('rest', r.id, cst, r.mat, S.leg.pend || unlock)}</div>`;
       }
       h += `<h3>Upgrades</h3>`;
     }
     for (const [key, u] of Object.entries(UPG)) {
+      if (key === 'rod') continue;
       const lv = S.upg[key],
         cur = u.lv[lv],
         nxt = u.lv[lv + 1];
-      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}</div></div>${nxt ? jobBtn('upg', key, disc(nxt.cost), nxt.mat, false) : ''}</div>`;
+      h += `<div class="row"><img src="${icon('item', key === 'rod' ? 'bait' : key === 'hold' ? 'driftwood' : key === 'scraper' ? 'shell' : 'scrap')}" alt=""><div><div class="nm">${u.name}: ${cur.name}</div><div class="sub">${nxt ? `Next: ${nxt.name} · ${upDesc(key, nxt)}${Object.keys(nxt.mat).length ? ' · needs ' + needStr(nxt.mat) : ''}` : 'Fully upgraded'}${nxt ? costHint(disc(nxt.cost), nxt.mat) : ''}</div></div>${nxt ? jobBtn('upg', key, disc(nxt.cost), nxt.mat, false) : ''}</div>`;
     }
     const hm = hullMax(),
       rc2 = hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hm - S.hull) * 2));
-    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm}${hm < 100 ? ' · re-plank her to mend past 70' : ''}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' coins' : 'Free'}</button></div>`;
+    h += `<div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Repair the hull</div><div class="sub">${Math.round(S.hull)}/${hm} · a worn hull slows you down${hm < 100 ? ' · re-plank her to mend past 70' : ''}${S.hull >= hm - 0.5 ? '<span class="note cost-hint">Hull is already repaired to its current limit</span>' : costHint(rc2)}</div></div><button class="btn" data-act="repair" ${S.hull >= hm - 0.5 || S.coins < rc2 ? 'disabled' : ''}>${rc2 ? rc2 + ' coins' : 'Free'}</button></div>`;
+    if (!S.year.tools && S.leg.tarp && (S.deb.length < 4 || S.leg.rest.engine))
+      h += '<button class="btn" data-act="learn-tools">Learn the boat hook and sickle</button>';
     if (puppyReady() && rustyAround())
       h += '<p><button class="btn big" data-act="puppy">Meet Rusty’s puppy</button></p>';
     if (rustyAround()) h += '<p><button class="btn alt big" data-act="rusty">Pat Rusty</button></p>';
-  } else if (tab === 'friends') {
+  } else if (tab === 'requests') h += requestsHTML();
+  else if (tab === 'friends') {
     if (canVisitMira()) h += '<p><button class="btn alt" data-act="twins">Visit Kiki and Bas</button></p>';
     h += npcHTML('marisol') + npcHTML('tobi');
   } else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
@@ -215,6 +232,13 @@ function openHarbor(tab = 'sell', focus = null) {
       )
     )
       return;
+    if (boardAct(b)) return openHarbor('requests');
+    if (a === 'learn-tools' && !S.year.tools && S.leg.tarp && (S.deb.length < 4 || S.leg.rest.engine)) {
+      S.year.tools = true;
+      save();
+      toast('Boat hook and sickle ready. Slow down near a log jam or kelp bed to gather.');
+      return openHarbor('tobi');
+    }
     if (a === 'twins') return openTwins();
     if (a === 'puppy') return openPetOffer('puppy');
     if (a === 'rusty') return patRusty();
@@ -234,17 +258,18 @@ function openHarbor(tab = 'sell', focus = null) {
       }
       if (n > 1) toast(`Sold ${n} for ${fmt(sum)} coins`);
     } else if (a === 'sellm') {
-      const n = Math.min(+b.dataset.n || 1, S.items[id] || 0);
-      if (!n) return;
-      S.items[id] -= n;
-      S.coins += n * ITEMS[id].sell;
-      const first = CROPS[id] && recordHarvestSale(n * ITEMS[id].sell);
-      if (first) toast('First harvest sold. Tobi can now build a roof sprinkler.');
-      else if (n > 1) toast(`Sold ${n} for ${fmt(n * ITEMS[id].sell)} coins`);
+      const grade = b.dataset.grade;
+      const available = CROPS[id] ? cropLots(id)[grade] : S.items[id];
+      const n = Math.min(+b.dataset.n || 1, available || 0);
+      const price = CROPS[id] ? cropPrice(id, grade) : ITEMS[id]?.sell;
+      if (!n || !Number.isFinite(price) || !spendItem(id, n, grade)) return;
+      S.coins += n * price;
+      const first = CROPS[id] && recordHarvestSale(n * price);
+      toast(`Sold for ${fmt(n * price)} coins.${first ? ' Tobi can now build a roof sprinkler.' : ''}`);
     } else if (a === 'buys') {
       const n = +b.dataset.n,
         cr = CROPS[id];
-      if (S.coins < cr.seed * n) return;
+      if (!cr || cr.rare || ![1, 5, 10].includes(n) || !cropInSeason(id, S.day) || S.coins < cr.seed * n) return;
       S.coins -= cr.seed * n;
       S.seeds[id] = (S.seeds[id] || 0) + n;
       S.gd.sel = id;
@@ -266,10 +291,11 @@ function openHarbor(tab = 'sell', focus = null) {
       S.coins -= cst;
       S.fuel = Math.min(100, S.fuel + add);
     } else if (a === 'buyi') {
-      const it = ITEMS[id],
-        n = +b.dataset.n || 1;
-      if (S.coins < it.buy * n) return;
-      S.coins -= it.buy * n;
+      const it = ITEMS[id];
+      const price = it?.buy ?? it?.fallback;
+      const n = +b.dataset.n || 1;
+      if (!price || ![1, 5, 10].includes(n) || S.coins < price * n) return;
+      S.coins -= price * n;
       S.items[id] = (S.items[id] || 0) + (it.pack || 1) * n;
     } else if (a === 'buyf') {
       S.coins -= FURN[id].price;
@@ -280,12 +306,12 @@ function openHarbor(tab = 'sell', focus = null) {
       S.ownWalls.push(id);
       toast('Wallpaper bought. Tap a room while decorating to use it.');
     } else if (a === 'upg') {
+      if (id === 'rod') return;
       const nxt = UPG[id].lv[S.upg[id] + 1];
       S.coins -= disc(nxt.cost);
       useNeed(nxt.mat);
       S.upg[id]++;
       toast(`Tobi fitted the ${nxt.name}.`);
-      if (id === 'rod') goal('rod2');
     } else if (a === 'repair') {
       S.coins -= hrt('tobi') >= 6 ? 0 : disc(Math.ceil(Math.max(0, hullMax() - S.hull) * 2));
       S.hull = hullMax();
@@ -314,7 +340,9 @@ function upDesc(key, l) {
 function openBag(tab = 'fish') {
   const tabs = [
     ['fish', 'Fish'],
-    ['items', 'Items'],
+    ['crops', 'Crops & seeds'],
+    ['items', 'Materials'],
+    ['meals', 'Meals & gear'],
     ['furn', 'Furniture'],
     ['notes', 'Notes']
   ];
@@ -325,32 +353,42 @@ function openBag(tab = 'fish') {
       h += `<div class="row"><img src="${icon('fish', f.id)}" alt=""><div><div class="nm">${esc(FM[f.id].name)} ${'★'.repeat(f.stars)}</div><div class="sub">${f.size} cm · worth ${fishPrice(f)} coins</div></div><div class="acts"><button class="btn alt" data-act="rel" data-i="${i}">Release</button><button class="btn" data-act="fil" data-i="${i}">Fillet</button></div></div>`;
     });
     if (!S.hold.length) h += `<p>Your hold is empty.</p>`;
-  } else if (tab === 'items') {
-    const ids = Object.keys(ITEMS).filter(id => S.items[id] > 0);
+  } else if (['items', 'crops', 'meals'].includes(tab)) {
+    const ids = Object.keys(ITEMS).filter(
+      id =>
+        S.items[id] > 0 &&
+        (CROPS[id]
+          ? tab === 'crops'
+          : ITEMS[id].food || ITEMS[id].gear || id === 'bait'
+            ? tab === 'meals'
+            : tab === 'items')
+    );
     const sub = id => {
       const it = ITEMS[id];
       return it.food
         ? `+${it.food} energy`
-        : id === 'bait'
-          ? 'Used up when you hook a fish'
-          : it.crop
-            ? `A crop · Marisol pays ${it.sell} coins`
-            : id === 'guano'
-              ? 'Fertilizer: seeds planted with it grow a day faster'
-              : id === 'moss'
-                ? 'Compost: seeds planted with it may give a bonus crop'
-                : id === 'shell'
-                  ? 'From barnacles · Marisol buys them'
-                  : 'Crafting material';
+        : it.gear
+          ? 'Equip on an upgraded rod at Pell’s tackle shop'
+          : id === 'bait'
+            ? 'Uses one when you land a fish'
+            : it.crop
+              ? `A crop · Marisol pays ${it.sell} coins`
+              : id === 'guano'
+                ? 'Fertilizer: seeds planted with it grow a day faster'
+                : id === 'moss'
+                  ? 'Compost: seeds planted with it may give a bonus crop'
+                  : id === 'shell'
+                    ? 'From barnacles · Marisol buys them'
+                    : 'Crafting material';
     };
     for (const id of ids) {
       const it = ITEMS[id];
       h += `<div class="row"><img src="${icon('item', id)}" alt=""><div><div class="nm">${it.name} ×${S.items[id]}</div><div class="sub">${sub(id)}</div></div>${it.food ? `<button class="btn" data-act="eat" data-id="${id}" ${S.stamina >= maxSta() ? 'disabled' : ''}>Eat</button>` : '<span></span>'}</div>`;
     }
     for (const id of Object.keys(CROPS))
-      if (S.seeds[id] > 0)
+      if (tab === 'crops' && S.seeds[id] > 0)
         h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${CROPS[id].name} seeds ×${S.seeds[id]}</div><div class="sub">Plant them in the roof pots or on Grandpa's raft</div></div><span></span></div>`;
-    if (!ids.length && !Object.values(S.seeds).some(n => n > 0))
+    if (!ids.length && !(tab === 'crops' && Object.values(S.seeds).some(n => n > 0)))
       h += `<p>Nothing here yet. Sail over floating things to pick them up.</p>`;
   } else if (tab === 'furn') {
     for (const [id, n] of Object.entries(S.furn)) {
@@ -384,7 +422,7 @@ function openBag(tab = 'fish') {
       S.stamina = Math.min(maxSta(), S.stamina + ITEMS[id].food);
       toast(`+${ITEMS[id].food} energy`);
     }
-    openBag(tab);
+    keepScroll(() => openBag(tab));
   };
 }
 // The Log's icon bar (at the bottom, in reach of the thumb): four tabs and More, which holds the rest.
@@ -444,7 +482,11 @@ function openLog(tab = 'goals') {
       goalRow = g =>
         `<div class="goal ${S.goals[g.id] ? 'done' : ''}"><i>${S.goals[g.id] ? '✓' : ''}</i><span>${esc(g.text)}</span><em class="rw">${g.coins ? g.coins + ' coins' : g.bait + ' glow bait'}</em></div>`;
     h += `<div class="pinned"><svg width="12" height="16" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#f29ac0" stroke="#b8708f" stroke-width="1.2"/><path d="M8 11v8" stroke="#8a6a50" stroke-width="1.6"/></svg><b>${esc(ob.t.replace(/^★\s*/, ''))}</b></div>`;
-    if (S.req && !S.req.done) h += `<h3>Today</h3><p class="today">${esc(reqText(S.req))}.</p>`;
+    if (nearDock()?.id === 'harbor') h += requestsHTML();
+    else if (S.req && !S.req.done)
+      h += `<h3>Today</h3><p class="today">${esc(reqText(S.req))} · Visit the harbor board.</p>`;
+    if (nearDock()?.id !== 'harbor' && S.year.requests.length)
+      h += S.year.requests.map(q => `<p>${esc(reqText(q))} · ${requestStock(q)}/${q.n}</p>`).join('');
     h += surpriseHTML() + ondoNotice();
     if (tab === 'allgoals') h += `<h3>All goals</h3>` + GOALS.map(goalRow).join('');
     else {
@@ -471,6 +513,9 @@ function openLog(tab = 'goals') {
       openLog(t.dataset.tab);
       return;
     }
+    const requestButton = e.target.closest('[data-act]');
+    if (requestButton && !requestButton.disabled && nearDock()?.id === 'harbor' && boardAct(requestButton))
+      return openLog(tab);
     if (e.target.closest('[data-act=ondo]')) return openOndo();
     if (tab === 'pets' && petLogClick(e)) return;
     const mail = e.target.closest('[data-letter]');
@@ -546,6 +591,26 @@ function missingCost(need) {
   if (!m.length || m.some(([id]) => !ITEMS[id]?.fallback)) return null;
   return m.reduce((sum, [id, n]) => sum + ITEMS[id].fallback * n, 0);
 }
+// Keep requirements visible even when the action button is disabled.
+function costHint(cost, mat = {}, blocked = '', label = '') {
+  const gaps = missing(mat);
+  const coinGap = Math.max(0, cost - S.coins);
+  const lines = [];
+  if (blocked) lines.push(blocked);
+  if (gaps.length) lines.push('Missing ' + needStr(Object.fromEntries(gaps)));
+  if (coinGap > 0) lines.push((label ? label + ' · short ' : 'Short ') + fmt(coinGap) + ' coins');
+
+  const sources = [];
+  if (gaps.some(([id]) => ITEMS[id]?.fallback)) sources.push('Marisol sells basic materials');
+  if (gaps.some(([id]) => id === 'glass')) sources.push('Look for floating sea glass in Moonglass Flats');
+  if (gaps.some(([id]) => id === 'shell')) sources.push('Scrape barnacles for shells');
+  if (gaps.some(([id]) => id === 'fillet' || id === 'scales')) sources.push('Fillet fish in the Bag');
+
+  return (
+    (lines.length ? `<span class="lack cost-hint">${esc(lines.join(' · '))}</span>` : '') +
+    (sources.length ? `<span class="note cost-hint">${esc(sources.join(' · '))}</span>` : '')
+  );
+}
 function buyMissing(need) {
   const cost = missingCost(need);
   if (cost === null || !moored() || S.coins < cost) return false;
@@ -559,7 +624,8 @@ function jobBtn(act, id, cost, mat, blocked) {
   const lack = missing(mat),
     m = missingCost(mat);
   if (!blocked && lack.length && m !== null && moored())
-    return `<button class="btn buy" data-act="buymat" data-job="${act}" data-id="${id}" ${S.coins < m ? 'disabled' : ''}>Buy · ${m}</button>`;
+    return `<div><button class="btn buy" data-act="buymat" data-job="${act}" data-id="${id}" ${S.coins < m ? 'disabled' : ''}>Buy · ${m}</button>
+      <span class="note cost-hint">Materials only</span><span class="sub cost-hint">Job · ${fmt(cost)} coins</span>${costHint(m)}</div>`;
   return `<button class="btn" data-act="${act}" data-id="${id}" ${blocked || S.coins < cost || lack.length ? 'disabled' : ''}>${fmt(cost)} coins</button>`;
 }
 // One row per recipe with one button: Cook or Craft when ready, Buy · N when only shop goods are missing,
@@ -579,7 +645,8 @@ function recipeRows(list, verb) {
       lack.length && cost !== null && !moored()
         ? ` · ${esc(lack.map(([id]) => ITEMS[id].name).join(' and '))} sold at Marisol's`
         : '';
-    const row = `<div class="row" id="rc-${r.id}"><img src="${r.img}" alt=""><div><div class="nm">${esc(r.name)}</div><div class="sub">${r.gain} · needs ${needStr(r.need)}${lack.length ? `<br><span class="lack">Missing ${esc(needStr(Object.fromEntries(lack)))}${where}</span>` : ''}</div></div>${btn}</div>`;
+    const quality = !lack.length && cropUseHint(r.need);
+    const row = `<div class="row" id="rc-${r.id}"><img src="${r.img}" alt=""><div><div class="nm">${esc(r.name)}</div><div class="sub">${r.gain} · needs ${needStr(r.need)}${lack.length ? `<br><span class="lack">Missing ${esc(needStr(Object.fromEntries(lack)))}${where}</span>` : ''}${cost !== null && moored() ? costHint(cost) : ''}${quality ? `<span class="note cost-hint">${esc(quality)}</span>` : ''}</div></div>${btn}</div>`;
     (lack.length ? short : ready).push(row);
   }
   return (
@@ -590,13 +657,14 @@ function recipeRows(list, verb) {
 function recipeClick(e, list, make, reopen) {
   const buy = e.target.closest('[data-buy]');
   if (buy && !buy.disabled) {
-    if (buyMissing(list.find(r => r.id === buy.dataset.buy).need)) reopen();
+    const row = list.find(r => r.id === buy.dataset.buy);
+    if (row && buyMissing(row.need)) reopen();
     return;
   }
   const b = e.target.closest('[data-id]');
   if (!b || b.disabled) return;
   const r = list.find(x => x.id === b.dataset.id);
-  if (!haveNeed(r.need)) return;
+  if (!r || !haveNeed(r.need)) return;
   useNeed(r.need);
   make(r.id);
   reopen();
@@ -607,50 +675,102 @@ function keepScroll(open) {
   open();
   sh.scrollTop = y;
 }
-const cookList = () =>
-  RECIPES_COOK.filter(r => r.id !== 'broth' || S.met.ondoBroth).map(r => ({
-    id: r.id,
+const cookList = () => {
+  const old = RECIPES_COOK.filter(r => r.id !== 'broth' || S.met.ondoBroth);
+  const learned = yearDishes
+    .filter(row => S.year.learned.includes(row[0]))
+    .flatMap(([id, , crops, binder]) =>
+      crops.map(crop => ({ id, key: id + '-' + crop, need: { [crop]: 1, [binder]: 1 } }))
+    );
+  return [...old, ...learned].map(r => ({
+    id: r.key || r.id,
+    output: r.id,
     need: r.need,
-    name: ITEMS[r.id].name,
+    name: ITEMS[r.id].name + (r.key ? ' · ' + ITEMS[Object.keys(r.need)[0]].name : ''),
     img: icon('item', r.id),
     gain: `+${ITEMS[r.id].food} energy`
   }));
-function openCook() {
+};
+function openCook(experimentCrop = '', experimentBinder = 'kelp') {
   const list = cookList();
-  panel(
-    'Galley stove',
-    `<p>Cooked food gives much more energy than raw fillets.</p>${recipeRows(list, 'Cook')}<p class="note">Get fillets by filleting fish in your Bag.</p>`
-  );
-  pB.onclick = e =>
+  const crops = Object.keys(CROPS).filter(id => S.items[id] > 0);
+  const crop = crops.includes(experimentCrop) ? experimentCrop : crops[0];
+  const hint = yearDishes.find(([, , ids]) => ids.some(id => cropInSeason(id, S.day))) || yearDishes[0];
+  const hintCrop = hint[2].find(id => cropInSeason(id, S.day)) || hint[2][0];
+  const options = ids =>
+    ids
+      .map(
+        id =>
+          `<option value="${id}"${id === (ids === crops ? crop : experimentBinder) ? ' selected' : ''}>${esc(ITEMS[id].name)} · ${S.items[id] || 0}</option>`
+      )
+      .join('');
+  const experiment = crops.length
+    ? `<h3>Experiment</h3>
+    <p class="note">Try ${esc(ITEMS[hintCrop].name)} with ${esc(ITEMS[hint[3]].name)}.</p>
+    <div class="experiment"><label>Crop <select id="experiment-crop">${options(crops)}</select></label>
+    <label>Binder <select id="experiment-binder">${options(['kelp', 'fillet'])}</select></label>
+    <p class="note" id="experiment-quality" aria-live="polite"></p>
+    <button class="btn big" data-experiment>Cook selected ingredients</button></div>`
+    : '<p class="note">Bring in a crop to experiment with kelp or a raw fillet.</p>';
+  panel('Galley stove', `<p>Cooked food restores energy.</p>${recipeRows(list, 'Cook')}${experiment}`);
+  const cropSelect = $('#experiment-crop');
+  if (cropSelect) {
+    const showQuality = () => {
+      $('#experiment-quality').textContent = cropUseHint({ [cropSelect.value]: 1 });
+    };
+    cropSelect.addEventListener('change', showQuality);
+    showQuality();
+  }
+  const make = id => {
+    S.items[id] = (S.items[id] || 0) + 1;
+    goal('cook');
+    toast(`Cooked ${ITEMS[id].name}`);
+    save();
+  };
+  pB.onclick = e => {
+    if (e.target.closest('[data-experiment]')) {
+      const selection = $('#experiment-crop').value;
+      const binder = $('#experiment-binder').value;
+      if (!CROPS[selection] || !['kelp', 'fillet'].includes(binder)) return;
+      const need = { [selection]: 1, [binder]: 1 };
+      if (!haveNeed(need)) return toast('You need both ingredients.');
+      const match = yearDishes.find(row => row[2].includes(selection) && row[3] === binder);
+      useNeed(need);
+      if (match && !S.year.learned.includes(match[0])) {
+        S.year.learned.push(match[0]);
+        AU.sfx('chime');
+      }
+      make(match?.[0] || 'plaindish');
+      return keepScroll(() => openCook(selection, binder));
+    }
     recipeClick(
       e,
       list,
-      id => {
-        S.items[id] = (S.items[id] || 0) + 1;
-        goal('cook');
-        toast(`Cooked ${ITEMS[id].name}`);
-      },
+      key => make(list.find(row => row.id === key).output),
       () => keepScroll(openCook)
     );
+  };
 }
 const craftList = () =>
-  RECIPES_CRAFT.map(id => ({
+  RECIPES_CRAFT.filter(id => id !== 'steadyfloat' || S.met.steadyFloat).map(id => ({
     id,
-    need: FURN[id].craft,
-    name: FURN[id].name,
-    img: icon('furn', id),
-    gain: `+${FURN[id].comfort} comfort`
+    need: FURN[id]?.craft || FLOAT_RECIPE,
+    name: (FURN[id] || ITEMS[id]).name,
+    img: icon(FURN[id] ? 'furn' : 'item', id),
+    gain: FURN[id] ? `+${FURN[id].comfort} comfort` : 'Less tension when equipped'
   }));
 function openCraft() {
   const list = craftList();
-  panel('Workbench', `<p>Turn what you gather into furniture.</p>${recipeRows(list, 'Craft')}`);
+  panel('Workbench', `<p>Make furniture and gear with your materials.</p>${recipeRows(list, 'Craft')}`);
   pB.onclick = e =>
     recipeClick(
       e,
       list,
       id => {
-        S.furn[id] = (S.furn[id] || 0) + 1;
-        toast(`Crafted ${FURN[id].name}`);
+        const stock = FURN[id] ? S.furn : S.items;
+        stock[id] = (stock[id] || 0) + 1;
+        toast(`Crafted ${(FURN[id] || ITEMS[id]).name}`);
+        save();
       },
       () => keepScroll(openCraft)
     );
@@ -911,7 +1031,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.6.3.3 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.7.1 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

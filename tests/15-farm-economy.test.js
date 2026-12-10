@@ -89,4 +89,34 @@ module.exports = async (t, H) => {
   await holdBuy.tap();
   t.eq(await b.evaluate(() => [HD.S.items.driftwood, HD.S.coins]), [6, 1952], 'it buys the four driftwood');
   t.eq(await b.locator('[data-act=upg][data-id=hold]').isDisabled(), false, 'and the upgrade can be bought');
+
+  // Match the owner's landscape screenshot: the job price by itself did not explain the shortfall.
+  await b.setViewportSize({ width: 844, height: 390 });
+  await b.evaluate(() => {
+    Object.assign(HD.S, { coins: 180, boatX: HARBOR_X + 40, items: { driftwood: 2, kelp: 2 } });
+    Object.assign(HD.S.leg.rest, { upper: 1, engine: 0, hull: 0, coil: 0 });
+    HD.S.leg.farmSold = false;
+    HD.S.leg.pend = null;
+    HD.openHarbor('tobi', '#rest-engine');
+  });
+  const engine = b.locator('#rest-engine');
+  t.ok((await engine.innerText()).includes('Missing 2 Driftwood, 1 Kelp'), 'engine job names exactly what is missing');
+  t.ok((await engine.innerText()).includes('Short 70 coins'), 'engine job names the coin shortfall');
+  t.ok((await engine.innerText()).includes('Job · 250 coins'), 'buying materials leaves the full job price visible');
+  t.ok((await engine.innerText()).includes('Marisol sells basic materials'), 'engine job points to the material shop');
+  t.ok((await b.locator('#rest-coil').innerText()).includes('Sell a garden harvest to Marisol first'), 'sprinkler names its unlock requirement');
+  await H.shot(b, 'upgrade-shortfall-landscape');
+  await b.evaluate(() => { HD.S.leg.pend = 'hull'; HD.openHarbor('tobi'); });
+  t.ok((await engine.innerText()).includes('Tobi has another job in progress'), 'a pending job explains the wait');
+  await b.evaluate(() => { HD.S.coins = 5; HD.openHarbor('buy'); });
+  const bait = b.locator('.row').filter({ has: b.locator('[data-act=buyi][data-id=bait]') });
+  t.ok((await bait.innerText()).includes('Short 20 coins'), 'an ordinary purchase shows the missing coins');
+  await b.evaluate(() => {
+    Object.assign(HD.S, { coins: 2300, boatX: BEACON_X + 40, items: { glass: 1 } });
+    HD.S.met.pell = 1;
+    HD.S.upg.rod = 1;
+    HD.openBeacon('tackle');
+  });
+  t.ok((await b.locator('#pB').innerText()).includes('Missing 3 Sea glass · Short 100 coins'), 'Pell shows missing materials and coins');
+  t.ok((await b.locator('#pB').innerText()).includes('Look for floating sea glass in Moonglass Flats'), 'Pell points to the pickup area');
 };

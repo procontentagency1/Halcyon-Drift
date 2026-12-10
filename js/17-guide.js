@@ -89,6 +89,23 @@ function tips() {
     "The ring bar shows what lies either way. Tap it to open Wren's chart."
   );
   once(
+    'season-seeds',
+    S.day === 22,
+    'Summer seeds are in Marisol’s shop. Check how many watering days each seed needs.'
+  );
+  once(
+    'year-sources',
+    S.year.tools && !!nearbyYearSource(),
+    'Slow beside log jams and kelp beds to gather with your new tools.'
+  );
+  once('year-galley', S.leg.rest.upper && !!S.items.radish, 'Try a crop with kelp or a fillet in the galley.');
+  once('year-tackle', !!S.items.steadyfloat, 'Visit Pell to fit the Steady float to an upgraded rod.');
+  once(
+    'year-board',
+    S.day > 2 && S.leg.planted && nearDock()?.id === 'harbor',
+    'The harbor request board offers one job a day.'
+  );
+  once(
     'fuel',
     S.fuel < 25,
     "Fuel is getting low. Refill at Marisol's; if the tank runs dry, crawl slowly or Old Pell tows you home for free."

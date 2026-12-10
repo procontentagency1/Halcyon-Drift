@@ -1081,6 +1081,40 @@ function drawItemShape(c, type, x, y, s) {
       c.ellipse(i * 4, -13, 1, 3, 0, 0, TAU);
       c.fill();
     }
+  } else if (CROPS[type] && CROPS[type].seasons.some(season => season > 0)) {
+    c.fillStyle = CROPS[type].l;
+    ell(c, 0, -5, 8, 5);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#99bd80';
+    ell(c, 2, -11, 3, 1.5);
+    c.fill();
+  } else if (type === 'steadyfloat') {
+    c.fillStyle = '#f6dfb2';
+    ell(c, 0, -7, 5, 8);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#ce7488';
+    rr(c, -4, -7, 8, 5, 2);
+    c.fill();
+  } else if (type === 'compost') {
+    c.fillStyle = '#7a584b';
+    rr(c, -7, -11, 14, 12, 3);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#adc778';
+    c.fillRect(-3, -8, 6, 3);
+  } else if (type === 'plaindish' || yearDishes.some(row => row[0] === type)) {
+    c.fillStyle = '#f5e5cd';
+    ell(c, 0, -2, 11, 4);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#d4a36e';
+    ell(c, 0, -5, 7, 3.5);
+    c.fill();
+    c.fillStyle = '#8dbc85';
+    ell(c, 2, -7, 3, 1);
+    c.fill();
   } else if (type === 'riceball') {
     c.fillStyle = '#fbf6ea';
     c.beginPath();

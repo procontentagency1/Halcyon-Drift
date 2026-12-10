@@ -195,7 +195,7 @@ function giveOffering(set, nd) {
         const list = S.hold.filter(f => f.id === nd.id).sort((a, b) => a.stars - b.stars);
         S.hold.splice(S.hold.indexOf(list[0]), 1);
       }
-    else S.items[nd.id] -= n;
+    else spendItem(nd.id, n);
     S.bc[bKey(set, nd)] = bGiven(set, nd) + n;
   }
   AU.sfx(setDone(set) ? 'goal' : 'pickup');
@@ -203,17 +203,129 @@ function giveOffering(set, nd) {
 }
 // ---- daily request ----
 function makeReq() {
-  const who = ['marisol', 'tobi'].concat(S.met.pell ? ['pell'] : []);
   const r = rng(S.day * 131 + 7);
-  const pool = ['glassfin', 'glassfin', 'puffcod', 'ribbon', 'mossback'].concat(
-    S.goals.mesas ? ['wrasse', 'mossback'] : []
+  const recipients = ['marisol', 'tobi', ...(S.met.pell ? ['pell'] : [])];
+  const q = { day: S.day, npc: recipients[Math.floor(r() * recipients.length)], n: 1, done: 0 };
+  const crops = Object.keys(CROPS).filter(id => cropInSeason(id, S.day) && (!CROPS[id].rare || S.items[id]));
+  const meals = [
+    ...new Set([
+      ...cookList().map(row => row.output),
+      ...Object.keys(ITEMS).filter(id => ITEMS[id].food && S.items[id] > 0)
+    ])
+  ];
+  const crafts = RECIPES_CRAFT.filter(
+    id =>
+      FURN[id]?.craft &&
+      !FURN[id].craft.rare &&
+      Object.keys(FURN[id].craft).every(
+        key => (S.items[key] || 0) >= FURN[id].craft[key] || (FURN[id].craft[key] && ITEMS[key]?.fallback)
+      )
   );
-  const fish = pool[Math.floor(r() * pool.length)],
-    n = FM[fish].price > 30 ? 1 : 1 + Math.floor(r() * 3);
-  S.req = { day: S.day, npc: who[Math.floor(r() * who.length)], fish, n, done: 0 };
+  const pick = choices => choices[Math.floor(r() * choices.length)];
+  const kind = ['fish', 'crop', 'meal', 'craft', 'parcel'][(S.day - 1) % 5];
+  if (kind === 'crop' && crops.length && S.leg.planted)
+    Object.assign(q, { kind, item: pick(crops), n: 1 + Math.floor(r() * 2) });
+  else if (kind === 'meal' && S.leg.rest.upper) Object.assign(q, { kind, item: pick(meals) });
+  else if (kind === 'craft')
+    Object.assign(q, {
+      kind,
+      item: pick([
+        ...crafts,
+        ...[
+          'moss',
+          'guano',
+          'compost',
+          'scales',
+          'glass',
+          'scrap',
+          'driftwood',
+          'kelp',
+          'shell',
+          'bait',
+          'fillet',
+          'riceball',
+          'plaindish'
+        ].filter(id => S.items[id] > 0)
+      ])
+    });
+  else if (kind === 'parcel') q.kind = kind;
+  if (q.kind !== 'parcel' && !q.item)
+    Object.assign(q, { kind: 'fish', fish: pick(['glassfin', 'puffcod', 'ribbon']), n: 1 + Math.floor(r() * 3) });
+  S.req = q;
 }
-const reqReward = q => Math.round(FM[q.fish].price * q.n * 1.6 + 20);
-const reqText = q => `${NPCS[q.npc].name} would like ${q.n} ${FM[q.fish].name}${q.n > 1 ? 's' : ''}`;
+const requestName = q =>
+  q.kind === 'parcel' ? 'a parcel' : q.fish ? FM[q.fish].name : (ITEMS[q.item] || FURN[q.item]).name;
+const reqText = q =>
+  q.kind === 'parcel'
+    ? `Take a parcel to ${NPCS[q.npc].name}`
+    : `${NPCS[q.npc].name} would like ${q.n} × ${requestName(q)}`;
+const reqReward = q =>
+  q.kind === 'parcel'
+    ? 35
+    : Math.round(
+        (q.fish
+          ? FM[q.fish].price
+          : (ITEMS[q.item]?.sell ??
+            Object.entries(FURN[q.item].craft || {}).reduce(
+              (total, [key, count]) => total + (ITEMS[key]?.sell || 0) * count,
+              0
+            ))) *
+          q.n *
+          1.6 +
+          20
+      );
+function requestStock(q) {
+  if (q.kind === 'parcel') return 1;
+  if (q.fish) return S.hold.filter(f => f.id === q.fish).length;
+  if (FURN[q.item]) return (S.furn[q.item] || 0) - Object.values(S.placed).filter(id => id === q.item).length;
+  return S.items[q.item] || 0;
+}
+function requestsHTML() {
+  const open = S.year.requests;
+  const offer = S.req;
+  let h = '<h3>Request board</h3>';
+  if (offer && !offer.done && offer.day === S.day && !open.some(q => q.day === offer.day)) {
+    h += `<p>${esc(reqText(offer))} · ${reqReward(offer)} coins</p><button class="btn" data-act="accept-request"${open.length >= 2 ? ' disabled' : ''}>Accept</button> <button class="btn alt" data-act="pass-request">Pass</button>`;
+  }
+  for (const q of open)
+    h += `<p>${esc(reqText(q))} · ${requestStock(q)}/${q.n} · ${reqReward(q)} coins <button class="btn alt" data-act="cancel-request" data-day="${q.day}">Cancel</button></p>`;
+  return h;
+}
+function boardAct(b) {
+  const action = b.dataset.act;
+  if (action === 'cancel-request') {
+    S.year.requests = S.year.requests.filter(q => q.day !== Number(b.dataset.day));
+  } else if (action === 'accept-request' || action === 'pass-request') {
+    const q = S.req;
+    if (!q || q.done || q.day !== S.day) return false;
+    if (action === 'accept-request') {
+      if (S.year.requests.length >= 2 || S.year.requests.some(row => row.day === q.day)) return false;
+      S.year.requests.push({ ...q });
+    }
+    q.done = 1;
+  } else return false;
+  save();
+  return true;
+}
+function deliverYearRequest(day, npc) {
+  const q = S.year.requests.find(row => row.day === day && row.npc === npc);
+  if (!q || requestStock(q) < q.n) return false;
+  if (q.fish) {
+    const matched = S.hold
+      .filter(f => f.id === q.fish)
+      .sort((a, b) => a.stars - b.stars)
+      .slice(0, q.n);
+    S.hold = S.hold.filter(f => !matched.includes(f));
+  } else if (FURN[q.item]) S.furn[q.item] -= q.n;
+  else if (q.item) spendItem(q.item, q.n);
+  S.year.requests = S.year.requests.filter(row => row !== q);
+  const reward = reqReward(q);
+  S.coins += reward;
+  addFr(npc, FR_GAIN.request);
+  toast(`Request done · +${reward} coins`);
+  save();
+  return true;
+}
 // ---- the current objective (HUD line and map star) ----
 function objective() {
   const lo = legacyObj();
@@ -222,16 +334,22 @@ function objective() {
   if (!S.lit.b1 && !S.leg.rest.upper && S.leg.pend !== 'upper')
     return { t: '★ Ask Tobi to open up the galley, so you can cook for Pell', x: HARBOR_X + 40 };
   if (!S.lit.b1) {
-    const n = beaconSetsDone();
+    const remaining = BEACON1.flatMap(set => set.need.filter(nd => bGiven(set, nd) < nd.n));
+    if (!remaining.length) return { t: '★ Light Beacon One with Pell!', x: BEACON_X + 40 };
+    if (remaining.some(nd => (nd.k === 'coins' ? have(nd) >= nd.n : have(nd) > 0)))
+      return { t: `★ Bring Pell supplies · ${beaconSetsDone()}/3`, x: BEACON_X + 40 };
+    const next = remaining[0];
+    if (next.k === 'fish') return { t: `★ Catch ${FM[next.id].name} for Pell`, x: null };
+    if (next.k === 'coins') return { t: '★ Earn coins for the beacon’s lamp oil', x: null };
     return {
-      t: n === 3 ? '★ Light Beacon One with Pell!' : `★ Relight Beacon One · ${n}/3 supplies`,
-      x: BEACON_X + 40
+      t: next.id === 'soup' ? '★ Make kelp soup for Pell' : `★ Gather ${ITEMS[next.id].name} for Pell`,
+      x: null
     };
   }
-  const q = S.req;
-  if (q && !q.done && q.day === S.day)
+  const q = S.year.requests.find(row => requestStock(row) >= row.n);
+  if (q)
     return {
-      t: `☆ ${NPCS[q.npc].name}: ${q.n} ${FM[q.fish].name}`,
+      t: `★ Deliver ${requestName(q)} to ${NPCS[q.npc].name}`,
       x: q.npc === 'pell' ? BEACON_X + 40 : HARBOR_X + 40
     };
   const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id && !jobUnlock(r.id));
@@ -302,10 +420,11 @@ function npcCard(id, full = false) {
   let x = `<div class="npc${full ? '' : ' mini'}" id="npc-${id}"><div class="npch"><b>${esc(n.name)}</b><span class="hearts sm" aria-label="${h} of 10 hearts">${heartStr(id)}</span><span class="acts">${chat}${gift}</span></div>`;
   if (full) x += `<div class="sub">${esc(n.role)}</div>`;
   x += `<div class="say">${esc(line)}</div>`;
-  const q = S.req;
-  if (q && q.npc === id && q.day === S.day) {
-    const hv = S.hold.filter(z => z.id === q.fish).length;
-    x += `<div class="row"><img src="${icon('fish', q.fish)}" alt=""><div><div class="nm">Request: ${q.n} ${esc(FM[q.fish].name)}</div><div class="sub">${q.done ? 'Done. Thank you!' : `You have ${hv} · reward ${reqReward(q)} coins and friendship`}</div></div>${q.done ? '' : `<button class="btn" data-act="req" data-npc="${id}" ${hv >= q.n ? '' : 'disabled'}>Hand over</button>`}</div>`;
+  for (const q of S.year.requests.filter(row => row.npc === id)) {
+    const hv = requestStock(q);
+    const quality = hv >= q.n && CROPS[q.item] && cropUseHint({ [q.item]: q.n });
+    x += `<p>${esc(reqText(q))} · ${hv}/${q.n} · ${reqReward(q)} coins${quality ? `<span class="note cost-hint">${esc(quality)}</span>` : ''}
+      <button class="btn" data-act="req" data-day="${q.day}" data-npc="${id}" ${hv < q.n ? 'disabled' : ''}>Hand over</button></p>`;
   }
   if (full)
     x += `<p class="perk ${h >= 3 ? 'on' : ''}">3♥ · ${esc(n.perks[3])}${h >= 3 ? ' ✓' : ''}</p><p class="perk ${h >= 6 ? 'on' : ''}">6♥ · ${esc(n.perks[6])}${h >= 6 ? ' ✓' : ''}</p>`;
@@ -404,7 +523,7 @@ function npcAct(b, reopen, gift) {
       S.hold.splice(i, 1);
     } else {
       if (!(S.items[k] > 0)) return true;
-      S.items[k]--;
+      spendItem(k, 1);
     }
     const nm = FM[k] ? FM[k].name : ITEMS[k].name,
       love = n.loves.includes(k),
@@ -424,16 +543,7 @@ function npcAct(b, reopen, gift) {
     return true;
   }
   if (a === 'req') {
-    const q = S.req,
-      list = S.hold.filter(z => z.id === q.fish).sort((x, y) => x.stars - y.stars);
-    if (list.length < q.n) return true;
-    for (let i = 0; i < q.n; i++) S.hold.splice(S.hold.indexOf(list[i]), 1);
-    q.done = 1;
-    S.coins += reqReward(q);
-    addFr(id, FR_GAIN.request);
-    f.line = 'You brought them! Here, this is for you.';
-    toast(`Request done · +${reqReward(q)} coins`);
-    reopen();
+    if (deliverYearRequest(Number(b.dataset.day), id)) reopen();
     return true;
   }
   return false;
@@ -443,13 +553,14 @@ function openBeacon(tab = 'beacon') {
   if (!S.met.pell) {
     S.met.pell = 1;
     goal('pell');
-    if (!S.req || S.req.done) makeReq();
+    if (!S.req || S.req.day !== S.day) makeReq();
     playScene('Beacon One', PELL_MEET, () => openBeacon());
     return;
   }
   const tabs = [
     ['beacon', 'Beacon One'],
-    ['pell', 'Old Pell']
+    ['pell', 'Old Pell'],
+    ['tackle', 'Tackle shop']
   ];
   let h = `<div class="tabs">${tabs.map(([id, n]) => `<button aria-pressed="${id === tab}" data-tab="${id}">${n}</button>`).join('')}</div>`;
   if (tab === 'beacon') {
@@ -476,6 +587,7 @@ function openBeacon(tab = 'beacon') {
       if (beaconSetsDone() === 3) h += `<button class="btn big" data-act="light">Light the beacon</button>`;
     }
   } else if (tab === 'pell') h += npcHTML('pell');
+  else if (tab === 'tackle') h += tackleHTML();
   else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
   h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : 'Set sail'}</button></p>`;
   panel('Beacon One', h);
@@ -496,6 +608,7 @@ function openBeacon(tab = 'beacon') {
       )
     )
       return;
+    if (tab === 'tackle' && tackleAct(b)) return openBeacon('tackle');
     if (b.dataset.act === 'offer') {
       const set = BEACON1.find(x => x.id === b.dataset.set),
         nd = set.need.find(x => (x.id || x.k) === b.dataset.nd);
@@ -614,9 +727,7 @@ function daySummary(td, day) {
     gl = [];
   if (nw.fin) gl.push(`Tobi finished overnight: ${REST.find(r => r.id === nw.fin).name.toLowerCase()}. ✦`);
   if (nw.withered)
-    gl.push(
-      `The season turned. ${nw.withered} crop${nw.withered > 1 ? 's' : ''} withered and became sea moss for compost.`
-    );
+    gl.push(`The season turned. ${nw.withered} crop${nw.withered > 1 ? 's' : ''} withered and became compost.`);
   if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
   if (nw.fuelGift)
     gl.push(

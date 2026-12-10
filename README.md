@@ -4,7 +4,7 @@ A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked h
 at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.6.3.3 "Crawl home"**.
+A personal side project by Ardy. Current version: **alpha 0.7.1 "Year one complete, part 1"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -59,6 +59,7 @@ npx playwright install chromium  # once per machine
 npm test                         # every browser test (about 5 minutes)
 node tests/run.js life           # only test files whose name contains "life"
 npm run test:perf                # canvas calls per frame against a budget
+npm run sim:economy               # seeded 84-day economy scenarios
 npm run format                   # Prettier on js/
 ```
 

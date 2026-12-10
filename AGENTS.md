@@ -89,6 +89,7 @@ js/                   the game, split by topic; loaded in file-name order
   03b-life-data.js    0.5 data: friends' daily routines, the lines they say out loud, Pip's finds
   03c-surprises-data.js  0.5.2 weather odds, daily events, Penny’s letters
   03d-ring-data.js    0.6.3 home-water stops, ring distances and saved coordinate bounds
+  03e-year-one.js     0.7.1 dishes, gear, sources and shared inventory rules
   04-state.js         the saved state S: newState(), save(), load() and migrations
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
@@ -140,6 +141,7 @@ tests/                browser tests (Playwright); run with `npm test`
   21-ring-sea         coordinate seam, manual steering, fog turns, HD1, chart, phone HUD and audio gain
   22-hud-layout       0.6.3.1 Screen layout: Button size, Hand, Ring bar, Minimal screen, the one-time hint
   23-economy          0.6.3.2 fuel and hull use, the free tow, first-week fuel, quantity buttons, earned · spent, Bag place
+  24-year-one         crops, shop, galley, requests, sources and save transfer
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
@@ -362,6 +364,10 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
+- The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
+- Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
+  1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge
+  at night 1,643. All scenarios were within their existing budgets.
 - The 0.6.3.3 suite passed **561 checks across 24 files** with no failures (0.6.3.2: 560).
 - Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
   Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,

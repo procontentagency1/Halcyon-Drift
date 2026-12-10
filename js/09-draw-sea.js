@@ -152,6 +152,7 @@ function paintNear(x, cvs, s, P) {
   view(x, s);
   drawHarbor(x, P);
   drawRingLandmarks(x);
+  drawYearSources(x);
   drawRaft(x, P);
   drawBeacon(x, P);
   drawBuoys(x, P);

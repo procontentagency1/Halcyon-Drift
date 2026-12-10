@@ -238,7 +238,7 @@ function updateReel(dt) {
   const lf = slv('fishing');
   if (I.act) {
     R.dist -= 30 * pow * (1 + 0.03 * (lf - 1)) * dt;
-    R.ten += (14 + 22 * R.pull * bf) * (1 - 0.03 * (lf - 1)) * dt;
+    R.ten += (14 + 22 * R.pull * bf) * (1 - 0.03 * (lf - 1)) * (S.year.float ? 0.9 : 1) * dt;
     S.stamina = Math.max(0, S.stamina - 0.9 * dt);
   } else {
     R.ten -= 45 * dt;
