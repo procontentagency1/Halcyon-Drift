@@ -10,15 +10,21 @@ const nightStallHours = () => '5 PM–midnight';
 function shorePosition(data) {
   const shore = data.shore;
   if (!shore || shore.berth !== 'harbor' || !shoreAtBerth(data.boatX) || !Number.isFinite(shore.x)) return null;
-  const floor = Object.hasOwn(SHORE_FLOORS, shore.floor) ? shore.floor : 'pier';
-  const { min, max } = SHORE_FLOORS[floor];
-  return { berth: 'harbor', floor, x: floor === shore.floor ? clamp(shore.x, min, max) : GANGWAY_X };
+  let x = shore.x;
+  if (shore.floor === 'upper') x = SHORE_PLACES.square;
+  else if (shore.floor === 'pier') {
+    const closest = OLD_PIER_PLACES.reduce((best, current) =>
+      Math.abs(current[0] - x) < Math.abs(best[0] - x) ? current : best
+    );
+    x = SHORE_PLACES[closest[1]];
+  } else if (shore.floor !== 'promenade') x = GANGWAY_X;
+  return { berth: 'harbor', floor: 'promenade', x: clamp(x, 0, SHORE_END) };
 }
 function validShoreSave(data) {
   return (
     (data.shore == null ||
       (data.shore.berth === 'harbor' &&
-        Object.hasOwn(SHORE_FLOORS, data.shore.floor) &&
+        ['pier', 'upper', 'promenade'].includes(data.shore.floor) &&
         Number.isFinite(data.shore.x) &&
         shoreAtBerth(data.boatX))) &&
     (data.shorePet == null || ['pip', 'stay'].includes(data.shorePet) || Object.hasOwn(PET_TYPES, data.shorePet)) &&
@@ -47,7 +53,7 @@ function startShore() {
 function stepAshore() {
   if (!canStepAshore()) return;
   if (!pnl.hidden) closePanel();
-  S.shore = { berth: 'harbor', floor: 'pier', x: GANGWAY_X };
+  S.shore = { berth: 'harbor', floor: 'promenade', x: GANGWAY_X };
   for (const key in I) I[key] = 0;
   startShore();
   AU.sfx('gangway');
@@ -64,55 +70,50 @@ function boardKettle() {
   AU.sfx('gangway');
   save();
 }
-function changeShoreFloor() {
-  cancelShoreWalk();
-  S.shore.floor = S.shore.floor === 'pier' ? 'upper' : 'pier';
-  S.shore.x = STAIR_X;
-  SHORE_WALK.petX = STAIR_X - 25;
-  save();
-}
-
 const SHORE_POINTS = [
-  { id: 'board', x: GANGWAY_X, label: 'Board the Kettle', run: boardKettle },
-  { id: 'slipway', x: 75, label: 'Visit slipway', run: () => openHarbor('tobi') },
-  { id: 'rusty', x: 119, label: 'Pat Rusty', show: () => rustyAround(), run: () => patRusty() },
-  { id: 'cat', x: 142, label: 'Visit harbor cat', show: () => catAround(), run: () => openHarborCat() },
-  { id: 'shop', x: 206, label: 'Open shop', run: () => openHarbor('buy') },
-  { id: 'requests', x: 338, label: 'Read requests', run: () => openHarbor('requests') },
-  { id: 'post', x: 377, label: 'Check mail', run: () => openLog('mail') },
-  { id: 'stairs', x: STAIR_X, label: 'Go up', run: changeShoreFloor },
-  { id: 'houseboat', x: 472, label: 'Visit Kiki and Bas', run: () => openTwins() },
-  { id: 'stall', x: 534, label: 'Visit night stall', run: () => openNightStall() },
-  { id: 'down', floor: 'upper', x: STAIR_X, label: 'Go down', run: changeShoreFloor },
-  { id: 'guild', floor: 'upper', x: 463, label: 'Read Guild sign', run: () => toast('Beacon Guild house · Boarded') },
-  { id: 'musholla', floor: 'upper', x: 506, label: 'Read musholla sign', run: () => toast('Harbor musholla') },
-  { id: 'chapel', floor: 'upper', x: 548, label: 'Read chapel sign', run: () => toast('Harbor chapel') }
-];
+  { id: 'board', label: 'Board the Kettle', run: boardKettle },
+  { id: 'slipway', label: 'Visit slipway', run: () => openHarbor('tobi'), height: 52 },
+  { id: 'rusty', label: 'Pat Rusty', show: () => rustyAround(), run: () => patRusty() },
+  { id: 'cat', label: 'Visit harbor cat', show: () => catAround(), run: () => openHarborCat() },
+  { id: 'shop', label: 'Open shop', run: () => openHarbor('buy'), height: 60 },
+  { id: 'requests', label: 'Read requests', run: () => openHarbor('requests') },
+  { id: 'post', label: 'Check mail', run: () => openLog('mail') },
+  { id: 'houseboat', label: 'Visit Kiki and Bas', run: () => openTwins(), height: 55 },
+  { id: 'guild', label: 'Read Guild sign', run: () => toast('Beacon Guild house · Boarded'), height: 67 },
+  { id: 'stall', label: 'Visit night stall', run: () => openNightStall(), height: 48 },
+  { id: 'square', label: 'Read square sign', run: () => toast('Festival square') },
+  {
+    id: 'musholla',
+    label: 'Read musholla sign',
+    run: () => toast('Harbor musholla · A quiet place to pray'),
+    height: 82
+  },
+  { id: 'chapel', label: 'Read chapel sign', run: () => toast('Harbor chapel · A quiet place to pray'), height: 90 }
+].map(point => ({ ...point, x: SHORE_PLACES[point.id] }));
 const SHORE_NEIGHBORS = ['marisol', 'tobi', 'kiki', 'bas'];
 function shoreResidentX(id) {
   const offset = npcX(id) - HARBOR_X;
-  if (id === 'marisol') return S.wx === 'rain' ? 216 : clamp(226 + offset * 0.37, 173, 277);
-  if (id === 'tobi') return S.wx === 'rain' ? 65 : clamp(118 + offset * 0.57, 47, 228);
-  return S.wx === 'rain' ? (id === 'kiki' ? 462 : 478) : clamp(452 + offset * 0.53, 465, 518);
+  if (id === 'marisol') return SHORE_PLACES.shop + (S.wx === 'rain' ? 26 : clamp(31 + (offset + 178) * 0.23, 23, 43));
+  if (id === 'tobi') return offset < -200 && S.wx !== 'rain' ? SHORE_PLACES.shop - 34 : SHORE_PLACES.slipway - 26;
+  return (
+    SHORE_PLACES.houseboat + (id === 'kiki' ? -31 : 28) + (S.wx === 'rain' ? 0 : clamp((offset - 60) * 0.08, -4, 4))
+  );
 }
 function shorePoints() {
-  const floor = S.shore.floor;
-  const points = SHORE_POINTS.filter(p => (p.floor || 'pier') === floor && (!p.show || p.show()));
-  if (floor === 'pier') {
-    for (const id of SHORE_NEIGHBORS.filter(npcAwake))
-      points.push({
-        id,
-        x: shoreResidentX(id),
-        resident: true,
-        label: 'Talk to ' + NPCS[id].name,
-        run: () => visitShoreResident(id)
-      });
-  }
+  const points = SHORE_POINTS.filter(p => !p.show || p.show());
+  for (const id of SHORE_NEIGHBORS.filter(npcAwake))
+    points.push({
+      id,
+      x: shoreResidentX(id),
+      height: 35,
+      label: NPCS[id].name + ' · Talk',
+      run: () => visitShoreResident(id)
+    });
   return points;
 }
 function shoreActions() {
   return shorePoints()
-    .filter(p => Math.abs(p.x - S.shore.x) <= 13)
+    .filter(p => Math.abs(p.x - S.shore.x) <= SHORE_REACH)
     .sort((a, b) => (b.id === 'board') - (a.id === 'board') || Math.abs(a.x - S.shore.x) - Math.abs(b.x - S.shore.x));
 }
 function visitShoreResident(id) {
@@ -122,6 +123,7 @@ function visitShoreResident(id) {
     toast(`${NPCS[id].name}: Hello there, ${pet.name}.`);
   }
   if (id === 'kiki' || id === 'bas') openTwins(id);
+  else if (id === 'tobi') openHarbor('tobi');
   else openHarbor('friends', '#npc-' + id);
 }
 function shoreCompanion() {
@@ -135,13 +137,12 @@ function shoreCompanion() {
 function updateShore(dt) {
   const shore = S.shore;
   const walk = SHORE_WALK;
-  const { min, max } = SHORE_FLOORS[shore.floor];
   const steering = I.r - I.l;
   if (steering) cancelShoreWalk();
   const remaining = walk.target === null ? 0 : walk.target - shore.x;
   const motion = steering * WALK * dt || Math.sign(remaining) * Math.min(Math.abs(remaining), WALK * dt);
   const oldX = shore.x;
-  shore.x = clamp(oldX + motion, min, max);
+  shore.x = clamp(oldX + motion, 0, SHORE_END);
   walk.moving = oldX !== shore.x;
   if (walk.moving) {
     walk.dir = Math.sign(motion);
@@ -155,29 +156,28 @@ function updateShore(dt) {
   const petGap = shore.x - walk.dir * 13 - walk.petX;
   walk.petX += Math.sign(petGap) * Math.min(Math.abs(petGap), WALK * 1.15 * dt);
   if (walk.target === shore.x) {
-    const target = shorePoints().find(p => p.id === walk.follow && Math.abs(p.x - shore.x) <= 13);
+    const target = shorePoints().find(p => p.id === walk.follow && Math.abs(p.x - shore.x) <= SHORE_REACH);
     cancelShoreWalk();
     if (target) target.run();
   }
   if (scene === 'shore') {
     const target = shoreCameraTarget();
     shoreCamera = CALM ? target : lerp(shoreCamera, target, 1 - Math.exp(-dt * 6));
-    shoreCamera = clamp(shoreCamera, 0, Math.max(0, 600 - VW / shoreZoom()));
+    shoreCamera = clamp(shoreCamera, 0, Math.max(0, SHORE_END - VW / shoreZoom()));
   }
 }
 function shoreTap(px, py) {
   const scale = (k * shoreZoom()) / dpr;
   const x = px / scale + shoreCamera;
-  const y = ((py * dpr) / k - oy - 224) / shoreZoom() + SHORE_FLOORS[S.shore.floor].y;
-  const floor = SHORE_FLOORS[S.shore.floor];
+  const y = ((py * dpr) / k - shoreScreenY()) / shoreZoom() + SHORE_Y;
   const reach = Math.max(10, 22 / scale);
   const candidates = shorePoints().filter(
-    p => Math.abs(p.x - x) <= reach && y >= floor.y - (p.resident ? 36 : 54) && y <= floor.y + reach
+    p => Math.abs(p.x - x) <= reach && y >= SHORE_Y - (p.height || 38) && y <= SHORE_Y + reach
   );
   const target = candidates.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   cancelShoreWalk();
-  if (target || Math.abs(y - floor.y) <= 30) {
-    SHORE_WALK.target = clamp(target?.x ?? x, floor.min, floor.max);
+  if (target || Math.abs(y - SHORE_Y) <= 30) {
+    SHORE_WALK.target = clamp(target?.x ?? x, 0, SHORE_END);
     SHORE_WALK.follow = target?.id ?? null;
   }
 }

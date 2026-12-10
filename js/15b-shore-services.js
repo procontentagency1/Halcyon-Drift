@@ -64,7 +64,7 @@ function shoreServiceDetails(selected) {
 }
 
 function openNightStall(refresh = false) {
-  if (scene !== 'shore' || S.shore.floor !== 'pier' || Math.abs(S.shore.x - 534) > 13) return;
+  if (scene !== 'shore' || Math.abs(S.shore.x - SHORE_PLACES.stall) > SHORE_REACH) return;
   if (!refresh) AU.sfx('cup');
   if (!nightStallOpen()) {
     if (!S.tips['stall-hours']) {
@@ -73,7 +73,7 @@ function openNightStall(refresh = false) {
     }
     panel(
       'Night Stall',
-      `<p>Closed · opens at 5 PM</p><p>Serving ${nightStallHours()}.</p>
+      `${shorePanelHeader('nightcook')}<p>Closed · opens at 5 PM</p><p>Serving ${nightStallHours()}.</p>
       <button class="btn big" data-stall-chart>Show on chart</button>`
     );
     pB.onclick = e => {
@@ -92,7 +92,7 @@ function openNightStall(refresh = false) {
     .join('');
   panel(
     'Night Stall',
-    `<p>Open until midnight.</p>${meals}<h3>Word from the pier</h3>
+    `${shorePanelHeader('nightcook')}<p>Open until midnight.</p>${meals}<h3>Word from the pier</h3>
     ${heard ? `<p>${esc(heard.text)}</p>` : '<button class="btn big" data-stall-rumour>Ask for a rumour</button>'}`
   );
   pB.onclick = e => {

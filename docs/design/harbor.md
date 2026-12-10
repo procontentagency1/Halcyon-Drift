@@ -446,17 +446,17 @@ of the slipway and old sanctuary, then compare the same pier at dawn, dusk and a
 
 ### 0.7.2.1 A harbor worth walking: promenade rebuild and building kit (spec, approved 10 December 2026)
 
-Status: **approved by the owner** on 10 December 2026 with every recommendation (see the answered
+Status: **released in 0.7.2.1**. The owner approved the spec on 10 December 2026 (see the answered
 questions at the end). The owner played 0.7.2 on a phone and found the
 boardwalk "very small and cramped", the buildings "too small, very plain". Their reference was a
 side-view harbor game with a close camera and rich shopfronts (composition only: we take none of its
 art, names or pixel style). A one-screen mock-up of the rebuilt harbor was made in code and shown to
 the owner (Claude artifact "Halcyon Drift harbor promenade mock-up", 10 December 2026).
 
-**Why it looks wrong today.** The whole pier is 600 shore units long and drawn at `shoreZoom()` 2 to
-2.85, so a phone shows about 207 to 270 units. Every building is one `shoreBuilding()` template 34 to 64
+**What prompted the rebuild.** The 0.7.2 pier was 600 shore units long and drawn at `shoreZoom()` 2 to
+2.85, so a phone showed about 207 to 270 units. Every building used one `shoreBuilding()` template 34 to 64
 units wide: a box, a triangle roof, one window, one door and a UI-style label. Two levels and nine
-places share about two screens. Upright, half the screen is empty water.
+places shared about two screens. Upright, half the screen was empty water.
 
 #### What changes
 

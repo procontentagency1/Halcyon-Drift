@@ -1,12 +1,180 @@
 'use strict';
 /* Lantern Harbor boardwalk coordinates, trade hours and cabin furnishings. */
 
-const SHORE_FLOORS = {
-  pier: { min: 0, max: 600, y: 224 },
-  upper: { min: 420, max: 560, y: 166 }
+const SHORE_END = 1130;
+const SHORE_Y = 224;
+const SHORE_REACH = 14;
+const SHORE_PLACES = {
+  slipway: 96,
+  rusty: 205,
+  cat: 245,
+  shop: 346,
+  board: 505,
+  requests: 585,
+  post: 629,
+  houseboat: 692,
+  guild: 793,
+  stall: 898,
+  musholla: 974,
+  square: 1032,
+  chapel: 1091
 };
-const GANGWAY_X = 300;
-const STAIR_X = 430;
+const GANGWAY_X = SHORE_PLACES.board;
+const OLD_PIER_PLACES = [
+  [75, 'slipway'],
+  [119, 'rusty'],
+  [142, 'cat'],
+  [206, 'shop'],
+  [300, 'board'],
+  [338, 'requests'],
+  [377, 'post'],
+  [472, 'houseboat'],
+  [534, 'stall'],
+  [580, 'square']
+];
+const HARBOR_PACK = {
+  ground: '#c8ad8f',
+  stone: '#aa9c9c',
+  signs: '#694954',
+  roof: '#655572',
+  buildings: [
+    {
+      id: 'slipway',
+      x: 96,
+      width: 121,
+      height: 52,
+      floors: 1,
+      roof: 'shed',
+      wall: 'planks',
+      family: 'walnut',
+      tint: '#d0a07c',
+      cap: '#9c6d6a',
+      front: 'tools',
+      sign: 'Tobi’s slipway',
+      seed: 113,
+      wear: 0.48,
+      hero: 'skiff',
+      props: ['barrel'],
+      states: ['restored']
+    },
+    {
+      id: 'marisol',
+      x: 346,
+      width: 142,
+      height: 58,
+      floors: 2,
+      roof: 'hip',
+      wall: 'plaster',
+      family: 'mint',
+      tint: '#afc9b3',
+      cap: '#bc797e',
+      front: 'market',
+      sign: 'Marisol’s',
+      seed: 349,
+      wear: 0.14,
+      hero: 'fish',
+      props: ['pots', 'crate'],
+      states: ['dusk']
+    },
+    {
+      id: 'twins',
+      x: 692,
+      width: 86,
+      height: 49,
+      floors: 1,
+      roof: 'flat',
+      wall: 'planks',
+      family: 'lilac',
+      tint: '#b6aaca',
+      cap: '#727491',
+      front: 'houseboat',
+      sign: 'The twins',
+      seed: 683,
+      wear: 0.22,
+      hero: 'bunting',
+      props: ['pots'],
+      states: ['dusk']
+    },
+    {
+      id: 'guild',
+      x: 793,
+      width: 88,
+      height: 57,
+      floors: 2,
+      roof: 'tower',
+      wall: 'brick',
+      family: 'rose',
+      tint: '#b38b89',
+      cap: '#795c79',
+      front: 'boarded',
+      sign: 'Beacon Guild',
+      seed: 811,
+      wear: 0.94,
+      hero: 'tower',
+      props: ['barrel'],
+      states: ['closed']
+    },
+    {
+      id: 'nightcook',
+      x: 898,
+      width: 87,
+      height: 39,
+      floors: 1,
+      roof: 'gable',
+      wall: 'planks',
+      family: 'honey',
+      tint: '#d7aa7a',
+      cap: '#a76374',
+      front: 'stall',
+      sign: 'Night Stall',
+      seed: 917,
+      wear: 0.3,
+      hero: 'lanterns',
+      props: ['crate'],
+      states: ['dusk', 'closed']
+    }
+  ],
+  back: [
+    {
+      id: 'musholla',
+      x: 974,
+      width: 61,
+      height: 29,
+      floors: 1,
+      roof: 'gable',
+      wall: 'plaster',
+      family: 'jade',
+      tint: '#9cb9ac',
+      cap: '#608881',
+      front: 'quiet',
+      sign: 'Musholla',
+      seed: 1013,
+      wear: 0.18,
+      hero: 'dome',
+      props: [],
+      states: ['dusk']
+    },
+    {
+      id: 'chapel',
+      x: 1091,
+      width: 52,
+      height: 37,
+      floors: 1,
+      roof: 'gable',
+      wall: 'plaster',
+      family: 'lavender',
+      tint: '#c7b7c7',
+      cap: '#7e688b',
+      front: 'quiet',
+      sign: 'Chapel',
+      seed: 1093,
+      wear: 0.22,
+      hero: 'archedWindow',
+      props: [],
+      states: ['dusk']
+    }
+  ]
+};
 const NIGHT_STALL = { opens: 17 * 60, closes: 24 * 60, menu: { tea: 12, soup: 65 } };
 const SHORE_FURN = {
   pierbookend: { name: 'Pier bookends', type: 'small', price: 120, comfort: 1 },

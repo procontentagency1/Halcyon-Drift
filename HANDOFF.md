@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2 boardwalk released; the owner found it too small and plain, so the 0.7.2.1 promenade rebuild spec was approved; next: build 0.7.2.1 part A in a new conversation, then the 0.7.3 spec).
+**Last updated: 10 December 2026** (0.7.2.1 release; next, adapt the saved 0.7.3 festival work).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,21 +94,28 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.2 The harbor boardwalk**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.2.1 A harbor worth walking**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
 
-The [0.7.2 boardwalk spec](docs/design/harbor.md#072-lantern-harbor-boardwalk-spec)
-and [night cook sheet](docs/design/world.md#night-cook-character-sheet-072-proposal) were approved
-on 10 December 2026. The owner approved the public 0.7.2 release.
-The full browser suite passed 622 checks across 26 files. The dusk boardwalk benchmark
-used 571 canvas calls per frame against the harbor budget of 2,400. The economy simulator passed.
-The owner’s phone playtest checks dock-to-pier movement, stairs, the lagoon crossing, panel legibility
-and the two new music cues. **Next is 0.7.2.1** (the promenade rebuild, spec approved), then the 0.7.3
-festival, calendar, and friendship spec. A 0.7.3 draft spec and character sheets from another session were
-never pushed; if they turn up, keep them on a `work/0.7.3-…` branch and adapt them to the rebuilt promenade.
+The 0.7.2.1 promenade has a single walkable level, an east festival square, and shop and
+service entry points in the shared Harbor layout. Docking still opens Lantern Harbor’s quick
+service panel on the Kettle. Old shore saves migrate to the nearest landmark, with the old
+upper walk restoring at the square. The promenade averaged 175 canvas calls per frame at
+Marisol's in the morning, 784 at the gangway at noon, 634 at the Night Stall at rainy dusk,
+and 324 at the square at night (budget 2,400 per scene). The full browser suite passed 640 checks
+across 27 files. The economy simulator passed for all nine year-one runs. Touch and keyboard were
+checked at all 12 promenade destinations in Chromium. Physical-phone play remains an owner check.
+
+The 0.7.3 checkpoint is `7142904` on `work/0.7.3-festivals`. Adapt its venue data, Night Stall
+access, scene staging and test fixtures to the new promenade before continuing the feature work.
+Use the shared place IDs in `js/03f-shore-data.js` and keep the festival runtime separate from
+the promenade release. Use `square` at the east end for Flower Festival, the harbor lanterns
+and Sharing Moon, and `stall` for Moon Market by the Night Stall. Keep the supper and market
+actions distinct on overlapping evenings. Check host positions, touch and keyboard prompts, and
+the 0.7.2 shore save migration when porting the checkpoint's tests.
 
 The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
 version table is its Build plan. In short:
@@ -146,8 +153,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
-| **0.7.2.1 (next)** | A harbor worth walking | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
-| 0.7.3 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.2.1 (released) | A harbor worth walking | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
+| **0.7.3 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |

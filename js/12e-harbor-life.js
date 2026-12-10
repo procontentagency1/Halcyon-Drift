@@ -309,7 +309,12 @@ function openTwins(focus, gift) {
     ${npcHTML('bas')}
     <button class="btn alt big" data-twin="fish" ${!blue || S.twins.shownFish ? 'disabled' : ''}>${S.twins.shownFish ? 'Blue fish shown ✓' : 'Show a Glassfin or Coral wrasse'}</button>
     ${S.twins.searched ? '<p>Bas found a home for his sticker.</p>' : S.twins.shownFish ? '<p>Bas: “Look beside the cabin bench.”</p>' : '<p>Bas: “Show me a blue fish and I’ll leave a little something by the cabin bench.”</p>'}`;
-  panel('Kiki and Bas', h + '<p><button class="btn alt big" data-close>Back to the Kettle</button></p>');
+  panel(
+    'Kiki and Bas',
+    (gift ? '' : shorePanelHeader('twins')) +
+      h +
+      '<p><button class="btn alt big" data-close>Back to the Kettle</button></p>'
+  );
   if (focus && !gift) focusIn('#npc-' + focus);
   pB.onclick = e => {
     const a = e.target.closest('[data-act]');

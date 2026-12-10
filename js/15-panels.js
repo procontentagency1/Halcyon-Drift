@@ -215,7 +215,8 @@ function openHarbor(tab = 'sell', focus = null) {
     h += npcHTML('marisol') + npcHTML('tobi');
   } else if (tab.startsWith('gift:')) h += giftHTML(tab.slice(5));
   h += `<p style="margin-top:14px"><button class="btn alt big" data-close>${scene === 'cabin' ? 'Back inside' : scene === 'shore' ? 'Back to the pier' : 'Set sail'}</button></p>`;
-  panel('Lantern Harbor', h);
+  const shopArt = tab === 'tobi' ? 'slipway' : ['sell', 'buy'].includes(tab) ? 'marisol' : '';
+  panel('Lantern Harbor', shopArt ? shorePanelHeader(shopArt) + h : h);
   focusIn(focus);
   pB.onclick = e => {
     const t = e.target.closest('[data-tab]');
@@ -501,7 +502,7 @@ function openLog(tab = 'goals') {
       h += `<button class="btn alt wide" data-tab="allgoals">Show all goals · ${done} of ${GOALS.length} done</button>`;
     }
   } else if (tab === 'pets') h += petLogHTML();
-  else if (tab === 'mail') h += mailHTML();
+  else if (tab === 'mail') h += (scene === 'shore' ? shorePanelHeader('post') : '') + mailHTML();
   else if (tab === 'kettle') h += kettleHTML();
   else if (tab === 'fish') {
     h += `<p>${Object.keys(S.fishLog).length} of ${FISH.length} species logged.</p><div class="grid">`;
@@ -1035,7 +1036,7 @@ function openSettings() {
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
       `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
-      `<p class="note">Halcyon Drift alpha 0.7.2 · a personal side project. Your voyages are saved in this browser.</p>`
+      `<p class="note">Halcyon Drift alpha 0.7.2.1 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
   pB.oninput = e => {

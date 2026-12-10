@@ -13,6 +13,17 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.7.2.1 A harbor worth walking (December 2026)
+
+### Changed
+
+- Rebuilt Lantern Harbor as a wider single-level promenade with a closer camera, a stone quay,
+  legible signs, open shopfronts and the festival square at the east end.
+- Replaced the plain façades with a shared building kit and eight seeded materials. Shops, the
+  twins and Penny’s post have illustrated service headers.
+- Mapped 0.7.2 pier saves to the corresponding promenade landmarks, and upper-walk saves to the
+  east square. Quick services are available aboard after docking.
+
 ## 0.7.2 The harbor boardwalk (December 2026)
 
 The spec is in `docs/design/harbor.md`.

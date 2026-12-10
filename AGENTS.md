@@ -90,20 +90,22 @@ js/                   the game, split by topic; loaded in file-name order
   03c-surprises-data.js  0.5.2 weather odds, daily events, Penny’s letters
   03d-ring-data.js    0.6.3 home-water stops, ring distances and saved coordinate bounds
   03e-year-one.js     0.7.1 dishes, gear, sources and shared inventory rules
-  03f-shore-data.js   0.7.2 boardwalk bounds, stall hours and furnishings
+  03f-shore-data.js   promenade geometry, Harbor building pack, stall hours and furnishings
   04-state.js         the saved state S: newState(), save(), load() and migrations
   05-canvas.js        time-of-day colors, the canvases, screen size, the sprite cache cached()
   06-world.js         world generation and runtime variables (scene, boat motion, character, input)
   06b-ring-sea.js    0.6.3 cruise estimates, ring neighbors, arrivals and fog turns
   07-draw-world.js    sky, sea, islands, harbor, beacon, buoys, pickups
   07b-draw-ring.js   0.6.3 cached home-water landmarks and fog bands
+  07c-harbor-materials.js  seeded material surfaces and wear for town building sprites
+  07d-harbor-buildings.js  shared façade parts and building hero pieces
   08-draw-boat.js     the Kettle, its separate cabin view, and people
   08b-people.js       0.6.1 body kit: the seven people's bodies, clothes, hair, props, idle actions
   09-draw-sea.js      fish art, composing the sea scene, ambient life
   10-dive.js          the fishing mini-game
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
-  11b-boardwalk.js    pier movement, interactions and shore save validation
-  11c-draw-shore.js   cached boardwalk and lagoon art
+  11b-boardwalk.js    promenade movement, interactions and shore save migration
+  11c-draw-shore.js   cached promenade and lagoon art, illustrated service panels
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
   12c-surprises.js    0.5.2 weather, events, mailbox, Penny, Rusty and playtest tools
@@ -147,6 +149,7 @@ tests/                browser tests (Playwright); run with `npm test`
   23-economy          0.6.3.2 fuel and hull use, the free tow, first-week fuel, quantity buttons, earned · spent, Bag place
   24-year-one         crops, shop, galley, requests, sources and save transfer
   25-boardwalk        shore entry and exit, touch walking, reload, stall and furniture
+  26-harbor-materials  eight seeded materials, wear, day/night palette and clipping
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file

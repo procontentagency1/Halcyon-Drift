@@ -2,10 +2,27 @@
 /* Boardwalk scenery, independent side camera, and the lagoon sanctuary. */
 
 let shoreCamera = 0;
-const shoreZoom = () => clamp(VW / 207, 2, 2.85);
+const SHORE_COOK_LOOK = {
+  kit: 1,
+  id: 'nightcook',
+  h: 'short',
+  b: 'broad',
+  age: 'adult',
+  skin: '#bc8f72',
+  hair: '#352f47',
+  hairStyle: 'bunscarf',
+  hat: '#4d527f',
+  cloth: 'skirt',
+  c1: '#a96948',
+  c2: '#d4ae74',
+  pants: '#4d527f',
+  sleeve: 'short'
+};
+const shoreZoom = () => clamp(VW / 208, 2.3, 3.3);
+const shoreScreenY = () => (innerWidth >= innerHeight ? 264 : 248) + oy * 1.15;
 const shoreCameraTarget = () => {
   const width = VW / shoreZoom();
-  return clamp(S.shore.x - width / 2, 0, Math.max(0, 600 - width));
+  return clamp(S.shore.x - width / 2, 0, Math.max(0, SHORE_END - width));
 };
 
 function shoreSign(c, label, x, y, w, color = '#604258') {
@@ -133,60 +150,207 @@ function shorePlanks(c, from, to, y) {
   for (let x = from + 2; x < to; x += 9) c.fillRect(x, y, 6, 0.6);
 }
 
-function drawShoreScenery(c, P) {
-  const dusk = P.li > 0.19;
-  const stall = nightStallOpen();
-  const restored = Object.values(S.leg.rest).some(Boolean);
-  const engine = !!S.leg.rest.engine;
-  const beacon = !!S.lit.b1;
-  const stage = Number(dusk) + 2 * Number(stall) + 4 * Number(restored) + 8 * Number(engine) + 16 * Number(beacon);
-  cached(c, 'boardwalk', stage, -8, 62, 616, 221, c => {
-    shorePlanks(c, 420, 560, 166);
-    shoreBuilding(c, 464, 166, 38, '#a193a9', '#6d577a', 'Guild house', false, 'boarded');
-    shoreBuilding(c, 505, 166, 34, '#a4beab', '#61867e', 'Musholla', dusk);
-    shoreBuilding(c, 547, 166, 37, '#c4a7ab', '#725777', 'Chapel', dusk, 'chapel');
-    shorePlanks(c, 0, 600, 224);
-    shoreBuilding(c, 75, 224, 64, '#cba789', '#8a6970', 'Tobi’s slipway', dusk);
-    shoreBuilding(c, 206, 224, 62, '#e1c6ab', '#be777e', 'Marisol’s', dusk, 'shop');
-    shoreBuilding(c, 472, 224, 49, '#b4bacc', '#897394', 'Houseboat', dusk);
-    shoreBuilding(c, 534, 224, 43, '#b69070', stall ? '#8e717f' : '#79667b', 'Night Stall', stall, 'stall');
-    shoreSign(c, 'Festival square', 581, 204, 39, '#84626a');
-    for (const [x, label] of [
-      [338, 'Requests'],
-      [377, 'Penny’s post']
-    ]) {
-      c.fillStyle = '#795b58';
-      c.fillRect(x - 1, 210, 2, 14);
-      shoreSign(c, label, x, 209, 31);
-    }
-    c.strokeStyle = '#78576a';
-    c.lineWidth = 2.2;
-    c.beginPath();
-    c.moveTo(413, 224);
-    c.lineTo(434, 166);
-    c.stroke();
-    for (let rung = 0; rung < 10; rung++) {
-      c.fillStyle = '#e0b992';
-      c.fillRect(408 + rung * 2.1, 223 - rung * 5.8, 13, 1.7);
-    }
-    shoreSign(c, 'Upper walk', 430, 194, 28);
-    c.fillStyle = '#d3b38d';
-    c.fillRect(GANGWAY_X - 10, 222, 21, 13);
-    shoreSign(c, 'Kettle', GANGWAY_X, 213, 24);
-    c.fillStyle = restored ? '#c78371' : '#897584';
-    ell(c, 32, 221, 16, 4);
-    c.fill();
-    if (!restored) c.fillRect(48, 216, 10, 7);
-    if (engine) for (const x of [156, 285, 404, 514, 567]) shoreLamp(c, x, 224, dusk);
-    if (beacon) {
-      for (const x of [422, 485, 526, 559]) shoreLamp(c, x, 166, dusk);
-      c.fillStyle = '#9c6c5c';
-      c.fillRect(571, 216, 19, 4);
-      c.fillRect(572, 218, 2, 6);
-      c.fillRect(586, 218, 2, 6);
-    }
-  });
+function drawHarborBackdrop(c, P, left, right) {
+  const first = Math.floor(left / 225);
+  for (let part = first; part <= Math.floor(right / 225); part++) {
+    const start = part * 225;
+    cached(c, 'harbor-hills-' + part, PV + ':' + LIQ, start, 143, 225, 83, c => {
+      c.save();
+      c.beginPath();
+      c.rect(start, 143, 225, 83);
+      c.clip();
+      for (let n = part - 1; n <= part + 1; n++) {
+        const x = n * 225 + 115;
+        const land = rng(n * 139 + 422);
+        c.fillStyle = rgba(mixc(P.mi, P.sb, 0.38));
+        ell(c, x, 208, 152, 31 + land() * 17);
+        c.fill();
+        c.fillStyle = rgba(mixc(P.gr, P.mi, 0.58 + P.li * 0.28));
+        ell(c, x - 10, 218, 130, 27 + land() * 20);
+        c.fill();
+        for (const dx of [18, 61, 145]) {
+          const tree = x - 95 + dx;
+          const height = 14 + land() * 20;
+          c.fillStyle = '#7e676f';
+          c.fillRect(tree - 1.5, 208 - height, 3, height);
+          c.fillStyle = rgba(mixc(P.gr, P.mi, 0.39 + P.li * 0.46));
+          for (const [off, leaf] of [
+            [-9, 4],
+            [4, -4],
+            [13, 4]
+          ]) {
+            ell(c, tree + off, 204 - height + leaf, 11 + land() * 6, 8 + land() * 5);
+            c.fill();
+          }
+        }
+      }
+      c.restore();
+    });
+  }
+  const lighthouse = 568;
+  if (lighthouse > left - 25 && lighthouse < right + 25) {
+    harborBlock(c, lighthouse - 3, 168, 6, 19, '#c1a6a7', 0.6);
+    harborBlock(c, lighthouse - 4, 166, 8, 4, S.lit.b1 && P.li > 0.14 ? '#ffd98c' : '#97758b', 0.8);
+  }
 }
+
+function drawPromenadeGround(c, P, left, right) {
+  const tile = 72;
+  const y = SHORE_Y;
+  c.fillStyle = rgba(mixc(hx(HARBOR_PACK.stone), P.mi, P.li * 0.45));
+  c.fillRect(left, y + 3, right - left, 24);
+  for (let x = Math.floor(left / tile) * tile; x < right; x += tile) {
+    cached(c, 'harbor-quay-' + x, PV + ':' + LIQ, x, y - 4, tile, 47, c => {
+      drawHarborMaterial(
+        c,
+        'planks',
+        { x, y: y - 4, w: tile, h: 9 },
+        {
+          seed: x + 315,
+          wear: 0.29,
+          palette: P,
+          tint: HARBOR_PACK.ground
+        }
+      );
+      drawHarborMaterial(
+        c,
+        'stone',
+        { x, y: y + 5, w: tile, h: 23 },
+        {
+          seed: x + 517,
+          wear: 0.56,
+          palette: P,
+          tint: HARBOR_PACK.stone
+        }
+      );
+      c.fillStyle = '#715963';
+      c.fillRect(x, y + 4, tile, 1.25);
+      if (Math.abs(x + 20 - GANGWAY_X) > 46) {
+        harborBlock(c, x + 20, y - 1, 4, 28, '#917261', 0.9);
+        c.strokeStyle = '#dbbe91';
+        c.lineWidth = 0.75;
+        for (const offset of [0, 1.6, 3.2]) {
+          c.beginPath();
+          c.moveTo(x + 19, y + 8 + offset);
+          c.lineTo(x + 25, y + 8 + offset);
+          c.stroke();
+        }
+      }
+      c.fillStyle = rgba(mixc(P.gr, P.mi, 0.4));
+      for (const dx of [50, 59, 63]) {
+        ell(c, x + dx, y + 32, 0.9, 4 + (dx % 4));
+        c.fill();
+      }
+      ell(c, x + 40, y + 40, 4.8, 1.6);
+      c.fill();
+    });
+  }
+}
+
+function promenadeBuilding(c, building, P, y) {
+  const dusk = P.li > 0.18;
+  const state = {
+    closed: building.states.includes('closed') && (building.id === 'guild' || !nightStallOpen()),
+    restored: building.states.includes('restored') && Object.values(S.leg.rest).some(Boolean)
+  };
+  const version = [PV, LIQ, Number(dusk), Number(state.closed), Number(state.restored)].join(':');
+  const extra = 9;
+  cached(
+    c,
+    'promenade-' + building.id,
+    version,
+    building.x - building.width / 2 - extra,
+    y - 91,
+    building.width + extra * 2,
+    97,
+    c => paintHarborBuilding(c, building, P, y, state)
+  );
+}
+
+function drawShoreScenery(c, P) {
+  const left = shoreCamera - 24;
+  const right = shoreCamera + VW / shoreZoom() + 24;
+  const visible = (x, radius = 55) => x + radius > left && x - radius < right;
+  const y = SHORE_Y;
+  drawHarborBackdrop(c, P, left, right);
+
+  for (const building of HARBOR_PACK.back)
+    if (visible(building.x, building.width / 2 + 12)) promenadeBuilding(c, building, P, y - 21);
+
+  const front = HARBOR_PACK.buildings.filter(building => visible(building.x, building.width / 2 + 12));
+  // Reflections reuse the façade sprites and are clipped past the damp face of the quay.
+  c.save();
+  c.beginPath();
+  c.rect(left, y + 28, right - left, 55);
+  c.clip();
+  c.globalAlpha = P.li > 0.28 ? 0.17 : 0.23;
+  c.translate(MO(Math.sin(T * 0.85) * 1.25, 0), y * 1.6 + 29);
+  c.scale(1, -0.6);
+  for (const building of front) promenadeBuilding(c, building, P, y);
+  c.restore();
+
+  drawPromenadeGround(c, P, left, right);
+  for (const building of front) promenadeBuilding(c, building, P, y - 4);
+  const places = SHORE_PLACES;
+  for (const [id, title, w] of [
+    ['board', 'Kettle', 26],
+    ['requests', 'Requests', 34],
+    ['post', 'Penny’s post', 41],
+    ['square', 'Festival square', 54]
+  ]) {
+    if (!visible(places[id])) continue;
+    c.fillStyle = '#89645f';
+    c.fillRect(places[id] - 0.9, y - 17, 1.8, 17);
+    shoreSign(c, title, places[id], y - 20, w, '#785364');
+  }
+  if (visible(places.post)) {
+    harborBlock(c, places.post + 8, y - 11, 12, 8, '#ae836d', 1.25);
+    c.fillStyle = '#ead4b5';
+    ell(c, places.post + 14, y - 6, 3, 2.2);
+    c.fill();
+  }
+  if (visible(places.board)) {
+    harborBlock(c, places.board - 11, y + 1, 22, 15, '#c5a186');
+    c.fillStyle = '#e6c5a1';
+    for (let line = 0; line < 4; line++) c.fillRect(places.board - 9, y + 3 + line * 3, 18, 0.6);
+  }
+  if (S.leg.rest.engine)
+    for (const x of [places.board + 32, places.post + 23, places.stall - 51, places.square - 18])
+      if (visible(x, 20)) shoreLamp(c, x, y - 3, P.li > 0.22);
+  if (S.lit.b1) {
+    for (const x of [places.slipway + 71, places.shop + 74, places.square + 25])
+      if (visible(x, 20)) shoreLamp(c, x, y - 3, P.li > 0.14);
+    if (visible(places.square)) {
+      harborBlock(c, places.square + 11, y - 11, 17, 4, '#a77868');
+      c.fillStyle = '#72585b';
+      c.fillRect(places.square + 13, y - 7, 2, 7);
+      c.fillRect(places.square + 24, y - 7, 2, 7);
+    }
+  }
+  if (nightStallOpen() && visible(places.stall)) {
+    const x = places.stall;
+    c.strokeStyle = '#795868';
+    c.lineWidth = 0.8;
+    c.beginPath();
+    c.moveTo(x - 43, y - 40);
+    c.quadraticCurveTo(x, y - 28, x + 43, y - 40);
+    c.stroke();
+    for (let i = -2; i <= 2; i++) {
+      c.fillStyle = '#ffdc96';
+      circ(c, x + i * 15, y - 33 - Math.abs(i) * 1.5, 1.15);
+      c.fill();
+    }
+  }
+  if (visible(places.shop) && !CALM) {
+    for (let i = 0; i < 4; i++) {
+      const t = (T * 0.38 + i / 4) % 1;
+      c.fillStyle = rgba(P.cl, (1 - t) * 0.2);
+      ell(c, places.shop + 46 + t * 9, y - 69 - t * 17, 2 + t * 3, 1.7 + t * 2);
+      c.fill();
+    }
+  }
+}
+
 function renderShore(P) {
   glows.length = 0;
   const c = ctx;
@@ -214,7 +378,7 @@ function renderShore(P) {
     c.stroke();
   }
   const z = shoreZoom();
-  c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (oy + 224 - SHORE_FLOORS[S.shore.floor].y * z) * k);
+  c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (shoreScreenY() - SHORE_Y * z) * k);
   drawShoreScenery(c, P);
   if (Math.abs(S.shore.x - GANGWAY_X) < 145) {
     c.save();
@@ -226,33 +390,26 @@ function renderShore(P) {
     camX = camera;
     c.restore();
   }
-  if (S.shore.floor === 'pier') {
+  {
     for (const id of SHORE_NEIGHBORS.filter(npcAwake)) {
       const a = npcAt[id];
-      drawPerson2(c, shoreResidentX(id), 224, a?.dir || 1, a?.walk || 0, false, CALM ? 0 : a?.amt || 0, NPCS[id].look);
+      drawPerson2(
+        c,
+        shoreResidentX(id),
+        SHORE_Y,
+        a?.dir || 1,
+        a?.walk || 0,
+        false,
+        CALM ? 0 : a?.amt || 0,
+        NPCS[id].look
+      );
     }
-    if (nightStallOpen())
-      drawPerson2(c, 545, 214, -1, 0, false, 0, {
-        kit: 1,
-        id: 'nightcook',
-        h: 'short',
-        b: 'broad',
-        age: 'adult',
-        skin: '#bc8f72',
-        hair: '#352f47',
-        hairStyle: 'bunscarf',
-        hat: '#4d527f',
-        cloth: 'skirt',
-        c1: '#a96948',
-        c2: '#d4ae74',
-        pants: '#4d527f',
-        sleeve: 'short'
-      });
-    if (catAround()) drawPetBody(c, 142, 222, 'harbor');
-    if (rustyAround()) drawPetBody(c, 119, 222, 'puppy');
+    if (nightStallOpen()) drawPerson2(c, SHORE_PLACES.stall + 16, SHORE_Y - 8, -1, 0, false, 0, SHORE_COOK_LOOK);
+    if (catAround()) drawPetBody(c, SHORE_PLACES.cat, SHORE_Y - 1, 'harbor');
+    if (rustyAround()) drawPetBody(c, SHORE_PLACES.rusty, SHORE_Y - 1, 'puppy');
   }
-  const { x, floor } = S.shore;
-  const y = SHORE_FLOORS[floor].y;
+  const { x } = S.shore;
+  const y = SHORE_Y;
   const pet = shoreCompanion();
   if (pet) {
     if (pet.type === 'pip') drawPip(c, P, false, { x: SHORE_WALK.petX, y: y - 2 });
@@ -292,4 +449,49 @@ function paintLagoonSanctuary(c, P) {
     shoreLamp(c, x - 40, y, P.li > 0.2);
   });
   drawFriend(c, 'mira', y);
+}
+
+const SHORE_PANEL_ART = new Map();
+function shorePanelHeader(id) {
+  const key = id + ':' + Number(palette(S.time).li > 0.24);
+  if (!SHORE_PANEL_ART.has(key)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 480;
+    canvas.height = 132;
+    const c = canvas.getContext('2d');
+    const P = palette(S.time);
+    const place = HARBOR_PACK.buildings.find(building => building.id === id);
+    const backdrop = place?.tint || '#c8adbd';
+    const fill = c.createLinearGradient(0, 0, 0, 132);
+    fill.addColorStop(0, rgba(mixc(P.sb, hx(backdrop), 0.55)));
+    fill.addColorStop(1, backdrop);
+    c.fillStyle = fill;
+    c.fillRect(0, 0, 480, 132);
+    c.scale(3, 2.55);
+    if (place) {
+      c.translate(88 - place.x, 0);
+      paintHarborBuilding(c, place, P, 71, { closed: id === 'nightcook' && !nightStallOpen(), restored: true });
+      const host = id === 'slipway' ? NPCS.tobi : NPCS[id];
+      if (host) drawPerson2(c, place.x - 43, 52, 1, 0, false, 0, host.look);
+      if (id === 'twins') {
+        drawPerson2(c, place.x - 46, 52, 1, 0, false, 0, NPCS.kiki.look);
+        drawPerson2(c, place.x - 31, 52, 1, 0, false, 0, NPCS.bas.look);
+      }
+      if (id === 'nightcook') drawPerson2(c, place.x - 40, 52, 1, 0, false, 0, SHORE_COOK_LOOK);
+    } else {
+      harborBlock(c, 66, 30, 3, 22, '#966e67');
+      harborBlock(c, 55, 15, 25, 18, '#b38371', 2.8);
+      harborBlock(c, 52, 12, 31, 4, '#77596d');
+      c.fillStyle = '#fff0d2';
+      ell(c, 67, 23, 4.9, 4.4);
+      c.fill();
+      ell(c, 72, 20, 2.9, 2.5);
+      c.fill();
+      c.fillStyle = '#8d5a5d';
+      c.fillRect(74, 20.3, 3.7, 0.9);
+      shoreSign(c, 'Penny’s post', 101, 32, 45);
+    }
+    SHORE_PANEL_ART.set(key, canvas.toDataURL('image/png'));
+  }
+  return `<img class="shore-panel-art" src="${SHORE_PANEL_ART.get(key)}" alt="">`;
 }
