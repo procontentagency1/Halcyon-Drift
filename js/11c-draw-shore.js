@@ -2,6 +2,14 @@
 /* Boardwalk scenery, independent side camera, and the lagoon sanctuary. */
 
 let shoreCamera = 0;
+// Promenade and harbor sprites keep their own cache so the many façades never evict each other or the
+// sea's sprites. While a whole sea-view tile is being painted, parts paint straight into it.
+const HARBOR_SPC = new Map();
+let harborDirect = false;
+function hcached(c, id, ver, x0, y0, w, h, paint) {
+  if (harborDirect) paint(c);
+  else cached(c, id, ver, x0, y0, w, h, paint, HARBOR_SPC, 480);
+}
 const SHORE_COOK_LOOK = {
   kit: 1,
   id: 'nightcook',
@@ -159,7 +167,7 @@ function drawHarborBackdrop(c, P, left, right) {
   const first = Math.floor(left / 225);
   for (let part = first; part <= Math.floor(right / 225); part++) {
     const start = part * 225;
-    cached(c, 'harbor-hills-' + part, PV + ':' + LIQ, start, 143, 225, 83, c => {
+    hcached(c, 'harbor-hills-' + part, PV + ':' + LIQ, start, 143, 225, 83, c => {
       c.save();
       c.beginPath();
       c.rect(start, 143, 225, 83);
@@ -203,7 +211,7 @@ function drawPromenadeGround(c, P, left, right) {
   const tile = 72;
   const y = SHORE_Y;
   for (let x = Math.floor(left / tile) * tile; x < right; x += tile) {
-    cached(c, 'harbor-quay-' + x, PV + ':' + LIQ, x, y - 7, tile, 44, c => {
+    hcached(c, 'harbor-quay-' + x, PV + ':' + LIQ, x, y - 7, tile, 44, c => {
       // Deck boards seen slightly from above, then the damp stone face of the quay.
       drawHarborMaterial(
         c,
@@ -261,7 +269,7 @@ function drawShoreStreet(c, P, left, right, houses, ty, s, id) {
     c.scale(s, s);
     c.translate(-house.x, -ty);
     const tall = house.tree ? 46 : house.height + 10 + house.width * 0.22 + 14;
-    cached(
+    hcached(
       c,
       id + house.seed + '-' + Math.round(house.x),
       PV + ':' + LIQ,
@@ -273,6 +281,29 @@ function drawShoreStreet(c, P, left, right, houses, ty, s, id) {
     );
     c.restore();
   }
+}
+
+function drawTerraceWall(c, P, left, right) {
+  const ty = SHORE_TERRACE_Y;
+  // The retaining wall and a hedge line along the terrace edge.
+  const tile = 96;
+  for (let x = Math.floor(left / tile) * tile; x < right; x += tile)
+    hcached(c, 'terrace-wall-' + x, PV + ':' + LIQ, x, ty - 4, tile, SHORE_Y - ty + 2, c => {
+      drawHarborMaterial(
+        c,
+        'stone',
+        { x, y: ty, w: tile, h: SHORE_Y - ty - 2 },
+        { seed: x + 911, wear: 0.4, palette: P, tint: '#b7aab0' }
+      );
+      c.fillStyle = 'rgba(46,36,66,.18)';
+      c.fillRect(x, ty, tile, 3);
+      const random = rng(x + 77);
+      for (let hx0 = x; hx0 < x + tile; hx0 += 5) {
+        c.fillStyle = harborTone(P, '#79a57e', random() * 0.3 - 0.15);
+        ell(c, hx0, ty - 1, 4 + random() * 2, 2.8 + random() * 1.6);
+        c.fill();
+      }
+    });
 }
 
 function drawShoreTerrace(c, P, left, right) {
@@ -329,25 +360,7 @@ function drawShoreTerrace(c, P, left, right) {
   haze.addColorStop(1, rgba(mist, 0.16 + P.li * 0.08));
   c.fillStyle = haze;
   c.fillRect(left, ty - 70, right - left, 70);
-  // The retaining wall and a hedge line along the terrace edge.
-  const tile = 96;
-  for (let x = Math.floor(left / tile) * tile; x < right; x += tile)
-    cached(c, 'terrace-wall-' + x, PV + ':' + LIQ, x, ty - 4, tile, SHORE_Y - ty + 2, c => {
-      drawHarborMaterial(
-        c,
-        'stone',
-        { x, y: ty, w: tile, h: SHORE_Y - ty - 2 },
-        { seed: x + 911, wear: 0.4, palette: P, tint: '#b7aab0' }
-      );
-      c.fillStyle = 'rgba(46,36,66,.18)';
-      c.fillRect(x, ty, tile, 3);
-      const random = rng(x + 77);
-      for (let hx0 = x; hx0 < x + tile; hx0 += 5) {
-        c.fillStyle = harborTone(P, '#79a57e', random() * 0.3 - 0.15);
-        ell(c, hx0, ty - 1, 4 + random() * 2, 2.8 + random() * 1.6);
-        c.fill();
-      }
-    });
+  drawTerraceWall(c, P, left, right);
 }
 
 function promenadeBuilding(c, building, P, y) {
@@ -357,10 +370,10 @@ function promenadeBuilding(c, building, P, y) {
     restored: building.states.includes('restored') && Object.values(S.leg.rest).some(Boolean)
   };
   const version = [PV, LIQ, Number(dusk), Number(state.closed), Number(state.restored)].join(':');
-  const extra = 14;
+  const extra = 30; // room for hanging signs, skiffs and taps beside a façade
   const lean = building.lean || 0;
   const tall = building.height + (building.rise || 20) + 24;
-  cached(
+  hcached(
     c,
     'promenade-' + building.id,
     version,
@@ -399,6 +412,7 @@ function drawShoreScenery(c, P) {
 
   drawPromenadeGround(c, P, left, right);
   for (const building of front) promenadeBuilding(c, building, P, y - 4);
+  for (const building of front) drawShopTankFish(c, building, y - 4);
   if (P.li > 0.12) {
     c.save();
     c.globalCompositeOperation = 'lighter';
@@ -412,15 +426,14 @@ function drawShoreScenery(c, P) {
   }
   const places = SHORE_PLACES;
   for (const [id, title, w] of [
-    ['board', 'Kettle', 26],
+    ['board', 'Gangway', 26],
     ['requests', 'Requests', 34],
     ['post', 'Penny’s post', 41],
     ['square', 'Festival square', 54]
   ]) {
     if (!visible(places[id])) continue;
-    c.fillStyle = '#89645f';
-    c.fillRect(places[id] - 0.9, y - 17, 1.8, 17);
-    shoreSign(c, title, places[id], y - 20, w, '#785364');
+    harborBlock(c, places[id] - 1, y - 24, 2, 24, harborTone(P, '#89645f'), 0.4);
+    harborHangingSign(c, P, places[id], y - 18, title, 1);
   }
   if (visible(places.post)) {
     harborBlock(c, places.post + 8, y - 11, 12, 8, '#ae836d', 1.25);
@@ -603,4 +616,90 @@ function shorePanelHeader(id) {
     SHORE_PANEL_ART.set(key, canvas.toDataURL('image/png'));
   }
   return `<img class="shore-panel-art" src="${SHORE_PANEL_ART.get(key)}" alt="">`;
+}
+
+/* ===== 0.7.2.3 the same harbor seen from the Kettle ===== */
+// Sea-view people stand one unit lower than promenade people; the lamp carries the roosting gull
+// (GULLS) and the crates carry the harbor cat (CAT), both at their old spots.
+const SEA_HARBOR_DY = 1;
+const SEA_LAMP_X = -135;
+let seaStreets = null;
+function seaHarborStreets() {
+  // The promenade is longer than the sea-view harbor, so the streets behind are pressed closer together.
+  seaStreets ??= {
+    terrace: HARBOR_TERRACE.map(house => ({ ...house, x: house.x * 0.8 - 430 })),
+    hill: HARBOR_HILLTOWN.map(house => ({ ...house, x: house.x * 0.8 - 430 }))
+  };
+  return seaStreets;
+}
+const SEA_TILE = 180;
+function drawSeaHarborRow(c, P, left, right) {
+  const state = [LIQ, Number(nightStallOpen()), Number(Object.values(S.leg.rest).some(Boolean))].join(':');
+  for (let x = -SEA_TILE * 3; x < 640; x += SEA_TILE) {
+    if (x + SEA_TILE < left || x > right) continue;
+    // A whole tile is costly to paint, so it follows the light every 20 game minutes, and the
+    // tiles take turns (offset by a few minutes) instead of all repainting in the same frame.
+    const step = Math.floor((S.time + (x / SEA_TILE) * 4) / 20);
+    hcached(c, 'sea-harbor-' + x, step + ':' + state, x, 40, SEA_TILE, SHORE_Y - 2, c => {
+      c.save();
+      c.beginPath();
+      c.rect(x, 40, SEA_TILE, SHORE_Y - 2);
+      c.clip();
+      harborDirect = true;
+      paintSeaHarborRow(c, P, x - 2, x + SEA_TILE + 2);
+      harborDirect = false;
+      c.restore();
+    });
+  }
+  const marisol = HARBOR_PACK.buildings.find(building => building.id === 'marisol');
+  drawShopTankFish(c, { ...marisol, x: marisol.sea }, SHORE_Y - 4);
+}
+function paintSeaHarborRow(c, P, left, right) {
+  const from = Math.max(left, -460);
+  const to = Math.min(right, 620);
+  if (from >= to) return;
+  const streets = seaHarborStreets();
+  const ty = SHORE_TERRACE_Y;
+  c.fillStyle = rgba(mixc(P.gr, P.mi, 0.45 + P.li * 0.2));
+  c.beginPath();
+  c.moveTo(from - 30, ty);
+  for (let x = from - 30; x <= to + 30; x += 20) c.lineTo(x, ty - 44 - Math.sin(x * 0.011) * 12);
+  c.lineTo(to + 30, ty);
+  c.closePath();
+  c.fill();
+  drawShoreStreet(c, P, from, to, streets.hill, ty - 34, 0.6, 'sea-hill-');
+  c.fillStyle = rgba(mixc(P.mi, P.sb, 0.6), 0.2 + P.li * 0.05);
+  c.fillRect(from - 30, ty - 90, to - from + 60, 90);
+  drawShoreStreet(c, P, from, to, streets.terrace, ty, SHORE_TERRACE_SCALE, 'sea-terrace-');
+  drawTerraceWall(c, P, from, to);
+  for (const building of HARBOR_PACK.back)
+    if (building.sea + building.width > from && building.sea - building.width < to)
+      promenadeBuilding(c, { ...building, x: building.sea }, P, ty);
+  drawPromenadeGround(c, P, from, to);
+  for (const building of HARBOR_PACK.buildings) {
+    const half = building.width / 2 + (building.lean || 0) + 16;
+    if (building.sea + half > from && building.sea - half < to)
+      promenadeBuilding(c, { ...building, x: building.sea }, P, SHORE_Y - 4);
+  }
+  // The cat's crates and the gull's lamp.
+  if (SEA_LAMP_X > from - 20 && SEA_LAMP_X < to + 20) {
+    const random = rng(41);
+    for (const [dx, dy, w] of [
+      [2, 0, 13],
+      [3, -8, 11],
+      [5, -16, 9]
+    ])
+      harborProduceCrate(
+        c,
+        P,
+        CAT.x - HARBOR_X - 8 + dx,
+        SHORE_Y + dy,
+        w,
+        ['#e98c9c', '#f2c069', '#a9cf86'][-dy / 8],
+        random
+      );
+    harborBlock(c, SEA_LAMP_X - 1, SHORE_Y - 47, 2.4, 47, harborTone(P, '#5e5670'), 0.6);
+    harborBlock(c, SEA_LAMP_X - 4, SHORE_Y - 52, 8.4, 6.5, P.li > 0.15 ? '#ffe3a0' : harborTone(P, '#d6c19a'), 1.2);
+    harborBlock(c, SEA_LAMP_X - 4.6, SHORE_Y - 53.5, 9.6, 2, harborTone(P, '#5e5670'), 0.6);
+  }
 }

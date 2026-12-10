@@ -86,7 +86,8 @@ el.act.addEventListener('contextmenu', e => e.preventDefault());
 el.act2.addEventListener('click', () => onAction(true));
 el.cab.addEventListener('click', () => {
   if (paused) return;
-  scene === 'cabin' ? leaveCabin() : enterCabin();
+  if (scene === 'shore') boardKettle();
+  else scene === 'cabin' ? leaveCabin() : enterCabin();
 });
 el.deco.addEventListener('click', () => {
   deco = !deco;
@@ -185,6 +186,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'e' || e.key === 'E') {
     if (scene === 'cabin') leaveCabin();
     else if (scene === 'sea') enterCabin();
+    else if (scene === 'shore') boardKettle();
   } else if (e.key === 'm' || e.key === 'M') openMap(e.target instanceof HTMLButtonElement ? e.target : undefined);
   else if (e.key === 'b' || e.key === 'B') openBag();
   else if (e.key === 'l' || e.key === 'L') openLog();

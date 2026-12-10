@@ -61,17 +61,17 @@ module.exports = async (t, H) => {
   await phone.reload();
   await H.until(phone, () => window.HD && scene === 'shore');
   t.eq(await phone.evaluate(() => [S.shore.floor, S.shore.x, S.shorePet, S.leg.pend]), ['promenade', 1032, 'pip', 'coil'], 'old upper-level saves resume at the square and keep pending work');
-  t.eq(await phone.evaluate(() => shorePosition({ ...S, shore: { berth: 'harbor', floor: 'pier', x: 210 } })), { berth: 'harbor', floor: 'promenade', x: 346 }, 'old pier saves resume at the nearest landmark');
+  t.eq(await phone.evaluate(() => shorePosition({ ...S, shore: { berth: 'harbor', floor: 'pier', x: 210 } })), { berth: 'harbor', floor: 'promenade', x: 96 }, 'old pier saves resume at the nearest landmark');
   t.ok(await phone.evaluate(() => readSaveCode(exportSaveCode()).shore.floor === 'promenade'), 'HD1 round-trips promenade data');
   t.ok(await phone.evaluate(() => validImportedSave({ ...S, shore: { ...S.shore, floor: 'unknown' } }) === false), 'HD1 rejects an unknown floor');
-  await setPier('shop');
-  t.eq(await phone.evaluate(() => shoreActions().slice(0, 2).map(action => action.label)), ['Open shop', 'Board the Kettle'], 'Board the Kettle stays one button away from the gangway');
   await setPier('requests');
-  await phone.locator('#bAct2').tap();
-  t.eq(await phone.evaluate(() => [scene, S.shore, S.boatX, B.docked]), ['sea', null, 470, true], 'boarding from the far end of the promenade returns to the same berth');
+  await H.wait(phone, 200);
+  t.eq(await phone.evaluate(() => [shoreActions().map(action => action.label).includes('Board the Kettle'), document.querySelector('#bCabin').textContent]), [false, 'Kettle'], 'the big button never turns into boarding; the Kettle button has its own place');
+  await phone.locator('#bCabin').tap();
+  t.eq(await phone.evaluate(() => [scene, S.shore, S.boatX, B.docked]), ['sea', null, 470, true], 'the Kettle button boards from anywhere on the promenade');
   await phone.evaluate(() => { S.shore = { berth: 'harbor', floor: 'promenade', x: GANGWAY_X }; startShore(); });
   await setPier('board');
-  await phone.keyboard.press('KeyF');
+  await phone.keyboard.press('KeyE');
   t.eq(await phone.evaluate(() => [scene, S.shore, S.boatX, B.docked]), ['sea', null, 470, true], 'keyboard Board the Kettle returns to the same berth');
   await phone.locator('#bAct2').tap();
 

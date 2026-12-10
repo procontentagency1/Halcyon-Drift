@@ -5,10 +5,10 @@ const SHORE_END = 1130;
 const SHORE_Y = 224;
 const SHORE_REACH = 14;
 const SHORE_PLACES = {
-  slipway: 96,
-  rusty: 205,
-  cat: 245,
-  shop: 346,
+  shop: 96,
+  cat: 205,
+  rusty: 245,
+  slipway: 346,
   board: 505,
   requests: 585,
   post: 629,
@@ -20,6 +20,8 @@ const SHORE_PLACES = {
   chapel: 1091
 };
 const GANGWAY_X = SHORE_PLACES.board;
+// The same row seen from the Kettle: `sea` is a building's x relative to HARBOR_X in the sea view,
+// so both views show one harbor in one order (owner, 10 December 2026).
 const OLD_PIER_PLACES = [
   [75, 'slipway'],
   [119, 'rusty'],
@@ -40,9 +42,11 @@ const HARBOR_PACK = {
   buildings: [
     {
       id: 'slipway',
-      x: 96,
+      kit: 'workshop',
+      x: 346,
+      sea: -58,
       width: 121,
-      height: 52,
+      height: 56,
       floors: 1,
       roof: 'shed',
       wall: 'planks',
@@ -60,7 +64,8 @@ const HARBOR_PACK = {
     {
       id: 'marisol',
       kit: 'storefront',
-      x: 346,
+      x: 96,
+      sea: -232,
       width: 142,
       height: 66,
       ground: 40,
@@ -68,6 +73,7 @@ const HARBOR_PACK = {
       lean: 22,
       chimney: 0.78,
       dormer: true,
+      tank: true,
       lower: '#8fb7a9',
       shutter: '#c98f8f',
       floors: 2,
@@ -86,9 +92,11 @@ const HARBOR_PACK = {
     },
     {
       id: 'twins',
+      kit: 'cottage',
+      sea: 88,
       x: 692,
       width: 86,
-      height: 49,
+      height: 60,
       floors: 1,
       roof: 'flat',
       wall: 'planks',
@@ -105,9 +113,12 @@ const HARBOR_PACK = {
     },
     {
       id: 'guild',
+      rise: 54,
+      kit: 'guild',
+      sea: 230,
       x: 793,
       width: 88,
-      height: 57,
+      height: 66,
       floors: 2,
       roof: 'tower',
       wall: 'brick',
@@ -124,9 +135,11 @@ const HARBOR_PACK = {
     },
     {
       id: 'nightcook',
+      kit: 'stall',
+      sea: 335,
       x: 898,
       width: 87,
-      height: 39,
+      height: 42,
       floors: 1,
       roof: 'gable',
       wall: 'planks',
@@ -145,9 +158,11 @@ const HARBOR_PACK = {
   back: [
     {
       id: 'musholla',
+      kit: 'musholla',
+      sea: 405,
       x: 974,
       width: 61,
-      height: 29,
+      height: 40,
       floors: 1,
       roof: 'gable',
       wall: 'plaster',
@@ -164,9 +179,11 @@ const HARBOR_PACK = {
     },
     {
       id: 'chapel',
+      kit: 'chapel',
+      sea: 480,
       x: 1091,
       width: 52,
-      height: 37,
+      height: 46,
       floors: 1,
       roof: 'gable',
       wall: 'plaster',

@@ -223,7 +223,16 @@ function harborHero(c, building, P, y, restored) {
 }
 
 function paintHarborBuilding(c, building, P, y, state) {
-  if (building.kit === 'storefront') return paintStorefront(c, building, P, y, state);
+  const kit = {
+    storefront: paintStorefront,
+    workshop: paintWorkshop,
+    cottage: paintCottage,
+    guild: paintGuild,
+    stall: paintStall,
+    musholla: paintMusholla,
+    chapel: paintChapel
+  }[building.kit];
+  if (kit) return kit(c, building, P, y, state);
   const { width: w, height: h } = building;
   const x = building.x - w / 2;
   harborBlock(c, x - 1, y - h, w + 2, h, HARBOR_PACK.ground);
@@ -421,9 +430,10 @@ function harborShopInterior(c, b, P, x, y, w, h, random) {
         harborBlock(c, ix - 0.2, sy - jh - 1.1, jw + 0.4, 1.3, harborTone(P, '#7a5a5e'), 0.3);
         ix += jw + 1 + random() * 1.4;
       } else if (kind < 0.8) {
-        harborBlock(c, ix, sy - 5.6, 2.4, 5.6, harborTone(P, color), 1.1);
-        harborBlock(c, ix + 0.6, sy - 7.2, 1.2, 1.8, harborTone(P, '#7a5a5e'), 0.3);
-        ix += 3.6;
+        // A tea or spice tin (no bottles: the harbor sells no alcohol, and bottles read as it).
+        harborBlock(c, ix, sy - 4.6, 4.2, 4.6, harborTone(P, color, -0.08), 0.6);
+        harborBlock(c, ix - 0.3, sy - 5.4, 4.8, 1.2, harborTone(P, '#c9a86a'), 0.3);
+        ix += 5.4;
       } else {
         c.fillStyle = harborTone(P, '#d9bf98');
         c.strokeStyle = OUT;
@@ -602,8 +612,25 @@ function paintStorefront(c, b, P, y, state) {
   harborSurface(c, 'planks', ox + 1.6, cTop + 2, ow - 3.2, oBottom - cTop - 2.4, b, P, '#bb8a6f', true);
   harborBlock(c, ox - 1, cTop - 1.8, ow + 2, 2.8, harborTone(P, '#d2a47f', 0.1), 0.6);
   const fruits = ['#e98c9c', '#f2c069', '#a9cf86', '#e6a36d'];
+  // Marisol's fish tank sits on the left of the counter (her lunch spot, and Penny's letter).
+  const tank = b.tank ? shopTank(b, y) : null;
+  if (tank) {
+    harborBlock(c, tank.x - 1.4, tank.y - 1.4, tank.w + 2.8, tank.h + 2.8, harborTone(P, '#6f5662'), 1.4);
+    const water = c.createLinearGradient(0, tank.y, 0, tank.y + tank.h);
+    water.addColorStop(0, P.li > 0.3 ? '#5a86a0' : '#8fd0d6');
+    water.addColorStop(1, P.li > 0.3 ? '#2f5878' : '#4f9fb4');
+    c.fillStyle = water;
+    c.fillRect(tank.x, tank.y, tank.w, tank.h);
+    c.fillStyle = '#e8d6a8';
+    c.fillRect(tank.x, tank.y + tank.h - 2, tank.w, 2);
+    for (let i = 0; i < 5; i++) {
+      c.fillStyle = i % 2 ? '#7cc873' : '#5fae74';
+      rr(c, tank.x + 2 + i * 5.6, tank.y + tank.h - 6 - (i % 2) * 2.5, 1.4, 6 + (i % 2) * 2.5, 0.7);
+      c.fill();
+    }
+  }
   for (let i = 0; i < 4; i++) {
-    const bx = ox + 6 + i * ((ow - 34) / 4);
+    const bx = ox + (tank ? tank.w + 8 : 6) + i * ((ow - 34 - (tank ? tank.w + 2 : 0)) / 4);
     harborShape(
       c,
       harborTone(P, '#c99a64'),
@@ -875,4 +902,484 @@ function storefrontLights(b, y) {
     { x: ox + ow + 8, y: lamp, r: 20, a: 0.55 },
     { x: b.x, y: y - 14, r: ow * 0.5, a: 0.2 }
   ];
+}
+
+function shopTank(b, y) {
+  const ox = b.x - b.width / 2 + 13;
+  return { x: ox + 3, y: y - 13 - 15.5, w: 28, h: 13.5 };
+}
+// The tank's fish swim live in front of the cached shopfront; small tail poses are cached.
+function drawShopTankFish(c, b, y) {
+  if (!b.tank) return;
+  const tank = shopTank(b, y);
+  const poses = 12;
+  for (const [i, fishId] of ['puffcod', 'wrasse', 'sunsnapper'].entries()) {
+    const x = tank.x + 4 + ((T * MO(1, 0.65) * (3 + i * 2) + i * 9) % (tank.w - 8));
+    const fy = tank.y + 3.5 + i * 3;
+    const pose = MO(Math.round(((T + i) * 9 * poses) / TAU) % poses, 0);
+    cached(
+      c,
+      `shop-tank-${fishId}-${pose}`,
+      0,
+      x - 4,
+      fy - 3,
+      8,
+      6,
+      c => drawFish(c, FM[fishId], x, fy, 4.6, i % 2 ? 1 : -1, (pose * TAU) / (9 * poses)),
+      AQUARIUM_SPRITES,
+      96
+    );
+  }
+  c.fillStyle = 'rgba(255,255,255,.4)';
+  c.fillRect(tank.x + 1.5, tank.y + 1, 0.8, tank.h - 4);
+}
+
+/* ===== 0.7.2.3 the rest of the promenade ===== */
+// A small board hanging from an iron bracket: the name is part of the building, not a label on it.
+function harborHangingSign(c, P, x, y, label, side = 1) {
+  c.font = 'bold 4.6px Georgia, serif';
+  const w = Math.max(18, c.measureText(label).width + 7);
+  c.strokeStyle = OUT;
+  c.lineWidth = 0.8;
+  c.beginPath();
+  c.moveTo(x, y - 6);
+  c.lineTo(x + side * (w * 0.5 + 2), y - 6);
+  c.moveTo(x + side * 3, y - 6);
+  c.lineTo(x, y - 3);
+  c.stroke();
+  const sx = x + side * (w * 0.5 + 1) - w / 2;
+  c.beginPath();
+  c.moveTo(sx + 3, y - 6);
+  c.lineTo(sx + 3, y - 3.5);
+  c.moveTo(sx + w - 3, y - 6);
+  c.lineTo(sx + w - 3, y - 3.5);
+  c.stroke();
+  harborBlock(c, sx, y - 3.5, w, 7.5, harborTone(P, '#8b5d55'), 1.6);
+  harborSurface(c, 'planks', sx + 1, y - 2.5, w - 2, 5.5, { seed: label.length * 31, wear: 0.2 }, P, '#ecd3a8');
+  c.textAlign = 'center';
+  c.fillStyle = harborTone(P, '#5b3a48');
+  c.fillText(label, sx + w / 2, y + 2.1);
+}
+
+function harborWalls(c, b, P, x, top, w, h, material, tint) {
+  harborBlock(c, x, top, w, h, harborTone(P, tint));
+  harborSurface(c, material, x + 0.6, top + 0.6, w - 1.2, h - 1.2, b, P, tint);
+}
+
+function harborShadow(c, x, y, w) {
+  c.fillStyle = 'rgba(46,36,66,.2)';
+  ell(c, x, y + 1.2, w * 0.56, 3);
+  c.fill();
+}
+
+// Tobi's slipway: a timber workshop with an open bay, a tool wall and a skiff on its cradle.
+function paintWorkshop(c, b, P, y, state) {
+  const random = rng(b.seed);
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w);
+  harborWalls(c, b, P, x0, top, w, b.height, 'planks', b.tint);
+  for (const cx of [x0 - 1, x0 + w - 3]) harborBlock(c, cx, top, 4, b.height, harborTone(P, '#8d6656'), 0.6);
+  // The open bay.
+  const bx = x0 + 10;
+  const bw = w * 0.62;
+  const bTop = top + 15;
+  const inside = c.createLinearGradient(0, bTop, 0, y);
+  inside.addColorStop(0, harborTone(P, '#4f3d4c'));
+  inside.addColorStop(1, harborTone(P, '#8a6a5c'));
+  c.fillStyle = inside;
+  c.fillRect(bx, bTop, bw, y - bTop - 1);
+  harborGlow(c, bx + bw / 2, bTop + 14, bw * 0.5, 0.4 + P.li * 0.5);
+  // Tool wall: saws, hammers, a coil of rope, a lantern.
+  harborBlock(c, bx + 4, bTop + 5, bw - 8, 1.4, harborTone(P, '#7c5662'), 0.3);
+  for (let i = 0; i < 7; i++) {
+    const tx = bx + 8 + i * ((bw - 16) / 7);
+    c.strokeStyle = harborTone(P, '#d8c7b6');
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(tx, bTop + 6.4);
+    c.lineTo(tx, bTop + 12 + (i % 3) * 2);
+    c.stroke();
+    if (i % 3 === 0) harborBlock(c, tx - 2.2, bTop + 6.4, 4.4, 2.2, harborTone(P, '#9aa1ad'), 0.4);
+    else if (i % 3 === 1)
+      harborShape(
+        c,
+        harborTone(P, '#bfc3c9'),
+        [
+          [tx - 1, bTop + 7],
+          [tx + 3.5, bTop + 8],
+          [tx + 3.5, bTop + 15],
+          [tx - 1, bTop + 13]
+        ],
+        0.5
+      );
+  }
+  c.strokeStyle = harborTone(P, '#d9b780');
+  c.lineWidth = 1.2;
+  for (const r of [4.2, 3, 1.8]) {
+    circ(c, bx + bw - 9, bTop + 19, r);
+    c.stroke();
+  }
+  // Workbench with planks and a vice.
+  harborBlock(c, bx + 4, y - 12, bw * 0.48, 3, harborTone(P, '#a77a62'), 0.6);
+  for (const lx of [bx + 6, bx + bw * 0.48]) harborBlock(c, lx, y - 9, 2, 8, harborTone(P, '#7c5a52'), 0.3);
+  harborBlock(c, bx + 9, y - 15, 14, 3, harborTone(P, '#d4b08a'), 0.4);
+  // Posts and a lintel beam across the bay.
+  for (const px of [bx - 3, bx + bw]) harborBlock(c, px, bTop - 2, 4, y - bTop + 1, harborTone(P, '#8d6656'), 0.6);
+  harborBlock(c, bx - 4, bTop - 4, bw + 8, 4, harborTone(P, '#7c5464'), 0.6);
+  harborEaveShade(c, bx, bTop, bw, 7, 0.4);
+  // A shuttered window on the right part of the wall.
+  harborShutterWindow(c, b, P, x0 + w * 0.8 - 6, top + 18, 12, 12, true, random);
+  // Shed roof in corrugated metal with an overhang.
+  c.save();
+  const left = x0 - 6;
+  const right = x0 + w + 6;
+  c.beginPath();
+  c.moveTo(left, top + 2);
+  c.lineTo(left + 2, top - 13);
+  c.lineTo(right, top - 5);
+  c.lineTo(right, top + 2);
+  c.closePath();
+  c.clip();
+  harborSurface(c, 'metal', left, top - 14, right - left, 17, b, P, b.roof === 'shed' ? '#9fb4b0' : b.cap);
+  c.restore();
+  harborShape(
+    c,
+    'rgba(0,0,0,0)',
+    [
+      [left, top + 2],
+      [left + 2, top - 13],
+      [right, top - 5],
+      [right, top + 2]
+    ],
+    1.1
+  );
+  harborEaveShade(c, x0, top + 2, w, 5, 0.3);
+  // Skiff on a cradle, freshly painted once the Kettle's restoration has begun.
+  const sx = x0 - 6;
+  for (const cx of [sx + 10, sx + 36])
+    harborShape(
+      c,
+      harborTone(P, '#8a6656'),
+      [
+        [cx - 4, y],
+        [cx + 4, y],
+        [cx + 2, y - 6],
+        [cx - 2, y - 6]
+      ],
+      0.6
+    );
+  harborShape(
+    c,
+    harborTone(P, state.restored ? '#86b2ad' : '#c98f78'),
+    [
+      [sx - 4, y - 14],
+      [sx + 44, y - 14],
+      [sx + 38, y - 5],
+      [sx + 4, y - 5]
+    ],
+    0.9
+  );
+  harborBlock(c, sx - 3, y - 15.5, 46, 2.2, harborTone(P, '#f2e3c6'), 0.5);
+  harborBlock(c, sx + 8, y - 10.5, 26, 1.4, harborTone(P, '#f2e3c6', -0.05), 0.3);
+  // Timber stack and a barrel by the door.
+  for (let i = 0; i < 4; i++)
+    harborBlock(
+      c,
+      x0 + w - 24,
+      y - 3 - i * 2.6,
+      20 - (i % 2) * 3,
+      2.6,
+      harborTone(P, '#c49a72', random() * 0.2 - 0.1),
+      0.4
+    );
+  harborBlock(c, x0 + w - 2, y - 9, 8, 9, harborTone(P, '#9a7464'), 2.5);
+  harborHangingSign(c, P, x0 + w - 2, top + 12, b.sign, 1);
+  harborWallLantern(c, P, bx - 7, bTop + 1);
+}
+
+// The twins' cottage: narrow, two storeys, round windows, bunting and their small treasures.
+function paintCottage(c, b, P, y) {
+  const random = rng(b.seed);
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w);
+  harborWalls(c, b, P, x0, top, w, b.height, 'planks', b.tint);
+  harborSurface(c, 'stone', x0 + 0.6, y - 4, w - 1.2, 4, b, P, '#b3a6a4');
+  harborBlock(c, x0 - 2, top + 26, w + 4, 3, harborTone(P, '#7e6a86'), 0.5);
+  // Round windows upstairs, a door and a big window below.
+  for (const wx of [x0 + w * 0.28, x0 + w * 0.72]) {
+    c.fillStyle = harborTone(P, '#6f5a76');
+    circ(c, wx, top + 13, 6.4);
+    c.fill();
+    c.save();
+    circ(c, wx, top + 13, 5);
+    c.clip();
+    harborSurface(c, 'glass', wx - 5, top + 8, 10, 10, b, P);
+    c.restore();
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.9;
+    circ(c, wx, top + 13, 6.4);
+    c.stroke();
+  }
+  harborDoor(c, x0 + w * 0.62, y - 24, 12, 20, false);
+  harborShutterWindow(c, b, P, x0 + 10, y - 22, 16, 12, true, random);
+  // Flat roof with a rail, potted plants and a kite.
+  harborBlock(c, x0 - 4, top - 3, w + 8, 4, harborTone(P, b.cap), 0.8);
+  c.strokeStyle = harborTone(P, '#8a6258');
+  c.lineWidth = 0.7;
+  c.beginPath();
+  c.moveTo(x0 - 2, top - 10);
+  c.lineTo(x0 + w + 2, top - 10);
+  for (let rx = x0 - 2; rx <= x0 + w + 2; rx += 5) {
+    c.moveTo(rx, top - 10);
+    c.lineTo(rx, top - 3);
+  }
+  c.stroke();
+  harborPottedPlant(c, P, x0 + 8, top - 3, random, 0.9);
+  harborPottedPlant(c, P, x0 + w - 10, top - 3, random, 0.8);
+  c.strokeStyle = 'rgba(80,60,80,.6)';
+  c.lineWidth = 0.4;
+  c.beginPath();
+  c.moveTo(x0 + w * 0.5, top - 4);
+  c.quadraticCurveTo(x0 + w * 0.7, top - 20, x0 + w * 0.85, top - 30);
+  c.stroke();
+  harborShape(
+    c,
+    harborTone(P, '#f0c46e'),
+    [
+      [x0 + w * 0.85, top - 36],
+      [x0 + w * 0.85 + 5, top - 30],
+      [x0 + w * 0.85, top - 24],
+      [x0 + w * 0.85 - 5, top - 30]
+    ],
+    0.7
+  );
+  // Bunting across the front.
+  for (let i = 0; i < 8; i++) {
+    const fx = x0 + 3 + i * ((w - 6) / 8);
+    c.fillStyle = harborTone(P, ['#d495a3', '#f0cd9d', '#91b9ae'][i % 3]);
+    c.beginPath();
+    c.moveTo(fx, top + 1 + Math.sin(i) * 0.6);
+    c.lineTo(fx + (w - 6) / 8 - 1, top + 1);
+    c.lineTo(fx + (w - 6) / 16, top + 6);
+    c.closePath();
+    c.fill();
+  }
+  // A toy boat, a net and a bucket by the door.
+  harborShape(
+    c,
+    harborTone(P, '#e48f7f'),
+    [
+      [x0 + w - 2, y - 5],
+      [x0 + w + 12, y - 5],
+      [x0 + w + 9, y],
+      [x0 + w + 1, y]
+    ],
+    0.6
+  );
+  harborBlock(c, x0 + w + 5.5, y - 12, 1, 7, harborTone(P, '#7a5a5e'), 0.2);
+  harborShape(
+    c,
+    harborTone(P, '#fff2dc'),
+    [
+      [x0 + w + 6.5, y - 12],
+      [x0 + w + 11, y - 6],
+      [x0 + w + 6.5, y - 6]
+    ],
+    0.4
+  );
+  harborShape(
+    c,
+    harborTone(P, '#8fb6c6'),
+    [
+      [x0 - 9, y - 6],
+      [x0 - 2, y - 6],
+      [x0 - 3, y],
+      [x0 - 8, y]
+    ],
+    0.6
+  );
+  harborHangingSign(c, P, x0 + w * 0.62 + 2, y - 31, b.sign, 1);
+}
+
+// The Beacon Guild house: brick, two storeys and a lantern tower, boarded up until the Guild wakes.
+function paintGuild(c, b, P, y, state) {
+  const random = rng(b.seed);
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w + 20);
+  // The tower on the left, taller than the house.
+  const tx = x0 - 6;
+  const tw = 26;
+  const tTop = top - 30;
+  harborWalls(c, b, P, tx, tTop, tw, y - tTop, 'brick', '#b48d88');
+  harborWindow(c, b, P, tx + 7, tTop + 8, 12, 15, true);
+  harborRoofShape(c, { ...b, roofTint: '#6e5f80' }, P, tx, tTop, tw, 18, 'gable', 3);
+  harborBlock(c, tx + tw / 2 - 1, tTop - 26, 2, 9, harborTone(P, '#5e5670'), 0.4);
+  // The house.
+  harborWalls(c, b, P, x0 + 18, top, w - 18, b.height, 'brick', b.tint);
+  harborSurface(c, 'stone', x0 + 18.6, y - 6, w - 19.2, 6, b, P, '#a99d9f');
+  harborBlock(c, x0 + 16, top + 30, w - 14, 3.4, harborTone(P, '#a49497'), 0.6);
+  harborEaveShade(c, x0 + 18, top, w - 18, 6, 0.32);
+  harborRoofShape(c, { ...b, roofTint: '#6e5f80' }, P, x0 + 18, top, w - 18, 20, 'hip', 5);
+  for (const wx of [x0 + 28, x0 + w - 22]) {
+    harborWindow(c, b, P, wx, top + 9, 12, 16, true);
+    if (state.closed) {
+      c.save();
+      c.translate(wx - 2, top + 13);
+      c.rotate(0.18);
+      harborBlock(c, 0, 0, 16, 3, harborTone(P, '#a2826b'), 0.4);
+      harborBlock(c, 1, 6, 15, 3, harborTone(P, '#a78d79'), 0.4);
+      c.restore();
+    }
+  }
+  harborDoor(c, x0 + w * 0.56, y - 26, 15, 26, state.closed);
+  // A stone lintel with the Guild's name, and ivy creeping over the corner.
+  harborBlock(c, x0 + w * 0.56 - 6, y - 31, 27, 5, harborTone(P, '#cbbdb7'), 0.6);
+  c.font = 'bold 3.4px Georgia, serif';
+  c.textAlign = 'center';
+  c.fillStyle = harborTone(P, '#6e5a64');
+  c.fillText('BEACON GUILD', x0 + w * 0.56 + 7.5, y - 27.6);
+  for (let i = 0; i < 40; i++) {
+    c.fillStyle = harborTone(P, '#6f9a70', random() * 0.3 - 0.15);
+    ell(c, x0 + w - 4 - random() * 12 * (1 - i / 50), top + 4 + i * 1.6 + random() * 2, 1.6, 1.2);
+    c.fill();
+  }
+  harborBlock(c, x0 + w - 6, y - 8, 9, 8, harborTone(P, '#9a7464'), 2.5);
+}
+
+// Kai's night stall: a timber kiosk with a counter, a steaming pot and paper lanterns.
+function paintStall(c, b, P, y, state) {
+  const random = rng(b.seed);
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w);
+  harborWalls(c, b, P, x0, top, w, b.height, 'planks', b.tint);
+  const ox = x0 + 7;
+  const ow = w - 14;
+  const oTop = top + 9;
+  if (state.closed) {
+    harborWalls(c, b, P, ox, oTop, ow, y - 12 - oTop, 'planks', '#b48a6c');
+    for (let sx = ox + 4; sx < ox + ow; sx += 8) harborBlock(c, sx, oTop, 0.8, y - 12 - oTop, 'rgba(70,50,60,.3)', 0);
+  } else {
+    harborShopInterior(c, b, P, ox, oTop, ow, y - 12 - oTop, random);
+    // A pot on the stove and bowls on the shelf.
+    harborBlock(c, ox + ow - 18, y - 20, 12, 8, harborTone(P, '#5e5670'), 2);
+    harborBlock(c, ox + ow - 19, y - 21.5, 14, 2, harborTone(P, '#6d6580'), 0.6);
+  }
+  harborEaveShade(c, ox, oTop, ow, 6, 0.4);
+  harborBlock(c, x0 - 2, y - 13, w + 4, 3, harborTone(P, '#c08f6c', 0.08), 0.6);
+  harborSurface(c, 'planks', x0, y - 10, w, 10, b, P, '#a77a62');
+  // Stools in front.
+  for (const sx of [x0 + 14, x0 + w * 0.5, x0 + w - 14]) {
+    harborBlock(c, sx - 4, y - 7, 8, 1.8, harborTone(P, '#c49a72'), 0.6);
+    harborBlock(c, sx - 0.6, y - 5.4, 1.2, 5.4, harborTone(P, '#7c5a52'), 0.2);
+  }
+  harborRoofShape(c, { ...b, roofTint: b.cap }, P, x0, top, w, 14, 'gable', 6);
+  harborHangingSign(c, P, x0 + w - 2, top + 8, b.sign, 1);
+  // Paper lanterns along the eave.
+  for (let i = 0; i < 5; i++) {
+    const lx = x0 + 6 + i * ((w - 12) / 4);
+    c.strokeStyle = OUT;
+    c.lineWidth = 0.4;
+    c.beginPath();
+    c.moveTo(lx, top + 1);
+    c.lineTo(lx, top + 3);
+    c.stroke();
+    const lit = P.li > 0.15 && !state.closed;
+    if (lit) harborGlow(c, lx, top + 6, 8, P.li);
+    c.fillStyle = lit ? '#ffd98f' : harborTone(P, ['#e7a0a0', '#f0cd9d', '#a9c8d6'][i % 3]);
+    ell(c, lx, top + 6, 2.4, 3);
+    c.fill();
+    c.stroke();
+  }
+}
+
+// The harbor musholla: a small white-green prayer room with a dome, arches and a porch with a tap.
+function paintMusholla(c, b, P, y) {
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w);
+  harborWalls(c, b, P, x0, top, w, b.height, 'plaster', b.tint);
+  harborBlock(c, x0 - 2, top - 3, w + 4, 4, harborTone(P, '#e9e2cf'), 0.6);
+  // The dome.
+  harborShape(
+    c,
+    harborTone(P, b.cap),
+    [
+      [b.x - 15, top - 2],
+      [b.x - 15, top - 8],
+      [b.x - 8, top - 18],
+      [b.x, top - 21],
+      [b.x + 8, top - 18],
+      [b.x + 15, top - 8],
+      [b.x + 15, top - 2]
+    ],
+    1
+  );
+  c.fillStyle = 'rgba(255,250,235,.25)';
+  ell(c, b.x - 6, top - 12, 3, 6);
+  c.fill();
+  harborBlock(c, b.x - 0.6, top - 27, 1.2, 6, harborTone(P, '#b9a46a'), 0.2);
+  // Arched windows and door under a little porch.
+  for (const wx of [x0 + 6, x0 + w - 16]) harborWindow(c, b, P, wx, top + 10, 10, 14, true);
+  harborDoor(c, b.x - 6, y - 22, 12, 22, false);
+  harborBlock(c, b.x - 12, y - 27, 24, 3, harborTone(P, '#e9e2cf'), 0.6);
+  // A tap for washing and a rack of sandals by the door.
+  harborBlock(c, x0 - 6, y - 12, 2, 12, harborTone(P, '#8c8ea2'), 0.4);
+  harborBlock(c, x0 - 6, y - 12, 5, 1.6, harborTone(P, '#8c8ea2'), 0.4);
+  harborBlock(c, b.x + 9, y - 4, 12, 3, harborTone(P, '#a77a62'), 0.4);
+  for (let i = 0; i < 3; i++)
+    harborBlock(c, b.x + 10 + i * 3.6, y - 5.6, 2.8, 1.4, harborTone(P, ['#7d9aa6', '#c98f8f', '#b49a6e'][i]), 0.6);
+}
+
+// The harbor chapel: lavender plaster, a pointed window and a small bell gable.
+function paintChapel(c, b, P, y) {
+  const random = rng(b.seed);
+  const w = b.width;
+  const x0 = b.x - w / 2;
+  const top = y - b.height;
+  harborShadow(c, b.x, y, w);
+  harborWalls(c, b, P, x0, top, w, b.height, 'plaster', b.tint);
+  harborRoofShape(c, { ...b, roofTint: b.cap }, P, x0, top, w, 22, 'gable', 4);
+  // Bell gable on the ridge.
+  harborWalls(c, b, P, b.x - 5, top - 34, 10, 12, 'plaster', b.tint);
+  harborShape(
+    c,
+    harborTone(P, b.cap),
+    [
+      [b.x - 7, top - 33],
+      [b.x, top - 40],
+      [b.x + 7, top - 33]
+    ],
+    0.8
+  );
+  c.fillStyle = harborTone(P, '#4f4058');
+  c.fillRect(b.x - 3, top - 31, 6, 7);
+  c.fillStyle = harborTone(P, '#d7b062');
+  ell(c, b.x, top - 26.5, 2.2, 2.4);
+  c.fill();
+  // A pointed window above the door, and side windows.
+  c.save();
+  c.beginPath();
+  c.moveTo(b.x - 6, top + 22);
+  c.lineTo(b.x - 6, top + 10);
+  c.quadraticCurveTo(b.x - 6, top + 4, b.x, top + 1);
+  c.quadraticCurveTo(b.x + 6, top + 4, b.x + 6, top + 10);
+  c.lineTo(b.x + 6, top + 22);
+  c.closePath();
+  c.clip();
+  harborSurface(c, 'glass', b.x - 6, top + 1, 12, 21, b, P);
+  c.restore();
+  harborBlock(c, b.x - 7, top + 21.5, 14, 2, harborTone(P, '#8b6f86'), 0.3);
+  harborDoor(c, b.x - 6, y - 18, 12, 18, false);
+  for (const wx of [x0 + 4, x0 + w - 11]) harborWindow(c, b, P, wx, top + 12, 7, 12, true);
+  harborPottedPlant(c, P, x0 + 3, y, random, 0.8);
+  harborPottedPlant(c, P, x0 + w - 3, y, random, 0.8);
 }

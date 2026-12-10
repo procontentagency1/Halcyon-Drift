@@ -463,59 +463,28 @@ function pane(x, y, w, h, r) {
   panes.push([x, y, w, h, r]);
 }
 const AQUARIUM_SPRITES = new Map();
+// The harbor seen from the Kettle is the promenade itself, drawn from the same data and painters
+// at sea scale, so both views show one town in one order (0.7.2.3; `drawSeaHarborRow`, 11c).
 function drawHarbor(c, P) {
   const x0 = HARBOR_X - camX;
-  if (x0 < -460 || x0 > VW + 420) return;
-  // The people have separate bounds. Skip the heavy pier sprite once its own edge is offscreen.
-  const pierLeft = x0 - 352,
-    pierWidth = 524;
-  if (pierLeft < VW + 2 && pierLeft + pierWidth > -2)
-    cached(c, 'harbor', LIQ, pierLeft, WL - 134, pierWidth, 150, c => harborBody(c, P, x0));
-  const px0 = x0 - 340,
-    py = WL - 22,
-    sx = px0 + 16,
-    sy = py - 5 - 70,
-    lx = px0 + 205,
-    ax = sx + 12,
-    ay = sy + 22,
-    aw = 74,
-    ah = 34;
-  if (ax + aw > -24 && ax < VW + 24) {
-    // Keep each fish's path smooth, but reuse its small tail poses in the main view and reflection.
-    const poses = 12;
-    for (const [i, fishId] of ['puffcod', 'wrasse', 'sunsnapper'].entries()) {
-      const x = ax + 12 + ((T * MO(1, 0.65) * (8 + i * 5) + i * 30) % (aw - 24));
-      const y = ay + 10 + i * 8;
-      const pose = MO(Math.round(((T + i) * 9 * poses) / TAU) % poses, 0);
-      cached(
-        c,
-        `aquarium-${fishId}-${pose}`,
-        0,
-        x - 10,
-        y - 8,
-        20,
-        16,
-        c => drawFish(c, FM[fishId], x, y, 12, i % 2 ? 1 : -1, (pose * TAU) / (9 * poses)),
-        AQUARIUM_SPRITES,
-        96
-      );
-    }
-    cached(c, 'aquarium-front', 0, ax, ay, aw + 2, ah, c => {
-      c.fillStyle = 'rgba(255,255,255,.35)';
-      c.fillRect(ax + 4, ay + 3, 2, ah - 8);
-      c.fillStyle = '#7cc873';
-      for (let i = 0; i < 5; i++) {
-        rr(c, ax + 6 + i * 15, ay + ah - 8 - (i % 2) * 4, 3, 8 + (i % 2) * 4, 1.5);
-        c.fill();
-      }
-    });
-  }
-  pane(sx + 108, sy + 32, 12, 9, 2);
-  pane(sx + 142, sy + 24, 18, 14, 2);
-  pane(lx - 1.5, py - 56.5, 5, 4, 1);
-  if (P.li > 0.1) {
-    glows.push({ x: lx + 1, y: py - 54, r: 34, c: [255, 210, 120], a: 0.55 * P.li });
-    glows.push({ x: sx + 120, y: sy + 34, r: 40, c: [255, 200, 110], a: 0.35 * P.li });
+  if (x0 < -620 || x0 > VW + 460) return;
+  const py = WL - 22;
+  c.save();
+  c.translate(x0, SEA_HARBOR_DY);
+  drawSeaHarborRow(c, P, -x0 - 24, VW - x0 + 24);
+  c.restore();
+  if (P.li > 0.12) {
+    for (const building of HARBOR_PACK.buildings)
+      if (building.kit === 'storefront')
+        for (const light of storefrontLights({ ...building, x: building.sea }, SHORE_Y - 4))
+          glows.push({
+            x: x0 + light.x,
+            y: light.y + SEA_HARBOR_DY,
+            r: light.r,
+            c: [255, 200, 120],
+            a: light.a * P.li
+          });
+    glows.push({ x: x0 + SEA_LAMP_X, y: SEA_HARBOR_DY + SHORE_Y - 48, r: 30, c: [255, 210, 120], a: 0.5 * P.li });
   }
   for (const id of ['kiki', 'bas']) drawFriend(c, id, py - 5);
   drawCat(c);
@@ -523,165 +492,6 @@ function drawHarbor(c, P) {
   drawFriend(c, 'marisol', py - 5); // where their routine has them (12b-life.js)
   drawFriend(c, 'tobi', py - 5);
 }
-function harborBody(c, P, x0) {
-  const px0 = x0 - 340,
-    px1 = x0 + 160,
-    py = WL - 22;
-  c.fillStyle = '#5b3f3a';
-  for (let x = px0 + 8; x < px1; x += 34) {
-    rr(c, x, py, 5, 34, 1.5);
-    c.fill();
-  }
-  c.fillStyle = '#9a6a46';
-  rr(c, px0, py - 5, px1 - px0, 6, 2);
-  c.fill();
-  c.fillStyle = '#c08a5a';
-  c.fillRect(px0 + 2, py - 5, px1 - px0 - 4, 1.4);
-  if (STY.tex) {
-    const rp = rng(4);
-    c.fillStyle = 'rgba(70,40,30,.55)';
-    for (let x = px0 + 6; x < px1; x += 10 + rp() * 8) c.fillRect(x, py - 3.6, 0.7, 4.6);
-    c.fillStyle = 'rgba(70,40,30,.3)';
-    for (let i = 0; i < 40; i++) c.fillRect(px0 + rp() * (px1 - px0), py - 2.5 + rp() * 3, 3 + rp() * 9, 0.5);
-    c.fillStyle = 'rgba(40,30,40,.25)';
-    c.fillRect(px0, py + 1, px1 - px0, 1.5);
-    speck(c, px0, py, px1 - px0, 34, 140, 'D', 0.35, 6, 1);
-  }
-  // shop
-  const sx = px0 + 16,
-    sw = 172,
-    sh = 70,
-    sy = py - 5 - sh;
-  c.fillStyle = '#efe6cf';
-  rr(c, sx, sy, sw, sh, 3);
-  c.fill();
-  c.fillStyle = '#d9ccb0';
-  c.fillRect(sx + sw - 36, sy, 36, sh);
-  if (STY.tex) {
-    c.fillStyle = 'rgba(120,95,70,.16)';
-    for (let i = sx + 6; i < sx + sw; i += 6.5) c.fillRect(i, sy + 6, 0.7, sh - 6);
-    speck(c, sx, sy, sw, sh, 260, 'D', 0.3, 8, 0.9);
-    c.fillStyle = 'rgba(60,40,60,.14)';
-    c.fillRect(sx, sy + 5, sw, 4);
-    c.fillStyle = 'rgba(60,40,60,.12)';
-    c.fillRect(sx, sy + sh - 4, sw, 4);
-  }
-  c.strokeStyle = OUT;
-  c.lineWidth = 1;
-  rr(c, sx, sy, sw, sh, 3);
-  c.stroke();
-  c.save();
-  c.translate(sx + 30, sy - 14);
-  c.rotate(-0.18);
-  for (let i = 0; i < 3; i++) {
-    c.fillStyle = '#4a78cc';
-    rr(c, i * 26, 0, 24, 9, 1.5);
-    c.fill();
-    c.fillStyle = '#a9c4f2';
-    c.fillRect(i * 26 + 2, 1.5, 20, 1);
-    c.fillStyle = '#2f4f9a';
-    c.fillRect(i * 26 + 8, 0, 0.8, 9);
-    c.fillRect(i * 26 + 16, 0, 0.8, 9);
-  }
-  c.restore();
-  c.fillStyle = '#c95b45';
-  rr(c, sx - 8, sy - 6, sw + 16, 9, 3);
-  c.fill();
-  for (let i = 0; i < 18; i++) {
-    c.fillStyle = i % 2 ? '#fff4e6' : '#c95b45';
-    c.beginPath();
-    c.arc(sx - 4 + i * 10.4, sy + 3, 5.2, 0, Math.PI);
-    c.fill();
-  }
-  // aquarium window
-  const ax = sx + 12,
-    ay = sy + 22,
-    aw = 74,
-    ah = 34;
-  const ag = c.createLinearGradient(0, ay, 0, ay + ah);
-  ag.addColorStop(0, '#9ff0f6');
-  ag.addColorStop(1, '#3fb8d0');
-  c.fillStyle = '#3b3458';
-  rr(c, ax - 2, ay - 2, aw + 4, ah + 4, 4);
-  c.fill();
-  c.fillStyle = ag;
-  rr(c, ax, ay, aw, ah, 3);
-  c.fill();
-  // door & window
-  c.fillStyle = '#3b3458';
-  rr(c, sx + 102, sy + 26, 24, sh - 26, 2);
-  c.fill();
-  c.fillStyle = '#9a6236';
-  rr(c, sx + 104, sy + 28, 20, sh - 28, 1);
-  c.fill();
-  c.fillStyle = mixcS([150, 190, 230], [255, 215, 122], P.li);
-  rr(c, sx + 108, sy + 32, 12, 9, 2);
-  c.fill();
-  c.fillStyle = '#3b3458';
-  rr(c, sx + 140, sy + 22, 22, 18, 3);
-  c.fill();
-  c.fillStyle = mixcS([150, 190, 230], [255, 215, 122], P.li);
-  rr(c, sx + 142, sy + 24, 18, 14, 2);
-  c.fill();
-  // sign
-  c.fillStyle = '#7a5a40';
-  rr(c, sx + 46, sy - 30, 86, 17, 4);
-  c.fill();
-  c.fillStyle = '#f6e6be';
-  c.font = '600 11px Fredoka, sans-serif';
-  c.textAlign = 'center';
-  c.fillText("Marisol's", sx + 89, sy - 18);
-  // crates
-  c.fillStyle = '#b07a4a';
-  rr(c, sx + sw + 8, py - 17, 14, 12, 2);
-  c.fill();
-  rr(c, sx + sw + 24, py - 17, 14, 12, 2);
-  c.fill();
-  rr(c, sx + sw + 16, py - 29, 14, 12, 2);
-  c.fill();
-  c.strokeStyle = 'rgba(80,50,30,.5)';
-  c.lineWidth = 0.8;
-  for (const [a, b] of [
-    [8, 17],
-    [24, 17],
-    [16, 29]
-  ]) {
-    c.beginPath();
-    c.moveTo(sx + sw + a, py - b);
-    c.lineTo(sx + sw + a + 14, py - b + 12);
-    c.stroke();
-  }
-  // Tobi's slipway shed
-  const tx = px0 + 232;
-  c.fillStyle = '#8a5a3a';
-  rr(c, tx, py - 46, 56, 41, 2);
-  c.fill();
-  c.fillStyle = '#6d4428';
-  for (let i = 0; i < 7; i++) c.fillRect(tx + 3 + i * 8, py - 44, 1, 38);
-  c.fillStyle = '#4a6a8a';
-  c.beginPath();
-  c.moveTo(tx - 6, py - 44);
-  c.lineTo(tx + 28, py - 62);
-  c.lineTo(tx + 62, py - 44);
-  c.closePath();
-  c.fill();
-  c.fillStyle = '#f6e6be';
-  rr(c, tx + 8, py - 38, 40, 11, 3);
-  c.fill();
-  c.fillStyle = '#5a3a2a';
-  c.font = '600 8px Fredoka, sans-serif';
-  c.fillText('Tobi · Ships', tx + 28, py - 30);
-  // lamp post
-  const lx = px0 + 205;
-  c.fillStyle = '#3b3458';
-  c.fillRect(lx, py - 52, 2, 47);
-  rr(c, lx - 3, py - 58, 8, 7, 2);
-  c.fill();
-  c.fillStyle = mixcS([240, 230, 200], [255, 228, 138], P.li);
-  rr(c, lx - 1.5, py - 56.5, 5, 4, 1);
-  c.fill();
-}
-
 function drawRoute(c, P) {
   if (!S.lit.b1) return;
   const a0 = ROUTE1[0] - camX,

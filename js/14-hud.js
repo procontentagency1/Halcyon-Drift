@@ -277,8 +277,9 @@ function hud() {
     el.act.disabled = dis;
     el.act.style.visibility = label ? '' : 'hidden'; // in the cabin, only when something is in reach
     el.act2.hidden = !alt;
-    el.cab.style.display = scene === 'dive' || scene === 'shore' ? 'none' : '';
-    setTxt(el.cab, scene === 'cabin' ? 'Go out' : 'Cabin');
+    // Ashore the Cabin button's place becomes the way home, so boarding never moves (0.7.2.3).
+    el.cab.style.display = scene === 'dive' ? 'none' : '';
+    setTxt(el.cab, scene === 'cabin' ? 'Go out' : scene === 'shore' ? 'Kettle' : 'Cabin');
     el.deco.style.display = scene === 'cabin' ? '' : 'none';
     el.deco.classList.toggle('on', deco);
     setTxt(el.deco, deco ? 'Done' : 'Decorate');

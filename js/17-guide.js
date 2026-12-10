@@ -91,7 +91,7 @@ function tips() {
   once(
     'shore-walk',
     scene === 'shore' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
-    'Use the lever or tap to walk. Return to the gangway to board the Kettle.'
+    'Use the lever or tap to walk. The Kettle button takes you back aboard.'
   );
   once(
     'ring',
