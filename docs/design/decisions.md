@@ -380,3 +380,9 @@ with coloured meter icons; the Map button goes (the porthole opens the Map), Log
 sheet, Bag stays its own button; a brass sailing lever replaces the arrow buttons (analog: further
 means faster); Cast above Dock and Cabin left of it, as in 0.6.1; panels as bottom sheets on phones;
 sideways, a message takes the goal ribbon's place for a moment instead of covering the Kettle.
+
+**10 December 2026, by the owner:** build 0.6.2 first and play 0.6.1 and 0.6.2 together on a phone
+("Bangun 0.6.2 dulu, nanti playtest sekaligus"). The three other 0.6.2 questions were built with the
+recommended defaults, which the owner may overturn after playing: Marisol's fallback prices for "Buy
+what's missing" (kelp 9, driftwood 12, scrap metal 30; sea glass not sold), three voyages, and Ama's
+Daughter staying a challenge with Relaxed fishing on.

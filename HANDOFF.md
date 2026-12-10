@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.6.1 Art Pass released; working efficiently agreed; 0.6.2 interface look chosen from a phone mock-up). Update this date and
+**Last updated: 10 December 2026** (0.6.1 Art Pass released; 0.6.2 Interface built on branch `ccr-676f20e4-oh8qnp`, waiting for the owner's go to release). Update this date and
 the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,7 +94,8 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.6.1 Art Pass**, live on Pages (released 10 December 2026). Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.6.1 Art Pass**, live on Pages (released 10 December 2026). **0.6.2 Interface** is built and tested
+on branch `ccr-676f20e4-oh8qnp` (version already bumped there), waiting for the owner's go to merge to `main`. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
@@ -188,11 +189,13 @@ December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA
 wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
 (both decided 8 December 2026).
 
-- **0.6.2 spec** (`docs/design/interface.md`): the look is approved; four questions remain before
-  building: play 0.6.1 first or together with 0.6.2; Marisol's fallback prices for materials (kelp 9,
-  driftwood 12, scrap 30); three save slots enough; Ama's Daughter with Relaxed fishing.
-- **Blocks 0.6.2's spec:** the owner has not played 0.6.0 or 0.6.1 on a phone yet (10 December 2026:
-  the build is not final, so no playtest for now). The playtest fixes moved from 0.6.1 to 0.6.2.
+- **0.6.2 is built** (`docs/design/interface.md`) on branch `ccr-676f20e4-oh8qnp`, in parts A to D,
+  with its tests. The owner chose to play 0.6.1 and 0.6.2 together on a phone after the release.
+  Questions 2 to 4 of the spec used the recommended defaults (Decision log, 10 December 2026); ask the
+  owner after the playtest whether to keep them. Release needs the owner's go.
+- **After the phone playtest:** fixes go into the next version unless they block play. Check
+  especially the sailing lever's feel (dead zone 0.12, speed 0.3 to 1), the helm, the bottom sheets
+  and the swipe down, the Buy · N button, and Relaxed fishing.
 
 The other decisions of 8 December 2026 (including how unread letters accumulate, and the
 owner's decision to retire the Claude artifacts) are in the Decision log (`docs/design/decisions.md`).
@@ -219,10 +222,10 @@ Open bugs and limits. When one is fixed, move it to `CHANGELOG.md` under Fixed.
   harbor boardwalk is laid out; ask the owner if it should be fixed sooner.
 
 - Only Spring crops exist. In the other seasons the seed stall says seeds arrive with the next update.
-- Toasts can cover the meters, even sideways: in a screenshot at 844×390 (a small phone held sideways) a
-  long toast hid the Hull meter. Fix with the paper toasts in 0.6.2 (placed clear of the meters).
-- On a phone held upright, toasts sit on top of the top-left chips for a few seconds. The game suggests
-  turning the phone sideways; landscape has no overlap.
+- On a very short view (about 560×283, the game inside another app), the first-voyage tip card can
+  cover the Bag button until it is closed (0.6.2). Normal phones are clear.
+- `backdrop-filter` blurs behind the glass HUD pieces; check on a slow phone that it costs nothing
+  visible (0.6.2).
 - Debris and raft taps are small on phones in portrait. Taps snap to the nearest spot within 24 units,
   and the garden is played through a panel of big buttons, which works, but landscape is nicer.
 

@@ -11,7 +11,11 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-**0.6.2 Interface, in progress** (`docs/design/interface.md`).
+Nothing yet.
+
+## 0.6.2 Interface (December 2026)
+
+The spec is in `docs/design/interface.md`.
 
 ### Added
 

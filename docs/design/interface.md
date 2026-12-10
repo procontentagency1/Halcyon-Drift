@@ -4,7 +4,7 @@ How the game's screens look and work on phone and PC: the HUD, panels, toasts, t
 The look itself was decided on 8 December 2026 ("the Kettle and Wren's logbook", `docs/DESIGN.md`,
 Art direction); this file holds the specs that build it.
 
-## 0.6.2 spec: the Interface (look approved by the owner on 10 December 2026; questions below still open)
+## 0.6.2 spec: the Interface (look approved by the owner on 10 December 2026; built the same day)
 
 The phone mock-up is a private Claude canvas (not in this repository). The owner reviewed it in
 several rounds on 10 December 2026 and chose the layout below ("symmetric pairs"), the 60-30-10
@@ -221,11 +221,14 @@ sideways) and on PC, using a reusable script added under `tests/tools/` (`AGENTS
   with Marisol's fallback prices.
 - **E. Playtest fixes** from the owner, then the full suite, screenshots, and the release.
 
-### Questions for the owner
+### Questions for the owner (answered 10 December 2026)
 
-1. **Playtest:** you have not played 0.6.0/0.6.1 on a phone yet. Play 0.6.1 now so its fixes go into
-   0.6.2, or build 0.6.2 first and play the two together?
-2. **Marisol's fallback prices** for materials (kelp 9, driftwood 12, scrap 30; sea glass not sold),
-   so "Buy what's missing" is useful now?
-3. **Three voyages** enough?
-4. **Ama's Daughter with Relaxed fishing:** still a challenge (recommended), or calm like the rest?
+1. **Playtest:** the owner chose to build 0.6.2 first and play 0.6.1 and 0.6.2 together ("Bangun 0.6.2
+   dulu, nanti playtest sekaligus"). Fixes from that playtest go into the next version unless they
+   block play.
+2. **Marisol's fallback prices:** built with the recommended kelp 9, driftwood 12, scrap metal 30; sea
+   glass is not sold. The owner can change them after playing; 0.7.1's economy simulator tunes them.
+3. **Three voyages:** built with three.
+4. **Ama's Daughter with Relaxed fishing:** stays a challenge (recommended default).
+
+Questions 2 to 4 used the recommended defaults while the owner was away; the owner may overturn any.

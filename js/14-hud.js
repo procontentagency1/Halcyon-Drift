@@ -87,6 +87,8 @@ function setW(e, v) {
     e.style.width = v + '%';
   }
 }
+// an upright phone shows toasts as slips over the water; otherwise they take the ribbon's place (index.html)
+const UPRIGHT = matchMedia('(orientation:portrait) and (max-width:600px)');
 function hud() {
   guideTick();
   tips();
@@ -111,6 +113,10 @@ function hud() {
     setTxt(el.objD, objDist(ob));
   }
   setTxt(el.coins, fmt(S.coins));
+  if (hudCache.bagL !== S.coins) {
+    hudCache.bagL = S.coins;
+    $('#bBag').setAttribute('aria-label', `Bag, ${fmt(S.coins)} coins`); // the coin icon says it on screen
+  }
   const h = S.time / 60;
   setTxt(
     el.track,
@@ -163,7 +169,15 @@ function hud() {
     el.wake.classList.toggle('rev', lp < 0);
     el.lever.setAttribute('aria-valuenow', Math.round(lp * 100));
   }
-  el.hudEl.classList.toggle('msg', el.toast.children.length > 0);
+  const msg = el.toast.children.length > 0;
+  el.hudEl.classList.toggle('msg', msg);
+  // Sideways and on PC a message takes the ribbon's place; if it wraps taller, the meters step down.
+  const last = msg && el.toast.lastElementChild,
+    extra = last && !UPRIGHT.matches ? Math.max(0, last.offsetHeight - el.obj.offsetHeight) : 0;
+  if (hudCache.extra !== extra) {
+    hudCache.extra = extra;
+    $('#meters').style.marginTop = extra ? extra + 'px' : '';
+  }
   let label = '',
     alt = '',
     hot = false,

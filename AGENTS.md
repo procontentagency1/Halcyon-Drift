@@ -131,6 +131,10 @@ tests/                browser tests (Playwright); run with `npm test`
   15-farm-economy     crop income from a low balance, roof sprinkler, phone garden layout
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   17-art              silhouettes differ, children shorter, elders, bubbles above heads
+  18-interface        the 0.6.2 HUD: pairs, sailing lever, helm, low meters, paper toasts
+  19-voyages-and-settings  save slots, Settings, text size
+  20-fishing          forgiving common fish, Relaxed fishing, bait on landing
+  tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
 docs/DESIGN.md        the design's index: Vision to 1.0, build plan, where the details are
@@ -177,7 +181,7 @@ Other things to know:
 | 0.5 life | 03b, 12b | `ROUTINE`, `CHATTER`, `npcAt`/`npcX`, `drawFriend`, `talk`/`speech`, `PIP`, `pipTap`, `pipNight`, `GULLS`, `CAT` |
 | 0.4 systems | 12 | `scrapeAt`, `upkeepNight`, `gardenDay`, `plant`, `harvest`, `plotTap`, `openGarden`, `drawRaft`, `drawDebris`, `uncover`, `clearClutter`, `seaTap`, `kettleHTML`, `legacyObj` |
 | Game loop | 13 | `update(dt)`, `updateSea`, `newDay`, `passOut`, `dock`, `render`, `frame` |
-| Screens | 14, 15, 16 | `toast`, `icon(kind, id)`, `panel()`, `closePanel()`, `openHarbor`, `openBag`, `openLog`, `openBeacon`, `openMap`, `daySummary`, `playScene`, `objective` |
+| Screens | 14, 15, 16 | `toast`, `icon(kind, id)`, `panel(title, html, close, kind)` (`'paper'` or glass), `closePanel()`, `openHelm`, `openSettings`, `recipeRows`/`jobBtn` (Buy · N), `openHarbor`, `openBag`, `openLog`, `openBeacon`, `openMap`, `daySummary`, `playScene`, `objective` |
 | Guide | 17 | `TUT`, `guideTick`, `tips()`, `intro` |
 | Sound | 18 | `AU` |
 | Input and start | 19, 20 | `cvUp`, `start`, `window.HD` |
@@ -220,6 +224,8 @@ The code uses some very short names for things used on almost every line:
 
 ## Core ideas you need
 
+- **Voyages.** Three save slots: `KEY` is the active voyage's key (`voyKey(VOY)`; Voyage 1 is the old
+  `halcyon-drift-alpha-1`). Device settings (`SETS`: calm, relaxed, text) are not in `S`.
 - **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
   `save()` writes `S` as JSON to `localStorage['halcyon-drift-alpha-1']`. The game also saves when a panel
   closes, every 20 s, on sleep, and when the page is hidden.
@@ -338,7 +344,7 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The last full run (0.6.1) was **360 passed, 0 failed** across 18 files. A new version should only
+- The last full run (0.6.2) was **456 passed, 0 failed** across 21 files. A new version should only
   add to that number.
 - Performance at 0.6.1 (measured 10 December 2026), canvas calls per frame: harbor about 1,780, sea
   about 1,750, cabin about 60 (its own interior view since 0.5.3). The tightest scenes: Ondo at sea with

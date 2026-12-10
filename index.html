@@ -99,7 +99,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #toast{position:absolute;left:50%;bottom:calc(var(--bot) + var(--dock) + 112px);transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(288px,80vw)}
 #toast div{width:100%;padding:9px 16px;background:var(--cream);color:#4a3020;font:600 13px/1.3 Fredoka,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(30,20,60,.3);clip-path:polygon(0 6%,5% 0,12% 5%,20% 1%,28% 5%,36% 0,44% 4%,52% 0,60% 5%,68% 1%,76% 5%,84% 0,92% 4%,100% 1%,100% 94%,94% 100%,86% 95%,78% 99%,70% 95%,62% 100%,54% 96%,46% 100%,38% 95%,30% 99%,22% 95%,14% 100%,6% 95%,0 99%);animation:tin .3s ease-out}
 @media not all and (orientation:portrait) and (max-width:600px){#toast{bottom:auto;top:calc(var(--top) + 6px);width:min(420px,calc(100vw - 2 * (var(--T) + 48px)))}#toast div{display:none;min-height:48px;align-content:center;font-size:14px}#toast div:last-child{display:grid}#hud.msg .ribbon{visibility:hidden}}
-@media (max-height:430px){#toast{top:calc(var(--top) + 2px);width:min(340px,calc(100vw - 2 * (var(--T) + 40px)))}#toast div{min-height:40px;font-size:13px}}
+@media (max-height:430px){#toast{top:calc(var(--top) + 2px);width:min(460px,calc(100vw - 2 * (var(--T) + 40px)))}#toast div{min-height:40px;font-size:13px}}
 #toast div:nth-last-child(n+3){display:none}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 #zone{position:absolute;left:0;right:0;top:24%;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none}
@@ -325,32 +325,32 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
-<script src="js/01-utils.js?v=0.6.1"></script>
-<script src="js/02-data.js?v=0.6.1"></script>
-<script src="js/03-legacy-data.js?v=0.6.1"></script>
-<script src="js/03b-life-data.js?v=0.6.1"></script>
-<script src="js/03c-surprises-data.js?v=0.6.1"></script>
-<script src="js/04-state.js?v=0.6.1"></script>
-<script src="js/05-canvas.js?v=0.6.1"></script>
-<script src="js/06-world.js?v=0.6.1"></script>
-<script src="js/07-draw-world.js?v=0.6.1"></script>
-<script src="js/08-draw-boat.js?v=0.6.1"></script>
-<script src="js/08b-people.js?v=0.6.1"></script>
-<script src="js/09-draw-sea.js?v=0.6.1"></script>
-<script src="js/10-dive.js?v=0.6.1"></script>
-<script src="js/11-cabin.js?v=0.6.1"></script>
-<script src="js/12-legacy.js?v=0.6.1"></script>
-<script src="js/12b-life.js?v=0.6.1"></script>
-<script src="js/12c-surprises.js?v=0.6.1"></script>
-<script src="js/12d-pets.js?v=0.6.1"></script>
-<script src="js/12e-harbor-life.js?v=0.6.1"></script>
-<script src="js/13-loop.js?v=0.6.1"></script>
-<script src="js/14-hud.js?v=0.6.1"></script>
-<script src="js/15-panels.js?v=0.6.1"></script>
-<script src="js/16-friends-days.js?v=0.6.1"></script>
-<script src="js/17-guide.js?v=0.6.1"></script>
-<script src="js/18-sound.js?v=0.6.1"></script>
-<script src="js/19-input.js?v=0.6.1"></script>
-<script src="js/20-boot.js?v=0.6.1"></script>
+<script src="js/01-utils.js?v=0.6.2"></script>
+<script src="js/02-data.js?v=0.6.2"></script>
+<script src="js/03-legacy-data.js?v=0.6.2"></script>
+<script src="js/03b-life-data.js?v=0.6.2"></script>
+<script src="js/03c-surprises-data.js?v=0.6.2"></script>
+<script src="js/04-state.js?v=0.6.2"></script>
+<script src="js/05-canvas.js?v=0.6.2"></script>
+<script src="js/06-world.js?v=0.6.2"></script>
+<script src="js/07-draw-world.js?v=0.6.2"></script>
+<script src="js/08-draw-boat.js?v=0.6.2"></script>
+<script src="js/08b-people.js?v=0.6.2"></script>
+<script src="js/09-draw-sea.js?v=0.6.2"></script>
+<script src="js/10-dive.js?v=0.6.2"></script>
+<script src="js/11-cabin.js?v=0.6.2"></script>
+<script src="js/12-legacy.js?v=0.6.2"></script>
+<script src="js/12b-life.js?v=0.6.2"></script>
+<script src="js/12c-surprises.js?v=0.6.2"></script>
+<script src="js/12d-pets.js?v=0.6.2"></script>
+<script src="js/12e-harbor-life.js?v=0.6.2"></script>
+<script src="js/13-loop.js?v=0.6.2"></script>
+<script src="js/14-hud.js?v=0.6.2"></script>
+<script src="js/15-panels.js?v=0.6.2"></script>
+<script src="js/16-friends-days.js?v=0.6.2"></script>
+<script src="js/17-guide.js?v=0.6.2"></script>
+<script src="js/18-sound.js?v=0.6.2"></script>
+<script src="js/19-input.js?v=0.6.2"></script>
+<script src="js/20-boot.js?v=0.6.2"></script>
 </body>
 </html>
