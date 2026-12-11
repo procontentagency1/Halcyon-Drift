@@ -9,7 +9,7 @@ const MOT_lab = (() => {
   const { sin, cos, PI, abs, sign } = Math;
   let calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = {
-    speed: 40,
+    speed: 58,
     height: 54,
     sway: 0.55,
     lag: 0.75,
@@ -93,11 +93,15 @@ const MOT_lab = (() => {
     next = 'harvest',
     air,
     climb;
+  // Short actions keep the character responsive; a new tap or key cuts them off (interruptible).
+  const climbSpeed = 52,
+    deckSpeed = 50;
+  const interruptible = ['idle', 'walk', 'harvest', 'water', 'shake', 'land'];
   const length = {
-    door: 0.72,
-    harvest: 1.15,
-    water: 1.5,
-    shake: 0.85,
+    door: 0.5,
+    harvest: 0.8,
+    water: 1.0,
+    shake: 0.55,
     land: 0.175,
     splash: 0.52,
     prep: 0.145
@@ -146,7 +150,7 @@ const MOT_lab = (() => {
       route.push({ s: 'cross', f });
     } else if (p.f !== f) {
       walk(-16);
-      for (let i = p.f; i !== f;) {
+      for (let i = p.f; i !== f; ) {
         i += sign(f - i);
         ladder(i);
       }
@@ -159,8 +163,10 @@ const MOT_lab = (() => {
     if (action) route.push({ s: next });
   }
   function target(goal) {
-    if (['idle', 'walk'].includes(p.state)) navigate(goal);
-    else pending = goal;
+    if (interruptible.includes(p.state)) {
+      if (p.state !== 'walk') state('idle');
+      navigate(goal);
+    } else pending = goal;
   }
   function tap(x, y) {
     if (y > -14) {
@@ -187,7 +193,8 @@ const MOT_lab = (() => {
     if (keys.has(k)) return;
     keys.add(k);
     pending = null;
-    if (!['idle', 'walk'].includes(p.state)) return;
+    if (!interruptible.includes(p.state)) return;
+    if (p.state !== 'walk') state('idle');
     route = [];
     if (k === 'ArrowUp' || k === 'ArrowDown') {
       const f = p.f + (k === 'ArrowUp' ? 1 : -1);
@@ -207,8 +214,7 @@ const MOT_lab = (() => {
     if (k === 'KeyE') {
       if (inside === 2 && p.x < -47) target({ f: 2, x: -57, room: true, action: true });
       else if (inside >= 0) exitRoom();
-      else if ((p.f === 0 && p.x > 75) || (p.f === 2 && p.x < -24))
-        target({ f: p.f, x: entrances[p.f], room: true });
+      else if ((p.f === 0 && p.x > 75) || (p.f === 2 && p.x < -24)) target({ f: p.f, x: entrances[p.f], room: true });
       else route.push({ s: next });
     }
   }
@@ -282,7 +288,7 @@ const MOT_lab = (() => {
       }
     } else if (p.state === 'climb') {
       const y = floors[climb.f][2],
-        d = sign(y - p.y) * Math.min(abs(y - p.y), dt * 34);
+        d = sign(y - p.y) * Math.min(abs(y - p.y), dt * climbSpeed);
       p.y += d;
       p.phase += (d * PI) / 10;
       if (abs(p.y - y) < 0.001) {
@@ -293,14 +299,14 @@ const MOT_lab = (() => {
         } else state('idle');
       }
     } else if (p.state === 'cross') {
-      p.x = Math.max(-112, p.x - dt * 40);
+      p.x = Math.max(-112, p.x - dt * deckSpeed);
       p.phase += dt * 8;
       if (p.x === -112) {
         state('climb');
         face(1);
       }
     } else if (p.state === 'board') {
-      p.x = Math.min(floors[p.f][0], p.x + dt * 40);
+      p.x = Math.min(floors[p.f][0], p.x + dt * deckSpeed);
       p.phase += dt * 8;
       if (p.x >= floors[p.f][0]) state(climb.wet ? 'shake' : 'idle');
     } else if (length[p.state]) {
@@ -312,7 +318,7 @@ const MOT_lab = (() => {
         p.x = x;
         face(dx);
       }
-      if (p.state === 'door' && p.t >= 0.23 && p.t - dt < 0.23) inside = inside === p.f ? -1 : p.f;
+      if (p.state === 'door' && p.t >= 0.16 && p.t - dt < 0.16) inside = inside === p.f ? -1 : p.f;
       if (p.t >= length[p.state]) {
         if (p.state === 'prep') launch(false);
         else if (p.state === 'splash') state('swim');
@@ -320,8 +326,7 @@ const MOT_lab = (() => {
           p.v = dx * cfg.speed;
           state('walk');
         } else {
-          if (p.state === 'water' || p.state === 'harvest')
-            next = p.state === 'water' ? 'harvest' : 'water';
+          if (p.state === 'water' || p.state === 'harvest') next = p.state === 'water' ? 'harvest' : 'water';
           state('idle');
         }
       }
@@ -519,16 +524,13 @@ const MOT_lab = (() => {
     const prep = s === 'prep' ? t / length.prep : 0;
     const loading = smooth(prep / 0.61) * (1 - smooth((prep - 0.61) / 0.39));
     const contact = smooth(landing / 0.32) * (1 - smooth((landing - 0.32) / 0.68));
-    const brace = calm
-      ? 0
-      : loading * (1.14 - 0.39 * momentum) + (s === 'land' ? air.impact * contact : 0);
+    const brace = calm ? 0 : loading * (1.14 - 0.39 * momentum) + (s === 'land' ? air.impact * contact : 0);
     const jog = flying ? 0 : a * (1 - smooth(prep / 0.65)) * (s === 'land' ? smooth(landing) : 1);
     const unfold = flying ? smooth(t / 0.115) : 0;
     const recovery = s === 'land' ? 1 - smooth(t / 0.097) : 0;
     const drive = (calm ? 0.42 : 1) * (flying ? unfold : recovery);
     const running = drive && air.running;
-    const pushOff =
-      (s === 'prep' ? smooth((prep - 0.53) / 0.47) : flying ? 1 - unfold : 0) * (calm ? 0 : 1);
+    const pushOff = (s === 'prep' ? smooth((prep - 0.53) / 0.47) : flying ? 1 - unfold : 0) * (calm ? 0 : 1);
     const rhythm = sin(p.phase * 0.47);
     const energy = 1 + 0.12 * rhythm + 0.07 * sin(time * 2.3);
     const cycle = p.phase / (2 * PI);
@@ -544,11 +546,7 @@ const MOT_lab = (() => {
     const climb = s === 'climb',
       swim = s === 'swim' || s === 'splash';
     const idle =
-      s === 'idle' &&
-      arms.every(l => abs(l.upper) + abs(l.lower) < 0.005) &&
-      a < 0.005 &&
-      abs(lag) < 0.005 &&
-      !p.turn;
+      s === 'idle' && arms.every(l => abs(l.upper) + abs(l.lower) < 0.005) && a < 0.005 && abs(lag) < 0.005 && !p.turn;
     const shake = s === 'shake' ? sin(t * 18) * progress : 0;
     const breathe = sin(time * 1.85) * (calm ? 0.1 : 0.22);
     return {
@@ -608,6 +606,140 @@ const MOT_lab = (() => {
     c.stroke();
     c.restore();
   }
+  // A soft limb: one curve from a to c that bends around the joint b. The outline is stroked
+  // first and the colour on top, so thigh and shin (or upper arm and forearm) share one silhouette.
+  function bendPath(c, pts) {
+    const [ax, ay, bx, by, cx, cy] = pts;
+    c.beginPath();
+    c.moveTo(ax, ay);
+    // Push the control point a little past the joint so the bend stays visible.
+    c.quadraticCurveTo(bx + (bx - (ax + cx) / 2) * 0.5, by + (by - (ay + cy) / 2) * 0.5, cx, cy);
+  }
+  function hose(c, pts, width, color, outline) {
+    c.save();
+    c.lineCap = c.lineJoin = 'round';
+    bendPath(c, pts);
+    c.strokeStyle = outline;
+    c.lineWidth = width + 1;
+    c.stroke();
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke();
+    c.restore();
+  }
+  function armHose(c, sx, sy, ex, ey, hx, hy, sleeve, skinColor) {
+    const L = 'rgba(46,34,70,.85)';
+    c.save();
+    c.lineCap = c.lineJoin = 'round';
+    bendPath(c, [sx, sy, ex, ey, hx, hy]);
+    c.strokeStyle = L;
+    c.lineWidth = 3.1;
+    c.stroke();
+    c.strokeStyle = skinColor;
+    c.lineWidth = 2.1;
+    c.stroke();
+    // Sleeve over the upper arm, ending in a soft cuff at the elbow.
+    c.beginPath();
+    c.moveTo(sx, sy);
+    c.lineTo(sx + (ex - sx) * 0.85, sy + (ey - sy) * 0.85);
+    c.strokeStyle = L;
+    c.lineWidth = 3.6;
+    c.stroke();
+    c.strokeStyle = sleeve;
+    c.lineWidth = 2.6;
+    c.stroke();
+    c.strokeStyle = '#f6c873';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(sx + (ex - sx) * 0.72, sy + (ey - sy) * 0.72);
+    c.lineTo(sx + (ex - sx) * 0.85, sy + (ey - sy) * 0.85);
+    c.stroke();
+    c.lineWidth = 0.5;
+    c.strokeStyle = L;
+    c.fillStyle = skinColor;
+    circ(c, hx, hy, 1.2);
+    c.fill();
+    c.stroke();
+    c.restore();
+  }
+  // Climbing is seen from behind: hands take the rails in turn, the opposite foot steps up.
+  function drawClimber(c, m, k) {
+    const L = 'rgba(46,34,70,.85)',
+      r = m.reach,
+      hy = -23.6;
+    for (const i of [-1, 1]) {
+      const lift = 2.4 - 2.4 * i * r,
+        fx = i * 2.3,
+        fy = -lift,
+        hipY = -9.4;
+      hose(c, [i * 1.5, hipY, i * 3.4, (hipY + fy) / 2 - 0.4, fx, fy], 2.9, i < 0 ? k.denimS : k.denim, L);
+      box(c, fx - 1.6, fy - 0.8, 3.2, 2.1, k.boot, 0.9);
+    }
+    // back of the shirt and the overall straps crossing
+    c.fillStyle = k.shirt;
+    c.beginPath();
+    c.moveTo(-4.4, -9);
+    c.lineTo(-4.6, -16.6);
+    c.quadraticCurveTo(-4.4, -18.8, -2, -18.9);
+    c.lineTo(2, -18.9);
+    c.quadraticCurveTo(4.4, -18.8, 4.6, -16.6);
+    c.lineTo(4.4, -9);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    box(c, -4.4, -12.4, 8.8, 3.8, k.denim, 0.6);
+    line(c, k.denimS, 0.95, -2.6, -12.2, 2.1, -18.5);
+    line(c, k.denimS, 0.95, 2.6, -12.2, -2.1, -18.5);
+    // scarf knot at the nape, its tail swinging with the climb
+    c.fillStyle = '#d9564a';
+    c.beginPath();
+    c.moveTo(-3.6, -19.6);
+    c.quadraticCurveTo(0, -18.4, 3.8, -19.6);
+    c.lineTo(3.6, -17.5);
+    c.quadraticCurveTo(0, -16.5, -3.4, -17.5);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.beginPath();
+    c.moveTo(1, -18);
+    c.quadraticCurveTo(2.6 + r, -16, 2.2 + r * 1.4, -13.8);
+    c.lineTo(0.8 + r * 1.2, -14.3);
+    c.quadraticCurveTo(1, -16, -0.4, -17.6);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    // back of the head: hair over most of it, ears at the sides
+    c.fillStyle = k.skin;
+    for (const i of [-1, 1]) {
+      ell(c, i * 4.5, hy + 0.8, 1, 1.3);
+      c.fill();
+      c.stroke();
+    }
+    circ(c, 0, hy, 4.7);
+    c.fill();
+    c.stroke();
+    c.fillStyle = k.hair;
+    ell(c, 0, hy - 0.5, 4.85, 4.4);
+    c.fill();
+    c.stroke();
+    c.strokeStyle = k.hairL;
+    c.lineWidth = 0.45;
+    c.beginPath();
+    c.moveTo(-2.8, hy - 3.2);
+    c.quadraticCurveTo(0, hy - 4.6, 2.8, hy - 3.2);
+    c.stroke();
+    c.lineWidth = 0.5;
+    c.strokeStyle = L;
+    // arms reach up to the rails, elbows out; the higher hand is the one that just took a new rung
+    for (const i of [-1, 1]) {
+      const up = i * r,
+        hx = i * 3.9,
+        handY = -23 - 3.6 * up,
+        sx = i * 3.6,
+        sy = -16.9;
+      armHose(c, sx, sy, i * 5.4, (sy + handY) / 2 + 0.6, hx, handY, i > 0 ? k.shirt : k.shirtS, k.skin);
+    }
+  }
   function drawPerson2(c, x, y, dir, m) {
     const L = 'rgba(46,34,70,.85)',
       skin = '#f2c49c',
@@ -626,6 +758,11 @@ const MOT_lab = (() => {
     c.lineJoin = c.lineCap = 'round';
     c.strokeStyle = L;
     c.lineWidth = 0.5;
+    if (m.climb) {
+      drawClimber(c, m, { skin, hair, hairL, shirt, shirtS, denim, denimS, boot });
+      c.restore();
+      return;
+    }
     // Solve knee position from hip and ankle. The heel folds behind the
     // runner while the support boot stays flat through compression.
     // Fix bone lengths. Lower the pelvis only as far as needed to keep
@@ -649,9 +786,7 @@ const MOT_lab = (() => {
         m.pushOff * (forward ? 1.9 : 0.66) +
         m.drive * (forward ? 3.8 + 1.45 * m.tuck - 3.8 * m.drop : 1.87 + 2.5 * m.tuck + 0.74 * m.drop);
       const pitch =
-        m.jog * foot.pitch +
-        m.pushOff * (forward ? 0.03 : 0.26) +
-        m.drive * (forward ? -0.21 * (1 - m.drop) : 0.69);
+        m.jog * foot.pitch + m.pushOff * (forward ? 0.03 : 0.26) + m.drive * (forward ? -0.21 * (1 - m.drop) : 0.69);
       const y = 7.2 - lift;
       sink = Math.max(sink, y - Math.sqrt(Math.max(0, 7.2 ** 2 - x * x)));
       return { i, hipX, x, y, pitch };
@@ -659,22 +794,22 @@ const MOT_lab = (() => {
     for (const { i, hipX, x, y, pitch } of legs) {
       const angle = Math.atan2(x, y - sink);
       const knee = Math.acos(clamp(Math.hypot(x, y - sink) / 7.2, 0, 1));
-      const segment = 3.6;
-      const color = i < 0 ? denimS : denim;
+      // Same bones as before, drawn as one soft limb so the knee bends instead of hinging.
+      const r1 = -angle - knee,
+        r2 = r1 + 2 * knee,
+        hy = -9.2 + sink,
+        kx = hipX - 3.6 * sin(r1),
+        ky = hy + 3.6 * cos(r1),
+        ax = kx - 3.6 * sin(r2),
+        ay = ky + 3.6 * cos(r2);
+      hose(c, [hipX, hy - 0.6, kx, ky, ax, ay], 2.9, i < 0 ? denimS : denim, L);
+      line(c, '#6f8fc4', 2.3, kx + (ax - kx) * 0.72, ky + (ay - ky) * 0.72, ax, ay);
       c.save();
-      c.translate(hipX, -9.2 + sink);
-      c.rotate(-angle - knee);
-      box(c, -1.45, -0.4, 2.9, segment + 1.4, color, 0.9);
-      c.translate(0, segment);
-      c.rotate(2 * knee);
-      box(c, -1.45, -0.9, 2.9, segment + 1.2, color, 0.8);
-      c.fillStyle = '#6f8fc4';
-      c.fillRect(-1.45, segment - 1.4, 2.9, 1.1);
-      c.translate(0, segment);
-      c.rotate(angle - knee + pitch);
-      box(c, -1.7, -0.4, 4.65, 2.3, boot, 0.65);
+      c.translate(ax, ay);
+      c.rotate(pitch);
+      box(c, -1.7, -0.5, 4.65, 2.4, boot, 1.15);
       c.fillStyle = '#3a2520';
-      c.fillRect(-1.7, 1.3, 4.65, 0.6);
+      c.fillRect(-1.3, 1.3, 3.9, 0.55);
       c.restore();
     }
     c.translate(m.hip, -9 + sink);
@@ -682,33 +817,24 @@ const MOT_lab = (() => {
     c.translate(0, 9);
     function arm(i) {
       const limb = m.arms[i > 0 ? 1 : 0];
-      c.save();
       // The shoulders rotate across the ribcage opposite the planted hip.
-      c.translate(
-        i * (3.65 - 2.45 * m.jog - 3.1 * m.drive) -
-          i * m.shoulder * 0.88 +
-          (i === m.lead ? -1 : 1) * m.drive * 1.38,
-        -16.7 + br - 0.31 * i * m.shoulder
-      );
-      c.rotate(
-        m.climb
-          ? -i * (2.12 + i * 0.96 * m.reach)
-          : m.swim
-            ? -i * (1.4 + 0.7 * i * m.stroke)
-            : limb.upper - i * m.shake * 0.7 - (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5)
-      );
-      box(c, -1.25, -0.2, 2.5, 3.7, i > 0 ? shirt : shirtS);
-      box(c, -1.35, 2.9, 2.7, 1.1, '#f6c873');
-      c.translate(0, 4);
-      c.rotate(m.climb ? -i * 0.4 : limb.lower);
-      box(c, -1, 0, 2, 3.6, i > 0 ? skin : skinS);
-      c.fillStyle = skin;
-      circ(c, 0, 4, 1.15);
-      c.fill();
-      c.stroke();
+      const sx =
+          i * (3.65 - 2.45 * m.jog - 3.1 * m.drive) - i * m.shoulder * 0.88 + (i === m.lead ? -1 : 1) * m.drive * 1.38,
+        sy = -16.7 + br - 0.31 * i * m.shoulder;
+      const r1 = m.swim
+          ? -i * (1.4 + 0.7 * i * m.stroke)
+          : limb.upper - i * m.shake * 0.7 - (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5),
+        r2 = r1 + limb.lower,
+        ex = sx - 4 * sin(r1),
+        ey = sy + 4 * cos(r1),
+        hx = ex - 4 * sin(r2),
+        hy = ey + 4 * cos(r2);
+      // One outline for the whole arm, then sleeve and forearm, so the elbow reads as a bend.
+      armHose(c, sx, sy, ex, ey, hx, hy, i > 0 ? shirt : shirtS, i > 0 ? skin : skinS);
+      c.save();
       if (i > 0 && m.bucket) {
-        c.translate(0, 4);
-        c.rotate(m.pour * 1.92);
+        c.translate(hx, hy);
+        c.rotate(r2 + m.pour * 1.92);
         line(c, L, 0.65, -3, 3, 0, 0, 3, 3);
         box(c, -3.5, 2, 7, 6, '#629eab', 1);
         box(c, -4, 2, 8, 1.2, '#cbe9db', 0.4);
@@ -1206,14 +1332,7 @@ const MOT_lab = (() => {
     const c = ctx;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(back.canvas, 0, 0);
-    c.setTransform(
-      scale * dpr,
-      0,
-      0,
-      scale * dpr,
-      (W / 2 - cx * scale) * dpr,
-      (H / 2 - cy * scale) * dpr
-    );
+    c.setTransform(scale * dpr, 0, 0, scale * dpr, (W / 2 - cx * scale) * dpr, (H / 2 - cy * scale) * dpr);
     c.translate(0, 252);
     if (!scenery || sceneScale !== scale) buildScene();
     c.drawImage(scenery.image, -scenery.span, -202, 2 * scenery.span, scenery.depth + 202);
@@ -1238,8 +1357,7 @@ const MOT_lab = (() => {
     }
     c.translate(p.x, y);
     c.scale(p.dir, 1);
-    if (['idle', 'walk', 'door', 'land', 'water', 'harvest'].includes(p.state))
-      fillOval(c, 0, 0, 9, 1.6, '#39214045');
+    if (['idle', 'walk', 'door', 'land', 'water', 'harvest'].includes(p.state)) fillOval(c, 0, 0, 9, 1.6, '#39214045');
     c.drawImage(img, -40, -52, 80, 64);
     if (m.bucket && m.pour > 0.65) {
       for (let i = 0; i < 8; i++)
@@ -1258,8 +1376,7 @@ const MOT_lab = (() => {
       fillOval(c, goal.x, p.y - 2, 4, 1.5, cream);
     }
     const hint =
-      (inside === 2 && p.x < -47) ||
-      (inside < 0 && !((p.f === 0 && p.x > 75) || (p.f === 2 && p.x < -24)))
+      (inside === 2 && p.x < -47) || (inside < 0 && !((p.f === 0 && p.x > 75) || (p.f === 2 && p.x < -24)))
         ? next === 'water'
           ? 'Siram'
           : 'Panen'
@@ -1295,8 +1412,7 @@ const MOT_lab = (() => {
     zoom((startZoom * distance()) / pinch);
   };
   canvas.onpointerup = e => {
-    if (!pinch && touches.size === 1)
-      tap(cx + (e.clientX - W / 2) / scale, cy - 252 + (e.clientY - H / 2) / scale);
+    if (!pinch && touches.size === 1) tap(cx + (e.clientX - W / 2) / scale, cy - 252 + (e.clientY - H / 2) / scale);
     touches.delete(e.pointerId);
     if (!touches.size) pinch = 0;
   };
