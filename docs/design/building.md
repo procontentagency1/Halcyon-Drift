@@ -50,7 +50,7 @@ The first roof sprinkler stays Tobi's job as a story moment (0.6); later sprinkl
 
 | Tier | Material | From | Name on tools and weapons |
 |---|---|---|---|
-| Basic | Driftwood, scrap, glass, kelp, shells | The sea and the harbor | Plain |
+| Basic | Driftwood, scrap, glass, kelp, shells, coral stone (proposed, hands-on gathering spec) | The sea, the harbor and Gullrest Islet | Plain |
 | 1 | Copper | Deep Caves floors 1–10 (0.8) | Copper |
 | 2 | Iron | Floors 11–20 (0.10) | Iron |
 | 3 | Silver | Floors 21–30 (Saltmarrow, 0.12) | Silver |

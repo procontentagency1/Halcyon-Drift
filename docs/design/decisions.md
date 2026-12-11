@@ -443,3 +443,9 @@ itself was not good enough, so the visual rebuild is done directly in the game, 
 with phone screenshots after each round (0.7.2.2 starts with Marisol's store). The moored Kettle is
 not drawn on the promenade, because at that scale it looks too small; Board the Kettle is always one
 button away instead.
+
+**11 December 2026, by the owner:** gathering at sea is too easy and flat. Of three options (only
+played actions; played actions plus coral stone and one islet; a full material rework with ironwood),
+the owner chose the middle one: keep every existing material, tool, recipe and save, make each piece
+come from a short played action, and add coral stone and one small walkable islet
+(`docs/design/homestead.md`, Hands-on gathering spec, which waits for the owner's approval).

@@ -357,6 +357,121 @@ player tracking remains on its own roadmap row.
    dates and all content counts. Review before/after phone screenshots, the 0.6.3 phone feedback if
    available, and the owner’s approval before the public release.
 
+### Hands-on gathering spec (proposed as 0.7.3, 11 December 2026; waiting for the owner's approval)
+
+The owner found gathering too easy and flat: today a source is "stop nearby, press the button, +1"
+(`YEAR_SOURCES`, `gatherYearSource` in `js/03e-year-one.js`). The owner chose the middle option of
+three (11 December 2026, Decision log): **keep every existing material, tool, recipe, price and
+save; make each piece come from a short played action; add one new basic material, coral stone,
+and one small islet to walk and gather on.** Nothing is removed. Sea moss, guano and fish scales
+stay as they are.
+
+**Version number (owner to confirm):** proposed as 0.7.3, which moves festivals and the rest of the
+year-one writing to 0.7.4 and pushes later rows back by one. The other option is to build it after
+festivals. The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
+
+#### The materials, one tool and one place each
+
+The same clarity as Stardew: a player can tell at a glance where a material comes from and what
+takes it.
+
+| Material | Where | Tool and action | Main uses | How common |
+|---|---|---|---|---|
+| Driftwood | Log jams at sea, snags on the islet, storm wash-up | Boat hook: hold and release to pull | Repairs, crafting, furniture, the Furnace's fuel (0.8) | Plenty |
+| Kelp | Kelp beds at sea | Sickle: a sweep per tap | Cooking, rugs, rope-like recipes | Plenty, renews fast |
+| **Coral stone (new)** | Coral boulders on the islet | Scraper: chip until it splits | Two new crafts now; the Furnace (0.8), raft paving (0.9) | Steady, one place only |
+| Shells | Islet sand, barnacles on the hull, tide pool | Hand, scraper | Gifts, decoration | Easy, a stroll |
+| Scrap metal | Floating finds, a lucky hook pull, the tide pool; wrecks in 0.7.4 | Hook, hand | Engine, sprinkler, upgrades | Scarce early: the material to plan around |
+| Sea glass | Glints on the islet sand (more after rain), a split boulder | Hand, scraper | Lamps, tank, Deepline rod | Rare and shiny |
+
+No new tool and no new upgrade track: the hook, sickle and scraper already exist, and the Copper and
+Brass scrapers (`UPG.scraper`) also work on coral boulders (one more stone; one tap chips twice).
+
+#### The played actions (every action also works by keyboard and is never failed)
+
+Each action takes two to four seconds. One energy is still spent per piece gathered (as now); a
+slip or a miss spends nothing and can be retried at once.
+
+1. **Hook pull** (log jams at sea and snags on the islet). Hold the big action button (or its key):
+   the hook flies out, and a tension arc fills over about 1.2 seconds. Release in the green band
+   (about 60% of the arc) and a piece swings onto the deck. Release in the small gold centre (about
+   15%) for a **clean pull**: a 25% chance of a second piece, or of a tangled extra (shell 60%,
+   scrap 30%, sea glass 10%). Holding past the end lets the line slip: no energy, no item, try
+   again. With **Relaxed fishing** on (`SETS.relaxed`) the whole arc counts as green. An islet snag
+   takes three pulls, shakes on each and topples on the third, dropping 3 or 4 driftwood.
+2. **Sickle sweep** (kelp beds). Each tap is one sweep and always cuts one kelp; the strands sway,
+   and a tap near the top of the sway is a **clean cut** (a sparkle, and a 20% chance of a shell
+   caught in the kelp).
+3. **Scraper chip** (coral boulders). Each tap chips; cracks grow on the first and second tap, and the
+   third splits the boulder: 2 coral stone bounce out, and 15% of the time a piece of sea glass. The
+   Copper scraper adds one stone; the Brass scraper chips twice per tap.
+4. **Picking up** (shells and glints on the sand). Walk over or tap: the item hops into the Bag.
+5. **The tide pool** (one per islet). Once a day, tap to turn a stone: a small find from a short table
+   (a shell, a crab that scuttles away with a line, now and then scrap or sea glass).
+
+**The reward each time:** the item flies to the Bag icon with "+N" and the Bag gives a small pulse
+(with Reduce motion: a fade and no flight). The day summary adds one line, for example "Gathered
+today: 9 driftwood · 4 coral stone · 1 sea glass". Sounds: hook whirr and line creak, a wooden
+thunk, a kelp swish, a stone crack, a glass chime.
+
+#### Gullrest Islet (the one big system; name to confirm)
+
+A small islet in the Shallows at about x = 1,200, between the west kelp bed (1,040) and the east log
+jam (1,350), reachable from day one before the engine is fixed. It becomes a sixth home-water stop on
+the ring bar and the chart. Anchor nearby and **Wade ashore** (through `actions()`); the Kettle button
+takes the player back aboard, as on the promenade, and the Kettle is not drawn offshore (the owner's
+rule for the promenade).
+
+- About three screens wide, walked with the promenade's movement, camera, tap-to-walk and lever.
+- Three driftwood snags (renew one at a time, after 3 dawns), four coral boulders (renew after 4
+  dawns), three to five shell glints a day plus a 30% chance of a sea-glass glint (one more after
+  rain or a storm), and one tide pool.
+- Art in the promenade's style: pale sand, a few wind-bent shrubs, a rock arch, gulls, tide lines,
+  driftwood bleached silver, pink and coral boulders. Morning, day, dusk and night palettes and the
+  film grain. Cached sprites; the snag and boulder states are part of their sprite versions.
+- Its own calm music mood in `SONGS` and an ambience of surf on sand and gulls.
+- Seen from the sea in the far layer, so it is something on the horizon from the harbor.
+
+#### Coral stone uses in this version
+
+| What | Recipe | Notes |
+|---|---|---|
+| Coral planter (furniture, plant slot, comfort 3) | 4 coral stone, 1 kelp | Crafted at the workbench |
+| Stone lantern (furniture, small slot, comfort 3, light) | 3 coral stone, 1 sea glass | Crafted at the workbench |
+| Marisol's fallback stock | 10 coins each | Like the other basics |
+| Daily requests | 3 to 5 coral stone | Only once the islet has been visited |
+| Sell price | 3 coins | Low on purpose: it is worth more used |
+
+No existing cost changes. Later versions give it weight: the Furnace (0.8) and raft paving and
+garden beds (0.9).
+
+#### Interface, save and verification
+
+- **Saved fields:** `S.islet` = `{ seen, snags: {id: {day, left}}, rocks: {id: {day, left}},
+  glints: {day, taken: []}, pool }`; coral stone lives in `S.items` like the others. Old saves get
+  the defaults from `newState()`; `readSaveCode()` validates `S.islet`. Add cases to
+  `tests/02-save-migration.test.js` and `tests/10-save-transfer.test.js`.
+- **Tutorial:** one-time tips for the first hook pull, the first boulder and the first visit
+  (`tips()`); the objective points to the islet once after the hook is learned.
+- **Phone and PC:** every target has a generous hit radius on a phone in portrait and landscape; the
+  big button never swaps to Board (the Kettle button stays put, as in 0.7.2.3).
+- **Economy:** `npm run sim:economy` before and after. Gathering counts per day stay about the same,
+  so milestone days (first harvest, engine, sprinkler, Beacon One) should move by no more than one
+  day; coral stone is required by no existing milestone.
+- **Content targets:** crafting 15 → 17, furniture +2; people, fish and festivals unchanged.
+- **Tests:** a new `tests/27-gathering.test.js`: hold and release in each band, the slip spends
+  nothing, Relaxed, clean-cut extras, three chips split a boulder, scraper upgrades, renewals by
+  dawn, islet entry and exit by tap and keyboard, phone sizes, reload, Reduce motion, the day
+  summary line. A performance case for the islet scene (budget 2,400).
+
+#### Build checkpoints
+
+1. **Played actions at the existing sea sources**, the Bag flight and the day's gathering line.
+2. **Coral stone**, the two crafts, requests, fallback stock, saved fields and migration.
+3. **Gullrest Islet**: place, walking, snags, boulders, glints, tide pool, art, music and tips.
+4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
+   and the owner's go.
+
 ### Processing
 
 | Machine | Unlocks at | Makes | Time |
