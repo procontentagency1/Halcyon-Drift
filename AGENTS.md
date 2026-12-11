@@ -105,7 +105,9 @@ js/                   the game, split by topic; loaded in file-name order
   10-dive.js          the fishing mini-game
   11-cabin.js         inside the cabin: walking, taps, decorating, comfort
   11b-boardwalk.js    promenade movement, interactions and shore save migration
+  11d-islet.js        0.7.3 Gullrest Islet: a variant of the shore scene, snags, boulders, glints, tide pool
   11c-draw-shore.js   cached promenade and lagoon art, illustrated service panels
+  12f-gather.js       0.7.3 played gathering: hook pull, sickle sweep, Bag flight, day line
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
   12c-surprises.js    0.5.2 weather, events, mailbox, Penny, Rusty and playtest tools
@@ -150,6 +152,7 @@ tests/                browser tests (Playwright); run with `npm test`
   24-year-one         crops, shop, galley, requests, sources and save transfer
   25-boardwalk        shore entry and exit, touch walking, reload, stall and furniture
   26-harbor-materials  eight seeded materials, wear, day/night palette and clipping
+  27-gathering        0.7.3 hook pull, sickle sweep, coral stone, Gullrest Islet
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 AGENTS.md             this file
@@ -374,6 +377,7 @@ only to see which checks ran.
   his breakfast does not add a second action button).
 - The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
 - The 0.7.2.2 release suite passed **642 checks across 27 files** with no failures.
+- The 0.7.3 release suite is recorded in `CHANGELOG.md` and `HANDOFF.md`.
 - The 0.7.2.3 release suite passed **642 checks across 27 files** with no failures.
 - Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
   1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge

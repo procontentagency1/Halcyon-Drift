@@ -11,8 +11,12 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-0.7.3 Hands-on gathering, in progress (spec: `docs/design/homestead.md`). Every material, tool, recipe,
-price and save stays; each piece now comes from a short played action that can never fail you.
+Nothing yet.
+
+## 0.7.3 Hands-on gathering (December 2026)
+
+Spec: `docs/design/homestead.md`. Every material, tool, recipe, price and save stays; each piece now
+comes from a short played action that can never fail you.
 
 ### Added
 
@@ -40,6 +44,8 @@ price and save stays; each piece now comes from a short played action that can n
 ### Changed
 
 - Near a gathering spot the gather button is the big one and Cast is one press away on the small one.
+- Anchored at the islet, the second button reads "Go ashore" (short, so it clears the Bag).
+- The Build plan was renumbered: festivals are 0.7.4, Beacon Two 0.7.5, the Journal 0.7.6.
 
 ## 0.7.2.3 One harbor (December 2026)
 
