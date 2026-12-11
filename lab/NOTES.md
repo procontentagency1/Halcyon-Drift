@@ -7,20 +7,20 @@ Buka motion.html bersama motion.js. Ketuk pot dua kali dengan jeda sampai geraka
 - idle ↔ walk. Langkah mengikuti jarak, putar badan dan gerak susulan mengikuti waktu. Ketuk menyusun rute walk → climb → walk, dengan door saat melintasi pintu. Ketukan selama animasi disimpan sampai selesai. Di buritan, cross → climb → board menghubungkan dua lantai.
 - prep → air → land → idle. Lantai bisa ditembus saat naik. Dari lantai atas bisa lompat ke atap. Jatuh atau terjun → air → splash → swim → climb → board → shake → idle.
 - door, harvest, water kembali ke idle. Saat pintu terbuka, dinding depan memudar. Aksi bergantian tanpa inventaris atau perubahan tanaman.
-- Setelan speed 40 u/dtk, height 54 u, sway 0,55, lag 0,75. Panjat 34 u/dtk. Lari kecil memakai langkah 11,5 ± 0,55 u dan lutut bersendi. Kaki depan mengikuti fase langkah atau bergantian saat lompat di tempat. Reduce motion mengikuti preferensi OS saat dibuka, tinggi 48%, tanpa persiapan, deformasi, ayunan atau gerak susulan. Kamera tidak mengikuti busur lompat.
+- Setelan speed 40 u/dtk, height 54 u, sway 0,55, lag 0,75. Panjat 34 u/dtk. Langkah rata-rata sekitar 11,65 u dengan variasi hingga 1,32 u. Kaki menapak selama 40% siklus, lalu tumit naik dan lutut menekuk. Badan condong sekitar 4°, kepala mengimbangi putaran dada. Bahu dan siku berayun dengan selisih fase. Kaki depan mengikuti fase langkah atau bergantian saat lompat di tempat. Reduce motion mengikuti preferensi OS saat dibuka, tinggi 48%, tanpa persiapan, deformasi, ayunan atau gerak susulan. Kamera tidak mengikuti busur lompat.
 - Antisipasi 65 ms. Percepatan naik 1.200 dan turun 2.250 u/dtk². Pada tinggi 54 u, naik 300 ms lalu turun 219 ms ke lantai asal. Laju horizontal saat melompat sambil berlari 1,65×. Pendaratan 140 ms menyerap benturan lewat lutut dan meneruskan langkah jika arah ditahan.
 - Skala dasar min(lebar/480, tinggi/360). Di layar sempit, ruang ekstra memperlihatkan langit dan laut. Zoom 1× di 390×844 memberi 0,8125 px/u. Awal 1,45× tegak dan 1,15× miring/PC. Karakter sekitar 40 u atau 47 px di HP tegak saat dibuka.
 
 ## Biaya
 
-Chromium 156 headless tanpa GPU, 390×844, DPR 2 dibatasi 1,5 untuk canvas, CPU 4× lebih lambat via CDP. Rute ke pot, 217 frame setelah pemanasan. Durasi callback rata-rata 6,65 ms (p95 12,7 ms). Jeda rAF rata-rata 28,26 ms (p95 50 ms), sekitar 35 fps. Target 60 fps belum tercapai di simulasi ini. Uji lagi di HP fisik.
+Chromium 156 headless tanpa GPU, 390×844, DPR 2 dibatasi 1,5 untuk canvas, CPU 4× lebih lambat via CDP. Rute ke pot, 240 frame setelah pemanasan. Durasi callback rata-rata 6,31 ms (p95 12,4 ms). Jeda rAF rata-rata 25,55 ms (p95 49,9 ms), sekitar 39 fps. Target 60 fps belum tercapai di simulasi ini. Uji lagi di HP fisik.
 
-Hitungan metode Canvas 2D per frame setelah cache hangat, tanpa setter properti. Diam 83 di layar, jalan 83 di layar + 97 pada sprite. Dua drawImage karakter sudah termasuk, masing-masing untuk tubuh penuh dan pantulan. Pembuatan cache, efek aksi dan resize menambah biaya.
+Hitungan metode Canvas 2D per frame setelah cache hangat, tanpa setter properti. Diam 83 di layar, jalan 83 di layar + 103 pada sprite. Dua drawImage karakter sudah termasuk, masing-masing untuk tubuh penuh dan pantulan. Pembuatan cache, efek aksi dan resize menambah biaya.
 
 ## Pemindahan
 
 1. Ambil floors, entrances, pembuat rute dan update(dt). Kaki memakai koordinat lokal Kettle dengan y dunia 252 + y lokal. Ganti tombol lab dengan input game. Jalankan dt dalam detik dengan sublangkah maksimal 1/120 dtk.
-2. Panggil pose() sekali. Teruskan ke drawPerson2(c,x,y,dir,pose) atau gunakan sprite(pose) untuk dua lintasan. Titik kaki di (40,52) pada bidang 80×64. Balik sumbu Y dengan skala −0,5 untuk pantulan. Cache pose diam dan badan harus dibersihkan saat palet atau aksesori berubah.
+2. Panggil pose() sekali. Teruskan ke drawPerson2(c,x,y,dir,pose) atau gunakan sprite(pose) untuk dua lintasan. Titik kaki di (40,52) pada bidang 80×64. Balik sumbu Y dengan skala −0,5 untuk pantulan. Cache pose diam, kepala dan badan harus dibersihkan saat palet atau aksesori berubah.
 3. Hubungkan calm ke CALM dan MO, serta doors ke opasitas fasad game. Pertahankan kamera dan seni kapal game.
 
 Asumsi lab memakai palet bawaan personRaw tanpa aksesori opsional, atap bisa dijalani x −86…12, pintu rumah kaca di x −39. Perjalanan pulang dari air otomatis. Panen dan siram juga bisa dicoba jauh dari pintu. Setelan sementara sampai halaman dimuat ulang.

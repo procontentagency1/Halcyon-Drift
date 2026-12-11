@@ -218,10 +218,11 @@ const MOT_lab = (() => {
   let lead = 1;
   function launch(dive) {
     const run = horizontal() || (abs(p.v) > 4 ? sign(p.v) : 0);
-    lead = run ? (sin(p.phase) >= 0 ? 1 : -1) : -lead;
+    lead = run ? (cos(p.phase + 0.7) >= 0 ? 1 : -1) : -lead;
     p.v = 0;
     const h = dive ? (calm ? 2 : 5) : cfg.height * (calm ? 0.48 : 1);
     air = {
+      running: !!run || dive,
       apex: p.y - h,
       rise: Math.sqrt((2 * h) / ascent),
       dive,
@@ -300,7 +301,7 @@ const MOT_lab = (() => {
       if ((p.state === 'prep' || p.state === 'land') && dx && inside < 0) {
         const [lo, hi] = floors[p.f];
         const x = clamp(p.x + dx * cfg.speed * dt, lo, hi);
-        p.phase += (abs(x - p.x) * PI) / 11.5;
+        p.phase += (abs(x - p.x) * PI) / strideLength();
         p.x = x;
         face(dx);
       }
@@ -369,7 +370,7 @@ const MOT_lab = (() => {
         }
         x = clamp(x, inside === 0 ? 103 : a, inside === 2 ? -39 : b);
         // Vary stride gently with distance, independent of frame rate.
-        p.phase += (abs(x - p.x) * PI) / (11.5 + 0.55 * sin(p.phase * 0.37));
+        p.phase += (abs(x - p.x) * PI) / strideLength();
         state(x !== p.x ? 'walk' : 'idle');
         p.x = x;
       }
@@ -387,6 +388,46 @@ const MOT_lab = (() => {
     p.lag = approach(p.lag, p.amount * p.dir, 7, dt);
   }
 
+  // One cycle per foot. During stance the boot moves back at deck speed.
+  // Hermite curves match velocity at toe-off, heel recovery and contact.
+  function arc(u, start, end, v0, v1) {
+    return start + u * (v0 + u * (3 * (end - start) - 2 * v0 - v1 + u * (2 * (start - end) + v0 + v1)));
+  }
+  function foot(phase, stride, energy) {
+    const t = phase - Math.floor(phase);
+    const travel = (2 * stride) / 1.36;
+    const span = 0.2 * travel;
+    if (t < 0.4) {
+      const roll = clamp((t - 0.29) / 0.11, 0, 1);
+      return { x: span - travel * t, y: 0.94 * roll * roll, pitch: 0.35 * roll * roll };
+    }
+    if (t < 0.6) {
+      const u = (t - 0.4) / 0.2;
+      return {
+        x: arc(u, -span, -4.45, -travel * 0.2, 2),
+        y: arc(u, 0.94, 4.4 * energy, 3, 0),
+        pitch: arc(u, 0.35, 0.99, 1, 0)
+      };
+    }
+    if (t < 0.91) {
+      const u = (t - 0.6) / 0.31;
+      return {
+        x: arc(u, -4.45, span + 0.72, 3.1, 0),
+        y: arc(u, 4.4 * energy, 1.12, 0, -4.1),
+        pitch: arc(u, 0.99, -0.18, 0, 0)
+      };
+    }
+    const u = (t - 0.91) / 0.09;
+    return {
+      x: arc(u, span + 0.72, span, 0, -travel * 0.09),
+      y: arc(u, 1.12, 0, -1.19, -0.4),
+      pitch: -0.18 * (1 - u)
+    };
+  }
+
+  function strideLength() {
+    return 11.65 + 0.9 * sin(p.phase * 0.31) + 0.42 * sin(p.phase * 0.74);
+  }
   function pose() {
     const s = p.state,
       a = p.amount,
@@ -396,7 +437,7 @@ const MOT_lab = (() => {
       lag = calm ? 0 : cfg.lag * p.lag * p.dir;
     const flying = s === 'air';
     const rise = flying ? clamp(1 - t / air.rise, 0, 1) : 0;
-    const drop = flying ? clamp((t - air.rise) / 0.195, 0, 1) : 0;
+    const drop = flying ? clamp((t - air.rise) / 0.195, 0, 1) : s === 'land' ? 1 : 0;
     const tuck = flying ? 1 - rise - drop : 0;
     const landing = s === 'land' ? clamp(t / length.land, 0, 1) : 0;
     const brace = calm
@@ -407,9 +448,24 @@ const MOT_lab = (() => {
           ? air.impact * (landing < 0.24 ? 0.55 + landing * 1.875 : ((1 - landing) / 0.76) ** 2)
           : 0;
     const jog = flying ? 0 : a * (1 - clamp(brace, 0, 1));
-    const drive = flying ? (calm ? 0.42 : 1) : 0;
+    // Unfold through takeoff and keep the trailing leg behind until contact.
+    const unfold = flying ? clamp(t / 0.085, 0, 1) : 0;
+    const recovery = s === 'land' ? (1 - clamp(landing / 0.46, 0, 1)) ** 2 : 0;
+    const drive = (calm ? 0.42 : 1) * (flying ? 0.32 + 0.68 * unfold : recovery * 0.56);
+    const running = drive && air.running;
+    const sweep = flying ? sin(PI * Math.min(1, t / (air.rise + 0.1))) : 0;
     const rhythm = sin(p.phase * 0.47);
-    const stride = jog * (1 + 0.065 * rhythm);
+    const energy = 1 + 0.12 * rhythm + 0.07 * sin(time * 2.3);
+    const cycle = p.phase / (2 * PI);
+    const push = cos(2 * p.phase - 1.35);
+    const swing = cos(p.phase + 0.44);
+    const armPower = jog * (0.92 + 0.12 * sin(time * 2.7) + 0.08 * rhythm + 0.18 * (jog - abs(p.lag)));
+    const compression = 0.34 + 0.57 * push;
+    const lean =
+      (calm ? 0.035 : 0.074) * jog +
+      0.22 * brace +
+      drive * (0.07 + 0.09 * tuck + 0.24 * drop) +
+      sway * (0.028 * jog * rhythm + 0.08 * (jog - p.lag * p.dir));
     const climb = s === 'climb',
       swim = s === 'swim' || s === 'splash';
     const idle = s === 'idle' && a < 0.005 && abs(lag) < 0.005 && !p.turn;
@@ -420,14 +476,20 @@ const MOT_lab = (() => {
       blink: time % 4.7 < 0.14,
       look: idle && t % 8 > 5.6 && t % 8 < 6.9,
       br: idle ? Math.round(breathe * 10) / 10 : breathe * (1 - a) - a * cos(p.phase) ** 2 * 0.34 * sway,
-      step: sin(p.phase) * stride,
+      feet: [foot(cycle + 0.5, strideLength(), energy), foot(cycle, strideLength(), energy)],
+      sink: brace * 2.85 + jog * (calm ? 0.28 : compression),
+      shoulder: swing * armPower,
+      elbow: armPower * cos(p.phase - 0.12),
+      counter: calm ? 0 : -lean * 0.7 + 0.025 * jog * sin(time * 3.1),
       jog,
       brace,
       drive,
+      reachBack: running ? 1 : 0.68,
+      pump: drive * (0.48 + 0.78 * sweep) * (running ? 1 : 0.73),
       lead,
       drop,
       tuck,
-      lift: cos(p.phase) * stride,
+
       reach: climb ? sin(p.phase) : 0,
       climb,
       swim,
@@ -436,13 +498,9 @@ const MOT_lab = (() => {
       pour: s === 'water' ? progress : 0,
       bucket: s === 'water',
       open: s === 'door' ? progress : 0,
-      lean:
-        (calm ? 0.09 : 0.225) * jog +
-        0.41 * brace +
-        drive * (0.15 + 0.18 * tuck + 0.36 * drop) +
-        sway * (0.035 * jog * rhythm + 0.1 * (jog - p.lag * p.dir) + shake * 0.16),
+      lean: lean + sway * shake * 0.16,
       turn: calm ? 1 : 1 - 0.38 * sin((PI * p.turn) / 0.19),
-      trail: lag + (rise - 1.25 * drop) * (calm ? 0 : cfg.lag),
+      trail: lag + (rise - 1.25 * drop * (flying ? 1 : recovery)) * (calm ? 0 : cfg.lag),
       shake
     };
   }
@@ -489,28 +547,28 @@ const MOT_lab = (() => {
     c.lineWidth = 0.5;
     // Solve knee position from hip and ankle. The heel folds behind the
     // runner while the support boot stays flat through compression.
-    const sink = m.brace * 3.45 + m.jog * 0.85;
+    const sink = m.sink;
     for (const i of [-1, 1]) {
       const forward = i === m.lead;
-      const swing = Math.max(0, i * m.lift);
+      const foot = m.feet[i > 0 ? 1 : 0];
       const ankleX =
-        i * m.step * 3.85 -
-        swing * 1.25 +
-        i * m.brace * 1.45 +
-        m.drive * (forward ? 3.7 - 2.5 * m.drop : -4.9 + 1.3 * m.tuck) +
+        m.jog * foot.x +
+        i * m.brace * 1.65 +
+        m.drive * m.reachBack * (forward ? 3.7 - 2.5 * m.drop : -4.9 + 1.3 * m.tuck) +
         (m.climb ? 1.8 : 0) +
         m.stroke * i * 2;
       const lift =
-        swing * 2.9 +
+        m.jog * foot.y +
         (m.climb ? 2.6 + i * m.reach * 2.5 : 0) +
         m.drive * (forward ? 3.7 + 1.8 * m.tuck - 3.55 * m.drop : 1.45 + 2.5 * m.tuck + 2 * m.drop);
       const ankleY = 7.2 - lift - sink;
       const angle = Math.atan2(ankleX, ankleY);
-      const knee = Math.acos(clamp(Math.hypot(ankleX, ankleY) / 7.2, 0, 1));
-      const segment = Math.max(3.6, Math.hypot(ankleX, ankleY) / 2);
+      const reach = Math.hypot(ankleX, ankleY);
+      const knee = Math.acos(clamp(reach / 7.2, 0, 1));
+      const segment = Math.max(3.6, reach / 2);
       const color = i < 0 ? denimS : denim;
       c.save();
-      c.translate(i * 1.55, -9.2 + sink);
+      c.translate(i * (1.55 - 1.2 * m.jog - 0.77 * m.drive), -9.2 + sink);
       c.rotate(-angle - knee);
       box(c, -1.45, -0.4, 2.9, segment + 1.4, color, 0.9);
       c.translate(0, segment);
@@ -519,7 +577,7 @@ const MOT_lab = (() => {
       c.fillStyle = '#6f8fc4';
       c.fillRect(-1.45, segment - 1.4, 2.9, 1.1);
       c.translate(0, segment);
-      c.rotate(angle - knee + swing * 0.45 + m.drive * (forward ? -0.2 + 0.52 * m.drop : 0.75));
+      c.rotate(angle - knee + m.jog * foot.pitch + m.drive * (forward ? -0.2 + 0.52 * m.drop : 0.75));
       box(c, -1.7, -0.4, 4.65, 2.3, boot, 0.65);
       c.fillStyle = '#3a2520';
       c.fillRect(-1.7, 1.3, 4.65, 0.6);
@@ -530,15 +588,20 @@ const MOT_lab = (() => {
     c.translate(0, 9);
     function arm(i) {
       c.save();
-      c.translate(i * 3.65, -16.7 + br);
+      // The shoulders rotate across the ribcage opposite the planted hip.
+      c.translate(
+        i * (3.65 - 2.45 * m.jog - 1.55 * m.drive) - i * m.shoulder * 0.88,
+        -16.7 + br - 0.31 * i * m.shoulder
+      );
       c.rotate(
         m.climb
           ? -i * (2.12 + i * 0.96 * m.reach)
           : m.swim
             ? -i * (1.4 + 0.7 * i * m.stroke)
-            : i * m.step * 0.68 +
-              0.21 * m.jog +
-              m.drive * ((i === m.lead ? 1.12 : -1.12) * (1 - m.drop) + 0.94 * m.drop) +
+            : i * m.shoulder * 0.88 +
+              0.28 * m.jog +
+              m.pump * (i === m.lead ? 1 : -1) * (1 - m.drop) +
+              0.94 * m.drive * m.drop +
               (i < 0 ? 0.96 : -0.49) * m.brace -
               i * m.shake * 0.7 -
               (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5)
@@ -546,7 +609,15 @@ const MOT_lab = (() => {
       box(c, -1.25, -0.2, 2.5, 3.7, i > 0 ? shirt : shirtS);
       box(c, -1.35, 2.9, 2.7, 1.1, '#f6c873');
       c.translate(0, 4);
-      c.rotate(m.climb ? -i * 0.4 : -0.82 * m.jog - m.drive * (0.84 - 0.55 * m.drop) - 0.28 * m.brace);
+      c.rotate(
+        m.climb
+          ? -i * 0.4
+          : -1.03 * m.jog +
+              0.36 * i * m.elbow -
+              m.drive * (0.53 - 0.33 * m.drop) -
+              0.41 * m.pump -
+              0.28 * m.brace
+      );
       box(c, -1, 0, 2, 3.6, i > 0 ? skin : skinS);
       c.fillStyle = skin;
       circ(c, 0, 4, 1.15);
@@ -564,17 +635,26 @@ const MOT_lab = (() => {
     arm(-1);
     // Keep breathing continuous. Quantize only subpixel cloth and hair offsets.
     const trail = Math.round(m.trail * 4) / 4;
-    const key = [trail, blink, m.look].join('/');
-    if (!bodies.has(key)) {
-      const part = surface(24, 26, 6);
-      part.translate(12, 32);
-      part.lineWidth = 0.5;
-      part.strokeStyle = L;
-      part.lineJoin = part.lineCap = 'round';
-      paintBody(part, trail);
-      bodies.set(key, part.canvas);
+    function layer(cache, key, paint) {
+      if (!cache.has(key)) {
+        const part = surface(24, 26, 6);
+        part.translate(12, 32);
+        part.lineWidth = 0.5;
+        part.strokeStyle = L;
+        part.lineJoin = part.lineCap = 'round';
+        paint(part, trail);
+        cache.set(key, part.canvas);
+      }
+      c.drawImage(cache.get(key), -12, -32 + br, 24, 26);
     }
-    c.drawImage(bodies.get(key), -12, -32 + br, 24, 26);
+    layer(bodies, trail, paintBody);
+    // Keep gaze level as the chest pitches. Pivot just above the scarf.
+    c.save();
+    c.translate(0, -19 + br);
+    c.rotate(m.counter);
+    c.translate(0, 19 - br);
+    layer(heads, [trail, blink, m.look].join('/'), paintHead);
+    c.restore();
     function paintBody(c, trail) {
       c.save();
       c.translate(-trail * 0.48, 0);
@@ -664,9 +744,10 @@ const MOT_lab = (() => {
         c.fillRect(-0.4, -19, 0.7, 1.8);
         c.fillRect(1.6, -19.2, 0.7, 1.8);
       }
-      // head
-      const hy = -23.6;
       c.restore();
+    }
+    function paintHead(c, trail) {
+      const hy = -23.6;
       c.save();
       if (m.look) c.scale(-1, 1);
       c.fillStyle = skin;
@@ -770,7 +851,8 @@ const MOT_lab = (() => {
 
   // Quantized idle poses are reusable. Live poses are drawn once for both passes.
   const cache = new Map(),
-    bodies = new Map();
+    bodies = new Map(),
+    heads = new Map();
   function surface(w, h, scale) {
     const el = document.createElement('canvas');
     el.width = Math.ceil(w * scale);
