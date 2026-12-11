@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 11 December 2026** (0.7.2.3 release: one harbor in both views, the other buildings rebuilt, a fixed Kettle button; next, 0.7.3 Hands-on gathering, whose spec the owner approved).
+**Last updated: 11 December 2026** (0.7.3 Hands-on gathering is built and waiting for the owner's phone check; 0.7.2.3 is the released version).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -63,7 +63,7 @@ A prompt to build the next version:
 - **Plans first, then one release per version.** Big ideas get a short plan with options, pros and
   risks, and a recommendation. Once agreed, each version gets a spec, then is built in parts that are
   internal checkpoints (tests green before the next part), and released once for the owner to play on
-  a phone. The owner plays midway only in 0.7.4 (the first quiet town on the ring), 0.8 (cave
+  a phone. The owner plays midway only in 0.7.5 (the first quiet town on the ring), 0.8 (cave
   prototype) and 0.9 (walkable homestead). Small fixes go into the next version unless they block play (decided 8 December
   2026; `docs/DESIGN.md`, One version, one release).
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
@@ -100,15 +100,27 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.3 Hands-on gathering (spec approved by the owner, 11 December 2026).** The owner found gathering
-at sea too easy and flat. The spec is in `docs/design/homestead.md` (Hands-on gathering spec): keep
-every material, tool, recipe and save; make each piece a short played action (hook pull with a
-tension arc, sickle sweep, scraper chip), add coral stone and Gullrest Islet west of the harbor at
-about x = 100 (west is stone, east is wood, kelp and the beacon). **First step of the next
-conversation:** renumber the Build plan in `docs/DESIGN.md` and every version reference in the docs
-(festivals and year-one writing move from 0.7.3 to 0.7.4, Beacon Two to 0.7.5, and so on; about 100
-references, so do it carefully with `grep -rn "0\.7\.[345]" docs/`), and rename the saved festival
-branch's plan accordingly (`work/0.7.3-festivals` keeps its name). Then build the spec's four parts.
+**0.7.3 Hands-on gathering (in progress, 11 December 2026).** Spec: `docs/design/homestead.md`
+(Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
+festivals and year-one writing are now **0.7.4**, Beacon Two **0.7.5**, the Journal **0.7.6** (the old
+decision-log entries keep the numbers they were written with). Built so far, on branch
+`claude/halcyon-drift-0-7-3-7x3cfq`:
+
+1. **Played actions at sea** (`js/12f-gather.js`): the hook pull (hold, let go in the green, gold for a
+   clean pull; Relaxed = all green; tap mode for taps on the picture) and the sickle sweep (tap at the
+   top of the sway). The gather button is now the big button near a source; Cast is the small one.
+   The Bag flight (`bagFly`) and the day-summary line (`S.td.gath`).
+2. **Coral stone** (`coralstone` in `ITEMS`, two crafts, requests of 3 to 5 once `S.islet.seen`,
+   `S.islet` saved and validated by `validIslet`).
+3. **Gullrest Islet** (`js/11d-islet.js`): a variant of the shore scene (`S.shore.berth === 'islet'`),
+   sixth stop on the ring bar and chart (`SEA_STOPS`, `x: 100`), Wade ashore through `actions()`, three
+   snags, four boulders, daily glints, a tide pool, its own song and sea landmark.
+
+**Still to do before release:** the full suite after the last change, the economy simulator
+(`npm run sim:economy`) before and after, phone screenshots for the owner, the owner's go, then the
+release steps in `AGENTS.md` (version bump everywhere, `CHANGELOG.md`, this file). Not yet built from
+the spec: a tide-pool crab line check with the owner (`docs/WRITING.md`), more islet art (string of
+gulls on the sand are static; no night glow), the islet's far view is a simple silhouette.
 
 **0.7.2.3 (11 December 2026).** One harbor for both views: the sea view draws the promenade's buildings
 from `HARBOR_PACK` (`sea` positions, `drawSeaHarborRow` in `js/11c-draw-shore.js`, tiles repainted every
@@ -142,7 +154,7 @@ and 324 at the square at night (budget 2,400 per scene). The full browser suite 
 across 27 files. The economy simulator passed for all nine year-one runs. Touch and keyboard were
 checked at all 12 promenade destinations in Chromium. Physical-phone play remains an owner check.
 
-The 0.7.3 checkpoint is `7142904` on `work/0.7.3-festivals`. Adapt its venue data, Night Stall
+The festival checkpoint (now 0.7.4) is `7142904` on `work/0.7.3-festivals`. Adapt its venue data, Night Stall
 access, scene staging and test fixtures to the new promenade before continuing the feature work.
 Use the shared place IDs in `js/03f-shore-data.js` and keep the festival runtime separate from
 the promenade release. Use `square` at the east end for Flower Festival, the harbor lanterns
@@ -187,10 +199,10 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
-| **0.7.3 (next)** | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| 0.7.4 (renumber the rest) | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
-| 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
+| **0.7.3 (in progress)** | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
+| 0.7.4 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.5 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
+| 0.7.6 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
 | 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
 | 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
@@ -262,7 +274,7 @@ feedback on the new economy is still open.
   Format and diff checks passed. The phone views were checked in Chromium emulation. The GitHub
   Pages deployment of release commit `8f01de8` succeeded, and browser verification found alpha 0.6.3
   in Settings with no startup errors.
-- **Before 0.7.3** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
+- **Before 0.7.4** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
   seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
   story's conflicts in Vision to 1.0, and show the owner a sample.
 - **0.6.0 was one large release at the owner's request**, including some of the owner's own garden
@@ -271,7 +283,7 @@ feedback on the new economy is still open.
 
 **Exploration plan.** The ring sea is built in two steps (`docs/design/sea.md`, The chart: one ring
 of sea). **0.6.3** established the home waters with its five stops, the ring bar and the
-building fog at both ends. **0.7.4** adds the right arc to quiet Hush Atoll and its waking with Beacon
+building fog at both ends. **0.7.5** adds the right arc to quiet Hush Atoll and its waking with Beacon
 Two, one optional tidal cave and Throttle Up; the owner plays it midway. Keep the cave optional for
 story progress and check on a phone that the ring bar, the fog, the landmark, the dock and the
 safe high-tide alternative are easy to understand. Tune travel time, fuel use, tide timing and controls

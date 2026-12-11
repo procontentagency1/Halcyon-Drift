@@ -9,6 +9,10 @@ const nightStallHours = () => '5 PM–midnight';
 
 function shorePosition(data) {
   const shore = data.shore;
+  if (shore?.berth === 'islet')
+    return Number.isFinite(shore.x) && Math.abs(data.boatX - ISLET.x) <= ISLET.reach
+      ? { berth: 'islet', floor: 'promenade', x: clamp(shore.x, 0, ISLET.end) }
+      : null;
   if (!shore || shore.berth !== 'harbor' || !shoreAtBerth(data.boatX) || !Number.isFinite(shore.x)) return null;
   let x = shore.x;
   if (shore.floor === 'upper') x = SHORE_PLACES.square;
@@ -23,6 +27,9 @@ function shorePosition(data) {
 function validShoreSave(data) {
   return (
     (data.shore == null ||
+      (data.shore.berth === 'islet' &&
+        Number.isFinite(data.shore.x) &&
+        Math.abs(data.boatX - ISLET.x) <= ISLET.reach) ||
       (data.shore.berth === 'harbor' &&
         ['pier', 'upper', 'promenade'].includes(data.shore.floor) &&
         Number.isFinite(data.shore.x) &&
@@ -60,10 +67,11 @@ function stepAshore() {
   save();
 }
 function boardKettle() {
+  const fromIslet = isletOn();
   cancelShoreWalk();
   S.shore = null;
   scene = 'sea';
-  B.docked = true;
+  B.docked = !fromIslet;
   B.v = 0;
   for (const key in I) I[key] = 0;
   camX = seaCameraX();
@@ -100,6 +108,7 @@ function shoreResidentX(id) {
   );
 }
 function shorePoints() {
+  if (isletOn()) return isletPoints();
   const points = SHORE_POINTS.filter(p => !p.show || p.show());
   for (const id of SHORE_NEIGHBORS.filter(npcAwake))
     points.push({
@@ -114,6 +123,7 @@ function shorePoints() {
 // The action buttons only offer what is in reach, nearest first. Boarding has its own fixed button
 // (the Cabin button's place, labelled Kettle), so the big button never swaps to it (owner, 0.7.2.3).
 function shoreActions() {
+  if (isletOn()) return isletActions();
   return shorePoints()
     .filter(p => p.id !== 'board' && Math.abs(p.x - S.shore.x) <= SHORE_REACH)
     .sort((a, b) => Math.abs(a.x - S.shore.x) - Math.abs(b.x - S.shore.x));
@@ -144,7 +154,7 @@ function updateShore(dt) {
   const remaining = walk.target === null ? 0 : walk.target - shore.x;
   const motion = steering * WALK * dt || Math.sign(remaining) * Math.min(Math.abs(remaining), WALK * dt);
   const oldX = shore.x;
-  shore.x = clamp(oldX + motion, 0, SHORE_END);
+  shore.x = clamp(oldX + motion, 0, shoreEnd());
   walk.moving = oldX !== shore.x;
   if (walk.moving) {
     walk.dir = Math.sign(motion);
@@ -162,10 +172,11 @@ function updateShore(dt) {
     cancelShoreWalk();
     if (target) target.run();
   }
+  if (scene === 'shore' && isletOn()) isletUpdate();
   if (scene === 'shore') {
     const target = shoreCameraTarget();
     shoreCamera = CALM ? target : lerp(shoreCamera, target, 1 - Math.exp(-dt * 6));
-    shoreCamera = clamp(shoreCamera, 0, Math.max(0, SHORE_END - VW / shoreZoom()));
+    shoreCamera = clamp(shoreCamera, 0, Math.max(0, shoreEnd() - VW / shoreZoom()));
   }
 }
 function shoreTap(px, py) {
@@ -179,7 +190,7 @@ function shoreTap(px, py) {
   const target = candidates.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
   cancelShoreWalk();
   if (target || Math.abs(y - SHORE_Y) <= 30) {
-    SHORE_WALK.target = clamp(target?.x ?? x, 0, SHORE_END);
+    SHORE_WALK.target = clamp(target?.x ?? x, 0, shoreEnd());
     SHORE_WALK.follow = target?.id ?? null;
   }
 }

@@ -277,6 +277,23 @@ const AU = (() => {
   }
   // ---- songs (one per mood; the HUD names them) ----
   const SONGS = {
+    // Gullrest Islet (0.7.3): slow, warm and a little salty, with space between the notes
+    islet: {
+      bpm: 60,
+      ch: [
+        [43, 55, 59, 62, 66],
+        [48, 55, 60, 64, 67],
+        [45, 57, 60, 64, 69],
+        [47, 54, 59, 62, 66]
+      ],
+      sc: [0, 2, 4, 7, 9],
+      key: 69,
+      pl: 0.2,
+      v: 'kal',
+      pad: 0.03,
+      cut: 1500,
+      bass: 0.085
+    },
     stall: {
       bpm: 68,
       ch: [
@@ -412,6 +429,7 @@ const AU = (() => {
   function mood() {
     if (scene === 'dive') return 'dive';
     if (scene === 'cabin') return 'cabin';
+    if (scene === 'shore' && isletOn()) return 'islet';
     if (scene === 'shore' && nightStallOpen()) return 'stall';
     if (scene === 'sea' && Math.abs(S.boatX - LAGOON_X) < 160) return 'lagoon';
     const h = (S.time / 60) % 24;
@@ -518,7 +536,7 @@ const AU = (() => {
     }
     if ((birdT -= dt) <= 0) {
       birdT = 5 + R() * 12;
-      if (P.li < 0.3 && sea) {
+      if (P.li < 0.3 && (sea || (scene === 'shore' && isletOn()))) {
         const pn = R() * 1.6 - 0.8,
           n = 2 + Math.floor(R() * 3),
           b0 = 2300 + R() * 900;
@@ -588,6 +606,9 @@ const AU = (() => {
         );
         break;
       }
+      case 'islet': // arriving at Gullrest: two soft gull-like notes
+        [76, 79].forEach((note, i) => tone(o, hz(note), t + i * 0.14, { a: 0.01, dec: 0.22, g: 0.025 }));
+        break;
       case 'ringFog':
         burst(o, t, { f: 950, q: 0.7, a: 0.12, dec: 0.34, g: 0.045, f2: 430, white: true });
         break;

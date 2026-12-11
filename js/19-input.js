@@ -62,7 +62,7 @@ let fishingPress = false;
 el.act.addEventListener('pointerdown', e => {
   fishingPress =
     (scene === 'dive' && (D.state === 'bite' || D.state === 'reel')) ||
-    (scene === 'sea' && !paused && !!actions()[0]?.hold);
+    ((scene === 'sea' || scene === 'shore') && !paused && !!actions()[0]?.hold);
   if (!fishingPress) return;
   e.preventDefault();
   I.act = 1;

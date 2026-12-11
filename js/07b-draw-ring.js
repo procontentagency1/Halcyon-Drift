@@ -25,7 +25,83 @@ function ringBoarded(c, x, y, w, h) {
   }
 }
 
+/* Gullrest Islet from the sea: a low sandy islet with its pink rock arch, boulders and driftwood snags. */
+function paintRingIslet(c) {
+  ringStone(
+    c,
+    [
+      [-126, 0],
+      [-100, -7],
+      [-60, -10],
+      [-10, -9],
+      [50, -10],
+      [100, -7],
+      [128, 0]
+    ],
+    '#ead4a6'
+  );
+  ringStone(
+    c,
+    [
+      [20, -9],
+      [18, -30],
+      [30, -50],
+      [52, -56],
+      [72, -44],
+      [78, -9],
+      [66, -9],
+      [64, -30],
+      [50, -36],
+      [38, -28],
+      [36, -9]
+    ],
+    '#d9a3a8'
+  );
+  for (const [x, w, h] of [
+    [-70, 20, 18],
+    [-38, 15, 13],
+    [-100, 12, 9]
+  ])
+    ringStone(
+      c,
+      [
+        [x - w, -8],
+        [x - w * 0.8, -h * 0.7 - 8],
+        [x, -h - 8],
+        [x + w * 0.8, -h * 0.6 - 8],
+        [x + w, -8]
+      ],
+      '#f0a590'
+    );
+  c.strokeStyle = '#69566e';
+  c.lineWidth = 1.2;
+  c.fillStyle = '#d6cabb';
+  for (const [x, lean] of [
+    [-12, -0.3],
+    [96, 0.35]
+  ]) {
+    c.save();
+    c.translate(x, -9);
+    c.rotate(lean);
+    c.fillRect(-2, -22, 4, 22);
+    c.strokeRect(-2, -22, 4, 22);
+    c.restore();
+  }
+  c.fillStyle = '#7fae8a';
+  for (const [x, w] of [
+    [-112, 9],
+    [110, 8],
+    [2, 7]
+  ]) {
+    c.beginPath();
+    c.ellipse(x, -13, w, 5, 0, 0, TAU);
+    c.fill();
+    c.stroke();
+  }
+}
+
 function paintRingLandmark(c, id) {
+  if (id === 'islet') return paintRingIslet(c);
   const west = id === 'breakwater';
   const flats = id === 'observatory';
   if (west) {
@@ -200,7 +276,7 @@ function drawRingLandmarks(c) {
   for (const stop of SEA_STOPS) {
     if (stop.id === 'harbor' || stop.id === 'beacon') continue;
     // Set the shoreline beside the Kettle so the landmark shows through a portrait viewport.
-    const x = stop.x + 170 - camX;
+    const x = stop.x + (stop.off ?? 170) - camX;
     if (x < -165 || x > VW + 165) continue;
     cached(c, 'ring-' + stop.id, 1, x - 154, WL - 104, 308, 106, ctx => {
       ctx.translate(x, WL);

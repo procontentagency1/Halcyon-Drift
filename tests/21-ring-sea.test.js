@@ -21,7 +21,7 @@ module.exports = async (t, H) => {
   await p.evaluate(() => { S.boatX = DOCKS[1].x; B.v = 0; S.leg.rest.engine = 0; });
   await p.waitForFunction(() => el.ringRight.textContent.includes('Engine limit'));
   t.ok(await p.locator('#ringRightTime').textContent() === 'Ask Tobi', 'unpatched motor gives a repair hint');
-  t.eq(await p.evaluate(() => ringDestination(SEA_STOPS[3].x)), null, 'unpatched motor makes the lagoon unreachable');
+  t.eq(await p.evaluate(() => ringDestination(SEA_STOPS.find(stop => stop.id === 'lagoon').x)), null, 'unpatched motor makes the lagoon unreachable');
   await p.evaluate(() => {
     S.leg.rest.engine = 1;
     S.lit.b1 = 1;
@@ -79,8 +79,8 @@ module.exports = async (t, H) => {
   await p.keyboard.press('Enter');
   t.eq(await p.locator('#pT').textContent(), "Wren's chart", 'keyboard opens the chart from the bar');
   t.eq(await p.locator('.ring-legend li').allTextContents(), [
-    'Breakwater', 'Lantern Harbor', 'Beacon One', 'Coral Mesas Lagoon', 'Moonglass Flats'
-  ], 'chart lists all five stops in shoreline order');
+    'Breakwater', 'Gullrest Islet', 'Lantern Harbor', 'Beacon One', 'Coral Mesas Lagoon', 'Moonglass Flats'
+  ], 'chart lists all six stops in shoreline order');
   await H.shot(p, 'ring-chart-pc');
   await p.keyboard.press('Escape');
   t.ok(await ring.evaluate(e => document.activeElement === e), 'closing the chart returns focus to the bar');

@@ -35,7 +35,7 @@ const SHORE_TERRACE_Y = SHORE_Y - 22;
 const SHORE_TERRACE_SCALE = 0.8;
 const shoreCameraTarget = () => {
   const width = VW / shoreZoom();
-  return clamp(S.shore.x - width / 2, 0, Math.max(0, SHORE_END - width));
+  return clamp(S.shore.x - width / 2, 0, Math.max(0, shoreEnd() - width));
 };
 
 function shoreSign(c, label, x, y, w, color = '#604258') {
@@ -483,9 +483,8 @@ function drawShoreScenery(c, P) {
   }
 }
 
-function renderShore(P) {
-  glows.length = 0;
-  const c = ctx;
+/* Sky, moon, far water and the wave lines: shared by the promenade and Gullrest Islet. */
+function drawShoreSea(c, P) {
   drawSky(c, P);
   view(c);
   drawMoon(c, P);
@@ -509,6 +508,12 @@ function renderShore(P) {
     c.lineTo(VW, wave);
     c.stroke();
   }
+}
+function renderShore(P) {
+  if (isletOn()) return renderIslet(P);
+  glows.length = 0;
+  const c = ctx;
+  drawShoreSea(c, P);
   const z = shoreZoom();
   c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (shoreScreenY() - SHORE_Y * z) * k);
   drawShoreScenery(c, P);
@@ -541,6 +546,9 @@ function renderShore(P) {
     }
   }
   drawPerson2(c, x, y, SHORE_WALK.dir, SHORE_WALK.walk, false, Number(SHORE_WALK.moving && !CALM));
+  drawShoreRain(c);
+}
+function drawShoreRain(c) {
   if (S.wx === 'rain') {
     c.strokeStyle = '#cfe5f36b';
     c.beginPath();

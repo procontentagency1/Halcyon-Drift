@@ -54,6 +54,7 @@ function shoreServiceDetails(selected) {
       ['Auntie Ondo', trade]
     ],
     breakwater: [['Forge', 'Boarded']],
+    islet: [['Snags, boulders and a tide pool', 'Open · wade ashore']],
     observatory: [['Moon Observatory', 'Boarded']]
   };
   return `<h3>Services</h3><div class="chart-services">${SEA_STOPS.map(

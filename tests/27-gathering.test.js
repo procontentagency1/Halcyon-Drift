@@ -127,4 +127,81 @@ module.exports = async (t, H) => {
     return [old, good, bad, validIslet(isletState())];
   });
   t.eq(sv, [true, true, false, true], 'an old save imports, a good islet round-trips and a broken one is refused');
+
+  // ---- part 3: Gullrest Islet ----
+  await p.evaluate(() => { S.day = 10; S.wx = 'clear'; S.time = 9 * 60; S.stamina = 40; S.boatX = ISLET.x; B.v = 0; S.items.driftwood = 0; S.items.coralstone = 0; closePanel(); });
+  await H.until(p, () => actions().some(a => a.label === 'Wade ashore'), null, 3000);
+  t.ok(await p.evaluate(() => actions().some(a => a.label === 'Wade ashore')), 'anchored at the islet, Wade ashore is an action');
+  await p.evaluate(() => { S.boatX = ISLET.x + 200; });
+  t.ok(await p.evaluate(() => !actions().some(a => a.label === 'Wade ashore')), 'it is not offered away from the islet');
+  await p.evaluate(() => { S.boatX = ISLET.x; });
+  await p.getByRole('button', { name: 'Wade ashore', exact: true }).tap();
+  t.eq(await p.evaluate(() => [scene, isletOn(), S.islet.seen, S.shore.x]), ['shore', true, 1, 38], 'wading ashore starts the islet scene and marks it seen');
+  await H.until(p, () => document.querySelector('#bCabin').innerText === 'Kettle', null, 2000);
+  t.eq(await p.locator('#bCabin').innerText(), 'Kettle', 'the Kettle button stays put on the islet');
+
+  // the snag: three pulls topple it
+  await p.evaluate(() => { S.shore.x = ISLET_SNAGS[0].x; cancelShoreWalk(); Math.random = () => 0.99; });
+  await H.until(p, () => shoreActions()[0]?.label === 'Pull snag', null, 2000);
+  t.eq(await p.evaluate(() => [shoreActions()[0].label, !!shoreActions()[0].hold]), ['Pull snag', true], 'beside a snag the big button is a held Pull snag');
+  const pull = async () => { await hold(560); };
+  await pull(); await pull();
+  t.eq(await p.evaluate(() => [snagLeft('snag1'), S.items.driftwood]), [1, 0], 'two good pulls shake the snag without toppling it');
+  await pull();
+  t.eq(await p.evaluate(() => [snagLeft('snag1'), S.items.driftwood]), [0, 3], 'the third pull topples it for 3 driftwood');
+  await p.evaluate(() => { S.day += 2; });
+  t.eq(await p.evaluate(() => snagLeft('snag1')), 0, 'a toppled snag stays down for two more dawns');
+  await p.evaluate(() => { S.day += 1; });
+  t.eq(await p.evaluate(() => snagLeft('snag1')), 3, 'it is back on the third dawn');
+
+  // boulders: three chips, brass chips twice, copper adds a stone
+  const chip = () => p.evaluate(() => chipRock(ISLET_ROCKS[0]));
+  await p.evaluate(() => { S.upg.scraper = 0; S.islet.rocks = {}; S.stamina = 40; S.items.glass = 0; });
+  await chip(); await chip();
+  t.eq(await p.evaluate(() => [rockLeft('rock1'), S.items.coralstone]), [1, 0], 'two chips crack a boulder');
+  await chip();
+  t.eq(await p.evaluate(() => [rockLeft('rock1'), S.items.coralstone]), [0, 2], 'the third chip splits it into 2 coral stone');
+  await p.evaluate(() => { S.upg.scraper = 1; S.islet.rocks = {}; S.items.coralstone = 0; });
+  await chip(); await chip(); await chip();
+  t.eq(await p.evaluate(() => S.items.coralstone), 3, 'the Copper scraper adds one more stone');
+  await p.evaluate(() => { S.upg.scraper = 2; S.islet.rocks = {}; S.items.coralstone = 0; });
+  await chip();
+  t.eq(await p.evaluate(() => rockLeft('rock1')), 1, 'the Brass scraper chips twice per tap');
+  t.eq(await p.evaluate(() => { const e = S.stamina; S.upg.scraper = 0; S.islet.rocks = {}; chipRock(ISLET_ROCKS[1]); return e - S.stamina; }), 1, 'a chip costs one energy');
+  await p.evaluate(() => { S.islet.rocks = {}; S.stamina = 0; });
+  await chip();
+  t.eq(await p.evaluate(() => rockLeft('rock1')), 3, 'with no energy a chip does nothing');
+  await p.evaluate(() => { S.stamina = 40; S.islet.rocks.rock1 = { day: S.day, left: 0 }; });
+  t.eq(await p.evaluate(() => [rockLeft('rock1'), (S.day += 4, rockLeft('rock1'))]), [0, 3], 'a split boulder returns after four dawns');
+
+  // glints, the tide pool, weather
+  const gl = await p.evaluate(() => {
+    const out = [];
+    for (let d = 1; d <= 40; d++) { S.day = d; S.wx = 'clear'; const g = isletGlints(); out.push([g.filter(x => x.item === 'shell').length, g.filter(x => x.item === 'glass').length]); }
+    S.day = 5; S.wx = 'clear'; const dry = isletGlints().filter(x => x.item === 'glass').length;
+    S.wx = 'rain'; const wet = isletGlints().filter(x => x.item === 'glass').length;
+    return { shells: out.every(([s]) => s >= 3 && s <= 5), glass: out.some(([, g]) => g === 1) && out.every(([, g]) => g <= 1), more: wet === dry + 1 };
+  });
+  t.eq(gl, { shells: true, glass: true, more: true }, 'three to five shell glints a day, sometimes one of sea glass, and one more after rain');
+  await p.evaluate(() => { S.day = 11; S.wx = 'clear'; S.islet.glints = { day: 0, taken: [] }; S.items.shell = 0; S.items.glass = 0; });
+  const nG = await p.evaluate(() => { const g = isletGlints(); S.shore.x = g[0].x; isletUpdate(); return [g.length, isletGlints().length]; });
+  t.eq(nG[1], nG[0] - 1, 'walking over a glint picks it up');
+  await p.evaluate(() => { S.islet.pool = 0; Math.random = () => 0.1; turnStone(); });
+  t.eq(await p.evaluate(() => [S.islet.pool, S.items.shell > 0]), [11, true], 'the tide pool gives a find');
+  await p.evaluate(() => { const n = S.items.shell; Math.random = () => 0.1; turnStone(); window.__n = n; });
+  t.eq(await p.evaluate(() => S.items.shell === window.__n), true, 'it can be turned only once a day');
+
+  // phone views, reload and leaving
+  await p.evaluate(() => { S.shore.x = 240; S.time = 10 * 60; shoreCamera = shoreCameraTarget(); });
+  await H.wait(p, 400);
+  await p.screenshot({ path: H.OUT + '/gather-islet-phone.png' });
+  await p.evaluate(() => save());
+  await p.reload();
+  await H.until(p, () => window.HD && scene === 'shore');
+  t.eq(await p.evaluate(() => [scene, isletOn(), S.shore.x]), ['shore', true, 240], 'reloading on the islet puts you back on it');
+  await p.keyboard.press('e');
+  t.eq(await p.evaluate(() => [scene, S.shore, S.boatX]), ['sea', null, 100], 'E boards the Kettle, still anchored at the islet');
+  await p.evaluate(() => { S.shore = { berth: 'islet', floor: 'promenade', x: 90 }; S.boatX = 900; });
+  t.eq(await p.evaluate(() => shorePosition(S)), null, 'an islet position far from the islet is dropped');
+  t.ok(await p.evaluate(() => validShoreSave({ ...S, boatX: 100, shore: { berth: 'islet', floor: 'promenade', x: 90 } })), 'an islet shore save validates');
 };

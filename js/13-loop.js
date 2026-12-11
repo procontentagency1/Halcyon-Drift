@@ -176,6 +176,7 @@ function actions() {
         run: () => openDockConfirm(dk)
       });
     if (B.docked && ashore.length) l.splice(1, 0, ...ashore);
+    if (canWadeAshore() && !dk) l.splice(Math.min(1, l.length), 0, { label: 'Wade ashore', run: wadeAshore });
     if (needsTow()) l.unshift({ label: 'Call a tow', run: towHome });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
     if ((S.pip.find || pipHungry()) && Math.abs(B.v) < 40)
@@ -260,6 +261,7 @@ function newDay(pass) {
 }
 function passOut() {
   const wasAshore = scene === 'shore';
+  const wasIslet = wasAshore && isletOn();
   if (wasAshore) {
     cancelShoreWalk();
     S.shore = null;
@@ -282,7 +284,7 @@ function passOut() {
   panel(
     wasAshore ? 'Back aboard' : 'Towed home',
     wasAshore
-      ? '<p>Marisol walked you back to the Kettle after you nodded off on the pier.</p><button class="btn big" data-close>Start the day</button>'
+      ? `<p>${wasIslet ? 'Pell rowed out to Gullrest Islet and found you asleep on the warm sand. He walked you back to the Kettle.' : 'Marisol walked you back to the Kettle after you nodded off on the pier.'}</p><button class="btn big" data-close>Start the day</button>`
       : `<div class="wren">You fell asleep at the wheel. ${pellTow ? 'Old Pell spotted the Kettle drifting and towed you home, careful as anything. Nothing spoiled.' : atHome ? 'Marisol found you snoring at the dock.' : 'Old Pell spotted the Kettle drifting and towed you home.'}</div><p>${lost ? `${lost} fish spoiled overnight. ` : ''}You wake up a little stiff with ${S.stamina} energy. Try to sleep in your bed before 2 AM.</p><button class="btn big" data-close>Start the day</button>`
   );
 }

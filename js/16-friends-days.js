@@ -364,6 +364,7 @@ function objective() {
     };
   const nr = REST.find(r => !S.leg.rest[r.id] && S.leg.pend !== r.id && !jobUnlock(r.id));
   if (nr) return { t: `★ Restore the Kettle: ${nr.name.toLowerCase()} at Tobi's`, x: HARBOR_X + 40 };
+  if (S.year.tools && !S.islet.seen) return { t: '★ Gullrest Islet: wade ashore for coral stone', x: ISLET.x };
   return { t: '★ Explore the home waters', x: null };
 }
 function objDist(o) {
@@ -653,7 +654,7 @@ function openMap(opener, serviceStop) {
   const dot = (x, y, style, label, r = 8) =>
     `<circle cx="${x}" cy="${y}" r="${r}" ${style}><title>${esc(label)}</title></circle>`;
   const arc = (from, to) => `M ${point(from).join(' ')} A 424 153 0 0 0 ${point(to).join(' ')}`;
-  let svg = `<svg viewBox="0 0 1000 332" role="img" aria-label="Wren's chart. Five stops on the bottom arc, fog at both ends, and a question mark in the middle.">
+  let svg = `<svg viewBox="0 0 1000 332" role="img" aria-label="Wren's chart. Six stops on the bottom arc, fog at both ends, and a question mark in the middle.">
   <defs><pattern id="chartFog" width="30" height="18" patternUnits="userSpaceOnUse"><rect width="30" height="18" fill="#ded2c7"/><path d="M1 4h18M9 12h20" stroke="#f6efe3" stroke-width="3" stroke-linecap="round"/></pattern></defs>
   <path d="M ${point(HOME_WEST).join(' ')} C 30 160 99 44 276 32 C 446 10 554 10 724 32 C 901 44 970 160 ${point(HOME_EAST).join(' ')}" fill="none" stroke="url(#chartFog)" stroke-width="26" stroke-linecap="round"/>
   <text x="106" y="147" text-anchor="middle" class="ll">Fog</text><text x="894" y="147" text-anchor="middle" class="ll">Fog</text>

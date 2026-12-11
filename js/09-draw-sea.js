@@ -344,6 +344,7 @@ function renderSea(P) {
   c.textAlign = 'center';
   c.font = '600 11px Fredoka, sans-serif';
   for (const f of floats) {
+    if (f.i) continue; // Gullrest Islet draws its own
     const a = 1 - f.t / 1.6;
     c.fillStyle = `rgba(255,255,255,${a})`;
     c.strokeStyle = `rgba(40,30,90,${a * 0.6})`;

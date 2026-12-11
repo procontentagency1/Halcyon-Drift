@@ -29,6 +29,14 @@ price and save stays; each piece now comes from a short played action that can n
   planter, Stone lantern), and requests for 3 to 5 stone once the islet has been seen. New saved field
   `S.islet`; old saves and save codes without it load with the defaults.
 
+- **Gullrest Islet**, west of the harbor (x = 100), the sixth stop on the ring bar and the chart. Anchor
+  nearby and Wade ashore; the Kettle button takes you back. Three driftwood snags (three pulls topple
+  one for 3 to 4 driftwood, back after 3 dawns), four coral boulders (three chips split one into 2
+  coral stone, 15% sea glass; Copper adds a stone, Brass chips twice per tap; back after 4 dawns),
+  3 to 5 shell glints a day, sea glass now and then (one more after rain), and a tide pool to turn
+  once a day. Its own song, gulls and a landmark seen from the sea. Reloading on the islet returns
+  you to it.
+
 ### Changed
 
 - Near a gathering spot the gather button is the big one and Cast is one press away on the small one.
