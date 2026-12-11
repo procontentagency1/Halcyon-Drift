@@ -457,3 +457,11 @@ button, so the big button never swaps meaning. Marisol's aquarium returns on her
 **11 December 2026, by the owner:** approved the Hands-on gathering spec as 0.7.3, with Gullrest Islet
 west of the harbor at about x = 100. Festivals and year-one writing move to 0.7.4; later versions move
 back by one.
+
+**11 December 2026, by the owner:** the next version after 0.7.3 is a living roof garden (0.7.4);
+festivals and year-one writing move to 0.7.5, Beacon Two to 0.7.6 and the Journal to 0.7.7. The whole
+Kettle uses one garden system: crops are cared for by hand in the world, on the roof first and on the
+raft in 0.9, and the Garden panel becomes a helper (overview, Water all, seed choice, Arrange). This
+changes the 9 December decision that the panel's Tend view is the main place to grow crops. What the
+garden needs to be fun, agreed in chat: growth from small to big, choices, many uses, a layout of
+one's own, a short routine that gets automated, surprises, and good-feeling actions as the seasoning.

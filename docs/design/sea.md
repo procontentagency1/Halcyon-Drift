@@ -45,7 +45,7 @@ end. **Three towns on each side** (balanced 10 December 2026, so neither directi
 on day one the left holds Fernwick and Saltmarrow, the right Hush Atoll and Coralcourt, and each side
 ends in a secret's fog. Fernwick sits closest on the left because players go there most, for seeds;
 Hush Atoll closest on the right as the first beacon after Beacon One. Beacons Three and Four lie in
-opposite directions, so either can come first. The exact distances are a proposal to tune in the 0.6.3 foundation and the 0.7.5 arc.
+opposite directions, so either can come first. The exact distances are a proposal to tune in the 0.6.3 foundation and the 0.7.6 arc.
 
 **Rules that keep it easy:**
 
@@ -108,7 +108,7 @@ any time.
 
 **While the game is built,** a town that has not shipped yet stays behind fog (Fernwick until 0.9,
 Coralcourt until 0.11.2, Saltmarrow until 0.12), and a stop that has not shipped stays boarded up
-(the Observatory until 0.7.6, the forge and the Deep Caves until 0.8): a building scaffold, not the
+(the Observatory until 0.7.7, the forge and the Deep Caves until 0.8): a building scaffold, not the
 design.
 
 **The Moonwell, in the middle of the ring.** The middle is hidden by an eternal storm from day one:
@@ -134,7 +134,7 @@ wrecks, tidal caves and Wren's secret notes hide along the arcs.
 **Side places** (one or two per arc, designed in each chapter's spec) open with tools and upgrades,
 so an upgrade is rewarded with somewhere new: a reef gap for the Copper scraper, a wreck against the
 current for the Current engine, a hidden islet reached under sail. The tidal cave on the way to Hush
-Atoll comes in 0.7.5, led by Wren's letters; the Deep Caves after Beacon Two (0.8), with the Teacup.
+Atoll comes in 0.7.6, led by Wren's letters; the Deep Caves after Beacon Two (0.8), with the Teacup.
 
 **Code:** today's world (`WORLD`, `ZONES`, about 6,400 units) becomes the bottom arc, the home waters.
 The ring is one coordinate that wraps round (position modulo the ring's length), with zones and docks
@@ -142,8 +142,8 @@ laid along it and each fog an edge the Kettle turns back from. That is simpler t
 and junctions. Unbuilt parts of the ring simply stay in fog until their version ships, so every
 release keeps a whole, playable sea. **Built in two steps:** **0.6.3** turns today's world into the
 home waters, the bottom arc, with its five stops, the ring bar and the building fog at both ends;
-**0.7.5** adds the right arc to quiet Hush Atoll and its waking. The owner checks on a phone (0.6.3,
-and midway in 0.7.5): "can I find every stop in the home waters, reach Beacon Two and sail back
+**0.7.6** adds the right arc to quiet Hush Atoll and its waking. The owner checks on a phone (0.6.3,
+and midway in 0.7.6): "can I find every stop in the home waters, reach Beacon Two and sail back
 without getting confused, does quiet Hush feel cozy, and does its waking feel like a reward?"
 
 ### 0.6.3 spec: The ring sea foundation (approved 10 December 2026)
@@ -272,8 +272,8 @@ Record landmark visibility, return travel, fuel and first-attempt docking in the
   0.7.1. The Depth plan has no 0.6.3 content increment: preserve seven people, 13 fish, four cooking
   recipes, five crafting recipes, 18 furniture entries and zero festivals. The existing home arc
   gets a visible future cave entrance; the optional tidal
-  side cave on the first **new** arc is part of 0.7.5. The quiet/awake checklist first applies to
-  Hush Atoll in 0.7.5 (quiet landing and fuel can, then Beacon Night and the awake services on
+  side cave on the first **new** arc is part of 0.7.6. The quiet/awake checklist first applies to
+  Hush Atoll in 0.7.6 (quiet landing and fuel can, then Beacon Night and the awake services on
   their scheduled releases).
 - **Fog and access.** The temporary unbuilt-arc fog in the Sea design is a release scaffold.
   In the finished world, the Tidefolk village, Spireback and the Moonwell are the three secrets;
@@ -283,7 +283,7 @@ Record landmark visibility, return travel, fuel and first-attempt docking in the
 - **Breakwater and Observatory.** The world destinations table says the Breakwater opens after
   Beacon Two; its day-one boarded art and the 0.6.3 Build plan put the shoreline on the open
   home arc. Treat the Beacon Two requirement as applying to the forge and cave access. The
-  playable opening follows the Build plan: Moon Observatory in 0.7.6, forge and Deep Caves in
+  playable opening follows the Build plan: Moon Observatory in 0.7.7, forge and Deep Caves in
   0.8. The story unlock still belongs after Beacon Two. The home-water time scale (seconds to
   about a minute in World) takes precedence here over the Sea's 1–1.5 minute guideline for the
   later crossings. Keep the current short legs and verify the feel.
@@ -350,16 +350,16 @@ pace. We take its loops, not its size, and keep them light (never overwhelming):
 
 1. **Something on the horizon.** The far layer always shows the silhouette of somewhere to go next (a
    lighthouse, an islet, a wreck), so the player wants to sail toward it, and finds other things on the
-   way (0.7.5).
+   way (0.7.6).
 2. **No empty stretches.** On every route something can be found every 30 to 60 seconds of sailing: a
-   wreck, a rock pool, a flock of birds, another fisher, a bottle (0.7.5, then every new route).
+   wreck, a rock pool, a flock of birds, another fisher, a bottle (0.7.6, then every new route).
 3. **Small stories at sea, without markers:** an empty raft with a note, words on a buoy, an old boat
-   moored alone. A few lines each, found, never assigned (0.7.5 on).
+   moored alone. A few lines each, found, never assigned (0.7.6 on).
 4. **Experimenting in the galley,** like Skyrim's alchemy: mix ingredients to discover a recipe, which is
    then saved; a wrong mix gives a plain dish, never waste. Every ingredient becomes something to try
    (the item web), and recipes still also come from friends, letters and Ondo (0.7.1).
 5. **Side caves with a whole shape:** a way in, something inside, a unique reward at the end and a
-   shortcut back out (the tidal cave in 0.7.5 first).
+   shortcut back out (the tidal cave in 0.7.6 first).
 6. **Rumours at the night cook's stall,** like an innkeeper's: a hint of a place, a fish or a legend,
    once a day if asked (0.7.2).
 
@@ -368,8 +368,8 @@ pace. We take its loops, not its size, and keep them light (never overwhelming):
 A 2D game can still feel wide. Exploration goes three ways, each small and full, never endless:
 
 - **Up:** the **beacon towers** can be climbed; from the top the chart around them fills in and the
-  horizon shows the next place to go (from 0.7.5, Beacon Two first; Beacon One gets its stair in the
-  same version). The Kettle's mast gets a **crow's nest** (0.7.6): climb it at sea to see further ahead
+  horizon shows the next place to go (from 0.7.6, Beacon Two first; Beacon One gets its stair in the
+  same version). The Kettle's mast gets a **crow's nest** (0.7.7): climb it at sea to see further ahead
   for a moment. Towns are built in **tiers** with stairs and ladders (upper walkways, a roof garden, a
   lookout), from the first dock street in 0.9 on (`docs/design/world.md`, Every place worth returning
   to).
@@ -520,7 +520,7 @@ material here came from one place: 30 random floating finds a day. From 0.7.1 ev
   tuned by the economy simulator (0.7.1).
 
 **When:** 0.7.1 the table's first column for the Shallows and the harbor (log jams, barnacles, kelp
-beds), storm wash-ups and the shop fallbacks; 0.7.5 wrecks and rock pools on the first routes; later
+beds), storm wash-ups and the shop fallbacks; 0.7.6 wrecks and rock pools on the first routes; later
 places add theirs as they open.
 
 ## Sailing speed

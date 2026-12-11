@@ -26,7 +26,7 @@ blacksmith. The rod is at Tobi's in the game today; it moves to Pell's tackle sh
 sells rods now: he knows fish better than I do"). The fish hold stays with Tobi.
 
 **Gear in year one** (so there is always something to save for before the caves): the bag and the rod's
-move to Pell's tackle shop with the first tackle in 0.7.1 (the rod's three tiers are in the game), the lamp for night fishing in 0.7.4, the sonar in 0.7.5 when Hush Atoll opens.
+move to Pell's tackle shop with the first tackle in 0.7.1 (the rod's three tiers are in the game), the lamp for night fishing in 0.7.5, the sonar in 0.7.6 when Hush Atoll opens.
 Tools and Refits start in 0.8 with the caves' metals.
 | **You**, at the workbench | Small things from recipes: chests, processing machines, the Furnace, sprinklers, scarecrows, rings, bait, furniture | Crafting |
 
@@ -227,9 +227,9 @@ logbook-paper look:
   nothing.
 - **New parts are rewards:** from the Refits, Ondo, festivals, logbook pages and Legends.
 - The Kettle is a cached sprite, so a change only redraws it once.
-- **When:** the whole screen in 0.9 (moved from 0.7.6 on 10 December 2026): paint for hull, stripe
+- **When:** the whole screen in 0.9 (moved from 0.7.7 on 10 December 2026): paint for hull, stripe
   and trim, the flag, the homestead's buildings, and the Parts and Deck and roof tabs. The Kettle
-  album and the view at anchor stay in 0.7.6.
+  album and the view at anchor stay in 0.7.7.
 
 **The garden**
 
@@ -275,9 +275,9 @@ softly from below. From the surface you can tell the homestead is thriving.
 
 **"Look what I built"**
 
-- **The view at anchor** (0.7.6): anchor at dusk and the camera pulls slowly back to show the Kettle and
+- **The view at anchor** (0.7.7): anchor at dusk and the camera pulls slowly back to show the Kettle and
   her whole homestead as one picture; tap to return.
-- **The Kettle album** (0.7.6, in Memories): a picture of the Kettle taken on day 1 and at the end of
+- **The Kettle album** (0.7.7, in Memories): a picture of the Kettle taken on day 1 and at the end of
   every season, side by side, so the player sees how far they came.
 
 ## Rooms and decor

@@ -66,7 +66,11 @@ Try the same morning with individual actions, then with sprinklers and later col
 Use the [day aboard scenario](harbor.md#daily-play-scenarios-for-10) to check whether those upgrades
 leave time for something the player chose that day.
 
-### The garden panel (approved 9 December 2026)
+### The garden panel (approved 9 December 2026; changed 11 December 2026)
+
+**Changed by the owner on 11 December 2026:** crops are cared for by hand in the world, on the roof from
+0.7.4 and on the raft from 0.9. The panel below becomes a helper (overview, Water all, seed choice);
+**Arrange Garden** keeps its role. See the Roof garden spec.
 
 From 0.9, approach a garden in the side view and choose **Open Garden**. Its top-down plan is the
 main place to grow crops. The early garden uses the same interaction pattern when the new panel
@@ -149,7 +153,7 @@ and rewards below are starting values for the economy simulation and owner revie
 Build on the existing five home-water stops, raft and roof plots. The changes are the seasonal
 garden and economy, galley experiments, more crafts and furniture, reliable sources and the boat
 hook, shop and Bag changes, daily requests and the actionable star, and the simulator and item
-checks. Wrecks and rock pools ship with the new route in 0.7.5. Machines, the walkable homestead,
+checks. Wrecks and rock pools ship with the new route in 0.7.6. Machines, the walkable homestead,
 trees, and underwater crops keep their scheduled versions. This release adds no arc or town.
 
 #### Seasonal garden
@@ -189,7 +193,7 @@ wheat continue across the Summer–Autumn boundary while they are in their valid
   and wheat are counted once. Add Autumn shallot to reach 24. Autumn then stocks eight Autumn
   crops plus the two carryovers. Winter is for forage and fishing. Underwater crops and a Glasshouse
   enter in later versions.
-- **Rare seed access.** Until the Flower Festival ships in 0.7.4, Ondo offers
+- **Rare seed access.** Until the Flower Festival ships in 0.7.5, Ondo offers
   Pearlberry on her first two Spring visits (limit two per visit, 90 coins each). Ondo offers
   Pearl artichoke on her first two Autumn visits (limit two per visit, 90 coins each). Existing
   seed barter remains available. Visit stock refreshes by voyage/day, independent of shop reopening.
@@ -274,7 +278,7 @@ against the real catalog and list any genuine shortfall before shipping.
 | Two Shallows kelp beds | x = 1,040 and 1,680; basic sickle, up to 3 kelp per bed, renew after 2 dawns |
 | Kettle hull barnacles | Existing scraper, one shell per barnacle, existing upkeep renewal |
 | Storm wash-up | On the first morning after storm/rain, add 3 driftwood at x = 760 once per day |
-| Scrap and sea glass | Current floating finds, bottles and existing rewards. Wreck and rock-pool collection enters in 0.7.5 |
+| Scrap and sea glass | Current floating finds, bottles and existing rewards. Wreck and rock-pool collection enters in 0.7.6 |
 
 Use the existing encounter collision and action conventions. A jam and a bed are reachable on day
 one after uncovering the Kettle. Learn the basic hook and sickle via Tobi’s existing restoration
@@ -367,7 +371,7 @@ and one small islet to walk and gather on.** Nothing is removed. Sea moss, guano
 stay as they are.
 
 **Version number:** 0.7.3 (owner, 11 December 2026). Festivals and the rest of the year-one writing
-move to 0.7.4, and later rows move back by one. The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
+moved back (now 0.7.5, after the roof garden). The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
 
 #### The materials, one tool and one place each
 
@@ -380,7 +384,7 @@ takes it.
 | Kelp | Kelp beds at sea | Sickle: a sweep per tap | Cooking, rugs, rope-like recipes | Plenty, renews fast |
 | **Coral stone (new)** | Coral boulders on the islet | Scraper: chip until it splits | Two new crafts now; the Furnace (0.8), raft paving (0.9) | Steady, one place only |
 | Shells | Islet sand, barnacles on the hull, tide pool | Hand, scraper | Gifts, decoration | Easy, a stroll |
-| Scrap metal | Floating finds, a lucky hook pull, the tide pool; wrecks in 0.7.5 | Hook, hand | Engine, sprinkler, upgrades | Scarce early: the material to plan around |
+| Scrap metal | Floating finds, a lucky hook pull, the tide pool; wrecks in 0.7.6 | Hook, hand | Engine, sprinkler, upgrades | Scarce early: the material to plan around |
 | Sea glass | Glints on the islet sand (more after rain), a split boulder | Hand, scraper | Lamps, tank, Deepline rod | Rare and shiny |
 
 No new tool and no new upgrade track: the hook, sickle and scraper already exist, and the Copper and
@@ -472,6 +476,122 @@ garden beds (0.9).
 1. **Played actions at the existing sea sources**, the Bag flight and the day's gathering line.
 2. **Coral stone**, the two crafts, requests, fallback stock, saved fields and migration.
 3. **Gullrest Islet**: place, walking, snags, boulders, glints, tide pool, art, music and tips.
+4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
+   and the owner's go.
+
+### Roof garden spec (proposed as 0.7.4, 11 December 2026; waiting for the owner's approval)
+
+The owner found the first garden, Grandpa's four roof pots, far too simple and no fun: today a tap on
+a pot opens the Garden panel, and planting, watering and harvesting are buttons in a list
+(`openGarden`, `plotTap` in `js/12-legacy.js`). The player never stands in the garden. The owner and
+the AI agreed what makes Stardew's farm fun (11 December 2026, Decision log): the farm **grows** from
+small to big, **choices** matter (what to plant, for whom, before the season ends), the harvest is
+**used** for many things, the layout is **yours**, the daily routine is **short** and then automated,
+and there are **surprises**. The feel of each action (a swing, a splash, a pop) is the seasoning, not
+the meal. This version brings all six to the roof, on the scale of a first garden.
+
+**One garden system for the whole Kettle (owner, 11 December 2026).** Crops are cared for in the
+world: walk up to a plant and plant, water or harvest it by hand. The Garden panel stays as a
+**helper**: an overview, Water all, the seed choice, and **Arrange** for the layout. The roof builds
+this system first; the raft in 0.9 uses the same actions and the same Arrange screen on a larger
+grid. This replaces the 9 December decision that the panel's Tend view is the main place to grow
+crops; Arrange keeps its role. Grandpa's raft at the harbor keeps its panel until 0.9 lashes it to
+the Kettle.
+
+**Version number:** 0.7.4. Festivals and year-one writing move to 0.7.5, Beacon Two to 0.7.6 and the
+Journal to 0.7.7 (renumbered 11 December 2026). The saved festival checkpoint keeps its branch name.
+
+#### The roof: a place to stand
+
+- **Getting there.** Tap the roof garden at sea, or choose **Roof** at the galley ladder in the cabin.
+  The Kettle button (the same fixed button as ashore) takes the player back down. Moored, anchored
+  or drifting slowly, the roof is always reachable; it does not stop the boat's world from running.
+- **The view.** Its own camera, like the cabin: the roof from the side, framed close, with the sky,
+  the sea, gulls and the mast behind it, and the time-of-day palette, film grain and Reduce motion.
+  The planters are cached sprites (their version follows the garden version `gv()`); the splashes,
+  sways and sparkles are drawn live on top.
+- **Walking.** Left and right along the roof with the lever, the keys or a tap, like the promenade.
+- **Eight slots along the roof** (boat-local x from about −110 to 120). Grandpa's four pots start in
+  the middle four. Every slot can hold one roof piece, and Arrange moves them.
+
+#### Doing it by hand (the same pattern as 0.7.3)
+
+The big action button offers what the nearest plant needs, through `actions()`; the small one offers
+the next. A tap on a plant does the same. Energy costs stay as they are today (clear 2, water 1,
+plant and harvest free).
+
+| Action | What the player sees and does | Notes |
+|---|---|---|
+| Clear | The scraper chips moss or a dead plant; flakes fly | As today: moss or the cover's material, with the Copper scraper's bonus |
+| Plant | The selected seed is pressed in; the soil puffs and settles | The seed chip in the HUD shows the selected seed and its count; tap it to change seed |
+| Water | Tap: the can tilts and water splashes, the soil turns dark. **Hold and walk**: every dry plant passed is watered in turn | One energy per plant, as today; rain still waters everything |
+| Harvest | The plant is pulled, stretches and pops free; the crop flies to the Bag with "+N" | A silver or gold star sparkles on a quality crop |
+
+**Growth you can see.** Every morning each plant is visibly bigger (the existing stages, drawn larger
+on the roof). A dry plant droops slightly (it never dies of thirst); a ripe one glints.
+
+#### Growing the garden (the main reward)
+
+| Piece | Holds | Recipe (workbench) | Learned | Special |
+|---|---|---|---|---|
+| Grandpa's pot | 1 plant | None (the four you start with) | Day one | |
+| Driftwood box | 2 plants | 6 driftwood, 2 kelp | After the pots are cleared | Cheap, the first way to grow |
+| Coral bed | 2 plants | 6 coral stone, 2 driftwood | After the first visit to Gullrest Islet | Holds water: a watered day also counts the next day if it is not watered |
+| Drip pot (a small sprinkler) | Waters the slots on both sides each dawn | 1 scrap, 3 driftwood, 2 coral stone | After the first harvest sale | Placement is the puzzle: one drip pot between two boxes waters four plants |
+
+With all eight slots filled, the roof holds up to 12 plants (the four pots and four boxes or beds);
+each drip pot takes a slot, so a well-watered roof holds 10 (two drip pots, three boxes or beds). Tobi's roof sprinkler job (320 coins) still waters the four pots; after it, drip
+pots cover the rest. Every piece shows from the sea, so the Kettle visibly turns greener as the
+garden grows.
+
+#### Choices, uses and surprises
+
+- **This week's wish.** Each moon-week one in-season crop is **wanted at the harbor**: Marisol pays
+  half again for it, and it appears as a daily request more often. It is shown in the Garden panel
+  and the shop, chosen deterministically from the week (`weekOf`), never a crop the player cannot buy.
+- **Quality that responds to care.** Today a harvest rolls silver at 10% and gold at 2%. Proposed:
+  +5% silver for a plant watered on every growing day, +10% silver and +4% gold with fertilizer
+  (guano); values to tune in the simulator.
+- **Giant crops.** When both spaces of a box or bed hold a fully grown Coral cauliflower, Sunmelon or
+  Moon pumpkin, each morning has a 5% chance that they merge into one giant crop: harvested with three
+  pulls for 4 to 6 of the crop.
+- **A gull visit.** At most once a day a gull lands beside a ripe plant and eyes it. Tap it, or walk
+  up, and it flaps away and leaves a guano behind (fertilizer). Left alone it leaves at dusk. It never
+  takes a crop.
+
+#### Interface, save and verification
+
+- **Saved fields:** `S.gd.roof`, eight slots, each `null` or `{ k: 'pot' | 'box' | 'coral' | 'drip',
+  cells }`, where a pot keeps its cell from `S.gd.pots` and a box or bed holds two cells. Old saves put
+  the four pots in slots 3 to 6. `gardenDay()` covers every roof cell; the giant crop is one cell
+  marked `giant`. `readSaveCode()` validates `S.gd.roof`. Add cases to
+  `tests/02-save-migration.test.js` and `tests/10-save-transfer.test.js`.
+- **Garden panel:** opens from the HUD on the roof and from the Log. Tabs: **Roof** (overview, Water
+  all, seed choice, this week's wish), **Raft** (at the harbor, as today) and **Arrange** (move pieces
+  between slots, preview the drip pots' reach, confirm). Keyboard reachable as today.
+- **Tutorial:** one-time tips for the first climb to the roof, hold-to-water, the first box and the
+  first drip pot. The objective's garden lines point to the roof instead of the panel.
+- **Phone and PC:** generous hit radii on the roof in portrait and landscape; the big button never
+  swaps to the Kettle button's job.
+- **Economy:** more plants means more income. Add the roof pieces to `npm run sim:economy`, and keep
+  the milestone days (first harvest, engine, sprinkler, Beacon One) within two days of 0.7.3.
+- **Content targets:** crafting 17 → 20 (box, coral bed, drip pot); people, fish, cooking, furniture
+  and festivals unchanged.
+- **Music and sound:** a light roof ambience (wind in the rigging, gulls), splash, puff, pull and pop
+  sounds; the garden mood in `SONGS` while on the roof.
+- **Tests:** a new `tests/28-roof-garden.test.js`: climb up and down by tap and keyboard, each action
+  by hand and through `actions()`, hold-and-walk watering, energy costs, the three new pieces and their
+  rules, Arrange and the drip pot's reach, the wish's price, quality odds, the giant crop, the gull,
+  growth stages, phone sizes, Reduce motion, reload and save transfer. A performance case for the roof
+  scene (budget 2,400).
+
+#### Build checkpoints
+
+1. **The roof scene and the actions**: camera, walking, climbing, the four pots cared for by hand, the
+   seed chip, the panel as a helper.
+2. **Growing the garden**: the slots, the box, coral bed and drip pot, Arrange, saved fields and
+   migration, the simulator.
+3. **Choices and surprises**: this week's wish, quality, giant crops, the gull, tips and sounds.
 4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
    and the owner's go.
 
@@ -598,8 +718,8 @@ What makes Stardew's farm fun, and how ours gets it:
 
 **Farming**
 
-1. **Physical from 0.9:** walk to the garden and see each crop on the raft. Use the interactive
-   plan to care for individual plots or apply an upgraded tool to its previewed area.
+1. **Physical, from the roof in 0.7.4 and on the raft in 0.9:** walk to a plant and care for it by
+   hand; the panel is a helper (overview, Water all, Arrange). See the Roof garden spec.
 2. **A layout puzzle:** sprinklers water 3×3, then 5×5; scarecrows cover a radius; trellis nets
    block the path.
 3. **Three kinds of compost:** quality compost (better with shell lime), tide feed (faster growth), moss

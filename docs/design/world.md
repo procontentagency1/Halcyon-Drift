@@ -40,7 +40,7 @@ centred on the harbor, and that "seven chapters in order" felt like an RPG campa
    wherever they anchor (sleeping in the cabin's bed already works anywhere). Every place is a port of
    call with its own job. Lantern Harbor is the first and largest town, like Pelican Town, but not the
    one place that matters. Where the Kettle anchors tonight gives a bonus tomorrow
-   (`docs/design/homestead.md`); Penny's letters reach her anywhere; the shipping crate (0.7.6) sells
+   (`docs/design/homestead.md`); Penny's letters reach her anywhere; the shipping crate (0.7.7) sells
    from anywhere at the base price, while towns that want a good pay more.
 2. **Beacons are our Community Center.** A beacon is lit by filling its **supplies** (Wren's logbook
    pages: fish, crops, meals, cave materials), whenever the player chooses. Full supplies bring
@@ -145,7 +145,7 @@ Moonwell), and every quiet town keeps one secret that only its beacon reveals (t
 above). Wren's secret and Vale's are told a piece per Beacon Night, as before.
 
 **Festivals are spread out too** (decided 10 December 2026), as Stardew holds its Flower Dance in
-the forest and the Luau on the beach. The year's eight festivals (two a season: six in 0.7.4,
+the forest and the Luau on the beach. The year's eight festivals (two a season: six in 0.7.5,
 the Summer regatta in 0.9 and the Autumn show in 0.10) are spread over the home waters: at most half
 at the harbor (for example the Flower Festival and the Lantern Festival; the Sharing Moon suppers are
 a moon cycle, not a festival), the rest at the Mesas lagoon, Moonglass Flats and Beacon One; each
@@ -184,7 +184,7 @@ the opening engine patch lets the Kettle reach the two eastern stops.
 | **Lantern Harbor** | Marisol (this season's seeds, basics, buys fish), Tobi's slipway (big builds: the Kettle berths there), the request board, the night cook's stall, festivals, fuel | Near friends and festivals |
 | **Beacon One** | **Pell's tackle shop:** rods, tackle, bait, fuel | Near the dawn fishing spots |
 | **Coral Mesas lagoon** | **Mira's animal sanctuary** (pets now, sea animals later); **Ondo anchors here** twice a moon cycle | Tropical crops grow faster |
-| **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded from day one, opens after Beacon Two in 0.7.6); night fishing | Glowing crops |
+| **Moonglass Flats** | **The Moon Observatory:** the library and museum (boarded from day one, opens after Beacon Two in 0.7.7); night fishing | Glowing crops |
 | **The breakwater** | Visible from day one. The boarded forge and cave mouth open after Beacon Two in 0.8 | — |
 
 Fuel is sold at the harbor and at Beacon One, so no day needs a refuelling errand; quiet towns can
@@ -279,7 +279,7 @@ need to finish an act within its season.
 | **Hum** | Kelp Cathedral | A Tidefolk singer; trades only by barter; holds the story's key | Chapter 6 |
 | The Tidefolk child (named in the 0.11.2 spec) | The Tidefolk village under Kelp Cathedral | Frightened when first met; once helped, the player's first Tidefolk friend: turns up at dive sites, shows rare shells, a bridge to Hum before chapter 6 | Chapter 4 |
 | The blacksmith (to design in the 0.8 spec) | The breakwater, behind the forge, a short sail from the harbor | Tools and weapons with cave metals; the cave hunting goals, like Marlon | Chapter 2 |
-| The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 1 (0.7.6) |
+| The keeper of the library and museum (to design) | The Moon Observatory, Moonglass Flats | Takes Collections donations, keeps Wren's writings, teaches the twins | Chapter 1 (0.7.7) |
 | The night cook | Lantern Harbor | Kiki and Bas's mother; runs the evening stall for soup, tea and rumours. Noodles and recipes follow with a cooking batch; she hosts the Sharing Moon | 0.7.2 |
 | **Director Vale** | The Beacon Guild | Kind, very protective; secretly caused the Long Dark's blackout as a young keeper and buried Wren's name; confesses and makes amends. Runs the Guild's harbor orders board; after the ending, the keepers' challenges | Chapter 3 |
 | **The Wayfin calf** (named by the player) | The Kettle | Left in the player's care by Wren; grows on every Beacon Night; goes home at the Moonwell and visits after | Chapter 1 |
@@ -335,7 +335,7 @@ look alike. From the 0.6.1 art pass, people are put together from a **body kit**
    kindness). The owner reviews these.
 8. **Never two alike:** no two people in a town share the same height, build, hair and clothes.
 9. **The silhouette test:** every version that adds people makes one screenshot of everyone in a row as
-   flat dark shapes (in `tests/out/`); each must still be known by shape alone. The portraits (0.7.4)
+   flat dark shapes (in `tests/out/`); each must still be known by shape alone. The portraits (0.7.5)
    come from the same data, so a person looks the same in the world and in dialogue.
 
 The kit is drawn once into cached sprites, so it costs no speed on a phone.
@@ -565,7 +565,7 @@ They need no helmet and swim freely, which is also why people need one.
 ### Wren's writings (decided 8 December 2026)
 
 Until 0.6.0 Wren's seven journal notes came from bottles at random (a 70% chance each, in order), so
-they could all be found in the first week, anywhere, tied to nothing. From 0.7.5 his writings are of
+they could all be found in the first week, anywhere, tied to nothing. From 0.7.6 his writings are of
 three kinds, each placed on purpose:
 
 1. **Wren's journal (story).** Placed by hand in one place each: under a floorboard during the
@@ -582,8 +582,8 @@ three kinds, each placed on purpose:
    wanted item shows where it comes from ("Sunsnapper · Mesas, dawn"); a finished page visibly restores
    something (Vision to 1.0, What ties every system together).
 
-**When:** 0.7.5 secret notes on the first arc, the journal moved to fixed places, and the logbook
-pages with their source hints (moved from 0.7.6 on 10 December 2026, so Beacon Two is lit with them).
+**When:** 0.7.6 secret notes on the first arc, the journal moved to fixed places, and the logbook
+pages with their source hints (moved from 0.7.7 on 10 December 2026, so Beacon Two is lit with them).
 
 ### Legends of the Lantern Routes (decided 8 December 2026)
 
@@ -614,7 +614,7 @@ turns out to be true. About ten legends, each in four steps, kept on a **Legends
 - **Never pushed:** a legend moves on only when the player happens to hear or see something; it never
   becomes the ★ goal, and nothing is lost by ignoring it. Rewards are small and delightful (a page, a
   memory, a Collection entry, a rare seed), never bigger than the main game's.
-- **When:** the Legends page and the first three legends in 0.7.6; each later chapter adds its own.
+- **When:** the Legends page and the first three legends in 0.7.7; each later chapter adds its own.
 
 ## Story steps in later versions
 

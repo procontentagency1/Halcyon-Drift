@@ -86,7 +86,7 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
   and friendship), a fish swirl (a super spot for one game hour), rare fish in morning fog, an evening
   rainbow. The Log gives the time and waters to watch, and Wren’s chart marks the location while it
   is active. Missing one costs nothing. An accepted tow can be finished on a later day.
-- **Richer surprises (decided 8 December 2026),** from about 8 events today to about 15 by 0.7.6 and
+- **Richer surprises (decided 8 December 2026),** from about 8 events today to about 15 by 0.7.7 and
   40 by 0.15: **morning surprises** after sleeping (a falling star lands on the raft with a rare
   material, sea glass washed up after a storm, a turtle lays eggs on the deck, a small gift from the
   Wayfin calf), **events of each route and season** (3 or 4 per new route), and **rare once-a-game
@@ -184,8 +184,8 @@ shells, the parrot repeating words) and gains more, step by step:
 | What | Version |
 |---|---|
 | **Walk with you:** one pet follows on the harbor boardwalk (and later the towns' dock streets), as Pip follows today; people greet it by name | 0.7.2 |
-| **A pet parade** at one festival and **pets' birthdays** (the day they came aboard: a treat and a line from Mira) | 0.7.4 |
-| **Moments with the calf** on calm days: the cat naps on her back, the puppy swims beside her, the parrot copies her song | 0.7.5 |
+| **A pet parade** at one festival and **pets' birthdays** (the day they came aboard: a treat and a line from Mira) | 0.7.5 |
+| **Moments with the calf** on calm days: the cat naps on her back, the puppy swims beside her, the parrot copies her song | 0.7.6 |
 | **Bonds and tricks:** playing grows a bond; each level teaches a trick and opens a bed, collar or scarf (looks only, never an amulet); pets roam the walkable homestead | 0.9 |
 | **The pet room** (Build catalogue) for more space and pet furniture | 0.11.1 |
 
@@ -197,8 +197,8 @@ taps on a small phone, and respects Reduce motion.
 ### 0.7 Festivals and Beacon Two
 
 **Decided** 8 Dec 2026: 0.7 is built as "year one complete" in five parts (0.7.1 crops and recipes,
-0.7.2 the harbor boardwalk, 0.7.4 festivals and lines, 0.7.5 Beacon Two, the logbook pages and the
-Wayfin calf, 0.7.6 the Journal, the Observatory, skill branches, shipping crate and Memories; the ring
+0.7.2 the harbor boardwalk, 0.7.5 festivals and lines, 0.7.6 Beacon Two, the logbook pages and the
+Wayfin calf, 0.7.7 the Journal, the Observatory, skill branches, shipping crate and Memories; the ring
 sea's foundation comes before them in 0.6.3); see the Build plan, the Depth
 plan and Walking Lantern Harbor.
 
@@ -271,7 +271,7 @@ Scope follows the [Build plan](../DESIGN.md#build-plan), [the home waters](world
    |---|---|
    | West pier | Tobi's slipway opens the existing job sheet. Rusty and Tobi use their current interactions. Put a repaired skiff and lamps in view here. |
    | Central pier | The Kettle gangway, Marisol's shop, the existing request board and Penny's post nest. The board opens the same Requests tab. Tapping Penny's nest opens existing mail, without redelivering it. |
-   | East pier | Kiki and Bas's moored houseboat, their usual play spot, the evening stall and the festival square. A short upper walkway reached by one signed staircase holds the boarded Beacon Guild house, the musholla and the chapel. The scenery and signs establish the places through ordinary daily life. The square is a walkable meeting spot ahead of the festivals in 0.7.4. |
+   | East pier | Kiki and Bas's moored houseboat, their usual play spot, the evening stall and the festival square. A short upper walkway reached by one signed staircase holds the boarded Beacon Guild house, the musholla and the chapel. The scenery and signs establish the places through ordinary daily life. The square is a walkable meeting spot ahead of the festivals in 0.7.5. |
 
 3. On phone, move with the left lever and act with the right ring. Tap the path to walk there,
    or tap a door or person to approach them and interact on arrival. PC uses A/D or left/right
@@ -389,7 +389,7 @@ The Depth plan currently says 7 people and World introduces the twins' mother he
 friendship arc scheduled separately. The terrain
 and content use the five shipped home-water stops. New ring arcs, side places and quiet/awake town
 builds begin in their scheduled chapter releases. Lantern Harbor already offers a staffed harbor,
-fuel and a notice board. Its first festival follows in 0.7.4.
+fuel and a notice board. Its first festival follows in 0.7.5.
 
 | Furniture ID and label | Slot | Price | Comfort | Shop |
 |---|---|---:|---:|---|
@@ -504,7 +504,7 @@ places shared about two screens. Upright, half the screen was empty water.
   layout's shape (a row, floating rafts, cliff terraces, a maze of wrecks), landmark, life, night
   light and sound. 0.7.2.1 builds the core and the **Lantern Harbor** pack (warm mint, coral and
   lantern light; plank quay and stone wall; a row of shops). Each other town gets its pack in the
-  version that builds it (Hush Atoll in 0.7.5), and each has a **quiet** and an **awake** state.
+  version that builds it (Hush Atoll in 0.7.6), and each has a **quiet** and an **awake** state.
 
 #### Materials and texture
 
@@ -583,7 +583,7 @@ by day and at night. Compare screenshots before and after any speed-up.
 
 #### Answered by the owner (10 December 2026)
 
-1. Released as **0.7.2.1**, before 0.7.4's festivals use the square.
+1. Released as **0.7.2.1**, before 0.7.5's festivals use the square.
 2. One level, without the upper walk.
 3. The musholla and the chapel on a quiet rise behind the square; their look is shown to the owner
    before release.
