@@ -465,3 +465,10 @@ raft in 0.9, and the Garden panel becomes a helper (overview, Water all, seed ch
 changes the 9 December decision that the panel's Tend view is the main place to grow crops. What the
 garden needs to be fun, agreed in chat: growth from small to big, choices, many uses, a layout of
 one's own, a short routine that gets automated, surprises, and good-feeling actions as the seasoning.
+
+**11 December 2026, by the owner:** no 3D: the game stays 2D (a 3D rebuild would remake every piece of
+art and lose the look). The roof garden uses the side view's strength instead of copying Stardew's
+grid: a vertical garden in three tiers from sun to shade, with rainwater flowing down through a barrel
+and drip lines. Care by hand with the panel as a helper is the principle for farming and ranching
+alike; the raft's and the ranch's view (all from the side, or the raft's field from above, with the
+underwater pens from the side) is decided in the 0.9 spec, after the owner has played the roof garden.

@@ -100,13 +100,14 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 A living roof garden (spec written 11 December 2026, waiting for the owner's approval).** The
-owner found Grandpa's roof pots far too simple: a panel of buttons. Spec: `docs/design/homestead.md`
-(Roof garden spec). The roof becomes a place to stand; plants are cared for by hand (hold and walk to
-water); the garden grows with driftwood boxes, coral beds and drip pots in eight slots (Arrange);
-this week's wish, quality that responds to care, giant crops and a harmless gull. **One garden system
-for the whole Kettle:** the raft in 0.9 uses the same actions; the panel becomes a helper (Decision
-log, 11 December 2026).
+**0.7.4 A living roof garden (spec rewritten 11 December 2026, waiting for the owner's approval).**
+The owner found Grandpa's roof pots far too simple: a panel of buttons. Spec: `docs/design/homestead.md`
+(Roof garden spec). A **vertical garden** that uses the side view's strength: three tiers from sun to
+shade (roof, rail, eaves), crops cared for by hand (hold and walk to water), a light bonus for the
+right tier, rainwater that flows down from a barrel through drip lines (Tobi's sprinkler job becomes
+the barrel and roof line), boxes, coral beds and hanging baskets, this week's wish, quality, giant
+crops and a harmless gull. **One garden system for the whole Kettle:** care by hand, the panel as a
+helper. The raft's and the ranch's view is decided in the 0.9 spec, after the owner plays this.
 
 **0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`
 (Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
@@ -206,7 +207,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
 | 0.7.3 (released) | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| **0.7.4 (next)** | A living roof garden | The roof as a place to stand, care by hand, boxes, coral beds and drip pots, Arrange, this week's wish, quality, giant crops ([spec](docs/design/homestead.md)) |
+| **0.7.4 (next)** | A living roof garden | A vertical garden in three tiers, care by hand, water flowing down from a barrel, boxes, beds and baskets, this week's wish, quality, giant crops ([spec](docs/design/homestead.md)) |
 | 0.7.5 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
