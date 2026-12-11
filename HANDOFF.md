@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 11 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 A living roof garden, its spec waiting for the owner's approval).
+**Last updated: 11 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 A living roof garden, spec approved).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,7 +100,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 A living roof garden (spec rewritten 11 December 2026, waiting for the owner's approval).**
+**0.7.4 A living roof garden (spec approved by the owner, 11 December 2026).**
 The owner found Grandpa's roof pots far too simple: a panel of buttons. Spec: `docs/design/homestead.md`
 (Roof garden spec). A **vertical garden** that uses the side view's strength: three tiers from sun to
 shade (roof, rail, eaves), crops cared for by hand (hold and walk to water), a light bonus for the

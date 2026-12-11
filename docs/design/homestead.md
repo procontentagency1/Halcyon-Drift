@@ -479,7 +479,7 @@ garden beds (0.9).
 4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
    and the owner's go.
 
-### Roof garden spec (0.7.4, rewritten 11 December 2026 for the vertical garden; waiting for the owner's approval)
+### Roof garden spec (0.7.4, approved by the owner on 11 December 2026)
 
 The owner found the first garden, Grandpa's four roof pots, far too simple and no fun: today a tap on
 a pot opens the Garden panel, and planting, watering and harvesting are buttons in a list
