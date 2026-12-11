@@ -749,7 +749,8 @@ What makes Stardew's farm fun, and how ours gets it:
 
 1. **Physical, from the roof in 0.7.4 and on the raft in 0.9:** walk to a plant and care for it by
    hand; the panel is a helper (overview, Water all, Arrange). See the Roof garden spec.
-2. **A layout puzzle:** sprinklers water 3×3, then 5×5; scarecrows cover a radius; trellis nets
+2. **A layout puzzle:** on the roof, water flowing down through drip lines (0.7.4); on the raft, if
+   the 0.9 spec shows its field from above, sprinklers water 3×3, then 5×5; scarecrows cover a radius; trellis nets
    block the path.
 3. **Three kinds of compost:** quality compost (better with shell lime), tide feed (faster growth), moss
    mulch (keeps the water).

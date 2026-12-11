@@ -189,8 +189,10 @@ The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwic
 aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
 existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
 
-The owner approved the walk-up garden panel with Tend and Arrange Garden for 0.9, and roaming
-coop yards, shared daily petting state and cabin access to underwater habitat panels for 0.10.
+The owner approved Arrange Garden for 0.9, and roaming coop yards, shared daily petting state and
+cabin access to underwater habitat panels for 0.10. Since 11 December 2026 crops and animals are cared
+for by hand in the world, and the panels (Tend, habitat) are helpers; the raft's and ranch's view is
+decided in the 0.9 spec.
 See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
 Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,
 housing capacity and Deep Caves progression still apply.
@@ -212,7 +214,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
-| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, tend and arrange garden panel, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
+| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, cared for by hand as on the roof (view decided in its spec), Arrange Garden, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
 | 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
 | 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
