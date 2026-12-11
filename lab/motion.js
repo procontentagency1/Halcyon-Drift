@@ -98,9 +98,9 @@ const MOT_lab = (() => {
     harvest: 1.15,
     water: 1.5,
     shake: 0.85,
-    land: 0.14,
+    land: 0.175,
     splash: 0.52,
-    prep: 0.065
+    prep: 0.145
   };
   function state(s) {
     if (p.state !== s) {
@@ -196,6 +196,10 @@ const MOT_lab = (() => {
       return;
     }
     if (k === 'Space') {
+      // Commit to a support leg before loading it.
+      momentum = clamp(abs(p.v) / cfg.speed, 0, 1);
+      length.prep = 0.145 - 0.053 * momentum;
+      lead = momentum > 0.2 ? (cos(p.phase + 0.7) >= 0 ? -1 : 1) : -lead;
       if (calm) launch(false);
       else state('prep');
       return;
@@ -215,10 +219,11 @@ const MOT_lab = (() => {
   // gives a quick fall without a velocity discontinuity at the top.
   const ascent = 1200,
     descent = 2250;
-  let lead = 1;
+  let lead = 1,
+    momentum = 0;
   function launch(dive) {
     const run = horizontal() || (abs(p.v) > 4 ? sign(p.v) : 0);
-    lead = run ? (cos(p.phase + 0.7) >= 0 ? 1 : -1) : -lead;
+    if (dive) momentum = 1;
     p.v = 0;
     const h = dive ? (calm ? 2 : 5) : cfg.height * (calm ? 0.48 : 1);
     air = {
@@ -226,7 +231,7 @@ const MOT_lab = (() => {
       apex: p.y - h,
       rise: Math.sqrt((2 * h) / ascent),
       dive,
-      vx: dive ? -95 : run * cfg.speed * (calm ? 1 : 1.65)
+      vx: dive ? -95 : run * cfg.speed * (calm ? 1 : 0.7 + momentum * 0.95)
     };
     if (dive) face(-1);
     state('air');
@@ -243,7 +248,7 @@ const MOT_lab = (() => {
       const elapsed = p.t - air.rise;
       p.y = air.apex + 0.5 * (elapsed < 0 ? ascent : descent) * elapsed * elapsed;
       if (!air.dive && dx) {
-        air.vx = approach(air.vx, dx * cfg.speed * (calm ? 1 : 1.65), 20, dt);
+        air.vx = approach(air.vx, dx * cfg.speed * (calm ? 1 : 1.65), 9, dt);
         face(dx);
       }
       p.x = clamp(p.x + air.vx * dt, -157, 158);
@@ -255,6 +260,8 @@ const MOT_lab = (() => {
             p.f = f;
             p.y = y;
             air.impact = clamp(elapsed / 0.22, 0.52, 1.25);
+            // Start the next stride on the foot that reached the floor first.
+            p.phase = (Math.floor(p.phase / (2 * PI)) * 2 + (lead === 1 ? 0 : 1)) * PI;
             state('land');
             break;
           }
@@ -386,6 +393,73 @@ const MOT_lab = (() => {
       dt
     );
     p.lag = approach(p.lag, p.amount * p.dir, 7, dt);
+    advanceArms(dt);
+  }
+
+  function smooth(u) {
+    u = clamp(u, 0, 1);
+    return u * u * (3 - 2 * u);
+  }
+
+  // Joint targets are angles in radians. Preserve angular velocity through
+  // reversals and contact so hands follow the shoulders with a small delay.
+  const arms = [-1, 1].map(side => ({ side, upper: 0, lower: 0, du: 0, dl: 0 }));
+  // Extend the leading leg sooner when a higher platform will catch it.
+  function descentPhase() {
+    const elapsed = p.t - air.rise;
+    if (elapsed <= 0) return 0;
+    if (!air.dive) {
+      for (let f = 2; f >= 0; f--) {
+        const [left, right, y] = floors[f];
+        if (y < air.apex) continue;
+        const fallTime = Math.sqrt((2 * (y - air.apex)) / descent);
+        const x = p.x + air.vx * Math.max(0, fallTime - elapsed);
+        if (x >= left && x <= right) return smooth(elapsed / Math.max(0.001, fallTime));
+      }
+    }
+    return smooth(elapsed / 0.21);
+  }
+  function advanceArms(dt) {
+    const { state: s, t, phase, amount } = p;
+    const airborne = s === 'air';
+    const stride = amount * (1 + 0.16 * (amount - abs(p.lag)));
+    const swing = cos(phase + 0.94) * stride;
+    const load = s === 'prep' ? smooth(t / (length.prep * 0.58)) : 0;
+    const through = s === 'prep' ? smooth((t / length.prep - 0.5) / 0.5) : 0;
+    const glide = airborne ? smooth((t / air.rise - 0.35) / 0.75) : 0;
+    const fall = airborne ? descentPhase() : 0;
+    const catchWeight = s === 'land' ? air.impact * (1 - smooth(t / 0.145)) : 0;
+    for (const limb of arms) {
+      const i = limb.side;
+      const front = i !== lead;
+      let upper = 0.29 * amount + i * swing * (0.93 + 0.13 * sin(phase * 0.29) + i * 0.06);
+      let lower = -1.03 * amount + i * 0.39 * stride * cos(phase + 0.69);
+      if (s === 'prep') {
+        upper = upper * (1 - load) + load * (1.04 + i * 0.19) + through * (front ? -2.4 : 0.16);
+        lower = lower * (1 - load) - load * 0.34 - through * (front ? 0.86 : 0.12);
+      } else if (airborne) {
+        // Drive the opposite hand up, open at the apex and reach for balance.
+        const speed = clamp(abs(air.vx) / (cfg.speed * 1.65), 0, 1);
+        upper = front
+          ? -1.22 - 0.23 * speed + 0.5 * glide + 0.61 * fall
+          : 0.83 + 0.54 * glide + 0.18 * speed - 0.59 * fall;
+        lower = front ? -1.19 + 0.83 * glide + 0.1 * fall : -0.68 + 0.46 * glide - 0.16 * fall;
+      } else if (s === 'land') {
+        upper += catchWeight * (front ? -0.62 : 0.96);
+        lower -= catchWeight * (front ? 0.44 : 0.22);
+      }
+      if (calm || !['idle', 'walk', 'board', 'cross', 'prep', 'land', 'air'].includes(s)) {
+        limb.upper = calm ? upper * 0.62 : 0;
+        limb.lower = calm ? lower * 0.62 : 0;
+        limb.du = limb.dl = 0;
+        continue;
+      }
+      const k = airborne || s === 'prep' || s === 'land' ? 43 : 32;
+      limb.du += dt * (k * k * (upper - limb.upper) - 1.68 * k * limb.du);
+      limb.upper += dt * limb.du;
+      limb.dl += dt * (27 * 27 * (lower - limb.lower) - 46 * limb.dl - 3.5 * limb.du);
+      limb.lower = clamp(limb.lower + limb.dl * dt, -1.72, 0.05);
+    }
   }
 
   // One cycle per foot. During stance the boot moves back at deck speed.
@@ -437,38 +511,44 @@ const MOT_lab = (() => {
       lag = calm ? 0 : cfg.lag * p.lag * p.dir;
     const flying = s === 'air';
     const rise = flying ? clamp(1 - t / air.rise, 0, 1) : 0;
-    const drop = flying ? clamp((t - air.rise) / 0.195, 0, 1) : s === 'land' ? 1 : 0;
+    const drop = flying ? descentPhase() : s === 'land' ? 1 : 0;
     const tuck = flying ? 1 - rise - drop : 0;
     const landing = s === 'land' ? clamp(t / length.land, 0, 1) : 0;
+    // Hips move behind the support foot before extending. On landing, the
+    // leading leg absorbs vertical speed before the other boot settles.
+    const prep = s === 'prep' ? t / length.prep : 0;
+    const loading = smooth(prep / 0.61) * (1 - smooth((prep - 0.61) / 0.39));
+    const contact = smooth(landing / 0.32) * (1 - smooth((landing - 0.32) / 0.68));
     const brace = calm
       ? 0
-      : s === 'prep'
-        ? t / length.prep
-        : s === 'land'
-          ? air.impact * (landing < 0.24 ? 0.55 + landing * 1.875 : ((1 - landing) / 0.76) ** 2)
-          : 0;
-    const jog = flying ? 0 : a * (1 - clamp(brace, 0, 1));
-    // Unfold through takeoff and keep the trailing leg behind until contact.
-    const unfold = flying ? clamp(t / 0.085, 0, 1) : 0;
-    const recovery = s === 'land' ? (1 - clamp(landing / 0.46, 0, 1)) ** 2 : 0;
-    const drive = (calm ? 0.42 : 1) * (flying ? 0.32 + 0.68 * unfold : recovery * 0.56);
+      : loading * (1.14 - 0.39 * momentum) + (s === 'land' ? air.impact * contact : 0);
+    const jog = flying ? 0 : a * (1 - smooth(prep / 0.65)) * (s === 'land' ? smooth(landing) : 1);
+    const unfold = flying ? smooth(t / 0.115) : 0;
+    const recovery = s === 'land' ? 1 - smooth(t / 0.097) : 0;
+    const drive = (calm ? 0.42 : 1) * (flying ? unfold : recovery);
     const running = drive && air.running;
-    const sweep = flying ? sin(PI * Math.min(1, t / (air.rise + 0.1))) : 0;
+    const pushOff =
+      (s === 'prep' ? smooth((prep - 0.53) / 0.47) : flying ? 1 - unfold : 0) * (calm ? 0 : 1);
     const rhythm = sin(p.phase * 0.47);
     const energy = 1 + 0.12 * rhythm + 0.07 * sin(time * 2.3);
     const cycle = p.phase / (2 * PI);
     const push = cos(2 * p.phase - 1.35);
     const swing = cos(p.phase + 0.44);
     const armPower = jog * (0.92 + 0.12 * sin(time * 2.7) + 0.08 * rhythm + 0.18 * (jog - abs(p.lag)));
-    const compression = 0.34 + 0.57 * push;
+    const compression = 0.51 + 0.47 * push;
     const lean =
       (calm ? 0.035 : 0.074) * jog +
-      0.22 * brace +
+      0.245 * brace +
       drive * (0.07 + 0.09 * tuck + 0.24 * drop) +
       sway * (0.028 * jog * rhythm + 0.08 * (jog - p.lag * p.dir));
     const climb = s === 'climb',
       swim = s === 'swim' || s === 'splash';
-    const idle = s === 'idle' && a < 0.005 && abs(lag) < 0.005 && !p.turn;
+    const idle =
+      s === 'idle' &&
+      arms.every(l => abs(l.upper) + abs(l.lower) < 0.005) &&
+      a < 0.005 &&
+      abs(lag) < 0.005 &&
+      !p.turn;
     const shake = s === 'shake' ? sin(t * 18) * progress : 0;
     const breathe = sin(time * 1.85) * (calm ? 0.1 : 0.22);
     return {
@@ -477,15 +557,16 @@ const MOT_lab = (() => {
       look: idle && t % 8 > 5.6 && t % 8 < 6.9,
       br: idle ? Math.round(breathe * 10) / 10 : breathe * (1 - a) - a * cos(p.phase) ** 2 * 0.34 * sway,
       feet: [foot(cycle + 0.5, strideLength(), energy), foot(cycle, strideLength(), energy)],
-      sink: brace * 2.85 + jog * (calm ? 0.28 : compression),
+      sink: brace * 3.12 + jog * (calm ? 0.28 : compression),
+      hip: -1.38 * brace + 0.42 * pushOff,
+      pushOff,
+      arms,
       shoulder: swing * armPower,
-      elbow: armPower * cos(p.phase - 0.12),
       counter: calm ? 0 : -lean * 0.7 + 0.025 * jog * sin(time * 3.1),
       jog,
       brace,
       drive,
-      reachBack: running ? 1 : 0.68,
-      pump: drive * (0.48 + 0.78 * sweep) * (running ? 1 : 0.73),
+      reachBack: running ? 0.82 + 0.18 * momentum : 0.79,
       lead,
       drop,
       tuck,
@@ -547,28 +628,41 @@ const MOT_lab = (() => {
     c.lineWidth = 0.5;
     // Solve knee position from hip and ankle. The heel folds behind the
     // runner while the support boot stays flat through compression.
-    const sink = m.sink;
-    for (const i of [-1, 1]) {
+    // Fix bone lengths. Lower the pelvis only as far as needed to keep
+    // a supporting boot planted. A small bend prevents a locked knee.
+    let sink = m.sink;
+    const legs = m.feet.map((foot, index) => {
+      const i = index ? 1 : -1;
       const forward = i === m.lead;
-      const foot = m.feet[i > 0 ? 1 : 0];
-      const ankleX =
-        m.jog * foot.x +
-        i * m.brace * 1.65 +
-        m.drive * m.reachBack * (forward ? 3.7 - 2.5 * m.drop : -4.9 + 1.3 * m.tuck) +
+      const hipX = m.hip + i * (1.55 - 1.2 * m.jog - 1.4 * (m.drive + m.pushOff));
+      const x =
+        m.jog * foot.x -
+        m.hip +
+        i * m.brace * 1.15 +
+        m.pushOff * (forward ? 2.7 : -2.45) +
+        m.drive * m.reachBack * (forward ? 3.84 - 1.39 * m.drop : -5.05 + 0.72 * m.tuck) +
         (m.climb ? 1.8 : 0) +
         m.stroke * i * 2;
       const lift =
         m.jog * foot.y +
         (m.climb ? 2.6 + i * m.reach * 2.5 : 0) +
-        m.drive * (forward ? 3.7 + 1.8 * m.tuck - 3.55 * m.drop : 1.45 + 2.5 * m.tuck + 2 * m.drop);
-      const ankleY = 7.2 - lift - sink;
-      const angle = Math.atan2(ankleX, ankleY);
-      const reach = Math.hypot(ankleX, ankleY);
-      const knee = Math.acos(clamp(reach / 7.2, 0, 1));
-      const segment = Math.max(3.6, reach / 2);
+        m.pushOff * (forward ? 1.9 : 0.66) +
+        m.drive * (forward ? 3.8 + 1.45 * m.tuck - 3.8 * m.drop : 1.87 + 2.5 * m.tuck + 0.74 * m.drop);
+      const pitch =
+        m.jog * foot.pitch +
+        m.pushOff * (forward ? 0.03 : 0.26) +
+        m.drive * (forward ? -0.21 * (1 - m.drop) : 0.69);
+      const y = 7.2 - lift;
+      sink = Math.max(sink, y - Math.sqrt(Math.max(0, 7.2 ** 2 - x * x)));
+      return { i, hipX, x, y, pitch };
+    });
+    for (const { i, hipX, x, y, pitch } of legs) {
+      const angle = Math.atan2(x, y - sink);
+      const knee = Math.acos(clamp(Math.hypot(x, y - sink) / 7.2, 0, 1));
+      const segment = 3.6;
       const color = i < 0 ? denimS : denim;
       c.save();
-      c.translate(i * (1.55 - 1.2 * m.jog - 0.77 * m.drive), -9.2 + sink);
+      c.translate(hipX, -9.2 + sink);
       c.rotate(-angle - knee);
       box(c, -1.45, -0.4, 2.9, segment + 1.4, color, 0.9);
       c.translate(0, segment);
@@ -577,20 +671,23 @@ const MOT_lab = (() => {
       c.fillStyle = '#6f8fc4';
       c.fillRect(-1.45, segment - 1.4, 2.9, 1.1);
       c.translate(0, segment);
-      c.rotate(angle - knee + m.jog * foot.pitch + m.drive * (forward ? -0.2 + 0.52 * m.drop : 0.75));
+      c.rotate(angle - knee + pitch);
       box(c, -1.7, -0.4, 4.65, 2.3, boot, 0.65);
       c.fillStyle = '#3a2520';
       c.fillRect(-1.7, 1.3, 4.65, 0.6);
       c.restore();
     }
-    c.translate(0, -9 + sink);
+    c.translate(m.hip, -9 + sink);
     c.rotate(m.bend + m.lean);
     c.translate(0, 9);
     function arm(i) {
+      const limb = m.arms[i > 0 ? 1 : 0];
       c.save();
       // The shoulders rotate across the ribcage opposite the planted hip.
       c.translate(
-        i * (3.65 - 2.45 * m.jog - 1.55 * m.drive) - i * m.shoulder * 0.88,
+        i * (3.65 - 2.45 * m.jog - 3.1 * m.drive) -
+          i * m.shoulder * 0.88 +
+          (i === m.lead ? -1 : 1) * m.drive * 1.38,
         -16.7 + br - 0.31 * i * m.shoulder
       );
       c.rotate(
@@ -598,26 +695,12 @@ const MOT_lab = (() => {
           ? -i * (2.12 + i * 0.96 * m.reach)
           : m.swim
             ? -i * (1.4 + 0.7 * i * m.stroke)
-            : i * m.shoulder * 0.88 +
-              0.28 * m.jog +
-              m.pump * (i === m.lead ? 1 : -1) * (1 - m.drop) +
-              0.94 * m.drive * m.drop +
-              (i < 0 ? 0.96 : -0.49) * m.brace -
-              i * m.shake * 0.7 -
-              (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5)
+            : limb.upper - i * m.shake * 0.7 - (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5)
       );
       box(c, -1.25, -0.2, 2.5, 3.7, i > 0 ? shirt : shirtS);
       box(c, -1.35, 2.9, 2.7, 1.1, '#f6c873');
       c.translate(0, 4);
-      c.rotate(
-        m.climb
-          ? -i * 0.4
-          : -1.03 * m.jog +
-              0.36 * i * m.elbow -
-              m.drive * (0.53 - 0.33 * m.drop) -
-              0.41 * m.pump -
-              0.28 * m.brace
-      );
+      c.rotate(m.climb ? -i * 0.4 : limb.lower);
       box(c, -1, 0, 2, 3.6, i > 0 ? skin : skinS);
       c.fillStyle = skin;
       circ(c, 0, 4, 1.15);
