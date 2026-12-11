@@ -27,6 +27,7 @@ function ringBoarded(c, x, y, w, h) {
 
 /* Gullrest Islet from the sea: a low sandy islet with its pink rock arch, boulders and driftwood snags. */
 function paintRingIslet(c) {
+  c.scale(0.8, 1); // narrower than the other landmarks, so it clears the harbor row
   ringStone(
     c,
     [

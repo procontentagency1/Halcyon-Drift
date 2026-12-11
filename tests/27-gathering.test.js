@@ -130,12 +130,12 @@ module.exports = async (t, H) => {
 
   // ---- part 3: Gullrest Islet ----
   await p.evaluate(() => { S.day = 10; S.wx = 'clear'; S.time = 9 * 60; S.stamina = 40; S.boatX = ISLET.x; B.v = 0; S.items.driftwood = 0; S.items.coralstone = 0; closePanel(); });
-  await H.until(p, () => actions().some(a => a.label === 'Wade ashore'), null, 3000);
-  t.ok(await p.evaluate(() => actions().some(a => a.label === 'Wade ashore')), 'anchored at the islet, Wade ashore is an action');
+  await H.until(p, () => actions().some(a => a.label === 'Go ashore'), null, 3000);
+  t.ok(await p.evaluate(() => actions().some(a => a.label === 'Go ashore')), 'anchored at the islet, Go ashore is an action');
   await p.evaluate(() => { S.boatX = ISLET.x + 200; });
-  t.ok(await p.evaluate(() => !actions().some(a => a.label === 'Wade ashore')), 'it is not offered away from the islet');
+  t.ok(await p.evaluate(() => !actions().some(a => a.label === 'Go ashore')), 'it is not offered away from the islet');
   await p.evaluate(() => { S.boatX = ISLET.x; });
-  await p.getByRole('button', { name: 'Wade ashore', exact: true }).tap();
+  await p.getByRole('button', { name: 'Go ashore', exact: true }).tap();
   t.eq(await p.evaluate(() => [scene, isletOn(), S.islet.seen, S.shore.x]), ['shore', true, 1, 38], 'wading ashore starts the islet scene and marks it seen');
   await H.until(p, () => document.querySelector('#bCabin').innerText === 'Kettle', null, 2000);
   t.eq(await p.locator('#bCabin').innerText(), 'Kettle', 'the Kettle button stays put on the islet');

@@ -11,7 +11,7 @@ const LOCAL_STOP = 150;
 const SEA_STOPS = [
   { id: 'breakwater', name: 'Breakwater', short: 'Breakwater', x: -260, zone: 0, mark: '⌂' },
   // Gullrest Islet (0.7.3): x matches ISLET.x in 11d-islet.js; `off` sets where its landmark stands beside the Kettle
-  { id: 'islet', name: 'Gullrest Islet', short: 'Gullrest', narrow: 'Islet', x: 100, zone: 0, mark: '◠', off: 120 },
+  { id: 'islet', name: 'Gullrest Islet', short: 'Gullrest', narrow: 'Islet', x: 100, zone: 0, mark: '◠', off: -110 },
   { id: 'harbor', name: 'Lantern Harbor', short: 'Harbor', x: DOCKS[0].x, zone: 0, mark: '⚓' },
   { id: 'beacon', name: 'Beacon One', short: 'Beacon One', narrow: 'Beacon', x: DOCKS[1].x, zone: 0, mark: '✧' },
   { id: 'lagoon', name: 'Coral Mesas Lagoon', short: 'Mesas Lagoon', narrow: 'Mesas', x: LAGOON_X, zone: 1, mark: '≈' },

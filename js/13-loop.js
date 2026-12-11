@@ -176,7 +176,7 @@ function actions() {
         run: () => openDockConfirm(dk)
       });
     if (B.docked && ashore.length) l.splice(1, 0, ...ashore);
-    if (canWadeAshore() && !dk) l.splice(Math.min(1, l.length), 0, { label: 'Wade ashore', run: wadeAshore });
+    if (canWadeAshore() && !dk) l.splice(Math.min(1, l.length), 0, { label: 'Go ashore', run: wadeAshore });
     if (needsTow()) l.unshift({ label: 'Call a tow', run: towHome });
     // Pip on the roof, when he has a find or wants breakfast and the Kettle is slow enough to reach him
     if ((S.pip.find || pipHungry()) && Math.abs(B.v) < 40)
