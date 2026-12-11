@@ -377,7 +377,7 @@ only to see which checks ran.
   his breakfast does not add a second action button).
 - The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
 - The 0.7.2.2 release suite passed **642 checks across 27 files** with no failures.
-- The 0.7.3 release suite is recorded in `CHANGELOG.md` and `HANDOFF.md`.
+- The 0.7.3 release suite passed **658 checks across 28 files** with no failures.
 - The 0.7.2.3 release suite passed **642 checks across 27 files** with no failures.
 - Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
   1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge

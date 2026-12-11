@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 11 December 2026** (0.7.3 Hands-on gathering is built and waiting for the owner's phone check; 0.7.2.3 is the released version).
+**Last updated: 11 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 festivals and year-one writing).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,13 +94,13 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.2.3 One harbor**, released on 11 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.3 Hands-on gathering**, released on 11 December 2026 (before it, 0.7.2.3 One harbor, released the same day) on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
 
-**0.7.3 Hands-on gathering (in progress, 11 December 2026).** Spec: `docs/design/homestead.md`
+**0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`
 (Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
 festivals and year-one writing are now **0.7.4**, Beacon Two **0.7.5**, the Journal **0.7.6** (the old
 decision-log entries keep the numbers they were written with). Built so far, on branch
@@ -116,10 +116,8 @@ decision-log entries keep the numbers they were written with). Built so far, on 
    sixth stop on the ring bar and chart (`SEA_STOPS`, `x: 100`), Wade ashore through `actions()`, three
    snags, four boulders, daily glints, a tide pool, its own song and sea landmark.
 
-**Still to do before release:** the full suite after the last change, the economy simulator
-(`npm run sim:economy`) before and after, phone screenshots for the owner, the owner's go, then the
-release steps in `AGENTS.md` (version bump everywhere, `CHANGELOG.md`, this file). Not yet built from
-the spec: a tide-pool crab line check with the owner (`docs/WRITING.md`), more islet art (string of
+**After release, for the owner's phone playtest:** the energy cost (1 per pull or chip), the hook
+arc timing, and the islet's look from the sea in portrait. Not built from the spec / to polish: a tide-pool crab line check with the owner (`docs/WRITING.md`), more islet art (string of
 gulls on the sand are static; no night glow), the islet's far view is a simple silhouette.
 
 **0.7.2.3 (11 December 2026).** One harbor for both views: the sea view draws the promenade's buildings
@@ -199,8 +197,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
-| **0.7.3 (in progress)** | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| 0.7.4 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.3 (released) | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
+| **0.7.4 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.5 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.6 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
