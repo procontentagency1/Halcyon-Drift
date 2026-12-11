@@ -540,7 +540,7 @@ on the roof). A dry plant droops slightly (it never dies of thirst); a ripe one 
 | Drip pot (a small sprinkler) | Waters the slots on both sides each dawn | 1 scrap, 3 driftwood, 2 coral stone | After the first harvest sale | Placement is the puzzle: one drip pot between two boxes waters four plants |
 
 With all eight slots filled, the roof holds up to 12 plants (the four pots and four boxes or beds);
-each drip pot takes a slot, so a well-watered roof holds 10 (two drip pots, three boxes or beds). Tobi's roof sprinkler job (320 coins) still waters the four pots; after it, drip
+each drip pot takes a slot, so a roof with one drip pot holds 10 (the pots and three boxes or beds). Tobi's roof sprinkler job (320 coins) still waters the four pots; after it, drip
 pots cover the rest. Every piece shows from the sea, so the Kettle visibly turns greener as the
 garden grows.
 
