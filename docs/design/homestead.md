@@ -416,8 +416,12 @@ thunk, a kelp swish, a stone crack, a glass chime.
 
 #### Gullrest Islet (the one big system; name to confirm)
 
-A small islet in the Shallows at about x = 1,200, between the west kelp bed (1,040) and the east log
-jam (1,350), reachable from day one before the engine is fixed. It becomes a sixth home-water stop on
+A small islet west of the harbor at about x = 100, between Lantern Harbor (470) and the Breakwater
+(−260), reachable from day one before the engine is fixed (moved from x = 1,200 with the owner, 11
+December 2026). The route from the harbor to Beacon One already holds the log jams, kelp beds and
+wash-up, so the islet gives the empty west side a purpose: **west is stone** (the islet now, the
+Breakwater's forge and the Deep Caves in 0.8), **east is wood, kelp and the beacon**. It is a short,
+cheap trip from the harbor, and a deliberate detour, not on the way to Beacon One. It becomes a sixth home-water stop on
 the ring bar and the chart. Anchor nearby and **Wade ashore** (through `actions()`); the Kettle button
 takes the player back aboard, as on the promenade, and the Kettle is not drawn offshore (the owner's
 rule for the promenade).
