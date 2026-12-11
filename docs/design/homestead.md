@@ -357,7 +357,7 @@ player tracking remains on its own roadmap row.
    dates and all content counts. Review before/after phone screenshots, the 0.6.3 phone feedback if
    available, and the owner’s approval before the public release.
 
-### Hands-on gathering spec (proposed as 0.7.3, 11 December 2026; waiting for the owner's approval)
+### Hands-on gathering spec (0.7.3, approved by the owner on 11 December 2026)
 
 The owner found gathering too easy and flat: today a source is "stop nearby, press the button, +1"
 (`YEAR_SOURCES`, `gatherYearSource` in `js/03e-year-one.js`). The owner chose the middle option of
@@ -366,9 +366,8 @@ save; make each piece come from a short played action; add one new basic materia
 and one small islet to walk and gather on.** Nothing is removed. Sea moss, guano and fish scales
 stay as they are.
 
-**Version number (owner to confirm):** proposed as 0.7.3, which moves festivals and the rest of the
-year-one writing to 0.7.4 and pushes later rows back by one. The other option is to build it after
-festivals. The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
+**Version number:** 0.7.3 (owner, 11 December 2026). Festivals and the rest of the year-one writing
+move to 0.7.4, and later rows move back by one. The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
 
 #### The materials, one tool and one place each
 
@@ -414,7 +413,7 @@ slip or a miss spends nothing and can be retried at once.
 today: 9 driftwood · 4 coral stone · 1 sea glass". Sounds: hook whirr and line creak, a wooden
 thunk, a kelp swish, a stone crack, a glass chime.
 
-#### Gullrest Islet (the one big system; name to confirm)
+#### Gullrest Islet (the one big system)
 
 A small islet west of the harbor at about x = 100, between Lantern Harbor (470) and the Breakwater
 (−260), reachable from day one before the engine is fixed (moved from x = 1,200 with the owner, 11

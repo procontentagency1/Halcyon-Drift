@@ -13,6 +13,40 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 Nothing yet.
 
+## 0.7.2.3 One harbor (December 2026)
+
+The owner noticed that Lantern Harbor looked like two different towns: one seen from the sea, another
+when walking the promenade, with buildings in another order and shape. This release draws one harbor
+for both views and steadies the buttons ashore.
+
+### Changed
+
+- The harbor seen from the Kettle is now the promenade itself, at sea scale: the same buildings in the
+  same order, the terrace street and the hill town behind them, and the same evening glow.
+- Rebuilt the other harbor buildings in the shopfront's style: Tobi's slipway with its workshop bay,
+  tool wall and a skiff on the cradle; the twins' houseboat cottage with round windows, a kite and
+  bunting; the boarded Beacon Guild house; the Night Stall with paper lanterns and stools; the
+  musholla with its dome and a tap for washing; and the chapel with its bell gable. Each has a small
+  hanging sign instead of a big wall label.
+- The promenade follows the order seen from the sea: Marisol's store at the west end, then the harbor
+  cat, Rusty, Tobi's slipway, the gangway and the rest. Old shore saves keep their nearest landmark.
+- Marisol's aquarium is back on her counter, with live fish swimming in it.
+- Ashore, the Cabin button becomes a fixed **Kettle** button (also the E key) that takes you back
+  aboard. The big action button only offers what is in reach, so it no longer swaps between Board
+  the Kettle and Check requests. The Bag sits above the Kettle button, as at sea.
+- Shelves show tea and spice tins instead of bottles.
+
+### Fixed
+
+- **The harbor at sea and on foot did not match** (owner, 0.7.2.2). Cause: the sea view still drew
+  the old harbor body, while the promenade had its own layout. Fix: both views draw the same
+  buildings from one shared layout (`HARBOR_PACK` with a `sea` position for each building); the sea
+  view caches the row in tiles that repaint every 20 game minutes, keeping the harbor at about 1,600
+  canvas calls per frame (budget 2,400).
+- **The big button swapped meaning ashore** (owner, 0.7.2.3). Cause: Board the Kettle was one of the
+  reachable actions, so it moved between the first and second button as the player walked. Fix:
+  boarding has its own fixed button.
+
 ## 0.7.2.2 A warmer harbor (December 2026)
 
 The owner found the 0.7.2.1 promenade plain and far from the approved mock-up. This release is the

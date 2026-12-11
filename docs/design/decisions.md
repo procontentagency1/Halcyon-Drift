@@ -448,4 +448,12 @@ button away instead.
 played actions; played actions plus coral stone and one islet; a full material rework with ironwood),
 the owner chose the middle one: keep every existing material, tool, recipe and save, make each piece
 come from a short played action, and add coral stone and one small walkable islet
-(`docs/design/homestead.md`, Hands-on gathering spec, which waits for the owner's approval).
+(`docs/design/homestead.md`, Hands-on gathering spec).
+
+**11 December 2026, by the owner:** the harbor seen from the sea and on foot must be one harbor: the
+same buildings, in the same order and shape (0.7.2.3). Boarding the Kettle ashore gets its own fixed
+button, so the big button never swaps meaning. Marisol's aquarium returns on her counter.
+
+**11 December 2026, by the owner:** approved the Hands-on gathering spec as 0.7.3, with Gullrest Islet
+west of the harbor at about x = 100. Festivals and year-one writing move to 0.7.4; later versions move
+back by one.

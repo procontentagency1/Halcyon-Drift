@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 10 December 2026** (0.7.2.2 release: Marisol's shopfront and the terrace town, the first round of the promenade's visual rebuild; next, the other buildings in the same style, then adapt the saved 0.7.3 festival work).
+**Last updated: 11 December 2026** (0.7.2.3 release: one harbor in both views, the other buildings rebuilt, a fixed Kettle button; next, 0.7.3 Hands-on gathering, whose spec the owner approved).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -94,11 +94,31 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.2.2 A warmer harbor**, released on 10 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.2.3 One harbor**, released on 11 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
+
+**0.7.3 Hands-on gathering (spec approved by the owner, 11 December 2026).** The owner found gathering
+at sea too easy and flat. The spec is in `docs/design/homestead.md` (Hands-on gathering spec): keep
+every material, tool, recipe and save; make each piece a short played action (hook pull with a
+tension arc, sickle sweep, scraper chip), add coral stone and Gullrest Islet west of the harbor at
+about x = 100 (west is stone, east is wood, kelp and the beacon). **First step of the next
+conversation:** renumber the Build plan in `docs/DESIGN.md` and every version reference in the docs
+(festivals and year-one writing move from 0.7.3 to 0.7.4, Beacon Two to 0.7.5, and so on; about 100
+references, so do it carefully with `grep -rn "0\.7\.[345]" docs/`), and rename the saved festival
+branch's plan accordingly (`work/0.7.3-festivals` keeps its name). Then build the spec's four parts.
+
+**0.7.2.3 (11 December 2026).** One harbor for both views: the sea view draws the promenade's buildings
+from `HARBOR_PACK` (`sea` positions, `drawSeaHarborRow` in `js/11c-draw-shore.js`, tiles repainted every
+20 game minutes); the slipway, twins' houseboat, Guild house, Night Stall, musholla and chapel were
+rebuilt with their own painters in `js/07d-harbor-buildings.js`; Marisol's aquarium is back; ashore a
+fixed Kettle button boards the boat. **The owner should still check the musholla and chapel art**
+(faith rule). Remaining art: hill houses are dim at night in portrait, terrace houses look flat, string
+lights and lamp posts are not in yet. The owner also asked (not yet planned): the Kettle's outside deck
+explorable and decoratable again, Marisol's aquarium as a decoration for the Kettle, and building
+underwater (options A, B, C discussed in chat; no decision).
 
 **0.7.2.2 (10 December 2026).** The owner judged the 0.7.2.1 promenade far from the mock-up and the
 reference (small boxes, big wall labels, flat colour, an empty upright view). The rebuild now happens
@@ -166,8 +186,9 @@ housing capacity and Deep Caves progression still apply.
 | 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
 | 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
-| 0.7.2.1 and 0.7.2.2 (released) | A harbor worth walking, then a warmer harbor (Marisol's shopfront, the terrace town) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
-| **0.7.3 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
+| **0.7.3 (next)** | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
+| 0.7.4 (renumber the rest) | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.4 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.5 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
