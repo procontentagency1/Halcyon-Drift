@@ -60,7 +60,9 @@ function leverTick(dt) {
 }
 let fishingPress = false;
 el.act.addEventListener('pointerdown', e => {
-  fishingPress = scene === 'dive' && (D.state === 'bite' || D.state === 'reel');
+  fishingPress =
+    (scene === 'dive' && (D.state === 'bite' || D.state === 'reel')) ||
+    (scene === 'sea' && !paused && !!actions()[0]?.hold);
   if (!fishingPress) return;
   e.preventDefault();
   I.act = 1;
@@ -72,6 +74,7 @@ el.act.addEventListener('pointerdown', e => {
 });
 const actOff = () => {
   I.act = 0;
+  gatherLetGo();
   el.act.classList.remove('on');
 };
 el.act.addEventListener('click', e => {
@@ -194,9 +197,13 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => {
   if (KM[e.key]) I[KM[e.key]] = 0;
-  if (e.key === ' ' || e.key === 'f' || e.key === 'F' || e.key === 'Enter') I.act = 0;
+  if (e.key === ' ' || e.key === 'f' || e.key === 'F' || e.key === 'Enter') {
+    I.act = 0;
+    gatherLetGo();
+  }
 });
 addEventListener('blur', () => {
+  gatherLetGo();
   for (const k2 in I) I[k2] = 0;
 });
 document.addEventListener('visibilitychange', () => {

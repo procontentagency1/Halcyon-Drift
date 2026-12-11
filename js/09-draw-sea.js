@@ -353,6 +353,7 @@ function renderSea(P) {
     c.strokeText(f.txt, x, y);
     c.fillText(f.txt, x, y);
   }
+  drawGatherUI(c);
   drawWeather(c);
   if (edgeFog()) {
     drawRingFog(c);

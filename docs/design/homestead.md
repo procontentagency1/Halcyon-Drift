@@ -149,7 +149,7 @@ and rewards below are starting values for the economy simulation and owner revie
 Build on the existing five home-water stops, raft and roof plots. The changes are the seasonal
 garden and economy, galley experiments, more crafts and furniture, reliable sources and the boat
 hook, shop and Bag changes, daily requests and the actionable star, and the simulator and item
-checks. Wrecks and rock pools ship with the new route in 0.7.4. Machines, the walkable homestead,
+checks. Wrecks and rock pools ship with the new route in 0.7.5. Machines, the walkable homestead,
 trees, and underwater crops keep their scheduled versions. This release adds no arc or town.
 
 #### Seasonal garden
@@ -189,7 +189,7 @@ wheat continue across the Summer–Autumn boundary while they are in their valid
   and wheat are counted once. Add Autumn shallot to reach 24. Autumn then stocks eight Autumn
   crops plus the two carryovers. Winter is for forage and fishing. Underwater crops and a Glasshouse
   enter in later versions.
-- **Rare seed access.** Until the Flower Festival ships in 0.7.3, Ondo offers
+- **Rare seed access.** Until the Flower Festival ships in 0.7.4, Ondo offers
   Pearlberry on her first two Spring visits (limit two per visit, 90 coins each). Ondo offers
   Pearl artichoke on her first two Autumn visits (limit two per visit, 90 coins each). Existing
   seed barter remains available. Visit stock refreshes by voyage/day, independent of shop reopening.
@@ -274,7 +274,7 @@ against the real catalog and list any genuine shortfall before shipping.
 | Two Shallows kelp beds | x = 1,040 and 1,680; basic sickle, up to 3 kelp per bed, renew after 2 dawns |
 | Kettle hull barnacles | Existing scraper, one shell per barnacle, existing upkeep renewal |
 | Storm wash-up | On the first morning after storm/rain, add 3 driftwood at x = 760 once per day |
-| Scrap and sea glass | Current floating finds, bottles and existing rewards. Wreck and rock-pool collection enters in 0.7.4 |
+| Scrap and sea glass | Current floating finds, bottles and existing rewards. Wreck and rock-pool collection enters in 0.7.5 |
 
 Use the existing encounter collision and action conventions. A jam and a bed are reachable on day
 one after uncovering the Kettle. Learn the basic hook and sickle via Tobi’s existing restoration
@@ -380,7 +380,7 @@ takes it.
 | Kelp | Kelp beds at sea | Sickle: a sweep per tap | Cooking, rugs, rope-like recipes | Plenty, renews fast |
 | **Coral stone (new)** | Coral boulders on the islet | Scraper: chip until it splits | Two new crafts now; the Furnace (0.8), raft paving (0.9) | Steady, one place only |
 | Shells | Islet sand, barnacles on the hull, tide pool | Hand, scraper | Gifts, decoration | Easy, a stroll |
-| Scrap metal | Floating finds, a lucky hook pull, the tide pool; wrecks in 0.7.4 | Hook, hand | Engine, sprinkler, upgrades | Scarce early: the material to plan around |
+| Scrap metal | Floating finds, a lucky hook pull, the tide pool; wrecks in 0.7.5 | Hook, hand | Engine, sprinkler, upgrades | Scarce early: the material to plan around |
 | Sea glass | Glints on the islet sand (more after rain), a split boulder | Hand, scraper | Lamps, tank, Deepline rod | Rare and shiny |
 
 No new tool and no new upgrade track: the hook, sickle and scraper already exist, and the Copper and

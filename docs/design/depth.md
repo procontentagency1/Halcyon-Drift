@@ -65,7 +65,7 @@ restored. **Rules:**
 | Ranch animals | 0 | about 10 | 7 | 0.10 |
 | Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.10, 0.12 |
 | Cave creatures, weapons, rings | 0, 0, 0 | 40+, 50+, 30 | 24, 15, 16 | 0.8 on |
-| Random events and legends | 8 daily events | many nightly and rare events; Junimos, the mermaid, the lake monster | about 40 events and 10 legends | 0.7.5 on |
+| Random events and legends | 8 daily events | many nightly and rare events; Junimos, the mermaid, the lake monster | about 40 events and 10 legends | 0.7.6 on |
 | Festivals a year | 0 (weekly moon events) | about 10 | 8 (2 a season) and the weekly moon events | 0.7 on |
 | Logbook pages (like bundles) | Beacon One's 3 sets | 30 bundles | 30 pages | 0.7 on |
 | Collections | fish log | museum of 95, shipping, fish, recipes | fish, cave creatures, minerals, wreck relics, shells, recipes, letters | 0.7 on |
@@ -118,9 +118,10 @@ items beats filler, and the owner can move a number.
 | 0.6.0 (now) | 7 | 13 | 4 | 5 | 18 | 0 |
 | 0.7.1 | 7 | 13 | 16 | 15 | 28 | 0 |
 | 0.7.2 | 7 friendship profiles + the stallkeeper | 13 | 16 | 15 | 34 | 0 |
-| 0.7.3 | 7 | 13 | 20 | 15 | 44 | 6 |
-| 0.7.4 | 8 (Anwen) | 19 | 20 | 15 | 44 | 6 |
-| 0.7.5 | 8 | 19 | 22 | 20 | 48 | 6 |
+| 0.7.3 | 7 | 13 | 16 | 17 | 36 | 0 |
+| 0.7.4 | 7 | 13 | 20 | 17 | 44 | 6 |
+| 0.7.5 | 8 (Anwen) | 19 | 20 | 17 | 44 | 6 |
+| 0.7.6 | 8 | 19 | 22 | 20 | 48 | 6 |
 | 0.8 | 10 | 23 | 26 | 35 | 52 | 6 |
 | 0.9 | 15 (with Vale) | 28 | 32 | 50 | 67 | 7 |
 | 0.10 | 16 | 32 | 38 | 60 | 75 | 8 |
@@ -146,9 +147,9 @@ Also:
    ring sea's foundation, the home waters (added 10 December 2026).
 2. **0.7 becomes "year one complete"**, built in five parts (decided): 0.7.1 crops for every season (moved
    forward from 0.9) with more cooking and crafting recipes; 0.7.2 the harbor boardwalk (walking Lantern
-   Harbor, stage A); 0.7.3 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
-   scenes to the year-one target; 0.7.4 Beacon Two, the ring's arc to Hush Atoll, the logbook pages and
-   the Wayfin calf; 0.7.5 the Journal (with Today), the Observatory, skill branches, the shipping crate
+   Harbor, stage A); 0.7.4 festivals, calendar, birthdays and the Lantern Harbor people's lines and heart
+   scenes to the year-one target; 0.7.5 Beacon Two, the ring's arc to Hush Atoll, the logbook pages and
+   the Wayfin calf; 0.7.6 the Journal (with Today), the Observatory, skill branches, the shipping crate
    and Memories.
 3. **From 0.8**, every version adds its share of the counts above, with the system it brings.
 4. **A walkable Lantern Harbor** in two stages (decided): the boardwalk in 0.7.2, so festivals happen

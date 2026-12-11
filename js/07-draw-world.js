@@ -832,6 +832,21 @@ function drawItemShape(c, type, x, y, s) {
     c.stroke();
     c.fillStyle = '#fff';
     c.fillRect(-1.5, -11, 1, 9);
+  } else if (type === 'coralstone') {
+    c.fillStyle = '#f2a08a';
+    c.beginPath();
+    c.moveTo(-11, 1);
+    c.lineTo(-9, -8);
+    c.lineTo(-2, -12);
+    c.lineTo(6, -9);
+    c.lineTo(11, 1);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#ffd1c0';
+    c.fillRect(-6, -9, 6, 2);
+    c.fillStyle = '#d97a68';
+    c.fillRect(1, -5, 7, 2);
   } else if (type === 'bottle') {
     c.fillStyle = 'rgba(170,230,210,.9)';
     rr(c, -6, -8, 12, 9, 4);

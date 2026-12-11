@@ -80,7 +80,8 @@ function newState() {
     chart: BEACON_X + 400,
     req: null,
     year: yearState(),
-    td: { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null },
+    islet: isletState(),
+    td: { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null, gath: {} },
     tips: {},
     leg: newLeg(false),
     gd: newGarden(false),
@@ -129,6 +130,7 @@ function load(d) {
     S.shore = shorePosition(S);
     S.fr = { ...friends, ...S.fr };
     if (!validYearState(S)) S.year = yearState();
+    if (!validIslet(S.islet)) S.islet = isletState();
     if (!o.year && S.req?.fish && !S.req.done && S.req.day === S.day && validYearRequest(S.req)) {
       S.year.requests.push(S.req);
       S.req = { ...S.req, done: 1 };
@@ -221,6 +223,7 @@ function validImportedSave(data) {
     if (typeof sample === 'number' && !Number.isFinite(value)) return false;
   }
   if (data.year && !validYearState(data)) return false;
+  if (data.islet && !validIslet(data.islet)) return false;
   if (data.req && !validYearRequest(data.req)) return false;
   for (const key of ['items', 'furn', 'sold', 'bc', 'seeds']) {
     if (data[key] && !numbers(data[key])) return false;

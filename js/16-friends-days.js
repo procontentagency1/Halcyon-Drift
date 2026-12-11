@@ -223,6 +223,7 @@ function makeReq() {
     id =>
       FURN[id]?.craft &&
       !FURN[id].craft.rare &&
+      (S.islet?.seen || !FURN[id].craft.coralstone) &&
       Object.keys(FURN[id].craft).every(
         key => (S.items[key] || 0) >= FURN[id].craft[key] || (FURN[id].craft[key] && ITEMS[key]?.fallback)
       )
@@ -251,9 +252,12 @@ function makeReq() {
           'fillet',
           'riceball',
           'plaindish'
-        ].filter(id => S.items[id] > 0)
+        ].filter(id => S.items[id] > 0),
+        ...(S.islet?.seen ? ['coralstone'] : [])
       ])
     });
+  if (q.item === 'coralstone')
+    q.n = 3 + Math.floor(r() * 3); // coral stone is asked for by the armful
   else if (kind === 'parcel') q.kind = kind;
   if (q.kind !== 'parcel' && !q.item)
     Object.assign(q, { kind: 'fish', fish: pick(['glassfin', 'puffcod', 'ribbon']), n: 1 + Math.floor(r() * 3) });
@@ -751,6 +755,8 @@ function daySummary(td, day) {
   if (nw.sp) gl.push(`${nw.sp} new thing${nw.sp > 1 ? 's' : ''} grew on the Kettle overnight. Tap to scrape.`);
   if (daysLeft(S.day) <= 3)
     gl.push(`${SEASONS[seasonOf(S.day)]} ends in ${daysLeft(S.day)} day${daysLeft(S.day) > 1 ? 's' : ''}.`);
+  const gathered = gatheredLine(td);
+  if (gathered) gl.unshift(gathered + '.');
   if (gl.length) h += `<h3>Home</h3><p>${gl.map(esc).join(' ')}</p>`;
   h += `<button class="btn big" data-close>Good morning</button>`;
   panel(`${SEASONS[Math.floor((S.day - 1) / 21) % 4]} ${((S.day - 1) % 21) + 1}`, h, null, 'paper');

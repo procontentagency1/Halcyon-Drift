@@ -1140,7 +1140,9 @@ function drawFurn(c, id, x, y, P) {
     buoylamp: '#99bde3',
     starflowerjar: '#e5c76c',
     decklantern: '#dd9f69',
-    tidalcushion: '#809cca'
+    tidalcushion: '#809cca',
+    coralplanter: '#f0907a',
+    stonelantern: '#e9b9a4'
   };
   if (seasonalColors[id]) {
     const type = FURN[id].type;
@@ -1155,7 +1157,7 @@ function drawFurn(c, id, x, y, P) {
     ell(c, 0, type === 'rug' ? -1 : -6, type === 'rug' ? 13 : 4, type === 'rug' ? 0.6 : 2);
     c.fill();
     if (type === 'plant') {
-      c.fillStyle = id === 'starflowerjar' ? '#e8c268' : '#82b18a';
+      c.fillStyle = id === 'starflowerjar' ? '#e8c268' : id === 'coralplanter' ? '#8fbf8a' : '#82b18a';
       for (const dx of [-3, 0, 3]) {
         ell(c, dx, -14 - (dx === 0 ? 2 : 0), 2.2, 4.3);
         c.fill();

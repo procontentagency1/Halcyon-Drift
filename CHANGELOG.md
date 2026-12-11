@@ -11,7 +11,27 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-Nothing yet.
+0.7.3 Hands-on gathering, in progress (spec: `docs/design/homestead.md`). Every material, tool, recipe,
+price and save stays; each piece now comes from a short played action that can never fail you.
+
+### Added
+
+- **Hook pull.** Near a log jam the big button is "Pull wood": hold it (or Space), a tension arc fills
+  over about a second, and letting go in the green lands one driftwood; the gold centre is a clean
+  pull with a chance of a second piece or something tangled in the line (a shell, scrap or sea glass).
+  Letting go too soon, or holding to the end, spends nothing and can be retried at once. With Relaxed
+  fishing the whole arc is green. A tap on the log jam starts a pull and the next tap lets go.
+- **Sickle sweep.** Each tap on a kelp bed cuts one kelp; a tap at the top of the sway (a glint shows
+  it) is a clean cut, with a 20% chance of a shell caught in the kelp.
+- The gathered item flies to the Bag, which gives a small pulse (a fade with Reduce motion), and the day
+  summary says what you gathered ("Gathered today: 9 driftwood · 4 kelp").
+- **Coral stone**: a new basic material (sells for 3, Marisol stocks it at 10), two crafts (Coral
+  planter, Stone lantern), and requests for 3 to 5 stone once the islet has been seen. New saved field
+  `S.islet`; old saves and save codes without it load with the defaults.
+
+### Changed
+
+- Near a gathering spot the gather button is the big one and Cast is one press away on the small one.
 
 ## 0.7.2.3 One harbor (December 2026)
 

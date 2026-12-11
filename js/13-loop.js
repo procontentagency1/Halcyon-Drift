@@ -27,6 +27,7 @@ function update(dt) {
   else if (lastCoinsT !== null && S.coins < lastCoinsT) S.td.spent = (S.td.spent || 0) + lastCoinsT - S.coins;
   lastCoinsT = S.coins;
   if (paused) return;
+  gatherUpdate(dt);
   S.time += dt / 0.6;
   if (S.time >= 26 * 60) {
     passOut();
@@ -160,11 +161,15 @@ function actions() {
     const source = nearbyYearSource();
     const dk = nearDock(),
       l = [{ label: 'Cast', run: startDive }];
-    if (source && !dk)
-      l.push({
-        label: source.tool ? 'Gather ' + ITEMS[source.item].name : 'Collect wash-up',
+    if (source && !dk) {
+      // The played gathering comes first, so its button can be held (a hook pull); Cast is one press away.
+      const g = {
+        label: GA ? 'Let go' : source.tool === 'hook' ? 'Pull wood' : source.tool === 'sickle' ? 'Cut kelp' : 'Collect',
+        hold: source.tool === 'hook',
         run: () => gatherYearSource(source)
-      });
+      };
+      l.unshift(g);
+    }
     if (dk)
       l.unshift({
         label: dk.id === 'beacon' ? 'Visit Pell' : dk.id === 'lagoon' ? 'Visit Mira' : 'Dock',
@@ -225,7 +230,7 @@ function newDay(pass) {
   S.sold = {};
   S.picked = [];
   genPickups();
-  S.td = { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null };
+  S.td = { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null, gath: {} };
   S.stamina = pass ? Math.round(maxSta() * 0.6) : maxSta();
   friendDrift();
   pipNight();

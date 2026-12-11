@@ -609,6 +609,7 @@ function costHint(cost, mat = {}, blocked = '', label = '') {
   if (gaps.some(([id]) => ITEMS[id]?.fallback)) sources.push('Marisol sells basic materials');
   if (gaps.some(([id]) => id === 'glass')) sources.push('Look for floating sea glass in Moonglass Flats');
   if (gaps.some(([id]) => id === 'shell')) sources.push('Scrape barnacles for shells');
+  if (gaps.some(([id]) => id === 'coralstone')) sources.push('Split coral boulders on Gullrest Islet');
   if (gaps.some(([id]) => id === 'fillet' || id === 'scales')) sources.push('Fillet fish in the Bag');
 
   return (

@@ -4,7 +4,7 @@ const { data, simulate, itemUses } = require('./tools/year-one-economy');
 
 module.exports = async (t, H) => {
   t.eq([Object.keys(data.CROPS).length, 4 + data.yearDishes.length, data.RECIPES_CRAFT.length, Object.keys(data.FURN).length],
-    [24, 16, 15, 28], 'release content counts');
+    [24, 16, 17, 30], 'release content counts');
   t.eq(Object.keys(data.ITEMS).filter(id => !data.ITEMS[id].gear && itemUses(id).size < 3), [], 'every inventory commodity has three working uses');
   for (const style of ['farmer', 'fisher', 'mixed']) {
     const run = simulate(style, 31);
@@ -52,13 +52,18 @@ module.exports = async (t, H) => {
   await p.locator('[data-act=req]').tap();
   t.eq(await p.evaluate(() => [S.year.requests.length, S.coins]), [0, before + 35], 'one parcel pays once through the recipient panel');
   await p.evaluate(() => { S.year.tools = true; S.boatX = YEAR_SOURCES[0].x; closePanel(); });
-  await p.getByRole('button', { name: 'Gather Driftwood', exact: true }).waitFor();
-  t.eq(await p.locator('#bAct').innerText(), 'Cast', 'Cast stays the primary action near a log jam');
-  await p.getByRole('button', { name: 'Gather Driftwood', exact: true }).tap();
-  t.eq(await p.evaluate(() => S.year.sources['log-west'].taken), 1, 'normal action button gathers from a log jam');
+  await p.getByRole('button', { name: 'Pull wood', exact: true }).waitFor();
+  t.eq(await p.locator('#bAct').innerText(), 'Pull wood', 'the played gathering is the primary action near a log jam (0.7.3)');
+  t.eq(await p.locator('#bAct2').innerText(), 'Cast', 'Cast is one press away');
+  const box = await p.locator('#bAct').boundingBox();
+  await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await p.mouse.down();
+  await p.waitForTimeout(650);
+  await p.mouse.up();
+  t.eq(await p.evaluate(() => S.year.sources['log-west'].taken), 1, 'holding the button and letting go in the green lands one piece');
   t.eq(await p.evaluate(() => {
     const source = YEAR_SOURCES[0];
-    gatherYearSource(source); gatherYearSource(source);
+    for (let i = 0; i < 2; i++) { gatherYearSource(source); GA.t = HOOK_ARC * 0.5; gatherYearSource(source); }
     const depleted = sourceStock(source);
     S.day += 3;
     const renewed = sourceStock(source);

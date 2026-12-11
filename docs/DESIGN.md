@@ -243,7 +243,7 @@ Stardew's (logbook pages for bundles, the request board for Help Wanted, harbor 
 Orders, heart quests, Collections for the museum). The risks are goals scattered over too many screens
 and too many at once. The rules, with **addictive, intuitive and never overwhelming** as the test:
 
-1. **One Journal, four tabs: Today, Goals, Collections, Legends** (0.7.5). Every kind of goal lives
+1. **One Journal, four tabs: Today, Goals, Collections, Legends** (0.7.6). Every kind of goal lives
    there, the Log included. A tab appears only once it has something in it, with a one-line tip the
    first time.
 2. **One ★ on the main screen.** It shows the tracked goal. Today holds at most five lines, with up
@@ -253,14 +253,14 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
    ([navigation](design/sea.md#the-chart-a-network-of-routes-decided-8-december-2026)). Test `J` as the direct keyboard
    shortcut for Journal on PC when specifying the controls.
 3. **New kinds of goals arrive one at a time**, each with its version, never several in the first days:
-   the ★ and the daily request first, the logbook pages in 0.7.4, harbor orders and Collections later.
+   the ★ and the daily request first, the logbook pages in 0.7.5, harbor orders and Collections later.
 4. **Daily requests of five kinds** (0.7.1): a fish, a crop, a meal, a craft, or "take this to someone".
    One a day from the board, never more than two open.
 5. **A beacon's goal is its supplies**, a short list with a count ("supplies 2/3"), filled when the player chooses (The shape of the world), never a
-   vague task (0.7.4).
+   vague task (0.7.5).
 6. **At least one logbook page a chapter opens something useful** (a current shortcut, a new dock, a
    ferry), not only decoration, like Stardew's minecarts and greenhouse.
-7. **Lanterns at year's end** (0.7.3): at the Winter festival the harbor lights one lantern for each thing
+7. **Lanterns at year's end** (0.7.4): at the Winter festival the harbor lights one lantern for each thing
    you reached that year (friends, Collections, the Kettle, beacons, the garden), with gifts at 4 and 8
    lanterns. Never a score to fail, and no ghost: it is the harbor thanking you.
 8. **Every milestone gets a small celebration:** a short fanfare and a stamp in the day summary.
@@ -412,9 +412,9 @@ frames, never inside lists or text.
    the Log, letters, the chart, Memories, Legends, the day summary; *night glass* (today's violet, with a
    thin rope border) for shops and menus. The player knows at a glance "a record" or "a trade".
 5. **Tabs like small luggage tags**; the ★ goal like a pin on the chart.
-6. **Portraits in dialogue**, three or four expressions per person, drawn in code (0.7.3).
+6. **Portraits in dialogue**, three or four expressions per person, drawn in code (0.7.4).
 7. **Toasts as a slip of paper** sliding in, a gull icon for mail, placed clear of the meters.
-8. **Stamps in the day summary**, like a passport: one for each beacon, festival and legend (0.7.5).
+8. **Stamps in the day summary**, like a passport: one for each beacon, festival and legend (0.7.6).
 9. **Sounds and motion:** a soft wooden tap, a page turning; panels unfold like paper, with Reduce
    motion respected. No new font files (Fredoka and Nunito stay).
 
@@ -437,12 +437,12 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.7.1 | Year one complete, part 1: crops for every season, cooking with crops, more cooking and crafting recipes, the item web test; every basic material gets a main source with a tool, storm wash-ups and shop fallbacks; the boat hook; the bag; Pell's tackle shop at Beacon One (the rod moves there with the first tackle); Marisol's general store as the one stop for basics; daily requests of five kinds; the ★ never says "wait"; experimenting in the galley; the economy simulator (moved from 0.8, so every season's crops are balanced as they arrive) | Done (0.7.1, December 2026) |
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); Mira's sanctuary moves to the Coral Mesas lagoon, and her house is redrawn there in the old harbor's look (moved from 0.6.1); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map; rumours at the night cook's stall | [Done (0.7.2, December 2026)](design/harbor.md#072-lantern-harbor-boardwalk-spec) |
 | 0.7.2.1 | A harbor worth walking: the promenade rebuilt on one level with the building kit, textured materials, open shopfronts and panels with a face (`docs/design/harbor.md`, 0.7.2.1 spec) | Done (0.7.2.1 to 0.7.2.3, December 2026): Marisol's shopfront and the terrace town, then one harbor in both views |
-| 0.7.3 (new, 11 December 2026) | Hands-on gathering: played hook, sickle and scraper actions, coral stone and Gullrest Islet (`docs/design/homestead.md`, Hands-on gathering spec). The rows below move back by one when the next conversation renumbers them | Approved |
-| 0.7.3 | Year one complete, part 3: festivals (two a season, spread over the home waters), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
-| 0.7.4 | Chapter 1, Beacon Two (the owner also plays it midway: the first quiet town): the right arc of the ring to quiet Hush Atoll and its waking on Beacon Night, with Throttle Up; **Wren's logbook pages as the beacon supplies** (moved from 0.7.5, so Beacon Two is lit the way every later beacon is); the Wayfin calf and the first Beacon Night; the tidal cave with a whole shape; wrecks and rock pools; Wren's secret notes on the arc and his journal in fixed places; the sonar at Hush Atoll; beacon goals as short checklists; something on the horizon, no empty stretches, small stories at sea; climbable beacon towers that fill in the chart | Planned |
-| 0.7.5 | Chapter 1 continued: the Journal with four tabs (Today, Goals, Collections, Legends); the Moon Observatory at Moonglass Flats opens (the library and museum: Collections donations, Wren's writings) with its keeper; skill branches (with Turbo, the Sailing skill's unlock), the shipping crate, Memories; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the crow's nest (moved from 0.7.4), the view at anchor and the Kettle album | Planned |
+| 0.7.3 | Hands-on gathering: played hook, sickle and scraper actions, coral stone and Gullrest Islet (`docs/design/homestead.md`, Hands-on gathering spec) (approved by the owner, 11 December 2026; the rows below were renumbered the same day) | In progress |
+| 0.7.4 | Year one complete, part 3: festivals (two a season, spread over the home waters), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
+| 0.7.5 | Chapter 1, Beacon Two (the owner also plays it midway: the first quiet town): the right arc of the ring to quiet Hush Atoll and its waking on Beacon Night, with Throttle Up; **Wren's logbook pages as the beacon supplies** (moved from 0.7.6, so Beacon Two is lit the way every later beacon is); the Wayfin calf and the first Beacon Night; the tidal cave with a whole shape; wrecks and rock pools; Wren's secret notes on the arc and his journal in fixed places; the sonar at Hush Atoll; beacon goals as short checklists; something on the horizon, no empty stretches, small stories at sea; climbable beacon towers that fill in the chart | Planned |
+| 0.7.6 | Chapter 1 continued: the Journal with four tabs (Today, Goals, Collections, Legends); the Moon Observatory at Moonglass Flats opens (the library and museum: Collections donations, Wren's writings) with its keeper; skill branches (with Turbo, the Sailing skill's unlock), the shipping crate, Memories; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the crow's nest (moved from 0.7.5), the view at anchor and the Kettle album | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup (free in four directions; the harbor's dive site and its seabed; first Tidefolk glimpses), auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace; the blacksmith's character sheet | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.5: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.4, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle and its tend and arrange garden panel, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.6: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.5, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
 | 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
 | 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): the Kettle's third floor, free decorating, chosen rooms | Planned |
 | 0.11.2 | Chapter 4, part 2, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, outside and character customising | Planned |
@@ -457,10 +457,10 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 **One version, one release (decided 8 December 2026).** Each row is one release: built, tested, pushed and
 played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
 next part), not separate releases. The owner plays a version midway only in three places where a
-wrong feel is costly to fix late: the first quiet town on the ring (0.7.4), the cave prototype (0.8)
+wrong feel is costly to fix late: the first quiet town on the ring (0.7.5), the cave prototype (0.8)
 and the walkable homestead (0.9). The Kettle's third floor and chosen rooms are their own release (0.11.1); harbor interiors were dropped on 10 December 2026. Small fixes go into the next version unless they block play; a fix that blocks play
-is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **18 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
-December 2026), so about 21 playtests in all.
+is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **19 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
+December 2026), so about 22 playtests in all.
 
 **How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
 the next versions; later ones are outlines, because playtests change them. Before building a version:

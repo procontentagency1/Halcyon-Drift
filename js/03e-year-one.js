@@ -20,7 +20,9 @@ for (const [id, name, , , food, sell] of yearDishes) ITEMS[id] = { name, food, s
 Object.assign(ITEMS, {
   plaindish: { name: 'Plain dish', food: 18, sell: 8 },
   compost: { name: 'Compost', sell: 3 },
-  steadyfloat: { name: 'Steady float', gear: true }
+  steadyfloat: { name: 'Steady float', gear: true },
+  // 0.7.3: split from the coral boulders on Gullrest Islet; worth more used than sold
+  coralstone: { name: 'Coral stone', sell: 3, fallback: 10 }
 });
 Object.assign(FURN, {
   harborstool: { name: 'Harbor stool', type: 'small', comfort: 2, craft: { driftwood: 4, scrap: 1 } },
@@ -32,7 +34,9 @@ Object.assign(FURN, {
   buoylamp: { name: 'Glass buoy lamp', type: 'small', comfort: 3, craft: { glass: 2, scrap: 2 }, light: 1 },
   starflowerjar: { name: 'Starflower jar', type: 'plant', comfort: 2, craft: { starflower: 1, glass: 1 } },
   decklantern: { name: 'Deck lantern', type: 'wall', comfort: 3, craft: { lanterngourd: 1, scales: 2 }, light: 1 },
-  tidalcushion: { name: 'Tidal cushion', type: 'small', comfort: 2, price: 160 }
+  tidalcushion: { name: 'Tidal cushion', type: 'small', comfort: 2, price: 160 },
+  coralplanter: { name: 'Coral planter', type: 'plant', comfort: 3, craft: { coralstone: 4, kelp: 1 } },
+  stonelantern: { name: 'Stone lantern', type: 'small', comfort: 3, craft: { coralstone: 3, glass: 1 }, light: 1 }
 });
 RECIPES_CRAFT.push(
   'harborstool',
@@ -44,7 +48,9 @@ RECIPES_CRAFT.push(
   'buoylamp',
   'starflowerjar',
   'decklantern',
-  'steadyfloat'
+  'steadyfloat',
+  'coralplanter',
+  'stonelantern'
 );
 const FLOAT_RECIPE = { driftwood: 2, scrap: 1, shell: 1 };
 const COMPOST_RECIPE = { guano: 2, kelp: 1 };
@@ -63,6 +69,26 @@ const YEAR_SOURCES = [
   { id: 'kelp-east', x: 1680, item: 'kelp', tool: 'sickle', count: 3, days: 2 },
   { id: 'wash', x: 760, item: 'driftwood', tool: null, count: 3 }
 ];
+/* Gullrest Islet (0.7.3): which snags and boulders were worked and when, today's glints and the tide pool. */
+const isletState = () => ({ seen: 0, snags: {}, rocks: {}, glints: { day: 0, taken: [] }, pool: 0 });
+function validIslet(i) {
+  const map = v => v && typeof v === 'object' && !Array.isArray(v);
+  const count = (v, max = 1e6) => Number.isSafeInteger(v) && v >= 0 && v <= max;
+  const spots = m =>
+    map(m) && Object.entries(m).every(([id, q]) => id.length < 20 && map(q) && count(q.day) && count(q.left, 4));
+  return (
+    map(i) &&
+    [0, 1].includes(i.seen) &&
+    spots(i.snags) &&
+    spots(i.rocks) &&
+    map(i.glints) &&
+    count(i.glints.day) &&
+    Array.isArray(i.glints.taken) &&
+    i.glints.taken.length <= 12 &&
+    i.glints.taken.every(n => count(n, 12)) &&
+    count(i.pool)
+  );
+}
 const yearState = () => ({
   quality: {},
   learned: [],
@@ -120,7 +146,7 @@ function validYearRequest(q) {
     q.day < 1 ||
     !Number.isSafeInteger(q.n) ||
     q.n < 1 ||
-    q.n > 3 ||
+    q.n > (q.item === 'coralstone' ? 5 : 3) ||
     ![0, 1].includes(q.done)
   )
     return false;
@@ -128,6 +154,7 @@ function validYearRequest(q) {
   if (q.kind === 'parcel') return q.n === 1 && !q.item;
   if (q.kind === 'crop') return Object.hasOwn(CROPS, q.item) && q.n <= 2;
   if (q.kind === 'meal') return !!ITEMS[q.item]?.food && q.n === 1;
+  if (q.kind === 'craft' && q.item === 'coralstone') return q.n >= 3;
   return (
     q.kind === 'craft' &&
     q.n === 1 &&
@@ -182,18 +209,6 @@ function sourceStock(source) {
 function nearbyYearSource() {
   if (!still() || !S.leg.tarp) return null;
   return YEAR_SOURCES.find(s => (!s.tool || S.year.tools) && sourceStock(s) && Math.abs(S.boatX - s.x) <= 85);
-}
-function gatherYearSource(source) {
-  if (!S.leg.tarp || !still() || Math.abs(S.boatX - source.x) > 85 || (source.tool && !S.year.tools)) return;
-  const left = sourceStock(source);
-  if (!left) return;
-  if (S.stamina < 1) return toast('Rest or eat something before gathering.');
-  S.stamina--;
-  S.year.sources[source.id] = { day: S.day, taken: source.count - left + 1 };
-  S.items[source.item] = (S.items[source.item] || 0) + 1;
-  AU.sfx(source.tool === 'hook' ? 'tap' : 'pickup');
-  toast('+1 ' + ITEMS[source.item].name);
-  save();
 }
 function drawYearSources(c) {
   for (const source of YEAR_SOURCES) {

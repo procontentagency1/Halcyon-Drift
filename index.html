@@ -30,6 +30,9 @@ body{font:15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-se
 .chip.sm{font-size:13px;font-weight:500;color:var(--mute)}
 button{font:600 15px Fredoka,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes gpulse{40%{transform:scale(1.22)}}
+#bBag.gpulse{animation:gpulse .45s ease-out}
+.flyitem{position:fixed;z-index:30;pointer-events:none;font:600 13px Fredoka,sans-serif;color:#fff;text-shadow:0 0 3px rgba(40,30,90,.8),0 1px 2px rgba(40,30,90,.8);transform:translate(-50%,-50%);white-space:nowrap}
 @keyframes pulse{to{transform:scale(1.07)}}
 /* 0.6.2 HUD, made quieter in 0.6.3.1: the porthole clock top left, a small Menu chip top right, and between
    them the meter strip at the very top with one line under it (the goal, or the newest message). The sailing
@@ -410,6 +413,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 <script src="js/12c-surprises.js?v=0.7.2.3"></script>
 <script src="js/12d-pets.js?v=0.7.2.3"></script>
 <script src="js/12e-harbor-life.js?v=0.7.2.3"></script>
+<script src="js/12f-gather.js?v=0.7.2.3"></script>
 <script src="js/13-loop.js?v=0.7.2.3"></script>
 <script src="js/14-hud.js?v=0.7.2.3"></script>
 <script src="js/15-panels.js?v=0.7.2.3"></script>
