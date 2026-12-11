@@ -7,14 +7,15 @@ Buka motion.html bersama motion.js. Ketuk pot dua kali dengan jeda sampai geraka
 - idle ↔ walk. Langkah mengikuti jarak, putar badan dan gerak susulan mengikuti waktu. Ketuk menyusun rute walk → climb → walk, dengan door saat melintasi pintu. Ketukan selama animasi disimpan sampai selesai. Di buritan, cross → climb → board menghubungkan dua lantai.
 - prep → air → land → idle. Lantai bisa ditembus saat naik. Dari lantai atas bisa lompat ke atap. Jatuh atau terjun → air → splash → swim → climb → board → shake → idle.
 - door, harvest, water kembali ke idle. Saat pintu terbuka, dinding depan memudar. Aksi bergantian tanpa inventaris atau perubahan tanaman.
-- Setelan speed 40 u/dtk, height 54 u, sway 0,55, lag 0,75. Gravitasi 450 u/dtk², panjat 34 u/dtk. Reduce motion mengikuti preferensi OS saat dibuka, tinggi 48%, tanpa persiapan, deformasi, ayunan atau gerak susulan. Kamera tidak mengikuti busur lompat.
+- Setelan speed 40 u/dtk, height 54 u, sway 0,55, lag 0,75. Panjat 34 u/dtk. Lari kecil memakai langkah 11,5 ± 0,55 u dan lutut bersendi. Kaki depan mengikuti fase langkah atau bergantian saat lompat di tempat. Reduce motion mengikuti preferensi OS saat dibuka, tinggi 48%, tanpa persiapan, deformasi, ayunan atau gerak susulan. Kamera tidak mengikuti busur lompat.
+- Antisipasi 65 ms. Percepatan naik 1.200 dan turun 2.250 u/dtk². Pada tinggi 54 u, naik 300 ms lalu turun 219 ms ke lantai asal. Laju horizontal saat melompat sambil berlari 1,65×. Pendaratan 140 ms menyerap benturan lewat lutut dan meneruskan langkah jika arah ditahan.
 - Skala dasar min(lebar/480, tinggi/360). Di layar sempit, ruang ekstra memperlihatkan langit dan laut. Zoom 1× di 390×844 memberi 0,8125 px/u. Awal 1,45× tegak dan 1,15× miring/PC. Karakter sekitar 40 u atau 47 px di HP tegak saat dibuka.
 
 ## Biaya
 
-Chromium 156 headless tanpa GPU, 390×844, DPR 2 dibatasi 1,5 untuk canvas, CPU 4× lebih lambat via CDP. Rute ke pot, 216 frame setelah pemanasan. Durasi callback rata-rata 6,55 ms (p95 12,8 ms). Jeda rAF rata-rata 28,39 ms (p95 50 ms), sekitar 35 fps. Target 60 fps belum tercapai di simulasi ini. Uji lagi di HP fisik.
+Chromium 156 headless tanpa GPU, 390×844, DPR 2 dibatasi 1,5 untuk canvas, CPU 4× lebih lambat via CDP. Rute ke pot, 217 frame setelah pemanasan. Durasi callback rata-rata 6,65 ms (p95 12,7 ms). Jeda rAF rata-rata 28,26 ms (p95 50 ms), sekitar 35 fps. Target 60 fps belum tercapai di simulasi ini. Uji lagi di HP fisik.
 
-Hitungan metode Canvas 2D per frame setelah cache hangat, tanpa setter properti. Diam 83 di layar, jalan 83 di layar + 85 pada sprite. Dua drawImage karakter sudah termasuk, masing-masing untuk tubuh penuh dan pantulan. Pembuatan cache, efek aksi dan resize menambah biaya.
+Hitungan metode Canvas 2D per frame setelah cache hangat, tanpa setter properti. Diam 83 di layar, jalan 83 di layar + 97 pada sprite. Dua drawImage karakter sudah termasuk, masing-masing untuk tubuh penuh dan pantulan. Pembuatan cache, efek aksi dan resize menambah biaya.
 
 ## Pemindahan
 

@@ -98,9 +98,9 @@ const MOT_lab = (() => {
     harvest: 1.15,
     water: 1.5,
     shake: 0.85,
-    land: 0.18,
+    land: 0.14,
     splash: 0.52,
-    prep: 0.12
+    prep: 0.065
   };
   function state(s) {
     if (p.state !== s) {
@@ -211,10 +211,22 @@ const MOT_lab = (() => {
   function horizontal() {
     return +keys.has('ArrowRight') - keys.has('ArrowLeft');
   }
+  // Solve each half of the arc from its apex. A higher downwards acceleration
+  // gives a quick fall without a velocity discontinuity at the top.
+  const ascent = 1200,
+    descent = 2250;
+  let lead = 1;
   function launch(dive) {
+    const run = horizontal() || (abs(p.v) > 4 ? sign(p.v) : 0);
+    lead = run ? (sin(p.phase) >= 0 ? 1 : -1) : -lead;
     p.v = 0;
     const h = dive ? (calm ? 2 : 5) : cfg.height * (calm ? 0.48 : 1);
-    air = { v: -Math.sqrt(2 * 450 * h), dive, vx: dive ? -52 : horizontal() * cfg.speed };
+    air = {
+      apex: p.y - h,
+      rise: Math.sqrt((2 * h) / ascent),
+      dive,
+      vx: dive ? -95 : run * cfg.speed * (calm ? 1 : 1.65)
+    };
     if (dive) face(-1);
     state('air');
   }
@@ -227,20 +239,21 @@ const MOT_lab = (() => {
 
     if (p.state === 'air') {
       const previousY = p.y;
-      p.y += (air.v + 225 * dt) * dt;
-      air.v += 450 * dt;
+      const elapsed = p.t - air.rise;
+      p.y = air.apex + 0.5 * (elapsed < 0 ? ascent : descent) * elapsed * elapsed;
       if (!air.dive && dx) {
-        air.vx = dx * cfg.speed;
+        air.vx = approach(air.vx, dx * cfg.speed * (calm ? 1 : 1.65), 20, dt);
         face(dx);
       }
       p.x = clamp(p.x + air.vx * dt, -157, 158);
       if (inside >= 0) p.x = inside === 2 ? clamp(p.x, -80, -39) : clamp(p.x, 103, 118);
-      if (!air.dive && air.v >= 0) {
+      if (!air.dive && elapsed >= 0) {
         for (let f = 2; f >= 0; f--) {
           const [a, b, y] = floors[f];
           if (p.x >= a && p.x <= b && p.y >= y && previousY <= y) {
             p.f = f;
             p.y = y;
+            air.impact = clamp(elapsed / 0.22, 0.52, 1.25);
             state('land');
             break;
           }
@@ -283,11 +296,22 @@ const MOT_lab = (() => {
       p.phase += dt * 8;
       if (p.x >= floors[p.f][0]) state(climb.wet ? 'shake' : 'idle');
     } else if (length[p.state]) {
+      // Carry a running takeoff through anticipation and recovery.
+      if ((p.state === 'prep' || p.state === 'land') && dx && inside < 0) {
+        const [lo, hi] = floors[p.f];
+        const x = clamp(p.x + dx * cfg.speed * dt, lo, hi);
+        p.phase += (abs(x - p.x) * PI) / 11.5;
+        p.x = x;
+        face(dx);
+      }
       if (p.state === 'door' && p.t >= 0.23 && p.t - dt < 0.23) inside = inside === p.f ? -1 : p.f;
       if (p.t >= length[p.state]) {
         if (p.state === 'prep') launch(false);
         else if (p.state === 'splash') state('swim');
-        else {
+        else if (p.state === 'land' && dx && inside < 0) {
+          p.v = dx * cfg.speed;
+          state('walk');
+        } else {
           if (p.state === 'water' || p.state === 'harvest')
             next = p.state === 'water' ? 'harvest' : 'water';
           state('idle');
@@ -340,11 +364,12 @@ const MOT_lab = (() => {
         if (!step && d > 0 && x > b && p.f === 0 && inside < 0) {
           launch(true);
           face(1);
-          air.vx = 65;
+          air.vx = 115;
           return;
         }
         x = clamp(x, inside === 0 ? 103 : a, inside === 2 ? -39 : b);
-        p.phase += (abs(x - p.x) * PI) / 14;
+        // Vary stride gently with distance, independent of frame rate.
+        p.phase += (abs(x - p.x) * PI) / (11.5 + 0.55 * sin(p.phase * 0.37));
         state(x !== p.x ? 'walk' : 'idle');
         p.x = x;
       }
@@ -353,7 +378,7 @@ const MOT_lab = (() => {
       p.amount,
       p.state === 'walk'
         ? Math.min(1, abs(p.v) / cfg.speed)
-        : ['cross', 'board'].includes(p.state)
+        : ['cross', 'board'].includes(p.state) || (p.state === 'land' && dx && p.t > 0.035 && inside < 0)
           ? 1
           : 0,
       13,
@@ -369,7 +394,22 @@ const MOT_lab = (() => {
     const progress = length[s] ? sin(PI * clamp(t / length[s], 0, 1)) : 0;
     const sway = calm ? 0 : cfg.sway,
       lag = calm ? 0 : cfg.lag * p.lag * p.dir;
-    const airPose = s === 'air' ? clamp(-air.v / 210, -1, 1) : 0;
+    const flying = s === 'air';
+    const rise = flying ? clamp(1 - t / air.rise, 0, 1) : 0;
+    const drop = flying ? clamp((t - air.rise) / 0.195, 0, 1) : 0;
+    const tuck = flying ? 1 - rise - drop : 0;
+    const landing = s === 'land' ? clamp(t / length.land, 0, 1) : 0;
+    const brace = calm
+      ? 0
+      : s === 'prep'
+        ? t / length.prep
+        : s === 'land'
+          ? air.impact * (landing < 0.24 ? 0.55 + landing * 1.875 : ((1 - landing) / 0.76) ** 2)
+          : 0;
+    const jog = flying ? 0 : a * (1 - clamp(brace, 0, 1));
+    const drive = flying ? (calm ? 0.42 : 1) : 0;
+    const rhythm = sin(p.phase * 0.47);
+    const stride = jog * (1 + 0.065 * rhythm);
     const climb = s === 'climb',
       swim = s === 'swim' || s === 'splash';
     const idle = s === 'idle' && a < 0.005 && abs(lag) < 0.005 && !p.turn;
@@ -380,8 +420,14 @@ const MOT_lab = (() => {
       blink: time % 4.7 < 0.14,
       look: idle && t % 8 > 5.6 && t % 8 < 6.9,
       br: idle ? Math.round(breathe * 10) / 10 : breathe * (1 - a) - a * cos(p.phase) ** 2 * 0.34 * sway,
-      step: sin(p.phase) * a,
-      lift: cos(p.phase) * a,
+      step: sin(p.phase) * stride,
+      jog,
+      brace,
+      drive,
+      lead,
+      drop,
+      tuck,
+      lift: cos(p.phase) * stride,
       reach: climb ? sin(p.phase) : 0,
       climb,
       swim,
@@ -390,19 +436,13 @@ const MOT_lab = (() => {
       pour: s === 'water' ? progress : 0,
       bucket: s === 'water',
       open: s === 'door' ? progress : 0,
-      squash: calm
-        ? 0
-        : s === 'prep'
-          ? (-0.09 * t) / 0.12
-          : s === 'land'
-            ? -0.07 * progress
-            : s === 'air'
-              ? 0.045 * abs(airPose)
-              : 0,
-      lean: sway * (0.08 * a + 0.13 * (a - p.lag * p.dir) + shake * 0.16),
+      lean:
+        (calm ? 0.09 : 0.225) * jog +
+        0.41 * brace +
+        drive * (0.15 + 0.18 * tuck + 0.36 * drop) +
+        sway * (0.035 * jog * rhythm + 0.1 * (jog - p.lag * p.dir) + shake * 0.16),
       turn: calm ? 1 : 1 - 0.38 * sin((PI * p.turn) / 0.19),
-      trail: lag + airPose * (calm ? 0 : cfg.lag),
-      kick: s === 'air' ? 1 : 0,
+      trail: lag + (rise - 1.25 * drop) * (calm ? 0 : cfg.lag),
       shake
     };
   }
@@ -443,27 +483,49 @@ const MOT_lab = (() => {
     const { br, blink } = m;
     c.save();
     c.translate(x, y);
-    c.scale(dir * 1.36 * m.turn * (1 - m.squash * 0.4), 1.36 * (1 + m.squash));
+    c.scale(dir * 1.36 * m.turn, 1.36);
     c.lineJoin = c.lineCap = 'round';
     c.strokeStyle = L;
     c.lineWidth = 0.5;
+    // Solve knee position from hip and ankle. The heel folds behind the
+    // runner while the support boot stays flat through compression.
+    const sink = m.brace * 3.45 + m.jog * 0.85;
     for (const i of [-1, 1]) {
+      const forward = i === m.lead;
+      const swing = Math.max(0, i * m.lift);
+      const ankleX =
+        i * m.step * 3.85 -
+        swing * 1.25 +
+        i * m.brace * 1.45 +
+        m.drive * (forward ? 3.7 - 2.5 * m.drop : -4.9 + 1.3 * m.tuck) +
+        (m.climb ? 1.8 : 0) +
+        m.stroke * i * 2;
       const lift =
-        Math.max(0, i * m.lift) * 1.35 + (m.climb ? 2.6 + i * m.reach * 2.5 : 0) + m.kick * (2 - i);
+        swing * 2.9 +
+        (m.climb ? 2.6 + i * m.reach * 2.5 : 0) +
+        m.drive * (forward ? 3.7 + 1.8 * m.tuck - 3.55 * m.drop : 1.45 + 2.5 * m.tuck + 2 * m.drop);
+      const ankleY = 7.2 - lift - sink;
+      const angle = Math.atan2(ankleX, ankleY);
+      const knee = Math.acos(clamp(Math.hypot(ankleX, ankleY) / 7.2, 0, 1));
+      const segment = Math.max(3.6, Math.hypot(ankleX, ankleY) / 2);
+      const color = i < 0 ? denimS : denim;
       c.save();
-      c.translate(i * 1.7, -9.2 + br * 0.3);
-      c.rotate(-i * m.step * 0.46 - m.kick * i * 0.48 - (m.climb ? 0.32 : 0) + m.stroke * i * 0.32);
-      box(c, -1.45, 0, 2.9, 7.2 - lift, i < 0 ? denimS : denim);
+      c.translate(i * 1.55, -9.2 + sink);
+      c.rotate(-angle - knee);
+      box(c, -1.45, -0.4, 2.9, segment + 1.4, color, 0.9);
+      c.translate(0, segment);
+      c.rotate(2 * knee);
+      box(c, -1.45, -0.9, 2.9, segment + 1.2, color, 0.8);
       c.fillStyle = '#6f8fc4';
-      c.fillRect(-1.45, 5.8 - lift, 2.9, 1.1);
-      c.translate(0, 7.2 - lift);
-      c.rotate(i * m.step * 0.37);
+      c.fillRect(-1.45, segment - 1.4, 2.9, 1.1);
+      c.translate(0, segment);
+      c.rotate(angle - knee + swing * 0.45 + m.drive * (forward ? -0.2 + 0.52 * m.drop : 0.75));
       box(c, -1.7, -0.4, 4.65, 2.3, boot, 0.65);
       c.fillStyle = '#3a2520';
       c.fillRect(-1.7, 1.3, 4.65, 0.6);
       c.restore();
     }
-    c.translate(0, -9);
+    c.translate(0, -9 + sink);
     c.rotate(m.bend + m.lean);
     c.translate(0, 9);
     function arm(i) {
@@ -474,15 +536,17 @@ const MOT_lab = (() => {
           ? -i * (2.12 + i * 0.96 * m.reach)
           : m.swim
             ? -i * (1.4 + 0.7 * i * m.stroke)
-            : i * m.step * 0.34 -
-              i * m.kick * 0.95 -
+            : i * m.step * 0.68 +
+              0.21 * m.jog +
+              m.drive * ((i === m.lead ? 1.12 : -1.12) * (1 - m.drop) + 0.94 * m.drop) +
+              (i < 0 ? 0.96 : -0.49) * m.brace -
               i * m.shake * 0.7 -
               (i > 0 ? m.open * 1.5 + m.pour * 1.26 : m.bend * 0.5)
       );
       box(c, -1.25, -0.2, 2.5, 3.7, i > 0 ? shirt : shirtS);
       box(c, -1.35, 2.9, 2.7, 1.1, '#f6c873');
       c.translate(0, 4);
-      c.rotate(m.climb ? -i * 0.4 : i * m.step * 0.12);
+      c.rotate(m.climb ? -i * 0.4 : -0.82 * m.jog - m.drive * (0.84 - 0.55 * m.drop) - 0.28 * m.brace);
       box(c, -1, 0, 2, 3.6, i > 0 ? skin : skinS);
       c.fillStyle = skin;
       circ(c, 0, 4, 1.15);
