@@ -11,7 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-**One Kettle · work branch only.** With `?kettle=1`, Explore opens a walkable four-room
+**One Kettle · optional Pages preview.** With `?kettle=1`, Explore opens a walkable four-room
 boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
 uses separate voyage copies. Normal play retains the old cabin.
 

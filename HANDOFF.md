@@ -100,9 +100,11 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · C ready for Ardy’s phone playtest.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
+**0.7.4 One Kettle · C ready for Ardy’s phone playtest.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
 [the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
-for a private phone playtest. No permission for main or release.
+for the phone playtest. On 12 December Ardy authorized publishing the opt-in midway build
+on main. Normal play stays at 0.7.3. The script build key keeps the preview and cached
+0.7.3 scripts from mixing. Remove the extra key when bumping the release version.
 - A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
   copy once, separate from normal voyages. The ordinary game still uses the cabin.
 - 718 checks passed including 23 performance checks. Reviewed DPR 2 portraits, landscape
@@ -118,8 +120,8 @@ for a private phone playtest. No permission for main or release.
 - C links the helm, harbor, shore and deck. Menu → Build or Slipway previews the first paint
   and pump. Check `?kettle=1` for inheritance and `?kettle=1&midway=1` for a separate funded
   voyage in slot 1. The latter starts with repairs, Beacon One, materials, three fish records
-  and 1,500 coins. Preview-only keys, no changes to Pages. To restore a private preview serve
-  copies of index.html and js/ on the Cloud HTTP port, keeping the repository outside its root.
+  and 1,500 coins. Pages uses separate preview keys. The inheritance trial copies existing voyages once.
+  Use an empty slot for a fresh start.
 - Reviewed `node tests/tools/midway.js` at 390×844, 844×390, 360×640 and 1280×720. Also
   played the HTTP preview through sleep into a left Aquarium. Tests 31–32 exercise both bay
   choices, mail, Pip, pets, fishing, landings and larger mirrored controls. Test 21 waits for
@@ -131,7 +133,7 @@ for a private phone playtest. No permission for main or release.
   frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
   alongside the real economy replay. E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
-  checks and move the relevant scenarios to the new default. No permission to push main.
+  checks and move the relevant scenarios to the new default. Ask again before any further main push or release.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
