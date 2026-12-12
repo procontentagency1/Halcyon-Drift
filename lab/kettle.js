@@ -10,7 +10,10 @@ const KET_data = {
     'Kamar',
     'Bengkel',
     'Akuarium',
-    'Gudang'
+    'Gudang',
+    'Pengawetan',
+    'Kamar laut',
+    'Ruang selam'
   ],
   colors: [
     ['Senja', '#c66049', '#397273', '#fff0cd', '#edac58'],
@@ -21,10 +24,12 @@ const KET_data = {
   options: [
     ['Dek kanan', 'Atas kanan'],
     ['Dek kiri', 'Atas kiri'],
-    ['Kaca kiri', 'Kaca kanan']
+    ['2 ruang', '3 ruang']
   ],
   modules: [0, 1, 2, 3, 5, 6],
-  hold: [7, 8],
+  hold: [7, 8, 9, 10, 11],
+  lights: ['#61e4ef', '#fbb864', '#ffa28a', '#b5aaff', '#90f5be'],
+  frame: { width: 96, height: 84, pitch: 90, lower: 98, deck: -28 },
   icons: {
     Jelajah: 'M12 2a10 10 0 1 0 .01 0M16 8l-3 6-6 3 3-6Z',
     Bangun: 'M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7',
@@ -797,7 +802,15 @@ const KET_lab = (() => {
     air;
   const length = { door: 0.5 };
   const { rooms, colors, growth, icons } = KET_data;
-  const model = { parts: [0, 0, 0], types: [4, 3, 2, 1, 5, 6, 7], color: 0, roof: 0, stack: 0, night: false };
+  const model = {
+    parts: [0, 0, 0],
+    types: [4, 3, 2, 1, 5, 6, 7, 10, 11],
+    color: 0,
+    roof: 0,
+    stack: 0,
+    night: false
+  };
+  const { width: bay, height: height, pitch, lower, deck } = KET_data.frame;
   let overview = false,
     draft = null,
     origin = null,
@@ -842,17 +855,22 @@ const KET_lab = (() => {
     held = p.v = 0;
     state('idle');
     const [side, rear, down] = draft || model.parts;
-    left = -120 - (rear ? 72 : 0);
-    right = 140 + (side ? 72 : 0);
-    mast = right - 30;
+    const extraLeft = down === 2 && (rear || !side);
+    left = -158 - (rear || extraLeft ? bay : 0);
+    right = 178 + (side ? bay : 0);
+    mast = right - 34;
+    const center = bay / 2 + 9,
+      end = center + bay;
     slots = [
-      [-45, 1],
-      [45, 1],
-      [-45, 0],
-      [45, 0],
-      side && [117, side - 1],
-      rear && [-117, rear - 1],
-      down && [down === 1 ? -45 : 45, -1]
+      [-center, 1],
+      [center, 1],
+      [-center, 0],
+      [center, 0],
+      side && [end, side - 1],
+      rear && [-end, rear - 1],
+      down && [-center, -1],
+      down && [center, -1],
+      down === 2 && [extraLeft ? -end : end, -1]
     ]
       .map(
         (a, id) =>
@@ -860,16 +878,16 @@ const KET_lab = (() => {
             id,
             x: a[0],
             f: a[1],
-            y: a[1] < 0 ? 64 : -28 - a[1] * 60,
+            y: a[1] < 0 ? lower : deck - a[1] * pitch,
             type: model.types[id],
             fade: 0
           }
       )
       .filter(Boolean);
     floors = {
-      0: [left + 12, right - 20, -28],
-      1: [rear === 2 ? -150 : -78, side === 2 ? 150 : 78, -88],
-      '-1': [down === 1 ? -78 : -7, down === 2 ? 78 : 7, 64]
+      0: [left + 14, right - 20, deck],
+      1: [rear === 2 ? -198 : -102, side === 2 ? 198 : 102, deck - pitch],
+      '-1': [extraLeft ? -198 : -102, down === 2 && !extraLeft ? 198 : 102, lower]
     };
     if (!down && p.f === -1) p.f = 0;
     p.y = floors[p.f][2];
@@ -878,14 +896,15 @@ const KET_lab = (() => {
   }
   function go(x, f, id = -1) {
     overview = false;
+    recenter();
     held = 0;
     goal = { x: clamp(x, ...floors[f]), f, id };
   }
   function visit(s) {
     if (!s) return;
     if (mode === 'Bangun') {
-      if (swap > 0 && (!s.id || s.id === 6)) {
-        hint.textContent = 'Pilih ruang lain di atas air';
+      if (swap > 0 && (!s.id || s.id >= 6 !== swap >= 6)) {
+        hint.textContent = swap >= 6 ? 'Pilih ruang palka lain' : 'Pilih ruang lain di atas air';
         return;
       }
       if (swap > 0 && s.id) {
@@ -927,11 +946,11 @@ const KET_lab = (() => {
     } else {
       const exit = inside >= 0 && (held || (goal && goal.id !== inside));
       const target = exit
-        ? slots.find(s => s.id === inside).x + 19
+        ? slots.find(s => s.id === inside).x + 25
         : goal
           ? goal.f !== p.f
             ? 0
-            : goal.x + (goal.id >= 0 && inside < 0 ? 19 : 0)
+            : goal.x + (goal.id >= 0 && inside < 0 ? 25 : 0)
           : null;
       const d = target === null ? held : sign(target - p.x);
       if (target !== null && abs(target - p.x) < 0.02) {
@@ -1214,58 +1233,143 @@ const KET_lab = (() => {
       stroke(outline, 1, x + d * 2, y + 2, x + d * 5, y + 4);
     }
   }
+  function underwater(t, inner) {
+    const light = KET_data.lights[t - 7];
+    rect(-47, -84, 94, 85, gold, 12, 1.8);
+    rect(-44, -81, 88, 78, trim, 10, 1.3);
+    rect(-40, -77, 80, 70, gradient(-78, -7, night ? '#214875' : '#6fc7c5', '#234765'), 8, 1);
+    for (const x of [-43, 43]) for (const y of [-68, -42, -15]) oval(x, y, 1.1, 1.1, gold, 0.6);
+    if (t === 7) {
+      for (let i = 0; i < 12; i++) {
+        const x = -34 + i * 6;
+        stroke(i % 2 ? '#68ab83' : '#9bbd6a', 2.6, x, -10, x + 1, -16, x - 2, -18 - (i % 4) * 4);
+        oval(x, -10, 4, 2, i % 2 ? accent : '#bf8461', 0.5);
+      }
+      for (let i = 0; i < 5; i++) {
+        const size = 1 + (i % 3);
+        oval(-31 + (i % 2) * 4, -30 - i * 7, size, size, '#c0ffff52');
+        g.lineWidth = 0.65;
+        g.strokeStyle = white;
+        g.stroke();
+      }
+    } else if (t === 8) {
+      for (const [x, y] of [
+        [-34, -32],
+        [-33, -55],
+        [-9, -32],
+        [15, -32]
+      ]) {
+        rect(x, y, 22, 22, timber, 2, 1.5);
+        stroke(gold, 2.5, x + 3, y + 3, x + 19, y + 19);
+        stroke(gold, 2.5, x + 3, y + 19, x + 19, y + 3);
+      }
+      for (let i = 0; i < 3; i++) oval(20, -37 - i * 4, 11, 3, '#dec38f', 1);
+    } else if (t === 9) {
+      for (let j = 0; j < 2; j++) {
+        const y = -47 + j * 30;
+        rect(-36, y, 72, 4, timber, 1, 1);
+        for (let i = 0; i < 4; i++) {
+          const x = -32 + i * 17;
+          rect(x, y - 18, 13, 18, white, 4, 1);
+          rect(x + 1, y - 13, 11, 11, [red, '#719256', gold][(i + j) % 3], 3);
+          rect(x, y - 20, 13, 4, trim, 1, 1);
+          oval(x + 6, y - 8, 3, 2, white);
+        }
+      }
+    } else if (t === 10) {
+      for (const x of [-37, 23]) {
+        rect(x, -75, 14, 54, '#916890', 5, 1);
+        rect(x, -43, 14, 4, gold, 1, 0.8);
+      }
+      rect(-37, -28, 70, 20, timber, 2, 1);
+      rect(-36, -30, 68, 11, white, 4, 1);
+      oval(-24, -32, 11, 5, white, 0.8);
+      rect(-12, -31, 46, 19, '#aa75a4', 4, 1);
+      stroke(gold, 2, -10, -26, 32, -26);
+    } else {
+      rect(-27, -71, 54, 62, '#337973', 12, 2);
+      oval(0, -45, 20, 20, gold, 1.5);
+      oval(0, -45, 16, 16, trim, 1);
+      for (let i = 0; i < 6; i++)
+        stroke(white, 2, 0, -45, 12 * cos((i * PI) / 3), -45 + 12 * sin((i * PI) / 3));
+      oval(0, -45, 5, 5, gold, 1);
+      path([-6, -22, 0, -16, 6, -22], white, 1);
+      rect(-22, -11, 44, 6, outline, 2, 1);
+      rect(-15, -10, 30, 2, light);
+    }
+    if (night) {
+      glow(0, -42, 52, light + '70');
+      rect(-22, -78, 44, 2, light, 1);
+    }
+    if (!inner) {
+      stroke('#ffffff88', 2, -35, -57, -25, -72);
+      for (const x of [-38, 35]) rect(x, -69, 3, 52, trim, 1, 1);
+    } else {
+      rect(-41, -8, 82, 7, timber, 1, 1);
+      rect(-40, -8, 80, 1.7, gold);
+      for (const d of [-1, 1]) {
+        const x = d * 33;
+        stroke(outline, 1, x, -77, x, -68);
+        rect(x - 3, -70, 6, 8, light, 2, 1);
+        glow(x, -66, 15, light + '99');
+      }
+      if (t === 11) {
+        rect(22, -39, 15, 28, timber, 2, 1);
+        for (const x of [26, 33]) oval(x, -33, 3, 3, light, 1);
+        stroke(gold, 2, 26, -16, 26, -24, 32, -24);
+      }
+    }
+  }
+  function fish(s) {
+    for (let i = 0; i < (s.type === 7 ? 3 : 1); i++) {
+      const u = (calm ? 0 : time * 0.54) + i * 2.1 + 0.7;
+      const x = (s.type === 7 ? 21 : 14) * sin(u),
+        y = -65 + i * 14 + 2 * cos(u * 2),
+        d = cos(u) > 0 ? 1 : -1;
+      path([x - d * 4, y, x - d * 11, y - 4, x - d * 11, y + 4], gold, 0.8);
+      oval(x, y, 7, 4, i === 1 ? red : gold, 0.8);
+      oval(x + 3 * d, y - 1, 1, 1, outline);
+    }
+  }
   function facade(s, inner) {
     const t = s.type,
       a = [trim, red, '#579173', accent, trim, '#926688', trim, trim, timber][t];
     if (s.f === -1) {
-      rect(-36, -54, 72, 56, gold, 10, 1.6);
-      rect(-33, -51, 66, 50, trim, 8, 1);
-      rect(-30, -48, 60, 44, gradient(-47, -4, night ? '#28618a' : '#74cfce', '#265677'), 7, 1);
-      for (let i = 0; i < 9; i++) {
-        const x = -26 + i * 6;
-        stroke(i % 2 ? '#488579' : '#7fbe87', 2, x, -6, x + 1, -11, x - 1, -13 - (i % 3) * 4);
-        oval(x, -6, 4, 2, i % 2 ? accent : '#bf8461', 0.4);
-      }
-      if (t === 7) {
-        for (const [x, y, d] of [
-          [-17, -30, 1],
-          [16, -24, -1],
-          [8, -39, -1]
-        ]) {
-          path([x - 3 * d, y, x - 8 * d, y - 3, x - 8 * d, y + 3], gold, 0.6);
-          oval(x, y, 5, 3, x < 0 ? red : gold, 0.7);
-          oval(x + d * 2, y - 1, 0.7, 0.7, outline);
-          oval(x + 6 * d, y - 5, 1, 1, null, 0.5);
-        }
-      } else {
-        for (const [x, y] of [
-          [-25, -20],
-          [-23, -36],
-          [10, -21]
-        ]) {
-          rect(x, y, 16, 15, timber, 1, 1.2);
-          stroke(accent, 2, x + 2, y + 2, x + 14, y + 13);
-          stroke(accent, 2, x + 14, y + 2, x + 2, y + 13);
-        }
-      }
-      if (night) glow(0, -23, 39, '#5acde65a');
-      if (!inner) {
-        for (const x of [-9, 9]) rect(x, -49, 2.5, 46, trim, 1, 1);
-        stroke('#ffffff80', 2, -25, -31, -18, -42);
-      } else {
-        rect(-30, -6, 60, 5, timber, 1, 1);
-        glow(0, -25, 36, '#ffed9e55');
-      }
+      underwater(t, inner);
       return;
     }
-    rect(-35, -53, 70, 53, inner ? '#ba7750' : wall, 2, 1.5);
+    // Keep the old silhouettes, adding a clerestory above the windows.
+    g.save();
+    rect(-47, -84, 94, 84, inner ? '#b87552' : wall, 2, 1.6);
+    rect(-46, -83, 92, 5, trim, 1, 1);
+    for (const x of [-46, 41]) rect(x, -80, 5, 22, timber, 1, 1);
+    if (inner) {
+      stroke(timber, 2, -41, -79, -25, -59, 25, -59, 41, -79);
+      stroke(outline, 1, 0, -79, 0, -73);
+      path([-8, -68, -4, -74, 4, -74, 8, -68], a, 1);
+      oval(0, -67, 3, 2, white, 0.8);
+      glow(0, -67, 14, '#ffe07b99');
+    } else {
+      for (let i = -1; i <= 1; i++)
+        rect(i * 17 - 7, -76, 14, 7, night ? '#ffda79' : t === 2 ? '#80bdac' : a, 3, 0.9);
+    }
+    g.scale(4 / 3, 4 / 3);
+    if (inner) {
+      rect(-32, -47, 64, 45, gradient(-47, 0, '#a65842', '#d99560'), 1);
+      pane(-13, -44, 26, 20);
+    }
+    furniture(t, a, inner);
+    g.restore();
+  }
+  function furniture(t, a, inner) {
+    if (!inner) rect(-35, -51, 70, 51, wall, 2, 1.2);
     for (let i = 1; i < 7; i++) stroke('#75423b36', 0.7, -34, -i * 7, 34, -i * 7);
     for (let i = 0; i < 12; i++) {
       const x = -29 + ((i * 37) % 52),
         y = -5 - ((i * 13) % 41);
       stroke('#8c593a35', 0.55, x, y, x + 3 + (i % 4), y);
     }
-    rect(-35, -52, 70, 7, '#4b304135');
+    if (!inner) rect(-35, -52, 70, 7, '#4b304135');
     for (const x of [-35, 31]) {
       rect(x, -53, 4, 53, timber, 1, 0.9);
       stroke('#efb870', 0.8, x + 1, -51, x + 1, -3);
@@ -1287,7 +1391,6 @@ const KET_lab = (() => {
       return;
     }
     if (inner) {
-      pane(-12, -42, 23, 17);
       rect(-29, -22, 23, 3, trim, 1, 1);
       rect(-30, -10, 24, 10, timber, 1, 1);
       rect(11, -14, 19, 14, a, 2, 1);
@@ -1391,12 +1494,12 @@ const KET_lab = (() => {
     facade(s, false);
     if (s.type) {
       const c = g,
-        tile = surface(72, 54, 5);
+        tile = surface(bay, height + 2, 4);
       begin(tile);
-      g.translate(36, 53);
+      g.translate(bay / 2, height);
       facade(s, true);
-      if (s.f >= 0) rect(-36, -3, 72, 3, timber);
-      if (s.f >= 0) rect(-36, -3, 72, 1.5, accent);
+      if (s.f >= 0) rect(-48, -3, 96, 3, timber);
+      if (s.f >= 0) rect(-48, -3, 96, 1.5, accent);
       s.inner = tile.canvas;
       begin(c);
     }
@@ -1405,6 +1508,9 @@ const KET_lab = (() => {
       g.restore();
       return;
     }
+    g.save();
+    g.translate(0, -31);
+    g.scale(4 / 3, 1);
     if (top) {
       const h = s.id === 0 ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
       path([-37, -53, -28, -57, 0, -56 - h, 28, -57, 37, -53], s.type === 2 ? '#94c7b4' : wall, 1.5);
@@ -1420,37 +1526,44 @@ const KET_lab = (() => {
         stroke(c, w, ...pts);
       }
       if (!s.id) {
+        g.save();
+        g.scale(0.75, 1);
         oval(0, -61, 9, 9, gold, 1.4);
         emblem(4, 0, -61);
+        g.restore();
         plant(-24, -58);
       }
     } else rect(-36, -56, 72, 5, trim, 1, 1);
-    rect(-37, -3, 74, 5, timber, 1, 1.3);
-    rect(-36, -3, 72, 1.5, accent);
+    g.restore();
+    rect(-49, -3, 98, 5, timber, 1, 1.3);
+    rect(-48, -3, 96, 1.5, accent);
     g.restore();
   }
   function rebuild() {
     const [side, rear, down] = draft || model.parts;
-    const c = surface(right - left + 16, 300, 3);
+    const c = surface(right - left + 16, 400, 3);
     begin(c);
-    g.translate(8 - left, 204);
+    g.translate(8 - left, 270);
     // deck, supports, mast
-    rect(mast - 2, -173, 4, 146, timber, 2, 1.5);
+    g.save();
+    g.translate(0, -60);
+    rect(mast - 2, -173, 4, 206, timber, 2, 1.5);
     oval(mast, -174, 4, 4, gold, 1);
     path([mast - 2, -170, mast - 39, -165, mast - 32, -159, mast - 42, -152, mast - 2, -155], red, 1.3);
     oval(mast - 14, -162, 4, 4, white);
-    stroke(outline, 1, mast, -148, right - 7, -35);
+    stroke(outline, 1, mast, -148, right - 7, 25);
+    g.restore();
     for (let i = 0; i < 2; i++) {
-      const x = i ? -45 : 45,
+      const x = i ? -57 : 57,
         b = i ? left + 5 : right - 12;
       g.beginPath();
-      g.moveTo(x, -125);
+      g.moveTo(x, -178);
       g.quadraticCurveTo(b, -55, b, -28);
       paint(null, 1, outline);
       for (let j = 1; j < 8; j++) {
         const k = j / 9,
           px = x + (b - x) * (2 * k - k * k),
-          py = -125 * (1 - k) ** 2 - 110 * k * (1 - k) - 28 * k * k;
+          py = -178 * (1 - k) ** 2 - 110 * k * (1 - k) - 28 * k * k;
         oval(px, py + 2, 1.7, 2.2, night ? '#ffdd76' : accent, 0.6);
         if (night) glow(px, py, 9, '#ffce6499');
       }
@@ -1459,38 +1572,37 @@ const KET_lab = (() => {
     rect(left + 7, -44, right - left - 24, 3, white, 1, 1);
     for (const s of slots)
       if (s.f === 1 && abs(s.x) > 90) {
-        for (const dx of [-30, 27]) rect(s.x + dx, -88, 4, 60, trim, 1, 1);
-        stroke(timber, 4, s.x - 30, -64, s.x, -88, s.x + 28, -64);
+        for (const dx of [-30, 27]) rect(s.x + dx, -118, 4, 90, trim, 1, 1);
+        stroke(timber, 4, s.x - 30, -64, s.x, -118, s.x + 28, -64);
       }
+    g.save();
+    g.translate(0, -61);
     const chimney = -26;
     rect(chimney - 5, -188, 10, 40, trim, 2, 1.4);
     for (let i = 0; i < 2; i++) rect(chimney - 6, -178 + i * 8, 12, 3, accent, 1, 1);
     rect(chimney - 8, -189, 16, 5, red, 1, 1);
     if (model.stack) path([chimney - 10, -189, chimney, -198, chimney + 10, -189], trim, 1.3);
+    g.restore();
     if (down) {
-      // Continuous curved keel from stern to bow, with a glass observation bay.
       g.beginPath();
       g.moveTo(left, -14);
-      g.bezierCurveTo(left + 2, 25, left + 18, 76, -72, 80);
-      g.quadraticCurveTo(0, 87, 68, 80);
-      g.bezierCurveTo(right - 33, 73, right - 19, 7, right, -36);
-      g.lineTo(right - 40, -22);
+      g.bezierCurveTo(left + 3, 72, left + 12, 110, left + 59, 114);
+      g.quadraticCurveTo((left + right) / 2, 125, right - 69, 114);
+      g.bezierCurveTo(right - 13, 108, right - 18, 20, right, -36);
       g.closePath();
-      paint(gradient(0, 85, trim, night ? '#163453' : '#286578', '#1d415b'), 2);
+      paint(gradient(0, 122, trim, night ? '#183453' : '#286578', '#1d415b'), 2);
       g.save();
       g.clip();
-      for (let i = 0; i < 8; i++) stroke('#85d5cb40', 0.8, left, i * 10, right, i * 10);
-      for (let x = left + 9; x < right; x += 15) oval(x, 6, 1, 1, gold, 0.4);
-      stroke(gold, 2, -105, 70, 0, 77, 105, 70);
-      const x = down === 1 ? 39 : -39;
-      oval(x, 37, 18, 18, trim, 1.5);
-      oval(x, 37, 16, 16, gold, 1);
-      oval(x, 37, 13, 13, night ? '#f6b869' : '#77bfc1', 1);
-      stroke(white, 2, x - 9, 36, x - 4, 29);
-      stroke(outline, 1, x - 13, 37, x + 13, 37);
-      stroke(outline, 1, x, 24, x, 50);
-      if (night) glow(x, 37, 30, '#ffbb4488');
-      rect(-9, -1, 18, 66, outline, 3, 1);
+      for (let y = 6; y < 112; y += 13) stroke('#85d5cb40', 0.8, left, y, right, y);
+      for (let x = left + 9; x < right; x += 15) oval(x, 7, 1, 1, gold, 0.4);
+      stroke(gold, 2, left + 28, 102, (left + right) / 2, 111, right - 38, 102);
+      for (const x of [-153, 153])
+        if (x > left + 48 && x < right - 48 && !slots.some(s => s.f < 0 && s.x === x)) {
+          for (const r of [19, 16, 13])
+            oval(x, 54, r, r, r === 19 ? trim : r === 16 ? gold : night ? '#ffc474' : '#7bc1c1', 1);
+          stroke(outline, 1, x - 13, 54, x + 13, 54);
+          stroke(outline, 1, x, 41, x, 67);
+        }
       g.restore();
     }
     g.beginPath();
@@ -1527,7 +1639,7 @@ const KET_lab = (() => {
     }
     for (const s of slots) room(s);
     if (down) {
-      rect(-9, -29, 18, 94, '#303247', 3, 1.3);
+      rect(-9, -29, 18, 128, '#303247', 3, 1.3);
       rect(-11, -30, 22, 3, gold, 1, 1);
     }
     for (const f of [0, 1]) {
@@ -1535,13 +1647,13 @@ const KET_lab = (() => {
       rect(a - 5, y, b - a + 10, 4, trim, 1, 1);
       rect(a - 4, y, b - a + 8, 1.6, gold);
     }
-    for (const x of [-7, 5]) rect(x, -101, 2.5, down ? 166 : 74, timber, 1, 1);
-    for (let y = -92; y < (down ? 63 : -28); y += 8) rect(-7, y, 14, 2.5, accent, 1, 1);
+    for (const x of [-7, 5]) rect(x, -131, 2.5, down ? 230 : 104, timber, 1, 1);
+    for (let y = -124; y < (down ? 98 : -28); y += 8) rect(-7, y, 14, 2.5, accent, 1, 1);
     plant(left + 14, -30);
     plant(right - 45, -30, 0);
     if (night) {
       g.globalCompositeOperation = 'source-atop';
-      rect(left - 6, -204, right - left + 12, 290, '#30256329');
+      rect(left - 6, -270, right - left + 12, 400, '#30256329');
       g.globalCompositeOperation = 'source-over';
     }
     for (const x of [left + 6, right - 22]) {
@@ -1551,23 +1663,33 @@ const KET_lab = (() => {
       rect(a - 4, -59, 8, 2, trim, 1, 1);
       if (night) glow(a, -54, 28, '#ffb439b0');
     }
+    if (night)
+      for (const s of slots)
+        if (s.f < 0) {
+          g.save();
+          g.translate(s.x, 117);
+          g.scale(1, 0.35);
+          glow(0, 0, 49, KET_data.lights[s.type - 7] + '55');
+          g.restore();
+        }
     boat = c.canvas;
     const rc = surface(right - left + 16, 89, 1.5);
     rc.translate(0, -1);
     rc.scale(1, -0.43);
-    rc.drawImage(boat, 0, -204, right - left + 16, 300);
+    rc.drawImage(boat, 0, -270, right - left + 16, 400);
     rc.setTransform(1, 0, 0, 1, 0, 0);
     rc.globalCompositeOperation = 'destination-in';
     begin(rc);
     rect(0, 0, rc.canvas.width, rc.canvas.height, gradient(0, rc.canvas.height, '#0009', '#0000'));
     if (down) {
       rc.globalCompositeOperation = 'destination-out';
-      rc.drawImage(boat, 0, -204 * 1.5, rc.canvas.width, 450);
+      rc.drawImage(boat, 0, -270 * 1.5, rc.canvas.width, 600);
     }
     reflection = rc.canvas;
     dirty = false;
   }
   function resize() {
+    recenter();
     W = innerWidth;
     H = innerHeight;
     dpr = Math.min(devicePixelRatio, 4 / 3);
@@ -1587,28 +1709,73 @@ const KET_lab = (() => {
     }
     dirty = true;
   }
-  // Track feet, never the animated head. No overshoot or camera bob.
-  function follow(dt, snap = false) {
+  // Session zoom ratios are relative to the automatic framing for each context.
+  const ratios = { walk: 1, room: 1, edit: 1, map: 1 };
+  const pointers = new Map();
+  let panX = 0,
+    panY = 0,
+    currentView = '',
+    gesture = null;
+  function recenter() {
+    panX = panY = 0;
+  }
+  function framing() {
     const short = H <= 510 && W > H,
-      wide = mode !== 'Jelajah' || overview;
-    const room = !wide && slots.find(s => s.id === inside);
-    const low = (draft || model.parts)[2] ? 88 : 32;
-    const span = W - (short ? 238 : 16);
-    const fit = Math.min(span / (right - left + 6), (H - (short ? 86 : 270)) / (204 + low), 3.2);
-    const near = Math.min(span / 77, (H - (short ? 80 : 226)) / 60, 10);
-    const walk = Math.min(near * 0.61, Math.max(fit * 1.26, Math.min(W / 153, H / 154, 4.2)));
-    const zoom = wide ? fit : room ? near : walk;
+      room = slots.find(s => s.id === inside);
+    const key = mode !== 'Jelajah' ? 'edit' : overview ? 'map' : room ? 'room' : 'walk';
+    const wide = key === 'edit' || key === 'map';
+    const low = (draft || model.parts)[2] ? 125 : 30;
+    const span = W - (short ? 230 : 14);
+    const fit = Math.min(span / (right - left + 6), (H - (short ? 84 : 274)) / (270 + low), 3.2);
+    const near = Math.min(span / 100, (H - (short ? 76 : 215)) / 90, 9);
+    const walk = Math.min(near * 0.74, Math.max(fit * 1.24, Math.min(W / 158, H / 162, 4)));
+    const base = wide ? fit : room ? near : walk;
     const x = wide ? (left + right) / 2 : room ? room.x : p.x;
-    const y = wide ? (low - 200) / 2 : room ? room.y - 26 : p.y - 25;
-    const k = snap || calm ? 1 : 1 - Math.exp(-dt * (wide || room ? 5 : 6.5));
-    // Interpolate scale and translation together so stationary points never reverse.
-    const tx = (short ? W * 0.48 : W * 0.5) - x * zoom;
-    const ty = (short ? (H - 60) / 2 : H / 2 - 48) - y * zoom;
+    const y = wide ? (low - 265) / 2 : room ? room.y - 42 : p.y - 33;
+    return {
+      key,
+      base,
+      fit,
+      x,
+      y,
+      ox: short ? W * 0.48 : W / 2,
+      oy: short ? (H - 60) / 2 : H / 2 - (wide ? 56 : 48)
+    };
+  }
+  function follow(dt, snap = false) {
+    const { key, base, fit, x, y, ox, oy } = framing();
+    if (!snap && gesture?.moved) return;
+    if (currentView !== key) {
+      currentView = key;
+      recenter();
+    }
+    const zoom = clamp(base * ratios[key], fit, 10);
+    const k = snap || calm ? 1 : 1 - Math.exp(-dt * (key === 'walk' ? 6.5 : 5));
+    const tx = ox - x * zoom + panX,
+      ty = oy - y * zoom + panY;
     z = (z ?? zoom) + (zoom - (z ?? zoom)) * k;
-    shade += ((room ? 0.58 : 0) - shade) * k;
+    shade += ((key === 'room' ? 0.58 : 0) - shade) * k;
     X = (X ?? tx) + (tx - (X ?? tx)) * k;
     Y = (Y ?? ty) + (ty - (Y ?? ty)) * k;
   }
+  function adjust(factor, px, py, dx = 0, dy = 0) {
+    const { key, base, fit, x, y, ox, oy } = framing();
+    currentView = key;
+    const target = clamp(z * factor, fit, 10);
+    ratios[key] = target / base;
+    const ax = px - ((px - dx - X) * target) / z,
+      ay = py - ((py - dy - Y) * target) / z;
+    const cx = clamp((ox - ax) / target, left, right);
+    const cy = clamp((oy - ay) / target, -240, (draft || model.parts)[2] ? 110 : 4);
+    panX = (x - cx) * target;
+    panY = (y - cy) * target;
+    follow(0, true);
+  }
+  function resetView() {
+    ratios[framing().key] = 1;
+    recenter();
+  }
+
   function render() {
     if (dirty) rebuild();
     begin(ctx);
@@ -1627,7 +1794,7 @@ const KET_lab = (() => {
     );
     g.translate(X, Y);
     g.scale(z, z);
-    g.drawImage(boat, left - 8, -204, right - left + 16, 300);
+    g.drawImage(boat, left - 8, -270, right - left + 16, 400);
     const w = right - left + 16;
     for (let i = 0; i < 12; i++) {
       if (Y + (i * 89 * z) / 12 > H) break;
@@ -1647,21 +1814,21 @@ const KET_lab = (() => {
     for (const s of slots) {
       if (!s.inner || !s.fade) continue;
       g.save();
-      const x = s.x - 36,
-        y = s.y - 53;
+      const x = s.x - bay / 2,
+        y = s.y - height;
       g.globalAlpha = s.fade;
-      g.drawImage(s.inner, x, y, 72, 54);
+      g.drawImage(s.inner, x, y, bay, height + 2);
       if (s.f >= 0 && !model.parts[2]) {
         g.save();
         g.scale(1, -0.43);
         g.globalAlpha *= s.f ? 0.16 : 0.4;
-        g.drawImage(s.inner, x, y, 72, 54);
+        g.drawImage(s.inner, x, y, bay, height + 2);
         g.restore();
       }
       if (s.fade < 0.97) {
         g.globalAlpha = s.f < 0 ? 0 : 1 - s.fade;
-        rect(s.x + 10, s.y - 36, 18, 35, outline, 3);
-        rect(s.x + 10, s.y - 36, 18 * (1 - s.fade) ** 4, 35, timber, 1, 1);
+        rect(s.x + 13, s.y - 48, 24, 47, outline, 3);
+        rect(s.x + 13, s.y - 48, 24 * (1 - s.fade) ** 4, 47, timber, 1, 1);
       }
       g.restore();
     }
@@ -1671,7 +1838,7 @@ const KET_lab = (() => {
         const t = (time * 0.38 + i / 6) % 1;
         oval(
           -26 - 28 * t,
-          -192 - t * 28 + 3 * sin(t * 7),
+          -253 - t * 28 + 3 * sin(t * 7),
           3 + 9 * t,
           3 + 6 * t,
           'rgba(255,247,226,' + 0.52 * (1 - t) + ')'
@@ -1684,6 +1851,13 @@ const KET_lab = (() => {
         stroke('#c4f7ea55', 0.72, x, 14 + (i % 3) * 18, x + 9, 13 + (i % 3) * 18, x + 15, 14 + (i % 3) * 18);
       }
     }
+    for (const s of slots)
+      if (s.f === -1 && (s.type === 7 || s.type === 10)) {
+        g.save();
+        g.translate(s.x, s.y);
+        fish(s);
+        g.restore();
+      }
     const focus = slots.find(s => s.fade > 0.01);
     if (focus && shade > 0.01) {
       g.save();
@@ -1691,7 +1865,7 @@ const KET_lab = (() => {
       g.fillStyle = '#201c38';
       g.beginPath();
       g.rect(-X / z, -Y / z, W / z, H / z);
-      g.roundRect(focus.x - 36, focus.y - 54, 72, 56, 3);
+      g.roundRect(focus.x - 48, focus.y - 84, 96, 86, 3);
       g.fill('evenodd');
       g.restore();
     }
@@ -1712,28 +1886,27 @@ const KET_lab = (() => {
       for (const s of slots) {
         if (!s.id) continue;
         const on = s.id === selection || s.id === swap;
-        rect(s.x - 34, s.y - 51, 68, 49, on ? '#ffcb503d' : null, 4, on ? 3 : 1.4);
+        rect(s.x - 46, s.y - 82, 92, 80, on ? '#ffcb503d' : null, 4, on ? 3 : 1.4);
         if (on) {
           g.strokeStyle = '#ffdc72';
           g.stroke();
         }
         if (!s.type || on) {
-          oval(s.x, s.y - 25, 12, 12, on ? gold : white, 1.4);
-          stroke(outline, 2, s.x - 5, s.y - 25, s.x + 5, s.y - 25);
-          stroke(outline, 2, s.x, s.y - 30, s.x, s.y - 20);
+          oval(s.x, s.y - 42, 12, 12, on ? gold : white, 1.4);
+          stroke(outline, 2, s.x - 5, s.y - 42, s.x + 5, s.y - 42);
+          stroke(outline, 2, s.x, s.y - 47, s.x, s.y - 37);
         }
       }
     if (draft) {
-      const s = slots.find(s => s.id === 4 + menu);
-      if (s) {
+      for (const s of slots.filter(s => (menu === 2 ? s.f < 0 : s.id === 4 + menu))) {
         g.save();
-        rect(s.x - 36, s.y - 55, 72, 56, '#ffe6a14a', 4);
+        rect(s.x - 47, s.y - 84, 94, 85, '#ffe6a14a', 4);
         g.setLineDash([6, 4]);
         g.strokeStyle = '#fff6ad';
         g.lineWidth = 3;
         g.stroke();
         g.restore();
-        path([s.x - 7, s.y - 73, s.x + 7, s.y - 73, s.x, s.y - 60], gold, 1.5);
+        path([s.x - 7, s.y - 99, s.x + 7, s.y - 99, s.x, s.y - 87], gold, 1.5);
       }
     }
     if (goal && mode === 'Jelajah') {
@@ -1750,6 +1923,9 @@ const KET_lab = (() => {
     layout();
   }
   function changeMode(next) {
+    if (next === mode && mode !== 'Jelajah') resetView();
+    ratios.map = 1;
+    recenter();
     overview = next === 'Jelajah' && mode === next && !overview;
     if (draft) finishPreview(false);
     mode = next;
@@ -1790,9 +1966,10 @@ const KET_lab = (() => {
     const label = night ? 'Siang' : 'Malam';
     $('#light').innerHTML = icon(label) + label;
     if (mode === 'Bangun') {
-      if (swap > 0) hint.textContent = 'Ketuk bingkai kedua untuk bertukar';
+      if (swap > 0)
+        hint.textContent = swap >= 6 ? 'Pilih ruang palka kedua' : 'Pilih bingkai kedua di atas air';
       else if (selection > 0) {
-        const hold = selection === 6;
+        const hold = selection >= 6;
         for (const i of hold ? KET_data.hold : KET_data.modules)
           button(
             rooms[i],
@@ -1802,7 +1979,7 @@ const KET_lab = (() => {
             },
             model.types[selection] === i
           );
-        if (!hold) button('Tukar', () => (swap = selection));
+        button('Tukar', () => (swap = selection));
       } else hint.textContent = 'Ketuk bingkai untuk mengisi atau mengganti';
     }
     if (mode === 'Tumbuh') {
@@ -1868,25 +2045,78 @@ const KET_lab = (() => {
     camera();
     ui();
   };
+  function point() {
+    const [a, b] = pointers.values();
+    return b
+      ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) }
+      : { ...a, d: 1 };
+  }
   canvas.onpointerdown = e => {
+    if (e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gesture = { ...point(), moved: pointers.size > 1 || !!gesture?.moved };
+  };
+  canvas.onpointermove = e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const next = point(),
+      dx = next.x - gesture.x,
+      dy = next.y - gesture.y;
+    if (!gesture.moved && Math.hypot(dx, dy) < 8) return;
+    const factor = next.d / gesture.d;
+    gesture = { ...next, moved: true };
+    adjust(factor, next.x, next.y, dx, dy);
+  };
+  function release(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    const tap =
+      e.type === 'pointerup' &&
+      !gesture.moved &&
+      Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) < 8;
+    gesture = pointers.size ? { ...point(), moved: true } : null;
+    if (tap) choosePoint(e);
+  }
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release;
+  canvas.addEventListener(
+    'wheel',
+    e => {
+      e.preventDefault();
+      const delta = e.deltaY * (e.deltaMode ? 16 : 1);
+      adjust(Math.exp(-clamp(delta * (e.ctrlKey ? 0.009 : 0.0018), -0.45, 0.45)), e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+  function choosePoint(e) {
     const x = (e.clientX - X) / z,
       y = (e.clientY - Y) / z;
     const s = slots.find(
-      r => abs(r.x - x) <= Math.max(36, 22 / z) && abs(r.y - 28 - y) <= Math.max(30, 22 / z)
+      r => abs(r.x - x) <= Math.max(48, 22 / z) && abs(r.y - 42 - y) <= Math.max(45, 22 / z)
     );
     if (s) {
       visit(s);
       return;
     }
     if (mode === 'Jelajah') {
-      const f = y > 3 && model.parts[2] ? -1 : y < -81 ? 1 : 0;
+      const f = y > 3 && model.parts[2] ? -1 : y < -110 ? 1 : 0;
       go(x, f);
     }
-  };
+  }
   window.onkeydown = e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     const k = e.key.toLowerCase();
+    if (k === '+' || k === '=' || k === '-') {
+      const { ox, oy } = framing();
+      adjust(k === '-' ? 1 / 1.2 : 1.2, ox, oy);
+      return;
+    }
+    if (k === '0') {
+      resetView();
+      return;
+    }
     if (k === 'm' && mode === 'Jelajah') {
+      ratios.map = 1;
+      recenter();
       overview = !overview;
       return;
     }
@@ -1905,7 +2135,7 @@ const KET_lab = (() => {
     if (mode === 'Bangun' && ['arrowleft', 'arrowright'].includes(k)) {
       const ids = slots
         .slice(1)
-        .filter(s => swap < 0 || s.id !== 6)
+        .filter(s => swap < 0 || s.id >= 6 === swap >= 6)
         .map(s => s.id);
       const i = ids.indexOf(selection);
       selection = ids[(i < 0 ? 0 : i + (k === 'arrowleft' ? -1 : 1) + ids.length) % ids.length];
@@ -1925,8 +2155,9 @@ const KET_lab = (() => {
     if (mode !== 'Jelajah') return;
     if (k === 'arrowleft' || k === 'arrowright') {
       overview = false;
+      recenter();
       held = k === 'arrowleft' ? -1 : 1;
-      goal = inside < 0 ? null : { id: -1, f: p.f, x: slots.find(s => s.id === inside).x + 19 };
+      goal = inside < 0 ? null : { id: -1, f: p.f, x: slots.find(s => s.id === inside).x + 25 };
     }
     if (k === 'arrowup' || k === 'arrowdown') {
       const f = clamp(p.f + (k === 'arrowup' ? 1 : -1), model.parts[2] ? -1 : 0, 1);
@@ -1949,12 +2180,14 @@ const KET_lab = (() => {
       const name = overview
         ? 'Pilih tujuan · Jelajah untuk kembali'
         : inside >= 0
-          ? rooms[model.types[inside]] + ' · Ketuk ruang untuk keluar'
+          ? model.types[inside] === 11
+            ? 'Ruang selam · Pintu laut belum aktif'
+            : rooms[model.types[inside]] + ' · Ketuk ruang untuk keluar'
           : goal
             ? ''
             : touch
-              ? 'Ketuk ruang · Jelajah untuk peta'
-              : 'Panah berjalan · E pintu · M peta';
+              ? 'Cubit untuk zoom · Jelajah untuk peta'
+              : 'Panah · E pintu · M peta · +/− zoom';
       if (hint.textContent !== name) hint.textContent = name;
     }
     requestAnimationFrame(frame);
