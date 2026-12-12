@@ -44,7 +44,7 @@ restored. **Rules:**
 | Sea glass | Two crafts, the mast lamps, selling | Coralcourt's glass commissions, windows, rings, lamps |
 | Fish scales | The scale lamp, the mast lamps | Hull varnish (less wear in upkeep), sequins for festival boat decoration, bait |
 | Shell | Ondo's seed trade, gifts | Lime for compost (better crop quality), decor, barter |
-| Fish | Selling, fillets for cooking, gifts, the fish log | Quality stars that change the price, the smoker and dryer, Anwen's research, fish pens |
+| Fish | Selling, fillets for cooking, gifts, the fish log | Quality stars that change the price, the smoker and drying rack, Anwen's research, fish pens |
 | **Crops** | **Selling and gifts only** | **Cooking** (soups, salads, bread from Sea wheat), processing, seeds, Nell's requests, the Autumn show |
 | Meals | Energy only | Buffs for voyages and dives (speed, finding things, Hull toughness), loved gifts |
 
@@ -61,7 +61,7 @@ restored. **Rules:**
 | Fish | 13 | about 70 | 50, with 5 legendaries | every chapter |
 | Cooking recipes | 4 | about 80 | 50 | every version |
 | Crafting recipes | 5 | about 130 | 80 | every version |
-| Processing machines | 0 | about 15 | 10 | 0.9, 0.10 |
+| Processing machines | 0 | about 15 | 13 (Artisan goods in `homestead.md`) | 0.9, 0.10 |
 | Ranch animals | 0 | about 10 | 7 | 0.10 |
 | Cave floors | 0 | 120, then endless | 30 in three bands, then endless after 1.0 | 0.8, 0.10, 0.12 |
 | Cave creatures, weapons, rings | 0, 0, 0 | 40+, 50+, 30 | 24, 15, 16 | 0.8 on |
@@ -89,8 +89,8 @@ restored. **Rules:**
   Families: storage, processing machines, sprinklers, bait and tackle, blast charges for the caves,
   paths, fences and lights for the homestead, beacon flares that sail you straight to a lit beacon,
   furniture, field snacks. Every cave material has a use.
-- **Processing:** about 10 machines (preserves, pickling, drying, smoking fish, kelp loom, pearl
-  polisher, oil press and more, named in 0.9); processed goods sell for more and are the best gifts.
+- **Processing:** 13 machines in the Kettle's rooms (`homestead.md`, Artisan goods, decided 12 December
+  2026); processed goods sell for more and are the best gifts.
 - **Deep Caves:** the way down is found by breaking rocks and coral (sometimes hidden); a stop every
   5 floors; treasure floors and swarm floors; ore nodes for the material ladder; **cave nodules** opened
   at the blacksmith for minerals and Collections; cave-only fish in pools; three bands with their own
@@ -135,7 +135,10 @@ items beats filler, and the owner can move a number.
 
 Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
-- **Animals and machines:** the Furnace in 0.8, 6 machines in 0.9, 5 more and the 7 ranch animals in 0.10.
+- **Animals and machines:** the Furnace in 0.8; in 0.9 the crop machines (preserves jar, juice press,
+  drying rack, smoker, composter, seed maker); in 0.10 the animal machines (churn, cheese press, soap
+  pot, spinning wheel, loom, oil press, pearl polisher) with the four deck animals and the underwater
+  ones once reviewed.
 - **Caves:** creatures, weapons and rings come in 0.8, 0.10, 0.12 and 0.14, reaching 24, 15 and 16.
 - **Town festival days:** one per awake town on top of the eight festivals above, in the version that
   builds the town (Hush Atoll and Fernwick in 0.9, Coralcourt in 0.11.2, then one per chapter).

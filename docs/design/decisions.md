@@ -521,3 +521,14 @@ camera, movement, rooms and hold, built in parts behind a switch while the old c
 new one is ready; the owner plays it midway). The roof garden spec (11 December) is paused: its ideas
 are reused where the One Kettle and 0.9 specs place them. More templates and modules, the raft (0.9)
 and its animals (0.10) follow in their versions; festivals stay 0.7.5.
+
+**12 December 2026, by the owner:** **artisan goods: the raft gives, the Kettle makes**
+(`docs/design/homestead.md`, Artisan goods). Machines stand in the Kettle's rooms and are seen working
+(galley: churn, oil press; the hold's preserving room: cheese press, preserves jar, juice press;
+workshop: soap pot, spinning wheel, loom, seed maker, pearl polisher; drying rack and composter on the
+raft, smoker on the stern deck). At most two steps; machines work on their own and nothing spoils;
+the garden gives scent, colour and fruit to the goods and their names; some goods need two kinds of
+animal (goat-milk lotion); quality runs down the chain and cheese ripens in the hold. The preserving
+room replaces the year-two pantry cellar; the pickle jar becomes the preserves jar, the dryer the
+raft's drying rack, and the custard churn a churn that also makes yoghurt and butter. 13 machines in
+all.

@@ -206,7 +206,8 @@ existing route and homestead playtests. Use them to discuss the daily rhythm wit
 Since 12 December 2026 the raft's deck is settled (`docs/design/homestead.md`, The raft): three
 equal places per section as in the lab, animal houses without yards for one then two animals
 (Puffhen, goat, sea snail, rabbit); the waterline and underwater layers are still open; Arrange
-Garden is on hold. Crops and animals are cared for by hand
+Garden is on hold. Artisan goods (same day): the raft gives, the Kettle's rooms make (`docs/design/homestead.md`,
+Artisan goods). Crops and animals are cared for by hand
 in the world, and the panels (Tend, habitat) are helpers.
 See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
 Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,

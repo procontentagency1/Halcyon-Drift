@@ -673,21 +673,57 @@ Every piece shows from the sea: the Kettle gets greener tier by tier.
 4. **Release check**: full suite, performance, simulator, before and after phone screenshots, the
    owner's go.
 
-### Processing
+### Artisan goods: the raft gives, the Kettle makes (decided 12 December 2026)
 
-| Machine | Unlocks at | Makes | Time |
-|---|---|---|---|
-| Smoker | Fishing 3 | Fish at 2× price | Overnight |
-| Custard churn | Farming 2 | Egg to custard, about 3× | 3 hours |
-| Pickle jar | Farming 4 | 2× price + 30 | 2.5 days |
-| Cheese press | Farming 6 | Milk to cheese, about 1.9× | 3 hours |
-| Loom | Farming 7 | Fluff to cloth | 4 hours |
-| Juice press | Farming 8 | Fruit juice 3×, vegetable juice 2.25× (no alcohol) | 4 to 6 days |
-| Composter | Farming 1 | Kelp and scraps to compost (three grades) | 1 day |
-| Dryer | Farming 3 | Fruit, mushrooms and fish dried, 1.5× and keeps | 1 day |
-| Seed maker | Farming 5 | Any crop back to seeds | Overnight |
-| Oil press | Farming 6 | Sea truffles and seeds to oil | 6 hours |
-| Pearl polisher | Fishing 6 | Pearls to polished pearls (a top gift and Collection) | 1 day |
+What Stardew's best animals give is not the egg but what the egg becomes. Ours goes one step further
+with the One Kettle: **the raft grows the ingredients, the Kettle's rooms are the workshops.** Machines
+stand in rooms and are seen working through the cut-away walls (steam from the churn, the spinning
+wheel turning, cheeses ripening on a shelf), so a well-run homestead also makes a livelier home. Each
+machine is a cached picture with only its small moving part drawn live.
+
+| Machine | Where | Unlocks at | Makes | Time |
+|---|---|---|---|---|
+| Churn | Galley | Farming 2 | Egg to custard (about 3×); milk to yoghurt or butter | 3 hours |
+| Preserves jar | Preserving room (hold) | Farming 4 | Fruit to jam, vegetables to pickles (2× + 30) | 2.5 days |
+| Cheese press | Preserving room (hold) | Farming 6 | Milk to cheese (about 1.9×); a cheese left on the shelf gains a star over the days | 3 hours, then ripens |
+| Juice press | Preserving room (hold) | Farming 8 | Fruit juice 3×, vegetable juice 2.25× (no alcohol) | 4 to 6 days |
+| Drying rack | A raft deck place | Farming 3 | Fruit and fish dried, 1.5× and keeps | 1 day |
+| Smoker | The stern deck | Fishing 3 | Fish at 2× | Overnight |
+| Soap pot | Workshop | Farming 4 | Snail slime with oil or goat milk, scented with a flower or herb: soap or lotion, named by its scent (Starflower soap, Sea lime lotion) | 6 hours |
+| Spinning wheel | Workshop | Farming 5 | Rabbit wool to yarn | 2 hours |
+| Loom | Workshop | Farming 7 | Yarn to cloth; add a dye crop (red beet, and others named in 0.10) for coloured cloth | 4 hours |
+| Oil press | Galley | Farming 6 | Seeds to oil (for cooking and the soap pot) | 6 hours |
+| Seed maker | Workshop | Farming 5 | Any crop back to seeds | Overnight |
+| Pearl polisher | Workshop | Fishing 6 | Pearls to polished pearls (a top gift and Collection) | 1 day |
+| Composter | A raft deck place | Farming 1 | Kelp and scraps to compost (three grades) | 1 day |
+
+**What the animals' goods become:**
+
+| Animal | Raw | Artisan goods and uses |
+|---|---|---|
+| Puffhen | Egg, now and then a feather | Custard and baking in the galley; feathers for cushions and pillows (furniture) |
+| Goat | Milk | Yoghurt, butter, cheese that ripens in the hold; goat-milk soap |
+| Sea snail | Slime | Soap and lotion, scented from the garden |
+| Rabbit | Wool | Yarn, then cloth: coloured with dye crops, tailored by Ondo into clothes, sewn into cushions and rugs |
+
+**Rules**
+1. **At most two steps** (wool to yarn to cloth); most goods take one.
+2. **Machines work on their own:** put the input in, take the result out. Nothing spoils, nothing is
+   lost, nothing waits on the player.
+3. **Your garden flavours your goods:** the scent of soap and lotion, the colour of cloth and the fruit
+   of a jam come from what the player grew, and give the product its name.
+4. **Recipes across animals:** some of the best goods need two kinds of animal (goat-milk lotion needs
+   goat milk and snail slime), which gives a reason to keep several.
+5. **Quality runs down the chain:** a loved animal gives better raw goods, better raw goods make better
+   artisan goods, and cheese gains stars while it ripens in the hold. Patience is rewarded, never
+   required.
+6. **Uses everywhere:** gifts (lotion for Marisol), daily requests, festival contests (the best cheese,
+   the finest cloth), Ondo's tailoring, furniture, and selling (processed goods sell for more).
+7. **Room is the limit:** a room holds a few machines (the number is set in the 0.9 and 0.10 specs), so
+   choosing which rooms to build is part of the plan, but it must never feel cramped.
+
+The honey and the underwater goods (fish pens, oysters, kelp) join this table once the waterline and
+underwater layers are settled.
 
 ### Ranching (decided: original sea creatures with familiar roles)
 
@@ -723,11 +759,10 @@ shows empty, growing and ready cages. Select the available stock to fill an empt
 growth and harvest when ready. One dive can visit several habitats near the raft. Each panel uses
 the actions appropriate to that habitat, and closing it returns the player to the same dive spot.
 
-**Products, deeper (decided 8 December 2026):** every product has star quality from the animal's hearts
-and care; at 5 hearts an animal also gives the large kind (large Puff egg, rich milk). Puffhens
-now and then drop a puff feather (crafting, gifts). Sea honey takes the flavour of the nearest flower
-(Starflower honey, Mist tulip honey) and the price with it. Sea truffles go to the oil press, sea cream
-churns to butter, fluff goes to the loom for cloth that Ondo turns into clothes.
+**Products, deeper (decided 8 December 2026; updated 12 December 2026):** every product has star
+quality from the animal's hearts and care; at 5 hearts an animal also gives the large kind (large Puff
+egg, rich milk, fine wool). What each becomes is in Artisan goods, above. A honey whose flavour follows
+the nearest flower stays a good idea for whichever animal gives honey after the underwater review.
 
 | Building | Upgrades |
 |---|---|
@@ -778,13 +813,13 @@ workbench uses eligible stock from [storage aboard](#storage-aboard) and can mak
 | Homestead | Paths, fences, lamps, bridges, signs |
 | Rings | 16 sea-glass and metal rings: wider pick-up reach, a stronger Hull, light in the caves and more; bonuses come from material and craft |
 | Food for the road | Sailor's biscuit and other field snacks |
-| Machines | The processing machines (Processing, above) and the Furnace |
+| Machines | The processing machines (Artisan goods, above) and the Furnace |
 
 ### Farming skill (crops and animals together)
 
 XP per harvest is about 1 + sell price ÷ 25. Level 1 kelp compost; 2 expanded irrigation and
-custard churn; 3 tide feed; 4 pickle jar; **5 choose Tiller (+10% crop prices) or Rancher (+20% animal
-goods)**; 6 large sprinkler (a whole shelf) and cheese press; 8 juice press; **10 a second choice**:
+churn; 3 tide feed and drying rack; 4 preserves jar and soap pot; **5 choose Tiller (+10% crop prices) or Rancher (+20% animal
+goods)**; 6 large sprinkler (a whole shelf), cheese press and oil press; 7 loom; 8 juice press; **10 a second choice**:
 Tiller splits into Preserver (+30% processed goods) or Green Hand (crops grow 10% faster), Rancher into
 Coop Keeper (animals warm up faster) or Sea Shepherd (chance of double goods). **Decided:** a choice can
 be changed at Beacon One with Old Pell for about 1,500 coins.
@@ -861,7 +896,7 @@ player prefers the rhythm or wants another day needs a playtest.
 | Spring 6–10 | Clearing the raft; Save for the first roof sprinkler | Spring 8–13 |
 | Spring 10–15 | Beacon One usually lit | |
 | Spring 14 | Flower Festival, pearlberry seeds | Egg Festival |
-| Spring 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
+| Spring 14–18 | Shell Coop; Farming 4, preserves jar (for a new game once 0.10 is out) | Late Spring |
 | Summer | Summer crops, the goat barn, Farming 6 | Summer |
 | Autumn | Farming 8, juice presses, second raft extension; money flows | Fall |
 | Winter | Crops rest; animals, fishing, the Lantern Festival | Winter |

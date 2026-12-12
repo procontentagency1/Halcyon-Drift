@@ -73,7 +73,8 @@ goods and keepsakes by **hearts**.
 3. **Crafting** at the workbench, from all chests aboard.
 4. **Every upgrade shows** in the world: the watering can changes colour by tier, deluxe coops look
    richer, the Kettle gets prettier (Visible progress, below).
-5. **Slots stay few:** 4 submarine modules, 2 rings, 6 processing machines (the Furnace is extra).
+5. **Slots stay few:** 4 submarine modules, 2 rings; processing machines stand in the Kettle's rooms,
+   a few per room (`homestead.md`, Artisan goods; the Furnace is extra).
 
 Moving the existing 0.4 restoration jobs, the Pet Corner and the sprinkler onto the job board needs a
 careful save migration and a test.
@@ -107,11 +108,14 @@ real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the mater
 | Restoration jobs | Galley, engine, hull, mast lamps, roof sprinkler, Pet Corner | In the game | 1 | In the game |
 | Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 coins, 60 driftwood, 20 scrap bars | 2 | 0.9 |
 | Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 coins, 120 driftwood, 30 scrap bars, 10 sea glass | 3 | 0.11.1 |
-| Pantry cellar (in the hull) | Ages cheese and juices for higher quality (no alcohol) | 40,000 coins, 20 Iron bars | 3 | Year two |
+| Preserving room (in the hold) | Ripens cheese, keeps jams and juices (no alcohol); replaces the year-two pantry cellar (One Kettle, 12 December 2026) | Set in its spec | 2 | With the hold |
 | Roof glasshouse | 12 pots safe from the season | A logbook reward, like Stardew's greenhouse | 2 | Year two |
 | A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 coins to build; changing a purpose later 500 coins | 1 | 0.11.1 |
 
-**Rooms and their effects:** workshop (crafting uses a little less material), aquarium (live fish you
+**Rooms and their effects:** each room also holds its machines (Artisan goods in `homestead.md`): the
+galley the churn and oil press, the hold's preserving room the cheese press, preserves jar and juice
+press, the workshop the soap pot, spinning wheel, loom, seed maker and pearl polisher. Workshop
+(crafting uses a little less material), aquarium (live fish you
 caught on show, Comfort), pet room (one more pet place), small glasshouse (pots safe from the season),
 study (a little faster XP from reading Wren's notes).
 
@@ -129,7 +133,7 @@ study (a little faster XP from reading Wren's notes).
 | Lagoon pen | Two sizes (Moon manatee) | 9,000 → 18,000 coins | 2 | Late, 0.10 |
 | Fish pen | Holds 3 fish, then 7, then 10, each step after the fish ask for an item (like Stardew's ponds) | 3,000 coins | 1 | 0.10 |
 | Kelp feeder | Turns kelp lines into stored feed (like a silo) | 300 coins, 20 driftwood | 1 | 0.10 |
-| Storage barge | Room for machines and chests (like a shed), then a big one | 9,000 → 18,000 coins | 2 | 0.9 |
+| Storage barge | Room for chests and extra machines (like a shed), then a big one | 9,000 → 18,000 coins | 2 | 0.9 |
 | Crab helpers' hut | Pip's cousins harvest nearby crops and fill a chest (like junimo huts) | 20,000 coins, 20 Silver bars | 2 | After the ending |
 
 Crafted at the workbench, not built: the jelly bell (Honey jellyfish), rain barrel (refills the watering
@@ -204,7 +208,7 @@ gets a phone mock-up, upright and sideways, before it is built.
 | Restored | Floor two open, roof garden alive, mast lamps lit | Spring |
 | Stern deck | A little longer: room for the smoker and an outdoor workbench | Summer |
 | Loft (floor three) | A small loft or wheelhouse plus a terrace of pots | Late Autumn |
-| Pantry cellar | Ages cheese and juices for quality | Year two |
+| Preserving room | Now a room of the hold (One Kettle) | With the hold |
 | Roof glasshouse | 12 pots safe from season change | Year two |
 
 Upgrade tracks (folded into the four places above, 8 December 2026): engine and hull plating are the
@@ -246,7 +250,7 @@ it going to the end.
 | Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11.1 |
 | Silver Refit | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
 | Gold Refit | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
-| Year two | The roof glasshouse | The pantry cellar | After 1.0 |
+| Year two | The roof glasshouse | | After 1.0 |
 
 The four metal stages are the **Refits** (Four places to upgrade, above): at Tobi's job board once that
 metal is in reach, each with a new engine, a tougher hull, the new look and one small gain decided in
