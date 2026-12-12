@@ -156,6 +156,11 @@ let lastInput = performance.now();
 const HUD_REST = 6000;
 
 function hud() {
+  if (kettle) {
+    const aboard = scene === 'aboard';
+    el.hudEl.classList.toggle('aboard', aboard);
+    $('#bRoom').hidden = !aboard || !kettle.inRoom();
+  }
   ringHud();
   guideTick();
   tips();

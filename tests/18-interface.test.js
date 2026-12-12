@@ -10,6 +10,7 @@ module.exports = async (t, H) => {
   const box = sel => p.locator(sel).boundingBox();
   const title = () => p.evaluate(() => (document.getElementById('panel').hidden ? '' : document.getElementById('pT').textContent));
 
+  t.ok(!await p.locator('#bRoom').isVisible(), 'the hidden room control leaves the sailing lever clear');
   // 1. the pairs sit level and symmetric, nothing overlaps
   const [clock, helm, rib, dock, cast, cab, bag, lever] = await Promise.all(
     ['#clock', '#bMenu', '#obj', '#bAct', '#bAct2', '#bCabin', '#bBag', '#lever'].map(box)

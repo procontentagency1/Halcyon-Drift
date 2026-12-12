@@ -92,6 +92,9 @@ el.cab.addEventListener('click', () => {
   if (scene === 'shore') boardKettle();
   else scene === 'cabin' || scene === 'aboard' ? leaveCabin() : enterCabin();
 });
+$('#bRoom').addEventListener('click', () => {
+  if (!paused && scene === 'aboard') kettle.menu();
+});
 el.deco.addEventListener('click', () => {
   if (scene === 'aboard') return kettle.whole();
   deco = !deco;

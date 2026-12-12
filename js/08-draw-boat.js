@@ -103,36 +103,37 @@ function boatBody(c, P, glass) {
   c.fillStyle = '#4a3f5c';
   rr(c, 1, -163, 14, 4, 1.5);
   c.fill();
-  // Grandpa's roof pots (the garden that sails with you)
-  for (let i = 0; i < 4; i++) {
-    const px = -80 + i * 14;
-    c.fillStyle = '#c8664a';
-    c.beginPath();
-    c.moveTo(px - 6.5, -146.5);
-    c.lineTo(px + 6.5, -146.5);
-    c.lineTo(px + 5, -138.5);
-    c.lineTo(px - 5, -138.5);
-    c.closePath();
+  if (!ONE_KETTLE) {
+    for (let i = 0; i < 4; i++) {
+      const px = -80 + i * 14;
+      c.fillStyle = '#c8664a';
+      c.beginPath();
+      c.moveTo(px - 6.5, -146.5);
+      c.lineTo(px + 6.5, -146.5);
+      c.lineTo(px + 5, -138.5);
+      c.lineTo(px - 5, -138.5);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = OUT;
+      c.lineWidth = 0.7;
+      c.stroke();
+      c.fillStyle = '#e08a6a';
+      c.fillRect(px - 6.5, -146.5, 13, 1.4);
+      drawPlot(c, S.gd.pots[i], px, -146);
+    }
+    c.save();
+    c.translate(-14, -139);
+    c.rotate(-0.2);
+    c.fillStyle = '#4a78cc';
+    rr(c, 0, -9, 22, 9, 1.5);
     c.fill();
-    c.strokeStyle = OUT;
-    c.lineWidth = 0.7;
-    c.stroke();
-    c.fillStyle = '#e08a6a';
-    c.fillRect(px - 6.5, -146.5, 13, 1.4);
-    drawPlot(c, S.gd.pots[i], px, -146);
+    c.fillStyle = '#a9c4f2';
+    c.fillRect(1.5, -8, 19, 1);
+    c.fillStyle = '#2f4f9a';
+    c.fillRect(7, -9, 0.8, 9);
+    c.fillRect(14, -9, 0.8, 9);
+    c.restore();
   }
-  c.save();
-  c.translate(-14, -139);
-  c.rotate(-0.2);
-  c.fillStyle = '#4a78cc';
-  rr(c, 0, -9, 22, 9, 1.5);
-  c.fill();
-  c.fillStyle = '#a9c4f2';
-  c.fillRect(1.5, -8, 19, 1);
-  c.fillStyle = '#2f4f9a';
-  c.fillRect(7, -9, 0.8, 9);
-  c.fillRect(14, -9, 0.8, 9);
-  c.restore();
   // upper floor
   c.fillStyle = roof;
   rr(c, -94, -138, 118, 7, 3);

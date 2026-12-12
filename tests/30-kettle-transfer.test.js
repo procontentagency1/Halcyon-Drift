@@ -1,0 +1,48 @@
+module.exports = async (t,H) => {
+ const p=await t.open(H.PC);
+ await H.restoredKettle(p);
+ const fixture=await p.evaluate(()=>{
+   S.leg.clutter=[0,2,3];
+   S.leg.pend='coil';
+   S.leg.farmSold=true;
+   S.furn.clock=1;
+   S.placed.b_wall='clock';
+   S.gd.pots[1]={st:'crop',crop:'radish',age:2,wat:1,g:1,m:1,moss:1};
+   S.gd.raft[4]={st:'crop',crop:'radish',age:1,wat:1};
+   const legacy=structuredClone(S);
+   for(const id of ['leg','gd','deb','seeds'])delete legacy[id];
+   localStorage.setItem(voyKey(2),JSON.stringify(legacy));
+   const owned=structuredClone(S);
+   owned.leg.pend=null;owned.leg.rest.coil=1;
+   localStorage.setItem(voyKey(3),JSON.stringify(owned));
+   save();
+   return {code:exportSaveCode(),pots:S.gd.pots,raft:S.gd.raft,comfort:comfort(),placed:S.placed,walls:S.walls};
+ });
+ await p.goto(H.GAME+'?kettle=1');
+ const ready=()=>p.waitForFunction(()=>window.HD&&!document.querySelector('#loading'));
+ await ready();
+ t.ok(await p.evaluate(code=>!!readSaveCode(code),fixture.code),'accept old four-pot HD1');
+ const check=async()=>p.evaluate(()=>[S.gd.pots,S.gd.raft,comfort(),S.placed,S.walls,S.kettle.raft,S.leg.clutter,S.leg.pend,S.kettle.nights]);
+ const expected=[[...fixture.pots,{st:'empty'},{st:'empty'}],fixture.raft,fixture.comfort,fixture.placed,fixture.walls,'moored',[0,2,3],'coil',1];
+ t.eq(await check(),expected,'preserve crops, field, partial tidying, furnishings and paid job');
+ await p.evaluate(()=>save()); await p.reload();await ready();
+ t.eq(await check(),expected,'conversion is idempotent');
+ t.eq(await p.evaluate(()=>{newDay(false);return [S.leg.rest.coil,S.leg.pend,S.kettle.nights]}),[1,null,0],'finish a legacy watering order without new gates');
+ await p.evaluate(()=>localStorage.setItem(VOY_KEY,'2'));
+ await p.reload();await ready();
+ t.eq(await p.evaluate(()=>[S.kettle.raft,S.gd.pots.length,S.gd.pots.every(q=>q.st==='empty'),S.seeds.radish,S.leg.rest.upper]),['moored',6,true,10,1],'pre-0.4 gifts and repairs on a second voyage');
+ await p.evaluate(()=>localStorage.setItem(VOY_KEY,'3'));
+ await p.reload();await ready();
+ t.eq(await p.evaluate(()=>[S.leg.rest.coil,S.leg.pend,S.kettle.nights,S.kettle.bedsHarvested]),[1,null,0,0],'an owned sprinkler works without repeating any gate');
+ t.eq(await p.evaluate(()=>{
+   S.leg.rest.coil=0;S.leg.farmSold=false;S.lit.b1=0;
+   const gate=()=>!!jobUnlock('coil');
+   const sale=gate();recordHarvestSale(1);
+   const pick=cell=>{Object.assign(cell,{st:'crop',crop:'radish',age:10,m:1});harvest(cell)};
+   for(let i=0;i<11;i++)pick(S.gd.pots[i%6]);
+   pick(S.gd.raft[0]);const before=S.kettle.bedsHarvested;
+   S.lit.b1=1;const short=gate();pick(S.gd.pots[5]);const ready=gate();
+   S.lit.b1=0;const dark=gate();pick(S.gd.pots[1]);
+   return [sale,before,short,ready,dark,S.kettle.bedsHarvested];
+ }),[true,11,true,false,true,12],'sale, twelve greenhouse pickings and Beacon One required, excluding field and bonus yields');
+};

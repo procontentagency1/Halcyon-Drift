@@ -258,6 +258,13 @@ Each season is **21 days** (three moon cycles of 7 days). A year is 84 days.
 These acts describe the full game. The builds reach them gradually (see Build plan); a player does not
 need to finish an act within its season.
 
+### Opening voices · One Kettle
+
+| Character | Voice and daily life | What the opening can reveal |
+|---|---|---|
+| Marisol | Brisk, practical, quietly teasing. Runs the harbor shop, pours coffee, keeps the seeds and scraper. Use familiar names and short directions. | Wren's oldest friend wants his grandchild settled before dark. She shows care by remembering small things. Keep later heart disclosures private. Her scarf, teal apron, fish and tea preferences and daily route follow the existing profile. |
+| Wren | Gentle, observant, self-deprecating. The former keeper writes about ordinary jobs in his own hand. | He wants his grandchild to have a home. He admits leaving the vent stuck and remembers Pip's breakfast. Keep the later notes intact. No present-day routine, gifts or heart track. |
+
 ### People
 
 | Who | Home | Role | When |

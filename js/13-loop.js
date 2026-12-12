@@ -239,7 +239,8 @@ function newDay(pass) {
   petNight();
   const gd = gardenDay(),
     sp = S.leg.tarp ? upkeepNight() : 0,
-    fin = S.leg.pend;
+    fin = ONE_KETTLE && S.leg.pend && S.kettle.nights > 1 ? null : S.leg.pend;
+  if (ONE_KETTLE && S.kettle.nights) S.kettle.nights--;
   if (fin) {
     S.leg.rest[fin] = 1;
     S.leg.pend = null;

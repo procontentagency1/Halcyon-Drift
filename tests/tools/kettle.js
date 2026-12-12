@@ -30,5 +30,22 @@ const H = require('../helpers');
       if (p.errs.length) throw Error(p.errs.join('\n'));
       await p.context().close();
     }
+    if (process.argv[2] !== 'A') {
+      for (const [width,height] of [[390,844],[844,390],[1280,720]]) {
+        const p = await H.open(browser,{viewport:{width,height},deviceScaleFactor:2},'?kettle=1');
+        await H.closePanels(p);
+        await p.evaluate(()=>{HD.setCalm(true); S.time=540; S.tutDone=1; uncover();});
+        await H.wait(p,500);
+        const name='kettle-'+process.argv[2]+'-garden-'+width;
+        await p.evaluate(()=>{HD.kettle.visit(2);HD.kettle.tick(14)});
+        await H.wait(p,300);
+        await H.shot(p,name+'-dry');
+        await p.evaluate(()=>{for(let i=0;i<6;i++)for(let j=0;j<3;j++)plotTap('pots',i)});
+        await H.wait(p,300);
+        await H.shot(p,name+'-sown');
+        if(p.errs.length)throw Error(p.errs.join('\n'));
+        await p.context().close();
+      }
+    }
   } finally { await browser.close(); }
 })();

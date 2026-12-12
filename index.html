@@ -329,6 +329,23 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 .garden-extras{margin-top:10px}.garden-extras summary{cursor:pointer;padding:6px 0}
 .pet-name{display:block;min-height:44px;width:min(100%,20em);margin:4px 0 12px;padding:8px;font:inherit;color:#fff;background:#383064;border:1px solid #a394cb;border-radius:8px}
 @media (max-width:520px){.plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+#hud.aboard .siderow{left:var(--lft);right:auto}
+#hud.aboard.lefty .siderow{right:var(--rgt);left:auto}
+#hud.aboard .siderow .pill{min-height:44px}
+#hud .siderow [hidden]{display:none}
+@media(orientation:portrait){
+#hud.aboard .siderow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+#hud.aboard .guide{bottom:150px}
+#hud.aboard #hint{display:none}
+#hud.aboard .baggrp{bottom:88px}
+}
+@media(orientation:landscape) and (max-height:510px){
+#hud.aboard .siderow{left:auto;right:var(--rgt);flex-direction:column;bottom:var(--bot)}
+#hud.aboard.lefty .siderow{left:var(--lft);right:auto}
+#hud.aboard .baggrp{bottom:calc(var(--bot) + 160px);right:var(--rgt);left:auto}
+#hud.aboard.lefty .baggrp{left:var(--lft);right:auto}
+#hud.aboard .guide{max-width:22vw}
+}
 </style>
 </head>
 <body>
@@ -371,6 +388,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
       <span class="coins" id="coins">150</span>
     </div>
     <div class="siderow">
+      <button class="pill gl" id="bRoom" hidden>Room</button>
       <button class="pill gl" id="bDeco">Decorate</button>
       <button class="pill gl" id="bCabin">Cabin</button>
     </div>

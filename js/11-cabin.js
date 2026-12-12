@@ -37,6 +37,7 @@ function enterCabin() {
 function leaveCabin() {
   if ((scene !== 'cabin' && scene !== 'aboard') || fadeTo) return;
   kettle?.stop();
+  if (kettle) S.kettle.room = -1;
   AU.sfx('door');
   scene = 'sea';
   CH.tx = CH.after = null;
@@ -188,7 +189,7 @@ function updateCabin(dt) {
 }
 function interact(id) {
   if (id === 'bed') {
-    if (S.leg.clutter.includes(2)) {
+    if (!ONE_KETTLE && S.leg.clutter.includes(2)) {
       toast("The bed is buried under Grandpa's boxes. Clear them first.");
       return;
     }

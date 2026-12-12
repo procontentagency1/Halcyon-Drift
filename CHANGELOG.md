@@ -15,6 +15,15 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
 uses separate voyage copies. Normal play retains the old cabin.
 
+**One Kettle · inheritance preview.** Lift the tarp and walk into four worn rooms.
+Grandpa's bed and the workshop bench work from the first evening. Clear six greenhouse
+beds, plant Marisol's seeds and water by hand. Selling a harvest, picking twelve greenhouse
+beds and lighting Beacon One unlock Tobi's two-night wick installation. Older voyages
+keep their raft, crops, furnishings and watering orders. New voyages await Tobi's handover.
+
+**Fixed in preview.** A hidden Room button could intercept steering on a phone. Its
+display rule now applies in every scene, including ordinary sailing.
+
 **Fixed.** Gullrest's flying gulls could lose their wing motion because the harbor gull
 painter replaced the islet function. The two painters now have distinct names.
 

@@ -186,7 +186,7 @@ function openHarbor(tab = 'sell', focus = null) {
         const done = S.leg.rest[r.id],
           pend = S.leg.pend === r.id,
           cst = disc(r.cost);
-        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? 'Tobi is on it. Ready tomorrow morning.' : `${esc(r.text)} Needs ${needStr(r.mat)}.`}${
+        h += `<div class="row" id="rest-${r.id}"><img src="${icon('item', r.id === 'mast' ? 'glass' : r.id === 'engine' ? 'scrap' : 'driftwood')}" alt=""><div><div class="nm">${r.name}${done ? ' ✓' : ''}</div><div class="sub">${done ? 'Done' : pend ? (ONE_KETTLE && S.kettle.nights > 1 ? 'Tobi is on it. Two nights.' : 'Tobi is on it. Ready tomorrow morning.') : `${esc(r.text)}${ONE_KETTLE && r.id === 'coil' ? ' Two nights.' : ''} Needs ${needStr(r.mat)}.`}${
           done || pend
             ? ''
             : costHint(cst, r.mat, S.leg.pend ? 'Tobi has another job in progress. Come back tomorrow.' : unlock)
@@ -271,7 +271,9 @@ function openHarbor(tab = 'sell', focus = null) {
       if (!n || !Number.isFinite(price) || !spendItem(id, n, grade)) return;
       S.coins += n * price;
       const first = CROPS[id] && recordHarvestSale(n * price);
-      toast(`Sold for ${fmt(n * price)} coins.${first ? ' Tobi can now build a roof sprinkler.' : ''}`);
+      toast(
+        `Sold for ${fmt(n * price)} coins.${first ? (ONE_KETTLE ? ' See Tobi’s greenhouse plans.' : ' Tobi can now build a roof sprinkler.') : ''}`
+      );
     } else if (a === 'buys') {
       const n = +b.dataset.n,
         cr = CROPS[id];
@@ -279,7 +281,9 @@ function openHarbor(tab = 'sell', focus = null) {
       S.coins -= cr.seed * n;
       S.seeds[id] = (S.seeds[id] || 0) + n;
       S.gd.sel = id;
-      toast(`${n} ${cr.name} seed${n > 1 ? 's' : ''} in your Bag. Tap the roof pots or the raft to plant.`);
+      toast(
+        `${n} ${cr.name} seed${n > 1 ? 's' : ''} in your Bag. ${ONE_KETTLE ? 'Plant in the greenhouse.' : 'Tap the roof pots or the raft to plant.'}`
+      );
     } else if (a === 'buymat') {
       const need = b.dataset.job === 'rest' ? REST.find(x => x.id === id).mat : UPG[id].lv[S.upg[id] + 1].mat;
       buyMissing(need);
@@ -289,6 +293,7 @@ function openHarbor(tab = 'sell', focus = null) {
       S.coins -= disc(r.cost);
       useNeed(r.mat);
       S.leg.pend = id;
+      if (ONE_KETTLE) S.kettle.nights = id === 'coil' ? 2 : 1;
       toast(`Tobi: "${r.name}? Leave her with me tonight."`);
     } else if (a === 'fuel') {
       const add = Math.min(+b.dataset.n || 100, 100 - S.fuel),
@@ -393,7 +398,7 @@ function openBag(tab = 'fish') {
     }
     for (const id of Object.keys(CROPS))
       if (tab === 'crops' && S.seeds[id] > 0)
-        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${CROPS[id].name} seeds ×${S.seeds[id]}</div><div class="sub">Plant them in the roof pots or on Grandpa's raft</div></div><span></span></div>`;
+        h += `<div class="row"><img src="${icon('seed', id)}" alt=""><div><div class="nm">${CROPS[id].name} seeds ×${S.seeds[id]}</div><div class="sub">${ONE_KETTLE ? 'Plant in the greenhouse' : "Plant them in the roof pots or on Grandpa's raft"}</div></div><span></span></div>`;
     if (!ids.length && !(tab === 'crops' && Object.values(S.seeds).some(n => n > 0)))
       h += `<p>Nothing here yet. Sail over floating things to pick them up.</p>`;
   } else if (tab === 'furn') {
@@ -547,7 +552,7 @@ function helpHTML() {
   return `<h3>Buttons and taps</h3><p>The pink life ring does the nearest thing. When two things are in reach, the small button above it does the other one (<kbd>G</kbd>). Anything you can see, you can also just tap. The porthole clock and the goal ribbon open the chart (<kbd>M</kbd>); the brass helm holds the Logbook (<kbd>L</kbd>), the chart and Settings (<kbd>Esc</kbd>).</p>
   <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, the Kettle crawls slowly, or Call a tow and Old Pell brings you home.</p>
   <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
-  <h3>Grandpa's garden</h3><p>Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor, to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
+  <h3>Grandpa's garden</h3><p>${ONE_KETTLE ? 'Tap the greenhouse beds' : "Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor,"} to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
   <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
   <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
   <h3>Home</h3><p>Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave. Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. Press <b>Decorate</b> to place furniture and change wallpaper. Comfort raises your max energy.</p>

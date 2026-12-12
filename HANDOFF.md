@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: approved, part A complete).
+**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: approved, part B complete).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,14 +100,22 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · A complete.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
+**0.7.4 One Kettle · B complete.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
 [the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
 for a private phone playtest. No permission for main or release.
 - A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
   copy once, separate from normal voyages. The ordinary game still uses the cabin.
 - 718 checks passed including 23 performance checks. Reviewed DPR 2 portraits, landscape
   and desktop, day and night with `node tests/tools/kettle.js A`. Physical phone fps unmeasured.
-- Next B connects the opening, worn rooms, gardening and old saves. Then C joins deck and sea.
+- B connects the four inherited rooms, five finds, bed, galley, workbench, decorating and six
+  manual beds. Roof coil ownership and pending work survive conversion, including HD1. The
+  internal garden key remains `pots`. New voyages have no field until D. Legacy rafts stay moored.
+- B tests 29–30 cover the phone opening and migration including owned and pending wicks.
+  Reproduce both orientations and desktop with `node tests/tools/kettle.js B`. A hidden room
+  control intercepted taps on the lever. Test 18 now checks visibility and the original tap.
+  Test 20 measures the first bite frame before transport latency consumes the timer.
+- All B checks passed across runs. The full run had 737 passes and three linked gathering failures under load. The unchanged gathering suite passed 51/51 on rerun.
+- Next C joins deck and sea. Keep the ordinary voyage and the funded trial separate.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is

@@ -17,8 +17,10 @@ module.exports = async (t, H) => {
       const f = D.fish[0]; f.f = FISH.find(x => x.id === id); f.st = 'nib';
       D.eng = f; D.state = 'nib'; D.nib = 0.05;
     }, id);
-    await H.until(p, () => HD.D.state === 'bite', null, 2000);
-    return p.evaluate(() => HD.D.win);
+    // Sample the window on the first bite frame. A second browser round trip can consume
+    // the entire 100 ms margin while the game is already counting the window down.
+    const biteFrame = await p.waitForFunction(() => HD.D.state === 'bite' && HD.D.win, null, { timeout: 2000 });
+    return biteFrame.jsonValue();
   };
   // hook, then hold the reel for ms; returns the state and the line's tension
   const reel = async ms => {

@@ -5,7 +5,9 @@
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= legacy: restoring the Kettle, upkeep and the garden ================= */
-const atHarbor = () => scene === 'sea' && Math.abs(S.boatX - (HARBOR_X + 40)) < 150;
+const hasField = () => !ONE_KETTLE || S.kettle.raft === 'moored';
+const gardenCells = () => (hasField() ? [...S.gd.pots, ...S.gd.raft] : S.gd.pots);
+const atHarbor = () => (scene === 'sea' || scene === 'aboard') && Math.abs(S.boatX - (HARBOR_X + 40)) < 150;
 const still = () => Math.abs(B.v) < 8;
 function hullMax() {
   return S.leg && !S.leg.rest.hull ? 70 : 100;
@@ -96,7 +98,7 @@ function gardenDay() {
   const turned = S.day > 1 && (S.day - 1) % SEASON_LEN === 0;
   let rp = 0,
     withered = 0;
-  for (const cl of [...S.gd.pots, ...S.gd.raft]) {
+  for (const cl of gardenCells()) {
     if (cl.st !== 'crop') continue;
     if (turned && !cropInSeason(cl.crop, S.day)) {
       withered++;
@@ -112,6 +114,7 @@ function gardenDay() {
   return { ripe: rp, withered };
 }
 function harvest(cl) {
+  if (ONE_KETTLE && S.gd.pots.includes(cl)) S.kettle.bedsHarvested = Math.min(12, S.kettle.bedsHarvested + 1);
   const cr = CROPS[cl.crop],
     id = cl.crop;
   let n = 1;
@@ -154,11 +157,13 @@ function plant(cl) {
 }
 // one tap does whatever the spot needs most: clear it, harvest, water, or plant
 function plotTap(g, i) {
+  if (g === 'raft' && !hasField()) return '';
   const cl = S.gd[g][i];
   if (!cl) return '';
   let msg = '';
   if (cl.st === 'dead' || cl.st === 'cov' || cl.moss) {
     if (!tire(2)) return 'Too tired';
+    if (ONE_KETTLE && g === 'pots') S.kettle.vent = true;
     const it = cl.moss || cl.st === 'dead' ? 'moss' : cl.cov === 'drift' ? 'driftwood' : 'shell',
       n = 1 + (S.upg.scraper >= 1 ? 1 : 0);
     S.items[it] = (S.items[it] || 0) + n;
@@ -190,6 +195,12 @@ function plotTap(g, i) {
 }
 function jobUnlock(id) {
   if (id === 'coil' && !S.leg.farmSold) return 'Sell a garden harvest to Marisol first.';
+  if (ONE_KETTLE && id === 'coil') {
+    const todo = [];
+    if (!S.lit.b1) todo.push('Light Beacon One');
+    if (S.kettle.bedsHarvested < 12) todo.push('Harvest greenhouse beds · ' + S.kettle.bedsHarvested + '/12');
+    if (todo.length) return todo.join(' · ');
+  }
   if (id === 'petCorner' && (!S.leg.rest.upper || hrt('tobi') < 4))
     return 'Requires a repaired galley and four hearts with Tobi.';
   return '';
@@ -217,7 +228,7 @@ function waterRoofCoil() {
   }
   return dry.length;
 }
-const gardenGroups = () => ['pots'].concat(atHarbor() && still() ? ['raft'] : []);
+const gardenGroups = () => ['pots'].concat(hasField() && atHarbor() && still() ? ['raft'] : []);
 function cellInfo(cl) {
   if (cl.moss) return ['Clear moss', 'cov'];
   if (cl.st === 'dead' || cl.st === 'cov') return ['Clear', 'cov'];
@@ -261,7 +272,12 @@ function openGarden(keep, bed) {
   const rp = cells.filter(readyToHarvest).length;
   const value = produceValue();
   const plots = S.gd[gardenBed];
-  const coil = S.leg.rest.coil ? '<p class="note">The sprinkler waters all four roof pots at dawn.</p>' : '';
+  const coil =
+    ONE_KETTLE && S.leg.rest.coil
+      ? '<p class="note">Wicks water the greenhouse at dawn.</p>'
+      : S.leg.rest.coil
+        ? '<p class="note">The sprinkler waters all four roof pots at dawn.</p>'
+        : '';
   const covered = plots.filter(cell => cell.st === 'cov').length;
   const panelStatus =
     gmsg ||
@@ -269,14 +285,14 @@ function openGarden(keep, bed) {
       ? 'Clear a spot, plant a seed, then water. Sell your harvest to Marisol.'
       : 'The garden rests in Winter. Fish, forage, or sell the harvest you saved.');
   let h = `<div class="tabs" aria-label="Garden beds">
-    <button data-bed="pots" aria-pressed="${gardenBed === 'pots'}">Roof pots</button>
-    <button data-bed="raft" aria-pressed="${gardenBed === 'raft'}" ${grp.includes('raft') ? '' : 'disabled'}>Grandpa's raft</button>
+    <button data-bed="pots" aria-pressed="${gardenBed === 'pots'}">${ONE_KETTLE ? 'Greenhouse' : 'Roof pots'}</button>
+    <button ${hasField() ? '' : 'hidden'} data-bed="raft"  aria-pressed="${gardenBed === 'raft'}" ${grp.includes('raft') ? '' : 'disabled'}>Grandpa's raft</button>
     </div><p class="note garden-status" role="status" tabindex="-1">${dry} to water · ${rp} ready · ${Math.floor(S.stamina)} energy</p>
     <div class="acts garden-actions">
     ${dry ? `<button class="btn" data-g="waterall">Water all · ${dry} energy</button>` : ''}
     ${rp ? `<button class="btn" data-g="harvall">Harvest all · ${rp}</button>` : ''}
     </div>`;
-  if (!gmsg && gardenBed === 'pots' && !grp.includes('raft')) {
+  if (hasField() && !gmsg && gardenBed === 'pots' && !grp.includes('raft')) {
     h += '<p class="note">Stop beside Lantern Harbor to tend the raft.</p>';
   }
   h += `<div class="plots ${gardenBed === 'pots' ? 'pots' : ''}">${plots
@@ -287,14 +303,14 @@ function openGarden(keep, bed) {
     h += `<button class="btn alt" data-covered aria-expanded="${showCovered}">${showCovered ? 'Hide' : 'Show'} ${covered} covered plots</button>`;
   if (value) {
     h += `<p class="note">Produce in your Bag · ${fmt(value)} coins at Marisol's</p>
-      ${grp.includes('raft') ? '<button class="btn big" data-g="sell">Sell at Marisol’s</button>' : '<p class="note">Dock at Lantern Harbor and choose Sell.</p>'}`;
+      ${atHarbor() && still() ? '<button class="btn big" data-g="sell">Sell at Marisol’s</button>' : '<p class="note">Dock at Lantern Harbor and choose Sell.</p>'}`;
   }
   h += `<p class="note" aria-live="polite">${esc(panelStatus)}</p>`;
   if (seasonOf(S.day) < 3) {
     h += own.length
       ? `<div class="seedbar" role="group" aria-label="Seeds to plant">${own.map(id => `<button data-seed="${id}" aria-pressed="${S.gd.sel === id}">${esc(CROPS[id].name)} ×${S.seeds[id]}</button>`).join('')}</div>`
       : `<p class="note">No seeds for this season in your Bag. Check Marisol’s shop.</p>`;
-    if (!own.length && grp.includes('raft')) h += '<button class="btn alt" data-g="seeds">Shop for seeds</button>';
+    if (!own.length && atHarbor() && still()) h += '<button class="btn alt" data-g="seeds">Shop for seeds</button>';
   }
   const fertilizer = [
     ['g', 'guano', 'Guano: one fewer watering day'],
@@ -358,8 +374,8 @@ function openGarden(keep, bed) {
     const b = e.target.closest('[data-g]');
     if (!b || b.disabled) return;
     const g = b.dataset.g;
-    if (g === 'sell' && grp.includes('raft')) return openHarbor('sell', '#harvest-sales');
-    if (g === 'seeds' && grp.includes('raft')) return openHarbor('buy', '#seed-shop');
+    if (g === 'sell' && atHarbor() && still()) return openHarbor('sell', '#harvest-sales');
+    if (g === 'seeds' && atHarbor() && still()) return openHarbor('buy', '#seed-shop');
     if (g === 'compost' && haveNeed(COMPOST_RECIPE)) {
       useNeed(COMPOST_RECIPE);
       S.items.compost = (S.items.compost || 0) + 1;
@@ -562,6 +578,7 @@ function drawPlot(c, cl, x, y) {
   }
 }
 function drawRaft(c, P) {
+  if (!hasField()) return;
   const x0 = RAFT_X - camX;
   if (x0 < -RAFT_W - 30 || x0 > VW + 30) return;
   cached(c, 'raft', LIQ + ':' + S.gd.ver, x0 - 10, WL - 100, RAFT_W + 20, 110, c => raftBody(c, P, x0));
@@ -883,6 +900,7 @@ function uncover() {
   sparkBurst(S.boatX - 30, WL - 110, 26);
   sparkBurst(S.boatX - 60, WL - 70, 14);
   toast('There she is: the Kettle. Tired, but she floats.');
+  if (ONE_KETTLE) enterCabin();
   save();
 }
 // generous on purpose: a finger tap, or walking until the deck ends, should still count as "next to it"
@@ -931,7 +949,15 @@ function clearClutter(k) {
   sparkBurst(S.boatX + cl.x, WL - 40, 10);
   AU.sfx('pickup');
   if (!L.clutter.length) {
-    setTimeout(() => toast("The cabin is clean. Grandpa's bed is ready."), 400);
+    setTimeout(
+      () =>
+        toast(
+          ONE_KETTLE
+            ? 'All tidy. The cabin and workshop feel like home.'
+            : "The cabin is clean. Grandpa's bed is ready."
+        ),
+      400
+    );
     AU.sfx('goal');
   }
   save();
@@ -970,7 +996,7 @@ function seaTap(px, py) {
   if (friendTap(px, py)) return; // after the Kettle's own spots, so a friend behind her doesn't steal the tap
   const source = nearbyYearSource();
   if (!onBoat && source && Math.abs(wx - source.x) < 28 && Math.abs(wy - WL) < 25) return gatherYearSource(source);
-  if (p.x > -92 && p.x < -30 && p.y > -170 && p.y < -134) {
+  if (!ONE_KETTLE && p.x > -92 && p.x < -30 && p.y > -170 && p.y < -134) {
     openGarden(false, 'pots');
     return;
   }
@@ -979,7 +1005,8 @@ function seaTap(px, py) {
     openLog('kettle');
     return;
   }
-  if (wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8) openGarden(false, 'raft');
+  if (hasField() && wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8)
+    openGarden(false, 'raft');
 }
 function kettleHTML() {
   const L = S.leg,
@@ -1000,11 +1027,12 @@ function legacyObj() {
   const L = S.leg,
     home = HARBOR_X + 40;
   if (!L.tarp) return { t: '★ Pull the tarp off the Kettle', x: home };
-  if (L.clutter.length) return { t: `★ Clear out the cabin · ${5 - L.clutter.length}/5`, x: home };
+  if (ONE_KETTLE && !S.kettle.vent) return { t: '★ Clear a greenhouse bed', x: null };
+  if (!ONE_KETTLE && L.clutter.length) return { t: `★ Clear out the cabin · ${5 - L.clutter.length}/5`, x: home };
   if (S.day === 1) return { t: "★ Sleep in Grandpa Wren's bed", x: home };
-  if (S.gd.pots.some(q => q.st === 'dead')) return { t: "★ Clear Grandpa's roof pots", x: null };
+  if (!ONE_KETTLE && S.gd.pots.some(q => q.st === 'dead')) return { t: "★ Clear Grandpa's roof pots", x: null };
   if (!L.planted && (Object.keys(CROPS).some(id => S.seeds[id] > 0 && cropInSeason(id, S.day)) || seasonOf(S.day) < 3))
-    return { t: '★ Plant seeds in the pots and on the raft', x: home };
+    return { t: ONE_KETTLE ? '★ Plant in the greenhouse' : '★ Plant seeds in the pots and on the raft', x: home };
   if (!L.watered && [...S.gd.pots, ...S.gd.raft].some(needsWater)) return { t: '★ Water your seedlings', x: null };
   if (!L.farmSold && produceValue()) return { t: '★ Sell your first harvest to Marisol', x: home };
   return null;

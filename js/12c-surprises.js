@@ -18,7 +18,7 @@ const raining = () => S.wx === 'rain' || (S.ev?.id === 'shower' && surpriseNear(
 const biteWeather = () => (raining() ? RAIN_BITE : 1);
 function rainWaterGarden() {
   let changed = false;
-  for (const plot of [...S.gd.pots, ...S.gd.raft]) {
+  for (const plot of gardenCells()) {
     if (needsWater(plot)) {
       plot.wat = 1;
       changed = true;
@@ -116,7 +116,7 @@ function updateSurprise() {
   if (!surpriseOpen() || !surpriseNear() || S.ev.id !== 'shower' || S.ev.stage !== 'ready') return;
   S.ev.stage = 'seen';
   rainWaterGarden();
-  toast('A passing shower sprinkles the pots and raft.');
+  toast(ONE_KETTLE ? 'A passing shower waters the garden.' : 'A passing shower sprinkles the pots and raft.');
   save();
 }
 const hasFisherPassenger = () => !!(S.ev?.passenger || (S.ev?.id === 'fisher' && S.ev.stage === 'towing'));

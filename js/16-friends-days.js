@@ -746,12 +746,13 @@ function daySummary(td, day) {
     gl.push(
       `Marisol topped up the fuel tank, free while you settle in${S.day < FREE_FUEL_DAYS ? ` (${FREE_FUEL_DAYS - S.day} more morning${FREE_FUEL_DAYS - S.day > 1 ? 's' : ''})` : ' (the last time)'}.`
     );
-  if (nw.rainWatered) gl.push('Rain watered the roof pots and raft.');
-  if (nw.coilWatered) gl.push('The roof sprinkler watered the pots.');
+  if (nw.rainWatered) gl.push(ONE_KETTLE ? 'Rain watered the garden.' : 'Rain watered the roof pots and raft.');
+  if (nw.coilWatered)
+    gl.push(ONE_KETTLE ? 'The wicks watered the greenhouse.' : 'The roof sprinkler watered the pots.');
   if (S.leg.tarp && S.ev) gl.push(`Today’s surprise: ${SURPRISES[S.ev.id].name}. Check the Log for details.`);
   if (S.mail.inbox.at(-1)?.day === S.day) gl.push('Penny left a letter in the Kettle’s mailbox.');
   if (nw.ripe) gl.push(`${nw.ripe} crop${nw.ripe > 1 ? 's are' : ' is'} ready to harvest.`);
-  const dry = [...S.gd.pots, ...S.gd.raft].filter(needsWater).length;
+  const dry = gardenCells().filter(needsWater).length;
   if (dry) gl.push(`${dry} plant${dry > 1 ? 's' : ''} to water today.`);
   if (nw.sp) gl.push(`${nw.sp} new thing${nw.sp > 1 ? 's' : ''} grew on the Kettle overnight. Tap to scrape.`);
   if (daysLeft(S.day) <= 3)

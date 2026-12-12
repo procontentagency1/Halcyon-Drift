@@ -49,10 +49,7 @@ function createKettle() {
       p.turn = 0.19;
     }
   }
-  const ascent = 1200,
-    descent = 2250;
-  let lead = 1,
-    momentum = 0;
+  const lead = 1;
   function smooth(u) {
     u = clamp(u, 0, 1);
     return u * u * (3 - 2 * u);
@@ -61,57 +58,21 @@ function createKettle() {
   // Joint targets are angles in radians. Preserve angular velocity through
   // reversals and contact so hands follow the shoulders with a small delay.
   const arms = [-1, 1].map(side => ({ side, upper: 0, lower: 0, du: 0, dl: 0 }));
-  // Extend the leading leg sooner when a higher platform will catch it.
-  function descentPhase() {
-    const elapsed = p.t - air.rise;
-    if (elapsed <= 0) return 0;
-    if (!air.dive) {
-      for (let f = 2; f >= 0; f--) {
-        const [left, right, y] = floors[f];
-        if (y < air.apex) continue;
-        const fallTime = Math.sqrt((2 * (y - air.apex)) / descent);
-        const x = p.x + air.vx * Math.max(0, fallTime - elapsed);
-        if (x >= left && x <= right) return smooth(elapsed / Math.max(0.001, fallTime));
-      }
-    }
-    return smooth(elapsed / 0.21);
-  }
   function advanceArms(dt) {
-    const { state: s, t, phase, amount } = p;
-    const airborne = s === 'air';
+    const { state: s, phase, amount } = p;
     const stride = amount * (1 + 0.16 * (amount - abs(p.lag)));
     const swing = cos(phase + 0.94) * stride;
-    const load = s === 'prep' ? smooth(t / (length.prep * 0.58)) : 0;
-    const through = s === 'prep' ? smooth((t / length.prep - 0.5) / 0.5) : 0;
-    const glide = airborne ? smooth((t / air.rise - 0.35) / 0.75) : 0;
-    const fall = airborne ? descentPhase() : 0;
-    const catchWeight = s === 'land' ? air.impact * (1 - smooth(t / 0.145)) : 0;
     for (const limb of arms) {
       const i = limb.side;
-      const front = i !== lead;
       let upper = 0.29 * amount + i * swing * (0.93 + 0.13 * sin(phase * 0.29) + i * 0.06);
       let lower = -1.03 * amount + i * 0.39 * stride * cos(phase + 0.69);
-      if (s === 'prep') {
-        upper = upper * (1 - load) + load * (1.04 + i * 0.19) + through * (front ? -2.4 : 0.16);
-        lower = lower * (1 - load) - load * 0.34 - through * (front ? 0.86 : 0.12);
-      } else if (airborne) {
-        // Drive the opposite hand up, open at the apex and reach for balance.
-        const speed = clamp(abs(air.vx) / (cfg.speed * 1.65), 0, 1);
-        upper = front
-          ? -1.22 - 0.23 * speed + 0.5 * glide + 0.61 * fall
-          : 0.83 + 0.54 * glide + 0.18 * speed - 0.59 * fall;
-        lower = front ? -1.19 + 0.83 * glide + 0.1 * fall : -0.68 + 0.46 * glide - 0.16 * fall;
-      } else if (s === 'land') {
-        upper += catchWeight * (front ? -0.62 : 0.96);
-        lower -= catchWeight * (front ? 0.44 : 0.22);
-      }
-      if (calm || !['idle', 'walk', 'board', 'cross', 'prep', 'land', 'air'].includes(s)) {
+      if (calm || (s !== 'idle' && s !== 'walk')) {
         limb.upper = calm ? upper * 0.62 : 0;
         limb.lower = calm ? lower * 0.62 : 0;
         limb.du = limb.dl = 0;
         continue;
       }
-      const k = airborne || s === 'prep' || s === 'land' ? 43 : 32;
+      const k = 32;
       limb.du += dt * (k * k * (upper - limb.upper) - 1.68 * k * limb.du);
       limb.upper += dt * limb.du;
       limb.dl += dt * (27 * 27 * (lower - limb.lower) - 46 * limb.dl - 3.5 * limb.du);
@@ -166,23 +127,7 @@ function createKettle() {
     const progress = length[s] ? sin(PI * clamp(t / length[s], 0, 1)) : 0;
     const sway = calm ? 0 : cfg.sway,
       lag = calm ? 0 : cfg.lag * p.lag * p.dir;
-    const flying = s === 'air';
-    const rise = flying ? clamp(1 - t / air.rise, 0, 1) : 0;
-    const drop = flying ? descentPhase() : s === 'land' ? 1 : 0;
-    const tuck = flying ? 1 - rise - drop : 0;
-    const landing = s === 'land' ? clamp(t / length.land, 0, 1) : 0;
-    // Hips move behind the support foot before extending. On landing, the
-    // leading leg absorbs vertical speed before the other boot settles.
-    const prep = s === 'prep' ? t / length.prep : 0;
-    const loading = smooth(prep / 0.61) * (1 - smooth((prep - 0.61) / 0.39));
-    const contact = smooth(landing / 0.32) * (1 - smooth((landing - 0.32) / 0.68));
-    const brace = calm ? 0 : loading * (1.14 - 0.39 * momentum) + (s === 'land' ? air.impact * contact : 0);
-    const jog = flying ? 0 : a * (1 - smooth(prep / 0.65)) * (s === 'land' ? smooth(landing) : 1);
-    const unfold = flying ? smooth(t / 0.115) : 0;
-    const recovery = s === 'land' ? 1 - smooth(t / 0.097) : 0;
-    const drive = (calm ? 0.42 : 1) * (flying ? unfold : recovery);
-    const running = drive && air.running;
-    const pushOff = (s === 'prep' ? smooth((prep - 0.53) / 0.47) : flying ? 1 - unfold : 0) * (calm ? 0 : 1);
+    const jog = a;
     const rhythm = sin(p.phase * 0.47);
     const energy = 1 + 0.12 * rhythm + 0.07 * sin(time * 2.3);
     const cycle = p.phase / (2 * PI);
@@ -190,11 +135,7 @@ function createKettle() {
     const swing = cos(p.phase + 0.44);
     const armPower = jog * (0.92 + 0.12 * sin(time * 2.7) + 0.08 * rhythm + 0.18 * (jog - abs(p.lag)));
     const compression = 0.51 + 0.47 * push;
-    const lean =
-      (calm ? 0.035 : 0.115) * jog +
-      0.245 * brace +
-      drive * (0.07 + 0.09 * tuck + 0.24 * drop) +
-      sway * (0.028 * jog * rhythm + 0.08 * (jog - p.lag * p.dir));
+    const lean = (calm ? 0.035 : 0.115) * jog + sway * (0.028 * jog * rhythm + 0.08 * (jog - p.lag * p.dir));
     const climb = s === 'climb',
       swim = s === 'swim' || s === 'splash';
     const idle =
@@ -207,23 +148,23 @@ function createKettle() {
       look: idle && t % 8 > 5.6 && t % 8 < 6.9,
       br: idle ? Math.round(breathe * 10) / 10 : breathe * (1 - a) - a * cos(p.phase) ** 2 * 0.34 * sway,
       feet: [foot(cycle + 0.5, strideLength(), energy), foot(cycle, strideLength(), energy)],
-      sink: brace * 3.12 + jog * (calm ? 0.28 : compression),
-      hip: -1.38 * brace + 0.42 * pushOff,
-      pushOff,
+      sink: jog * (calm ? 0.28 : compression),
+      hip: 0,
+      pushOff: 0,
       arms,
       shoulder: swing * armPower,
       // A small nod on each step, so the head carries the rhythm of the walk.
       counter: calm ? 0 : -lean * 0.7 + 0.025 * jog * sin(time * 3.1) + 0.035 * jog * sin(2 * p.phase),
       // Stretch on the way up, squash while loading and landing, a soft bob while walking (1 = no change).
-      stretch: calm ? 1 : clamp(1 + 0.08 * rise - 0.075 * brace + 0.018 * jog * cos(2 * p.phase), 0.9, 1.1),
+      stretch: calm ? 1 : clamp(1 + 0.018 * jog * cos(2 * p.phase), 0.9, 1.1),
       climbH: s === 'climb' ? -p.y : 0,
       jog,
-      brace,
-      drive,
-      reachBack: running ? 0.82 + 0.18 * momentum : 0.79,
+      brace: 0,
+      drive: 0,
+      reachBack: 0.79,
       lead,
-      drop,
-      tuck,
+      drop: 0,
+      tuck: 0,
 
       reach: climb ? sin(p.phase) : 0,
       climb,
@@ -235,7 +176,7 @@ function createKettle() {
       open: s === 'door' ? progress : 0,
       lean: lean + sway * shake * 0.16,
       turn: calm ? 1 : 1 - 0.38 * sin((PI * p.turn) / 0.19),
-      trail: lag + (rise - 1.25 * drop * (flying ? 1 : recovery)) * (calm ? 0 : cfg.lag),
+      trail: lag,
       shake
     };
   }
@@ -752,9 +693,8 @@ function createKettle() {
     if (m.idle) cache.set(key, c.canvas);
     return c.canvas;
   }
-  let time = 0,
-    air;
-  const length = { door: 0.5 };
+  let time = 0;
+  const length = { door: 0.5, harvest: 0.8, water: 1 };
   const model = {
     parts: [0, 0, 0],
     types: [4, 1, 2, 6, 5, 3, 7, 8, 10],
@@ -833,21 +773,34 @@ function createKettle() {
     p.x = clamp(p.x, ...floors[p.f]);
     dirty = true;
   }
-  function go(x, f, id = -1) {
+  function go(x, f, id = -1, use = null) {
     overview = false;
     recenter();
     held = 0;
-    goal = { x: clamp(x, ...floors[f]), f, id };
+    goal = { x: clamp(x, ...floors[f]), f, id, use };
   }
   function visit(s) {
     if (!s) return;
+    if (s.type === 1 && !S.leg.rest.upper) {
+      go(s.x + 25, s.f, -1, () =>
+        moored() ? openHarbor('tobi', '#rest-upper') : toast('Ask Tobi about the galley at Lantern Harbor.')
+      );
+      return;
+    }
     go(s.x, s.f, s.type && inside !== s.id ? s.id : -1);
   }
   function update(dt) {
     time += dt;
     p.t += dt;
     p.turn = Math.max(0, p.turn - dt);
-    if (action) {
+    if (action?.finish) {
+      if (p.t >= length[p.state]) {
+        const done = action.finish;
+        action = null;
+        state('idle');
+        done();
+      }
+    } else if (action) {
       if (p.state === 'climb') {
         const y = floors[action.f][2],
           d = clamp(y - p.y, -52 * dt, 52 * dt);
@@ -886,8 +839,12 @@ function createKettle() {
           action = { id: exit ? -1 : goal.id };
           state('door');
         } else {
+          const use = goal.use;
           goal = null;
           state('idle');
+          if (inside >= 0 && inside < 4) S.kettle.room = inside;
+          else S.kettle.room = -1;
+          use?.();
         }
       } else {
         face(d);
@@ -1262,6 +1219,8 @@ function createKettle() {
     g.scale(4 / 3, 4 / 3);
     if (inner) {
       rect(-32, -47, 64, 45, gradient(-47, 0, '#a65842', '#d99560'), 1);
+      const roomKey = wallKey[t];
+      if (roomKey) wallpaper(g, S.walls[roomKey], -32, -47, 64, 45);
       pane(-13, -44, 26, 20);
     }
     furniture(t, a, inner);
@@ -1314,11 +1273,7 @@ function createKettle() {
         }
         emblem(1, 20, -21);
       }
-      if (t === 2) {
-        plant(-18, -25);
-        plant(20, -16);
-        plant(-17, -10, 0);
-      }
+
       if (t === 3) {
         pet(-19, -16, true);
         pet(21, -22, false);
@@ -1393,16 +1348,210 @@ function createKettle() {
     rect(10, -47, 18, 13, white, 3, 1);
     emblem(t, 19, -40.5);
   }
+  // The same local anchors drive artwork, tapping and the keyboard list.
+  const beds = Array.from({ length: 6 }, (_, i) => ({ x: ((i % 3) - 1) * 18 - 9, y: i < 3 ? -46 : -20 }));
+  const piles = [
+    [-25, -14],
+    [-23, -34],
+    [12, -13],
+    [29, -55],
+    [22, -38]
+  ];
+  function fixtures(s) {
+    const targets = [];
+    function add(x, y, label, run) {
+      targets.push({ x, y, label, run });
+    }
+    if (s.type === 2) {
+      beds.forEach(({ x, y }, i) => {
+        const cell = S.gd.pots[i];
+        const label = cellInfo(cell)[0];
+        add(x, y, label + ' · Bed ' + (i + 1), () => {
+          if (cellInfo(cell)[0] !== label) return;
+          if (label === 'Empty' || label === 'Out of season') return openGarden(false, 'pots');
+          const finish = () => {
+            if (cellInfo(cell)[0] !== label) return;
+            const result = plotTap('pots', i);
+            if (result) toast(result);
+            save();
+          };
+          if (!calm && (label === 'Water' || label === 'Harvest')) {
+            state(label.toLowerCase());
+            action = { finish };
+          } else finish();
+        });
+      });
+      add(31, -32, 'Garden', () => openGarden(false, 'pots'));
+    }
+    if (s.type === 4) add(-25, -12, 'Sleep', openSleep);
+    if (s.type === 6) add(-23, -37, 'Craft', openCraft);
+    if (s.type === 1) add(-25, -16, 'Cook', openCook);
+    for (const i of S.leg.clutter) {
+      if (s.type !== ([0, 4].includes(i) ? 6 : 4)) continue;
+      add(...piles[i], 'Clear · ' + ['Crate', 'Dust', 'Box', 'Web', 'Net'][i], () => clearClutter(i));
+    }
+    if (wallKey[s.type]) add(0, -69, 'Decorate', () => decorateRoom(s));
+    return targets;
+  }
+  function useFixture(s, q) {
+    const side = q.x < 0 ? 1 : -1;
+    const stand = clamp(q.x + side * 14, -37, 37);
+    go(s.x + stand, s.f, s.id, () => {
+      face(-side);
+      q.run();
+    });
+  }
+  function roomMenu(s) {
+    const list = fixtures(s);
+    panel(
+      'In this room',
+      list.map((q, i) => `<button class="btn big" data-use="${i}">${esc(q.label)}</button>`).join('') +
+        '<button class="btn alt" data-exit>Leave room</button>'
+    );
+    pB.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      closePanel();
+      if (b.hasAttribute('data-exit')) visit(s);
+      else useFixture(s, list[+b.dataset.use]);
+    };
+  }
+  const wallKey = { 4: 'bed', 6: 'living', 1: 'upper' };
+  const anchors = {
+    b_small: [25, -6],
+    b_wall: [-25, -53],
+    u_wall: [-28, -53],
+    u_small: [20, -5],
+    u_plant: [34, -5],
+    l_rug: [0, -5],
+    l_big: [-22, -4],
+    l_small: [20, -5],
+    l_wall1: [-21, -52],
+    l_wall2: [21, -52],
+    l_plant: [34, -5]
+  };
+  function decorateRoom(s) {
+    const key = wallKey[s.type];
+    const list = SLOTS.filter(q => q.room === key);
+    panel(
+      'Decorate',
+      list
+        .map(
+          q =>
+            `<button class="btn big" data-spot="${q.id}">${esc(q.type)} · ${esc(FURN[S.placed[q.id]]?.name || 'Empty')}</button>`
+        )
+        .join('') + '<button class="btn alt" data-wall>Wallpaper</button>'
+    );
+    pB.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-wall')) openWalls(key);
+      else openSlot(list.find(q => q.id === b.dataset.spot));
+    };
+  }
+  function details(s, inner) {
+    if (inner && wallKey[s.type]) {
+      for (const slot of SLOTS) {
+        const id = S.placed[slot.id];
+        if (!id || slot.room !== wallKey[s.type]) continue;
+        const [x, y] = anchors[slot.id];
+        g.save();
+        g.translate(x, y);
+        g.scale(0.75, 0.75);
+        drawFurn(g, id, 0, 0, palette(S.time));
+        g.restore();
+      }
+    }
+    if (s.type === 1 && !S.leg.rest.upper) {
+      for (const y of [-42, -19]) {
+        stroke(outline, 9, 9, y, 44, y - 6);
+        stroke('#b38159', 7, 9, y, 44, y - 6);
+        for (const x of [13, 40]) oval(x, y - (x - 9) * 0.17, 1, 1, outline);
+      }
+      rect(-39, -53, 45, 36, '#4d394899', 3);
+    }
+    if (s.type === 2) {
+      if (inner) {
+        rect(-39, -64, 60, 54, trim, 4, 1);
+        for (let i = 0; i < 3; i++) {
+          const x = -37 + 19.4 * i;
+          const cloudy = [S.gd.pots[i], S.gd.pots[i + 3]].some(q => q.st === 'dead');
+          rect(
+            x,
+            -62,
+            17.5,
+            50,
+            cloudy ? '#9cae9f' : gradient(-62, -12, night ? '#454574' : '#88c5c8', night ? '#73729a' : '#f9e8b4'),
+            2
+          );
+          stroke('#fff8dc77', 1.2, x + 2, -47, x + 13, -60);
+          if (!cloudy) stroke('#fffbe477', 2, x + 4, -43, x + 15, -56);
+        }
+        for (const y of [-41, -15]) {
+          rect(-37, y, 56, 5, timber, 1, 1);
+          rect(-37, y, 56, 1, accent);
+          if (S.leg.rest.coil) stroke('#91e1ec', 1.8, -36, y + 3, 18, y + 3);
+        }
+        beds.forEach(({ x, y }, i) => {
+          rect(x - 8, y - 1, 16, 6, '#bb654b', 2, 0.8);
+          drawPlot(g, S.gd.pots[i], x, y - 1);
+        });
+        rect(24, -45, 14, 24, trim, 2, 1);
+        rect(26, -42, 10, 15, white, 1);
+        for (let y = -38; y < -27; y += 4) stroke(timber, 1, 28, y, 34, y);
+        if (!S.kettle.vent) rect(-40, -62, 80, 50, '#bcb39d55', 4);
+      } else {
+        rect(-38, -56, 44, 40, '#407d79', 3, 1);
+        for (let i = 0; i < 3; i++) {
+          const pair = [S.gd.pots[i], S.gd.pots[i + 3]];
+          const x = -37 + i * 14;
+          rect(x, -54, 13, 36, pair.some(q => q.st === 'dead') ? '#a3a393' : '#b4e5dc', 2);
+          stroke('#fff6d66e', 2, x + 2, -37, x + 10, -49);
+          if (pair.some(q => q.st === 'crop')) plant(x + 7, -20, 0);
+        }
+      }
+    }
+    if (
+      !inner &&
+      ((s.type === 4 && S.leg.clutter.some(i => i !== 0 && i !== 4)) ||
+        (s.type === 6 && S.leg.clutter.some(i => i === 0 || i === 4)))
+    )
+      rect(-39, -52, 45, 37, '#81644455', 3);
+    if (!inner) return;
+    for (const i of S.leg.clutter) {
+      if (s.type !== ([0, 4].includes(i) ? 6 : 4)) continue;
+      const [x, y] = piles[i];
+      if (i === 0 || i === 2) {
+        rect(x - 9, y - 8, 18, 16, '#aa6c44', 1, 1.3);
+        stroke(gold, 2, x - 7, y - 6, x + 7, y + 6);
+        stroke(gold, 2, x - 7, y + 6, x + 7, y - 6);
+      } else if (i === 1) {
+        for (let j = 0; j < 5; j++) oval(x - 6 + j * 3, y + (j % 2) * 3, 5, 4, '#dbbf99bb');
+      } else {
+        for (let j = -9; j <= 9; j += 4.5) {
+          stroke(i === 3 ? '#fff2d2' : '#d1c0a4', 1, x + j, y - 10, x + j * 0.65, y + 10);
+          stroke(i === 3 ? '#fff2d2' : '#d1c0a4', 1, x - 9, y + j, x, y + j + 2, x + 9, y + j);
+        }
+      }
+      path(
+        [x, y - 18, x + 2, y - 14, x + 5, y - 13, x + 2, y - 12, x, y - 8, x - 2, y - 12, x - 5, y - 13, x - 2, y - 14],
+        white,
+        0.5
+      );
+    }
+  }
   function room(s) {
     g.save();
     g.translate(s.x, s.y);
     facade(s, false);
+    details(s, false);
     if (s.type) {
       const c = g,
         tile = surface(bay, height + 2, 4);
       begin(tile);
       g.translate(bay / 2, height);
       facade(s, true);
+      details(s, true);
       if (s.f >= 0) rect(-48, -3, 96, 3, timber);
       if (s.f >= 0) rect(-48, -3, 96, 1.5, accent);
       s.inner = tile.canvas;
@@ -1467,8 +1616,8 @@ function createKettle() {
         const k = j / 9,
           px = x + (b - x) * (2 * k - k * k),
           py = -178 * (1 - k) ** 2 - 110 * k * (1 - k) - 28 * k * k;
-        oval(px, py + 2, 1.7, 2.2, night ? '#ffdd76' : accent, 0.6);
-        if (night) glow(px, py, 9, '#ffce6499');
+        oval(px, py + 2, 1.7, 2.2, night && S.leg.rest.mast ? '#ffdd76' : S.leg.rest.mast ? accent : trim, 0.6);
+        if (night && S.leg.rest.mast) glow(px, py, 9, '#ffce6499');
       }
     }
     for (let x = left + 8; x < right - 15; x += 14) rect(x, -43, 2.5, 16, timber, 1, 1);
@@ -1486,6 +1635,15 @@ function createKettle() {
     rect(chimney - 8, -189, 16, 5, red, 1, 1);
     if (model.stack) path([chimney - 10, -189, chimney, -198, chimney + 10, -189], trim, 1.3);
     g.restore();
+    if (!down) {
+      for (const [r, col] of [
+        [20, trim],
+        [17, gold],
+        [14, '#20334b']
+      ])
+        oval(-8, 16, r, r, col, 1);
+      stroke('#458d9e', 3, -20, 18, -14, 17, -5, 19, 3, 17);
+    }
     if (down) {
       g.beginPath();
       g.moveTo(left, -14);
@@ -1740,7 +1898,7 @@ function createKettle() {
       g.restore();
     }
     stroke('#fff7d9aa', 1.6, left + 5, 0, right - 24, 0);
-    if (!calm) {
+    if (!calm && S.leg.rest.engine) {
       for (let i = 0; i < 6; i++) {
         const t = (time * 0.38 + i / 6) % 1;
         oval(
@@ -1840,6 +1998,17 @@ function createKettle() {
     const x = (e.clientX - X) / z,
       y = (e.clientY - Y) / z;
     const s = slots.find(r => abs(r.x - x) <= Math.max(48, 22 / z) && abs(r.y - 42 - y) <= Math.max(45, 22 / z));
+    if (s && inside === s.id && !overview) {
+      const dx = x - s.x,
+        dy = y - s.y;
+      const target = fixtures(s)
+        .map(q => ({ q, d: Math.hypot(dx - q.x, dy - q.y) }))
+        .sort((a, b) => a.d - b.d)[0];
+      if (target && target.d <= Math.max(11, 22 / z)) return useFixture(s, target.q);
+      if (dy < -68 || dx > 36) return visit(s);
+      go(s.x + clamp(dx, -38, 38), s.f, s.id);
+      return;
+    }
     if (s) {
       visit(s);
       return;
@@ -1847,6 +2016,15 @@ function createKettle() {
     go(x, y > 3 && model.parts[2] ? -1 : y < -110 ? 1 : 0);
   }
   function keys(e) {
+    if (e.key.toLowerCase() === 'q' && inside >= 0) {
+      const s = slots.find(s => s.id === inside);
+      if (wallKey[s.type]) decorateRoom(s);
+      return true;
+    }
+    if ([' ', 'Enter'].includes(e.key) && inside >= 0) {
+      if (!e.repeat) roomMenu(slots.find(s => s.id === inside));
+      return true;
+    }
     const k =
       { a: 'arrowleft', d: 'arrowright', w: 'arrowup', s: 'arrowdown' }[e.key.toLowerCase()] || e.key.toLowerCase();
     if (k === '0' || k === 'v') {
@@ -1898,16 +2076,38 @@ function createKettle() {
     ratios.map = 1;
     model.night = palette(S.time).li > 0.5;
     resize();
+    const saved = slots.find(s => s.id === S.kettle.room);
+    if (saved && !(saved.type === 1 && !S.leg.rest.upper)) {
+      inside = saved.id;
+      p.x = saved.x;
+      p.y = saved.y;
+      p.f = saved.f;
+      saved.fade = 1;
+      overview = false;
+      follow(0, true);
+    }
   }
   function tick(dt) {
     if (calm !== CALM) {
       calm = CALM;
       cache.clear();
     }
-    for (let t = dt; t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
+    for (let t = dt; !paused && t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
     follow(dt);
   }
+  let wear = '';
   function draw(P) {
+    const current =
+      JSON.stringify([S.placed, S.walls]) +
+      S.gd.ver +
+      ':' +
+      S.leg.clutter.join(',') +
+      ':' +
+      Object.values(S.leg.rest).join(',');
+    if (current !== wear) {
+      wear = current;
+      dirty = true;
+    }
     if (W !== innerWidth || H !== innerHeight || sky?.width !== Math.ceil(innerWidth * dpr)) resize();
     if (model.night !== P.li > 0.5) {
       model.night = P.li > 0.5;
@@ -1917,6 +2117,10 @@ function createKettle() {
   }
   return {
     enter,
+    inRoom: () => inside >= 0 && !overview,
+    menu: () => {
+      if (inside >= 0) roomMenu(slots.find(s => s.id === inside));
+    },
     tick,
     draw,
     whole,

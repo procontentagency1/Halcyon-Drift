@@ -13,6 +13,7 @@ function start(data) {
   lastCoinsT = S.coins;
   camX = seaCameraX();
   if (S.shore) startShore();
+  else if (kettle && S.leg.tarp && S.kettle.room >= 0) enterCabin();
   notifyMiraMove();
   fx = S.boatX - camX - 28;
   fy = WL - 76;
@@ -43,7 +44,15 @@ function start(data) {
   if (!S.intro) intro();
   else if (S.news && S.news.gift) {
     S.news = null;
-    setTimeout(() => toast("New: Grandpa's roof pots and garden raft. Marisol left you 10 radish seeds."), 1200);
+    setTimeout(
+      () =>
+        toast(
+          ONE_KETTLE
+            ? 'Marisol left seeds for the greenhouse. Your raft is at the harbor.'
+            : "New: Grandpa's roof pots and garden raft. Marisol left you 10 radish seeds."
+        ),
+      1200
+    );
     save();
   }
   if (!ONE_KETTLE) window.claude?.hot?.snapshot?.(() => S);
@@ -126,7 +135,7 @@ window.HD = {
   RAFT_X,
   CROPS,
   get raftOK() {
-    return atHarbor() && still();
+    return hasField() && atHarbor() && still();
   },
   sleep: () => {
     const td = S.td,

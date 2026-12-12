@@ -7,14 +7,18 @@
 const TUT = [
   { t: 'Uncover', txt: 'Tap the Kettle, or press Uncover, to pull off the tarp.', done: () => !!S.leg.tarp },
   {
-    t: 'Clean up',
-    txt: "Press Cabin, then tap Grandpa's junk to clear it. Each pile gives you something.",
-    done: () => !S.leg.clutter.length
+    t: ONE_KETTLE ? 'Greenhouse' : 'Clean up',
+    txt: ONE_KETTLE
+      ? 'Tap the glass room on the left, then a dry bed. Whole boat shows every door.'
+      : "Press Cabin, then tap Grandpa's junk to clear it. Each pile gives you something.",
+    done: () => (ONE_KETTLE ? S.kettle.vent : !S.leg.clutter.length)
   },
   { t: 'Rest', txt: 'Tap the bed to sleep. Sleeping saves and restores energy.', done: () => S.day > 1 },
   {
     t: 'Garden',
-    txt: 'Clear the roof pots, plant and water Marisol’s free seeds. There are six open plots on the raft beside the dock. Sell your first harvest to buy more seeds.',
+    txt: ONE_KETTLE
+      ? 'Plant Marisol’s seeds in a cleared bed. Tap again to water.'
+      : 'Clear the roof pots, plant and water Marisol’s free seeds. There are six open plots on the raft beside the dock. Sell your first harvest to buy more seeds.',
     done: () => !!S.leg.watered
   },
   {
@@ -29,7 +33,9 @@ const TUT = [
   },
   {
     t: 'Sell',
-    txt: "Sail back west to the harbor and tap Dock. Sell your fish or garden harvest at Marisol's. Use some of the coins for seeds, then save for a roof sprinkler at Tobi's.",
+    txt: ONE_KETTLE
+      ? 'Dock at Lantern Harbor. Sell a harvest to Marisol to see Tobi’s plans for greenhouse wicks.'
+      : "Sail back west to the harbor and tap Dock. Sell your fish or garden harvest at Marisol's. Use some of the coins for seeds, then save for a roof sprinkler at Tobi's.",
     done: () => S.soldTotal > 0 || !!S.leg.farmSold
   },
   {
@@ -141,9 +147,9 @@ function tips() {
 function intro() {
   panel(
     'A letter from Grandpa Wren',
-    `<div class="wren">If you're reading this, the Kettle is yours. I'm sorry to leave her in such a state.<br><br>She's under a tarp at Lantern Harbor. The engine coughs, the hull weeps a little, and my roof garden has surely given up. But she floats, and she was always kind to me. Pip the lantern crab still expects breakfast.<br><br>Long ago seven beacons lit the Lantern Routes, and every year the sea towns sailed to one another for the Lantern Festival. Old Pell still keeps Beacon One. Help him light it, and the first route will glow again.<br><br>Marisol will look after you. Tobi will grumble, then fix anything.<br>· Grandpa Wren</div>
+    `<div class="wren">If you're reading this, the Kettle is yours. I'm sorry to leave her in such a state.<br><br>She's under a tarp at Lantern Harbor. The engine coughs, the hull weeps a little, and ${ONE_KETTLE ? 'I left the greenhouse vent stuck again' : 'my roof garden has surely given up'}. But she floats, and she was always kind to me. Pip the lantern crab still expects breakfast.<br><br>Long ago seven beacons lit the Lantern Routes, and every year the sea towns sailed to one another for the Lantern Festival. Old Pell still keeps Beacon One. Help him light it, and the first route will glow again.<br><br>Marisol will look after you. Tobi will grumble, then fix anything.<br>· Grandpa Wren</div>
   <p>Bring the Kettle back to life, grow a garden, fish and make friends. There's no rush and no game over. If you run out of energy or fuel, someone tows you home.</p>
-  <p><b>Sail</b> with the brass lever · <b>Cast</b> to fish · <b>Cabin</b> to go inside · tap things on the Kettle to tend them, and tap friends to chat. On a keyboard: <kbd>A</kbd> <kbd>D</kbd>, <kbd>Space</kbd>, <kbd>E</kbd>, <kbd>M</kbd>.</p>
+  <p><b>Sail</b> with the brass lever · <b>Cast</b> to fish · <b>${ONE_KETTLE ? 'Explore' : 'Cabin'}</b> to go inside · tap things on the Kettle to tend them, and tap friends to chat. On a keyboard: <kbd>A</kbd> <kbd>D</kbd>, <kbd>Space</kbd>, <kbd>E</kbd>, <kbd>M</kbd>.</p>
   <button class="btn big" data-close>Take the key</button>`,
     () =>
       playScene('Lantern Harbor', MARISOL_MEET, () => {

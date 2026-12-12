@@ -6,7 +6,6 @@
 /* ================= state ================= */
 /* Voyages (save slots): Voyage 1 keeps the key every older save used; Voyages 2 and 3 add ':2' and ':3'.
    The active voyage is remembered on the device. KEY always names the active voyage's save. */
-const ONE_KETTLE = new URLSearchParams(location.search).get('kettle') === '1';
 const previewPrefix = ONE_KETTLE ? 'one-kettle:' : '';
 const VOYAGES = 3,
   VOY_KEY = previewPrefix + 'halcyon-drift-voyage';
@@ -46,6 +45,9 @@ function newPets() {
     turtleGift: false,
     nextTurtleGift: 0
   };
+}
+function newKettle() {
+  return { schema: 1, raft: 'hidden', vent: false, bedsHarvested: 0, nights: 0, room: -1 };
 }
 function newState() {
   return {
@@ -99,6 +101,7 @@ function newState() {
     islet: isletState(),
     td: { fish: 0, coins: 0, spent: 0, fx: 0, sx: 0, best: null, gath: {} },
     tips: {},
+    ...(ONE_KETTLE ? { kettle: newKettle() } : {}),
     leg: newLeg(false),
     gd: newGarden(false),
     seeds: {},
@@ -189,6 +192,16 @@ function load(d) {
     if (!validTwins(S.twins)) S.twins = newState().twins;
     if (typeof S.pip?.follow !== 'boolean') S.pip = { fed: 0, find: null, ...S.pip, follow: false };
     S.hull = Math.min(S.hull, hullMax());
+  }
+  if (ONE_KETTLE && o?.v === 1 && !o.kettle) {
+    // A raft was always present on legacy voyages, including untouched ones.
+    S.kettle = {
+      ...newKettle(),
+      raft: 'moored',
+      vent: S.gd.pots.some(q => q.st !== 'dead'),
+      nights: S.leg.pend ? 1 : 0
+    };
+    while (S.gd.pots.length < 6) S.gd.pots.push({ st: 'empty' });
   }
   stateReady = true;
   if (imported) save();
@@ -298,6 +311,27 @@ function validImportedSave(data) {
       (data.leg.pend != null && !REST.some(job => job.id === data.leg.pend)))
   )
     return false;
+  if (data.kettle !== undefined) {
+    const k = data.kettle;
+    if (
+      !ONE_KETTLE ||
+      !record(k) ||
+      k.schema !== 1 ||
+      !data.gd ||
+      !data.leg ||
+      !['moored', 'hidden'].includes(k.raft) ||
+      typeof k.vent !== 'boolean' ||
+      !count(k.bedsHarvested) ||
+      k.bedsHarvested > 12 ||
+      !count(k.nights) ||
+      k.nights > 2 ||
+      !Number.isInteger(k.room) ||
+      k.room < -1 ||
+      k.room > 3 ||
+      (k.raft === 'hidden' && data.gd.raft?.some(q => q.st === 'crop'))
+    )
+      return false;
+  }
   if (data.gd) {
     const plot = cell =>
       record(cell) &&
@@ -306,7 +340,7 @@ function validImportedSave(data) {
     if (
       !list(data.gd.pots, plot) ||
       !list(data.gd.raft, plot) ||
-      data.gd.pots.length !== defaults.gd.pots.length ||
+      data.gd.pots.length !== (data.kettle ? 6 : 4) ||
       data.gd.raft.length !== defaults.gd.raft.length ||
       !inTable(CROPS, data.gd.sel) ||
       !count(data.gd.ver)

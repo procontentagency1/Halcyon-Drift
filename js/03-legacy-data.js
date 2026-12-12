@@ -40,12 +40,13 @@ const SEASON_LEN = 21;
 const seasonOf = d => Math.floor((d - 1) / SEASON_LEN) % 4;
 const daysLeft = d => SEASON_LEN - (d - 1) % SEASON_LEN; // counting today
 const RAFT_X = 628, RAFT_W = 190;
+const ONE_KETTLE = new URLSearchParams(location.search).get('kettle') === '1';
 const REST = [
   { id: 'upper', name: 'Open up the galley', text: 'Pry the boards off the upper floor so you can cook again.', cost: 150, mat: { driftwood: 6 } },
   { id: 'engine', name: 'Patch the engine', text: 'No more coughing, and the Kettle can sail past the Shallows.', cost: 250, mat: { driftwood: 4, kelp: 3 } },
   { id: 'hull', name: 'Re-plank the hull', text: 'New planks and pitch, so the hull can be mended all the way to 100.', cost: 350, mat: { driftwood: 10 } },
   { id: 'mast', name: 'Rewire the mast lamps', text: 'The Kettle glows at night again.', cost: 200, mat: { scales: 4, glass: 1 } },
-  { id: 'coil', name: 'Roof sprinkler', text: 'Waters all four roof pots each morning.', cost: 320, mat: { driftwood: 2 } },
+  ONE_KETTLE ? { id:'coil',name:'Greenhouse wicks',text:'Water six greenhouse beds at dawn.',cost:750,mat:{driftwood:8,coralstone:6} } : { id: 'coil', name: 'Roof sprinkler', text: 'Waters all four roof pots each morning.', cost: 320, mat: { driftwood: 2 } },
   { id: 'petCorner', name: 'Pet Corner', text: 'Build a cozy berth for a third pet.', cost: 450, mat: { driftwood: 8, kelp: 3 } }];
 // spots on the Kettle where things grow overnight (boat-local coordinates)
 const DSL = [{ x: -92, y: -3, k: 'hull' }, { x: -56, y: -2, k: 'hull' }, { x: -20, y: -2, k: 'hull' }, { x: 16, y: -2, k: 'hull' }, { x: 52, y: -3, k: 'hull' }, { x: 88, y: -4, k: 'hull' },
@@ -59,7 +60,7 @@ const DYIELD = { barn: 'shell', moss: 'moss', guano: 'guano', drift: 'driftwood'
 const CLUT = [{ x: -80, k: 'crate' }, { x: -52, k: 'dust' }, { x: 8, k: 'bed' }, { x: 30, k: 'web' }, { x: 90, k: 'net', end: 1 }];
 function newGarden(restored) {
   const raft = []; for (let i = 0; i < 24; i++) raft.push(i < 6 ? { st: 'empty' } : { st: 'cov', cov: i % 3 === 1 ? 'drift' : 'barn' });
-  return { pots: [0, 1, 2, 3].map(() => ({ st: restored ? 'empty' : 'dead' })), raft, ver: 0, sel: 'radish', useG: 0, useM: 0 };
+  return { pots: (ONE_KETTLE && !restored ? [0,1,2,3,4,5] : [0,1,2,3]).map(() => ({ st: restored ? 'empty' : 'dead' })), raft, ver: 0, sel: 'radish', useG: 0, useM: 0 };
 }
 function newLeg(restored) {
   return restored ? { tarp: 1, clutter: [], rest: { upper: 1, engine: 1, hull: 1, mast: 1 }, pend: null, patched: 0, planted: 1, watered: 1, met: 1 }
@@ -68,6 +69,6 @@ function newLeg(restored) {
 const MARISOL_MEET = [['Marisol', "Ahoy there! You must be... oh. You're Wren's grandchild, aren't you? You have his eyes."],
   ['Marisol', "I'm Marisol. I run the shop. Your grandpa sat on my stool every single morning for thirty years."],
   ['Marisol', "The Kettle's been under that tarp since he passed. She's a mess, but she floats. Mostly."],
-  ['Marisol', 'He left these with me for you: bubble radish seeds for his roof pots, and his old scraper.'],
+  ['Marisol', ONE_KETTLE ? 'Ten bubble radish seeds and his old scraper. Wren knew that glass would need a scrub.' : 'He left these with me for you: bubble radish seeds for his roof pots, and his old scraper.'],
   ['You', "Thank you. I'll take good care of her."],
-  ['Marisol', 'Pull off the tarp, sweep out the cabin and get some sleep. Tomorrow the harbor can show you the rest.']];
+  ['Marisol', ONE_KETTLE ? 'Lift the tarp. Try the greenhouse on the left. His bed’s upstairs when you’re tired.' : 'Pull off the tarp, sweep out the cabin and get some sleep. Tomorrow the harbor can show you the rest.']];
