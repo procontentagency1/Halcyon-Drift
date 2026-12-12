@@ -99,14 +99,46 @@ edge; no swimming). The rest of the edge dresses itself (floats, rope, a little 
   small and every item useful, so the Bag does not fill with junk. Crab is halal by MUI's fatwa; the
   owner reviews this line.
 
-**The underwater layer: not settled yet.** The owner discusses it next. Until then the lab's layout
-stands (pens, oyster baskets and kelp curtains, an oyster basket pulled up by rope like the 0.7.3 hook
-pull). The underwater
-animals in Ranching below (Wool ray, Truffle seal, Moon manatee, Honey jellyfish) are under review,
-because their products were forced copies of land animals; each animal should give something that
-makes sense for it. Underwater is reached with no breath limit and no danger, by the raft's ladders or
-the hold's dive room, which also takes the player diving at the dive sites (0.10); the Teacup still
-goes to the deeper seabed and the Deep Caves (`docs/design/sea.md`, Under the sea).
+**The underwater layer (decided by the owner, 12 December 2026).** **One wide place per section**, as
+wide as the section, so animals have room to swim, it reads well on a phone and looks like open sea.
+The player chooses **one package**; it fills three depths on its own (top, middle, seabed), so there is
+no extra choice. A daily visit is welcome: it is one place per section and the routine is the fun.
+
+| Package | Top | Middle | Seabed | What it gives |
+|---|---|---|---|---|
+| Oyster garden | Oyster baskets on ropes | Small reef fish (life) | Clams | Oysters, **pearls**, shells for lime |
+| Seaweed farm | Seaweed lines | Small fish | Sea grapes | Agar for puddings, **goat feed filled on its own**, compost; sea grapes for the galley |
+| Fish pen | Pen floats | A school of milkfish-like fish | Sea cucumbers that keep the pen clean | Fish for the galley and smoker, sea cucumbers |
+| Otter pool | Kelp the otter sleeps in | A sea otter at play (one, two after the upgrade) | A clam bed | Each morning the otter brings a **gift**: clams, a shiny pebble, now and then a pearl |
+| Seagrass meadow (late) | – | A manatee grazing slowly (ours) | Seagrass | Seagrass for compost; the **neighbouring sections do better** (fatter fish, fuller traps) |
+
+- **By hand:** reach the water by the raft's ladder; a bubble helmet goes on by itself, with no breath
+  limit and no danger. Swim with the same controls as walking (left, right, up, down; slower and
+  floating, arms stroking, bubbles rising); on a phone a tap on a spot may swim there by itself. The
+  one big action button follows the nearest thing (one tap, one meaning).
+  - **Oysters:** pull a basket up by rope from the deck (as in the lab), or tap an oyster below to open
+    it; the shell opens slowly and now and then a pearl glows.
+  - **Seaweed:** hold and swim along a line; strands drift loose and float to the Bag, like watering.
+  - **Fish pen:** tap to scatter feed and the school swirls in; now and then harvest with a scoop (a
+    sweep like the 0.7.3 sickle, never failed).
+  - **Otter:** pet it and it rolls onto its back for a belly scratch; toss a shell and it dives to bring
+    it back; at night it sleeps on its back wrapped in kelp.
+  - **Manatee:** pet it and it nudges back; hold on and ride slowly across the pen.
+- **Three ideas that make one place enough (owner, 12 December 2026):** the three depths above; a few
+  **links** with the layers above, always visible and only ever a bonus (seaweed fills the goat
+  feeder, an oyster garden under a trap line improves its catch, the meadow helps its neighbours),
+  shown with a small sparkle when two match; and **a window from the Kettle's hold** (the underwater
+  bedroom looks into the raft's pens, so the animals can be enjoyed without diving). Also welcome: daily
+  surprises (more pearls at full moon, finds after a storm, young in their season) and pens that grow
+  deeper and glow at night when upgraded.
+- **Life:** sun rays through the water, bubbles, swaying seaweed, schools of fish turning together, a
+  soft glow at night; less motion with Reduce motion. The hold's dive room also takes the player
+  diving at the dive sites (0.10); the Teacup still goes to the deeper seabed and the Deep Caves
+  (`docs/design/sea.md`, Under the sea).
+- **To check in the lab:** swimming up and down on a phone, schools of fish against the frame budget,
+  many hold actions (watering, salt, traps, seaweed) each needing its own animation and sound, and the
+  manatee's size in one pen. Oysters, clams, sea cucumbers and crab are halal by MUI's fatwas; the
+  owner reviews these lines.
 
 - **Lab:** `lab/raft.html` (`lab/RAFT-NOTES.md`). Round one: the shape is kept; the Puffhen was far too
   big and the raft looked like a grid of boxes rather than a raft of logs, rope and floats.
@@ -746,15 +778,18 @@ machine is a cached picture with only its small moving part drawn live.
 
 From the waterline (12 December 2026): **sea salt** goes into cheese, pickles, the smoker and cooking,
 so it feeds most of the table above; **lotus** is one of the soap pot's scents; shrimp and small fish
-from the traps go to the galley and the smoker. The honey and the underwater goods (fish pens,
-oysters, kelp) join this table once the underwater layer is settled.
+from the traps go to the galley and the smoker. From under water: **seaweed** becomes agar in the galley
+(puddings) and fills the goat feeder; **pearls** go to the pearl polisher; **shells** to lime for
+crafting; fish and sea cucumbers to the galley and smoker; seagrass to the composter. Honey has no
+source for now (the Honey jellyfish was dropped); bees on the raft's flowers can be added later if the
+owner wants them.
 
 ### Ranching (decided: original sea creatures with familiar roles)
 
 Animals live on the homestead, some on deck and some in the water under it. They can be named, have a
 nature (cuddly, shy, greedy), have young, swim out on sunny days, and never die or run away; an unfed
-animal only makes nothing tomorrow. A short daily touch each (pet a Puffhen, brush a Wool ray, fill
-the feeder) raises hearts and product quality.
+animal only makes nothing tomorrow. A short daily touch each (pet a Puffhen, scratch the otter's
+belly, fill the feeder) raises hearts and product quality.
 
 | Animal | Lives in | Gives | Familiar role |
 |---|---|---|---|
@@ -763,13 +798,13 @@ the feeder) raises hearts and product quality.
 | Goat | Goat barn (deck) | Milk | Cow (replaces the Milk snail, 12 December 2026) |
 | Sea snail | Sea snail house (deck) | Snail slime for soap and lotion | (new, 12 December 2026) |
 | Rabbit | Rabbit hutch (deck) | Wool | Sheep (new, 12 December 2026) |
-| Wool ray | Ray pen (underwater) | Fluff for the loom | Sheep |
-| Honey jellyfish | Jelly bell (underwater) | Sea honey | Bees |
-| Truffle seal | Seal pool (underwater) | Sea truffles and pearls dug from the seabed on fair days | Truffle pig |
-| Moon manatee (late) | Lagoon pen (underwater) | Sea cream | Large cow |
+| Sea otter | Otter pool (underwater) | A morning gift: clams, shiny pebbles, now and then a pearl | (new, 12 December 2026) |
+| Manatee (late) | Seagrass meadow (underwater) | Seagrass; helps the neighbouring sections | (12 December 2026) |
 
-Oyster cages and kelp lines are underwater crops, not animals. **12 December 2026:** the deck animals
-above are settled (The raft); the underwater ones are under review.
+**12 December 2026:** every animal now gives something that makes sense for it. The Wool ray, Truffle
+seal and Honey jellyfish were dropped (their products copied land animals); the Moon manatee became a
+meadow's grazer. Oysters, seaweed, the fish pen and sea cucumbers are underwater farming, not animals
+(The raft, The underwater layer).
 
 **Animal houses (no yards since 12 December 2026).** Tap a Puffhen in its cut-away coop and the
 character walks over and pets it; tap the feeder to fill it, the nest to collect a ready egg. The
@@ -777,24 +812,21 @@ optional panel shows the same daily care state and gives that day's care benefit
 (hold to milk), the sea snail house (collect slime) and the rabbit hutch (brush, collect wool) follow
 the same pattern. Roaming and visible upgrades are described in [Visible progress](building.md#visible-progress-decided-8-december-2026).
 
-**Underwater work (0.10).** Swim to a habitat and open its own panel. A Ray Pen shows the feeder,
-the Wool ray and ready fluff. Fill the feeder, brush the ray or collect the fluff. An Oyster Cage
-shows empty, growing and ready cages. Select the available stock to fill an empty cage, check its
-growth and harvest when ready. One dive can visit several habitats near the raft. Each panel uses
-the actions appropriate to that habitat, and closing it returns the player to the same dive spot.
+**Underwater work (0.10).** Swim to a pen and care for it by hand (The raft, The underwater layer);
+each pen also has an optional panel showing its state, and closing it returns the player to the same
+spot. One dive can visit several pens.
 
 **Products, deeper (decided 8 December 2026; updated 12 December 2026):** every product has star
 quality from the animal's hearts and care; at 5 hearts an animal also gives the large kind (large Puff
 egg, rich milk, fine wool). What each becomes is in Artisan goods, above. A honey whose flavour follows
-the nearest flower stays a good idea for whichever animal gives honey after the underwater review.
+the nearest flower stays an idea for bees, if the owner adds them later.
 
 | Building | Upgrades |
 |---|---|
 | Shell Coop | Small (Puffhen), big, deluxe (Golden puffhen, incubator, auto-feeder) |
 | Goat barn, sea snail house, rabbit hutch | One animal, then two, then deluxe |
-| Ray pen, seal pool, lagoon pen | Each in two or three sizes |
-| Jelly bell | One per section |
-| Kelp feeder | Turns the kelp lines into feed automatically (like a silo) |
+| Otter pool, seagrass meadow | One animal, then two, then deluxe (deeper, glowing at night) |
+| Oyster garden, seaweed farm, fish pen | Two or three sizes: more baskets, lines or fish |
 
 Earlier numbers to start from (before houses held one or two animals; the 0.10 spec and the simulator
 retune them): Shell Coop 2,400 coins, 20 driftwood, 6 scrap; a barn 3,600 coins, 30 driftwood, 10
@@ -878,7 +910,7 @@ What makes Stardew's farm fun, and how ours gets it:
 9. **A physical routine:** visit the animal houses on deck or go down to a pen. Pet a nearby animal or use
    its habitat panel, which shows feeders and ready products at their visible locations.
 10. **Small events:** a birth in the night (the player names the young), animals swimming out on fair
-    days, the Truffle seal digging up sea truffles.
+    days, the otter's morning gift.
 11. **Automation in steps:** the auto-feeder in deluxe buildings, a collecting net (like the
     auto-grabber), then the crab helpers' hut; the daily work starts full and grows lighter, as in
     Stardew.
@@ -903,7 +935,7 @@ wrong taps and cutting walks or searches on larger rafts.
 | Early garden: plant, water and harvest one plot | A single job may take an extra panel tap. See which flow lets a first-time player pick the right action and recognise dry, watered and ripe plots faster. |
 | Expanded raft: mixed crop states and an upgraded sprinkler | Compare a morning tending the same plots. Check that the built layout and sprinkler preview are legible, that little scrolling or reselection is needed, and that the sprinkler saves work in either flow. |
 | Upgraded coop: eight Puffhens, with some outside | Walk past the garden and pet one Puffhen, then find and pet an outside animal from the panel. Check that both methods share the day's status, the path is clear and taps reach the intended target. Compare finding the same animal by walking alone. |
-| Dive: Wool ray and three oyster cages at different stages | Visit both habitats once. Check that a first-time player can distinguish feeding and brushing from stocking, growing and harvesting, and returns to the expected spot when a panel closes. |
+| Dive: an otter pool and an oyster garden at different stages | Visit both pens once. Check that a first-time player can tell petting and the otter's gift from opening oysters, and returns to the expected spot when a panel closes. |
 
 After each scenario, ask which moment the player enjoyed and what they would look forward to
 tomorrow. Check before-and-after views of the garden and coop on a phone, including the raft

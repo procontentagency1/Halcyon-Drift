@@ -539,3 +539,13 @@ tap, repeated the other layers and crowded the raft). Its choices: a **salt pan*
 cheese, pickles, the smoker and cooking), a **trap line** (shrimp, small fish, crab, small finds;
 bait optional) and a **floating bed** (water spinach, lotus, water celery; never needs watering). The
 rest of the edge dresses itself (`docs/design/homestead.md`, The raft). The underwater layer is next.
+
+**12 December 2026, by the owner:** **the raft's underwater layer is one wide place per section**,
+filled by one package that dresses three depths on its own: an **oyster garden** (oysters, pearls,
+shells), a **seaweed farm** (agar, goat feed, compost, sea grapes), a **fish pen** (milkfish-like fish,
+sea cucumbers), an **otter pool** (a sea otter that brings a morning gift) or, late, a **seagrass
+meadow** with a manatee that helps the neighbouring sections. The Wool ray, Truffle seal and Honey
+jellyfish are dropped (their products copied land animals); the Moon manatee becomes the meadow's
+grazer. A daily visit is welcome (it is the routine that makes Stardew fun); links between layers are
+visible bonuses only; the hold's underwater bedroom looks into the pens. All three layers of the raft
+are now settled (`docs/design/homestead.md`, The raft).

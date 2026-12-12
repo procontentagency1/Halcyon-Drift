@@ -115,8 +115,8 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/raft.html` (`lab/RAFT-NOTES.md`): round one. The owner found it visually odd and the Puffhen far
   too big. Round two follows the raft as settled on 12 December (`docs/design/homestead.md`,
   The raft): the deck as in the lab, animals to scale, houses for one then two animals, the goat, sea
-  snail and rabbit, and one waterline place per section. The underwater layer is discussed with the
-  owner next; the prompt for round two waits for that.
+  snail and rabbit, one waterline place and one wide underwater pen per section. The design of all
+  three layers is settled; the prompt for round two is next.
 
 Next steps: raft lab round two; then write the 0.7.4 spec (open points in building.md, One Kettle:
 the wrecked start in the new style, the Kettle's size and camera at the harbor and at sea, save
@@ -206,7 +206,8 @@ existing route and homestead playtests. Use them to discuss the daily rhythm wit
 Since 12 December 2026 the raft's deck is settled (`docs/design/homestead.md`, The raft): three
 equal places per section as in the lab, animal houses without yards for one then two animals
 (Puffhen, goat, sea snail, rabbit); the waterline is one place per section (salt pan, trap line or
-floating bed); the underwater layer is still open; Arrange
+floating bed); the underwater layer is one wide pen per section (oyster garden, seaweed farm,
+fish pen, otter pool, or a seagrass meadow with a manatee); Arrange
 Garden is on hold. Artisan goods (same day): the raft gives, the Kettle's rooms make (`docs/design/homestead.md`,
 Artisan goods). Crops and animals are cared for by hand
 in the world, and the panels (Tend, habitat) are helpers.
@@ -232,7 +233,7 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
 | 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle in the One Kettle system (three equal deck places per section; Puffhens, goats, sea snails and rabbits), cared for by hand, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
-| 0.10 | 3: the Ranch | Animal houses for one then two animals, the underwater animals (under review), the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
+| 0.10 | 3: the Ranch | Animal houses for one then two animals, the underwater pens (oysters, seaweed, fish, otter, manatee), the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
 | 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |

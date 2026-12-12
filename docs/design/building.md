@@ -128,15 +128,15 @@ study (a little faster XP from reading Wren's notes).
 | Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
 | Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Golden puffhen, auto-feeder) | 2,400 → 6,000 → 12,000 coins, with driftwood and bars | 2 | 0.10 |
 | Goat barn, sea snail house, rabbit hutch | One animal → two → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 coins (starting numbers, set per animal in the spec) | 2 | 0.10 |
-| Ray pen | Two sizes (Wool ray) | 5,000 → 11,000 coins | 2 | 0.10 |
-| Seal pool | Two sizes (Truffle seal) | 6,000 → 12,000 coins | 2 | 0.10 |
-| Lagoon pen | Two sizes (Moon manatee) | 9,000 → 18,000 coins | 2 | Late, 0.10 |
+| Oyster garden | Two or three sizes (more baskets) | Set in the 0.10 spec | 2 | 0.10 |
+| Seaweed farm | Two or three sizes (more lines); fills the goat feeder | Set in the 0.10 spec | 2 | 0.10 |
 | Fish pen | Holds 3 fish, then 7, then 10, each step after the fish ask for an item (like Stardew's ponds) | 3,000 coins | 1 | 0.10 |
-| Kelp feeder | Turns kelp lines into stored feed (like a silo) | 300 coins, 20 driftwood | 1 | 0.10 |
+| Otter pool | One otter → two → deluxe | 6,000 → 12,000 coins | 2 | 0.10 |
+| Seagrass meadow | One manatee → two → deluxe | 9,000 → 18,000 coins | 2 | Late, 0.10 |
 | Storage barge | Room for chests and extra machines (like a shed), then a big one | 9,000 → 18,000 coins | 2 | 0.9 |
 | Crab helpers' hut | Pip's cousins harvest nearby crops and fill a chest (like junimo huts) | 20,000 coins, 20 Silver bars | 2 | After the ending |
 
-Crafted at the workbench, not built: the jelly bell (Honey jellyfish), rain barrel (refills the watering
+Crafted at the workbench, not built: the rain barrel (refills the watering
 can), sprinklers, chests, machines.
 
 **Tools at the blacksmith** (away one night): Copper 1,200 coins, Iron 3,000, Silver
@@ -308,9 +308,9 @@ at night they sleep in a heap. Keep animal and plot targets far enough apart for
 phone. All residents remain accessible from their
 [habitat panel](homestead.md#ranching-decided-original-sea-creatures-with-familiar-roles).
 
-**The underwater layer, seen from above** (0.10): a row of kelp floats on the surface, Wool ray
-shadows gliding under the water, net pens on coloured posts, and at night the Honey jellyfish glowing
-softly from below. From the surface you can tell the homestead is thriving.
+**The underwater layer, seen from above** (0.10): seaweed floats and pen floats on the surface, an otter
+on its back among the kelp, the shadow of a school of fish or a manatee under the water, and at night
+pens glowing softly from below. From the surface you can tell the homestead is thriving.
 
 **The world changes too**
 

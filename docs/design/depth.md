@@ -137,8 +137,8 @@ Also:
 - **Crops:** all 24 outdoor crops in 0.7.1; the 4 coral trees in 0.9; underwater crops in 0.10.
 - **Animals and machines:** the Furnace in 0.8; in 0.9 the crop machines (preserves jar, juice press,
   drying rack, smoker, composter, seed maker); in 0.10 the animal machines (churn, cheese press, soap
-  pot, spinning wheel, loom, oil press, pearl polisher) with the four deck animals and the underwater
-  ones once reviewed.
+  pot, spinning wheel, loom, oil press, pearl polisher) with the four deck animals, the otter and the
+  manatee.
 - **Caves:** creatures, weapons and rings come in 0.8, 0.10, 0.12 and 0.14, reaching 24, 15 and 16.
 - **Town festival days:** one per awake town on top of the eight festivals above, in the version that
   builds the town (Hush Atoll and Fernwick in 0.9, Coralcourt in 0.11.2, then one per chapter).
