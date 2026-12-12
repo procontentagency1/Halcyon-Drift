@@ -44,7 +44,7 @@ new Refit or a new tier on a track the player already knows does not count as a 
 scrap into scrap bars and cave ore into metal bars, burning driftwood, so the player smelts aboard
 instead of sailing to the blacksmith (like Stardew's furnace). The blacksmith still smelts for a fee.
 
-The first roof sprinkler stays Tobi's job as a story moment (0.6); later sprinklers are crafted.
+The proposed greenhouse wicks keep Tobi's first watering job. Later field sprinklers are crafted.
 
 **One ladder of materials** for tools, weapons, submarine modules, big chests and deluxe buildings:
 
@@ -76,7 +76,7 @@ goods and keepsakes by **hearts**.
 5. **Slots stay few:** 4 submarine modules, 2 rings; processing machines stand in the Kettle's rooms,
    a few per room (`homestead.md`, Artisan goods; the Furnace is extra).
 
-Moving the existing 0.4 restoration jobs, the Pet Corner and the sprinkler onto the job board needs a
+Moving the existing 0.4 restoration jobs, the Pet Corner and the watering aid onto the job board needs a
 careful save migration and a test.
 
 ### Tracking an upgrade
@@ -101,23 +101,11 @@ shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgr
 Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.7.1) sets the
 real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the material ladder.
 
-**The Kettle** (each stage opens something to do, not only a new look; the 0.7.4 spec redesigns these rows around One Kettle's growth ladder):
-
-| Build | Adds | Cost (start) | Days | Opens |
-|---|---|---|---|---|
-| Restoration jobs | Galley, engine, hull, mast lamps, roof sprinkler, Pet Corner (today); from 0.7.4 the greenhouse replaces the roof pots and sprinkler, and the pet corner becomes a room (One Kettle) | In the game | 1 | In the game |
-| Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 coins, 60 driftwood, 20 scrap bars | 2 | 0.9 |
-| Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 coins, 120 driftwood, 30 scrap bars, 10 sea glass | 3 | 0.11.1 |
-| Preserving room (in the hold) | Ripens cheese, keeps jams and juices (no alcohol); replaces the year-two pantry cellar (One Kettle, 12 December 2026) | Set in its spec | 2 | With the hold |
-| Roof glasshouse | 12 pots safe from the season | A logbook reward, like Stardew's greenhouse | 2 | Year two |
-| A room's purpose | Choose or change: workshop, aquarium, pet room, small glasshouse, study | 2,000 to 8,000 coins to build; changing a purpose later 500 coins | 1 | 0.11.1 |
-
-**Rooms and their effects:** each room also holds its machines (Artisan goods in `homestead.md`): the
-galley the churn and oil press, the hold's preserving room the cheese press, preserves jar and juice
-press, the workshop the soap pot, spinning wheel, loom, seed maker and pearl polisher. Workshop
-(crafting uses a little less material), aquarium (live fish you
-caught on show, Comfort), pet room (one more pet place), small glasshouse (pots safe from the season),
-study (a little faster XP from reading Wren's notes).
+**The Kettle.** See the [proposed 0.7.4 catalogue](#tobis-catalogue-and-growth) for every repair,
+price, gate and duration. The greenhouse travels from day one. Tobi dries the hold and adds
+a bow or stern in either order. Each extension includes its first room. Changing a layout or
+paint is free. [Rooms and later boundaries](#rooms-and-later-boundaries) covers the Refits,
+machine locations and loft. The year-two glasshouse belongs on the raft.
 
 **The homestead:**
 
@@ -206,46 +194,204 @@ this into the game; the numbers below are the lab's and may be tuned there.
   and taps a thing to use it, as in the labs; the sailing lever stays for sailing; the keyboard works
   everywhere. Action buttons stay only for actions without a clear thing to tap (Cast, Dock).
 - **Customization opens in steps**, as the Kettle grows: little choice at first, more with each stage.
-- **Draft growth ladder** (input for the spec, which designs the full upgrade system):
 
-  | Stage | Roughly | The Kettle gains | Customization opens |
-  |---|---|---|---|
-  | Inherited | Day 1 | Four worn rooms | None; only tidying |
-  | Restored | Weeks 1–2 | Galley open, greenhouse alive, mast lamps lit | Paint: one of three palettes |
-  | Hold pumped | Late Spring | The first underwater room (storage or aquarium, the player's choice) | A hold room's purpose |
-  | Bow | Summer | One new place: bedroom, pet corner or porch | Swapping rooms; colours per room |
-  | Stern | Autumn | One new place and the raft's tie point (for 0.9) | Roof and chimney variants |
-  | Refits | 0.8 on | Copper, Iron, Silver, Gold looks | With the cave tiers |
-  | Floor three | 0.11.1 | The loft | Free decorating |
+### 0.7.4 One Kettle spec
 
-- **Rooms:** the twelve in the list above may be too few for decorating and for swapping to matter; the
-  spec may propose more (a study, a music room, Grandpa's chart room), each with a use in play, not
-  only looks.
+**Proposed for Ardy's approval · 12 December 2026.** The owner decisions above stand. All new
+choices below, including the catalogue revisions, are proposals. Numbers are tuning inputs.
+One system, the walkable growing home. Six supporting changes cover the opening, garden, raft
+handover, controls ashore, decoration recipes and save transfer. No new arc, town or festival.
 
-**Open for the 0.7.4 spec:** the inherited Kettle in detail (what is broken in each room and how it is
-mended); the full upgrade system (costs, materials, building days, unlocks, the Build menu, swapping,
-painting) and what of it ships in 0.7.4; the Kettle's size and camera at the harbor and at sea; save
-migration from today's cabin, roof pots and raft; the taller rooms against the speech bubble height
-(`headTop`); the hold's way into the water.
+Take the farmhouse principle from Stardew Valley (each improvement changes tomorrow's routine)
+and the ship principle from Spiritfarer (you walk past your choices on the way to work).
+Keep our own silhouette and Wren's clock as the landmark. Success on a phone means finding the
+bed unaided, choosing to tidy one more thing, and knowing where a new room would go.
+
+#### The first ten minutes
+
+0.4 starts at 18:00 with Wren's letter, Marisol, the tarp, five piles including a blocked bed,
+then four dead pots and an immediately available field. Keep the hour, scraper, ten Bubble radish
+seeds and all five rewards. Times below describe a first playthrough, never deadlines.
+
+| Minutes | What the player sees and does | Reason and risk to check |
+|---|---|---|
+| 0–2 | Read the letter, meet Marisol, pull the tarp. Brief whole view, then feet by the dull left deck window. A clear patch catches the last light. | One invitation. Keep it visible under the guide and large HUD. |
+| 2–4 | Tap the greenhouse. Lift the stuck vent for free, wipe the first pane as part of clearing a dry bed. Each of six beds costs 2 energy to clear and gives the former moss yield. Each pair restores a pane. Water darkens soil and the first green shoot shows through glass. | The first project pays off inside and out. Any cleared bed works immediately. No six-tap gate. |
+| 4–6 | Follow the clock up to Grandpa's cabin. Dust hides 25 coins, the box **beside** the usable bed holds two teas, the web hides note 0. Each cleared spot removes its own stain. Sleep still asks for confirmation. | A find, then a quiet night. Sleeping early never forfeits a reward. |
+| 6–10 | Morning light falls on the beds. Plant six seeds and water, or tend yesterday's planting. Across the deck the bench works under a tangled net. Clear the net for two kelp and the broken crate for two driftwood. Cast from the rail or steer out. | Four seeds remain for another sowing. The five original piles still cost 2 energy each. No compulsory tour. |
+
+The upper right galley has crossed boards and a cold stove. Tap to see Tobi's quote. Only that
+door is blocked. Below, water sloshes behind one round window, the ladder ends at a shut hatch.
+The engine sputters, patched seams leak and mast bulbs are dark. No end wings. Use two banks of three beds with a clear central path. Keep all debris
+IDs, scraper tiers, played gestures and yields. Move any unreachable marks to the nearest
+exposed rail, eave or hull patch with a reachable standing point. No jump required.
+
+One ★ at a time, from tarp to first clear bed, sleep on evening one, sow, water, sell, then
+existing objectives. Skip completed steps, offer fishing when out of season and keep unfinished
+tidying in the Log. Day-one planting can harvest on day 5. No need to wait for morning.
+
+#### Tobi's catalogue and growth
+
+Use the Slipway's existing discounts, missing-material purchase and one paid job at a time.
+Prices below are coins before discounts, followed by materials and nights. No new currency.
+The first four repairs are available after uncovering. The galley is the first suggested paid
+room repair. The player may still prioritize the engine.
+
+| Work | Price · nights | Gate, visible reward and purpose |
+|---|---|---|
+| Galley | 150 + 6 driftwood · 1 | Boards come off, copper pans and a warm stove appear. Cook and decorate upstairs. |
+| Engine | 250 + 4 driftwood + 3 kelp · 1 | Steady exhaust and travel beyond the Shallows. Keep Tidal and fish hold gear separate. |
+| Hull | 350 + 10 driftwood · 1 | Dry seams, repair ceiling rises from 70 to 100. Keep patching. |
+| Mast | 200 + 4 scales + 1 sea glass · 1 | Light the string from mast to clock. |
+| Greenhouse wicks | 260 + 2 driftwood · 1 | After first harvest sale. Blue capillary strips draw water at dawn for the six beds only. Optional relief for travelling, no roof sprinkler. |
+| Pet Corner | 450 + 8 driftwood + 3 kelp · 1 | Galley and four Tobi hearts. A third berth in the workshop immediately. Its own room is a free layout choice once an end exists. Never double capacity. |
+| Restored · weeks 1–2 | Free · 0 | Galley open, all beds cleared and mast lit. Wash the siding and unlock Sunset, Bay and Plum presets. Hull and engine still show their actual condition. |
+| Pump · late Spring | 360 + 6 driftwood + 2 scrap · 1 | Beacon One and repaired hull. Open the hatch and a dry corridor with one lit bay. Choose Storage or Aquarium and which side lights first. |
+| Second hold bay | 480 + 8 driftwood + 2 sea glass · 1 | After pump. Light the opposite window and keep both functions. Unlock underwater swaps. |
+| First end · aim for Summer | 950 + 12 driftwood + 4 scrap · 2 | Beacon One and patched engine. Choose bow or stern, deck or upper frame, and one eligible room. Unlock above-water swaps and three matching accents per room. |
+| Other end · aim for Autumn | 1,550 + 18 driftwood + 6 scrap + 2 sea glass · 2 | First end complete. Another room and two roof profiles × two chimney shapes. Stern always adds a mooring cleat and smoker ledge, even if built first. |
+| Third hold bay | 780 + 10 driftwood + 4 scrap · 2 | Two dry bays and either end. Fit under the stern if present, otherwise the bow. Add the sea bedroom option to the hold catalogue. |
+
+Season labels are savings goals. Independent end and pump branches avoid a mandatory expensive
+sequence. Pricing by number of ends avoids a cheaper preferred side. The lab's instant removal
+would strand people and crops, so purchased space stays. Refit a template free at the harbor.
+In 0.9 supply a basic stern tie even without a wing so the farm can always travel.
+
+**Build** opens from Menu or Tobi. Pause, fit the whole hull and use a bottom sheet in portrait,
+side sheet on wide screens. Repair / Grow / Rooms / Paint reveal only available tools and the
+next locked step. Show one suggested job, reason, total, shortages, sources, nights and a day/night
+preview. Tap frame then destination or use arrows, Tab, Enter and Escape. Preview anywhere at
+rest. Confirm paid work at Lantern Harbor, recheck the quote, debit once, show scaffolding without
+blocking use, finish at dawn even away. Show the change in the day summary and focus it once.
+Cancel leaves coins, camera, position and layout untouched. No second queue. Use the same quote and job ID at the damaged object and at Tobi.
+
+Free swaps stay within the same layer. Lock Grandpa's cabin and the boarded galley. Keep one
+of each inherited room. Always offer Bedroom and Porch for the ends. Only extra frames can change purpose from the unlocked list, one of each
+purpose. Remember the contents of inactive rooms by room ID, accessible in Build for retrieval.
+Keep the berth active, return pets to the workshop and reset a displaced wake point to Grandpa's
+bed. Never hide active production or stored stock behind a future purpose change. Preview conflicts
+before applying. Relocate the player to the same door or the central deck and clear old routes.
+
+#### Rooms and later boundaries
+
+| Place | Available in 0.7.4 | Future use and reason to reserve space |
+|---|---|---|
+| Four inherited | Grandpa's cabin for sleep and notes, galley for meals, greenhouse for seasonal crops, workshop for crafts and sitting area | Furnace in 0.8. In 0.9 allow special off-season crops without deleting current crops. Keep the raft as the expansion. |
+| Either end | Bedroom sets a preferred wake point. Pet Corner gathers companions and their existing care controls. Porch is the lab's open frame with direct deck fishing and a view of the catch list. | Keep the stern ledge outside the room so future smoker access survives a swap. |
+| Hold | Storage sorts existing Bag stock by use and shows affordable recipes. Aquarium displays up to three species already caught from the collection record, consuming no fish. Sea bedroom sets a wake point beside passing fish. | Distinct choices without an early chest economy or duplicate fish. Test whether Storage saves taps. |
+| Reserved hold purposes | No empty menu entries | Preserving room in 0.9 for the jar, cheese and juice presses and ripening. Dive room in 0.10 for pen and dive-site access. Provide a permanent corridor hatch then, so room choice cannot block diving. |
+
+Ten playable purposes now, twelve including the two reserved. Propose one more in 0.7.7,
+a **chart room** to pin a Journal destination and compare its route with remaining fuel before
+sailing. Defer a study or music room until reading or playing has a distinct action. This limits
+duplicate menus. Reserve galley edges for churn and oil press, workshop racks for soap pot,
+spinning wheel, loom, seed maker and pearl polisher. Drying rack and composter go on the raft.
+Follow Artisan goods for all 13 machines. No machines in this release.
+
+Later Tobi estimates, subject to their own simulations, all two nights. Copper, Iron, Silver and
+Gold Refits after the previous engine tier and corresponding metal cost 2,000 / 4,000 / 8,000 /
+16,000 plus five matching bars each. Bundle speed, hull, visible metalwork and a convenience
+(try batch cooking, larger fish storage, chart range, then cheaper fuel). In 0.9 fit the preserving
+room for 900 + 8 driftwood + 3 scrap bars, in 0.10 the dive room for 1,200 + 4 Iron bars, each
+once per purpose. In 0.11.1 add a narrow left or right loft with one room for 6,000 + 40 driftwood
++ 8 Iron bars and free decorating. No fourth floor. Full Style and shared job board stay in 0.9.
+
+#### The field and the money
+
+On day 12 or later, show a half-sunk raft at the Slipway and a persistent invitation at Tobi's
+service entry. No sale or hearts required. In a short optional scene Tobi shows Wren's old knot,
+the player pulls the torn net clear and Tobi braces the float. Tap or press Enter to secure it.
+Free, immediate, independent of paid work. Resume after closing. Only completion reveals the
+moored field, six ready plots and eighteen covered, using today's Garden at rest near Lantern
+Harbor. No raft targets, growth, tips or watering before receipt. Keep selling and buying seeds
+available independently of raft ownership. Reserve the tree, travelling sections, animals and
+three layers for 0.9–0.10.
+
+| 84-day model, three styles × seeds 31, 47, 83 | Harvest | Engine | Water aid | Beacon One |
+|---|---|---|---|---|
+| 0.7.3 baseline | 6 | 6 | 7–12 | 8–16 |
+| Four beds, day 12 field, 260 wicks | 6 | 6 | 7–15 | 8–18 |
+| Six fixed beds, day 12 field, 260 wicks | 6 | 6 | 7–12 | 8–15 |
+| Eight beds, day 12 field, 260 wicks | 6 | 6 | 7–12 | 8–15 |
+| Six beds, field delayed to day 15 or skipped | 6 | 6 | 7–12 | 8–15 |
+
+Measured with `npm run sim:economy` and temporary copies. Cap each style's usual 8/2/5 plots
+until receipt, allow one job per night, retain day-two sowing and first-sale watering purchase.
+Four beds miss the ±3-day watering limit. Eight would already satisfy the busiest simulated farmer. Six
+beds leave a reason to visit Tobi. Seed 31 farmer finishes with 7,205 coins versus 7,195 before,
+6,534 without the field. Spring closing cash across proposed runs is 930–2,464 **before**
+optional hull, lights and growth. The model assumes daily fishing and gathering. Verify actual
+affordability, travel, extra purchases and a slow player separately before tuning. Keep seasons,
+compost, grades, regrowth, moss protection, rain through the vent and dry-day pauses.
+
+#### Walking, looking and listening
+
+| Decision | Implementation and risk check |
+|---|---|
+| One physical boat | Use sea coordinates with local water 0 at world 252. Frames 96 × 84, feet −28/−118/+98, centres ±57 and ±153, hull −158…178 plus 96 per end. A single transform and inverse drive art, hits, effects, pets and HD helpers. Keep dock, source and ring distances measured from the existing origin so growth cannot shorten voyages. |
+| Harbor and sea | At x470 even the base bow reaches 648 past the old raft start 628. Moor beyond the longest docked bow at x768, in a separate depth layer. Preserve access through Garden when obscured. Check the log at 715, NPCs, fog, shore return and sailing past the field. No boat on promenade. Helm fits mast to keel with 15% horizontal margin each side and forward look, using HUD-safe width and height. Keep water below the keel. |
+| Cameras | Explore follows feet across roughly 160 units. Room fits a 100 × 90 box with the world dimmed behind it. Build fits the complete silhouette. Whole boat / 0 restores overview, tap destination to return. Pinch, wheel, +/− around focus, drag to inspect. Remember bounded zoom per distance on device. Cancel taps after 8 CSS px, pinch or capture loss. Reserve 44 CSS px targets, offer a named chooser on overlap. Respect handedness, text size, Minimal, ring and rotation. |
+| Feet and helm | Tap ground to walk or a thing to route, climb, open and use once. Arrows/WASD, E for door or helm, Space/Enter nearest use, G secondary, Q decorate, M chart. Use a focusable target list for distant objects. The wheel enters steering, a deck tap or E stops and walks. Release stops thrust, settle to zero before walking. No lever on foot including promenade and Gullrest. |
+| Action priority | Keep `actions()` authoritative. Filter visible action buttons to unanchored actions such as Cast, Dock and tow. Give shore exits, Pip, mail, people, events and gathering real targets ahead of general taps. Preserve hold/release, tap alternative, fishing and Dock confirmation. Cast from deck at rest even at harbor. Keep Board access via a gangway and keyboard. |
+| Movement | Reuse Kettle routing and motion poses, walk 58, climb 52 units/s, steps ≤1/120 s. Door 0.5 s, harvest 0.8, water 1.0. Queue latest destination through a climb. Revalidate on arrival and commit once through plotTap or existing handler. Keep large Garden controls and bulk care. No jump or swimming required. Central ladder and dry corridor only. Return any out-of-bounds actor to deck for free. No ocean exit until 0.10. |
+| Readability and cost | Keep NPC kit measurements. Compute player headTop from the new pose including hair (about 42, old fallback 35), project the bubble gap into screen space, clamp above HUD edges and draw last, never reflected. Cache textured modules by wear, light, palette, fittings, debris and garden version. Stamp one pose twice, mask reflections around the hold. Cap live lights and fish, leave centre paths clear, hide covered roofs and add supports automatically. |
+| Sound and guidance | Retain harbor and sea music. Muffle waves indoors, add a low glass-and-plucked-string hold variation, vent squeak, brush, ladder, door, water, pump and completion pair of notes. Honor volume and CALM/MO with instant camera, still water effects and no sway. Owner checks sound. First-use tips for travel, zoom, beds, Build, swaps, hatch and raft. Audit Wren, MARISOL_MEET, TUT, REST, objectives, tips, help, Bag, shops, rain, day summary and control prompts. Use WRITING and character sheets before dialogue. |
+
+**Depth.** Keep 7 profiles, 13 fish, 16 cooking, 36 furniture and 0 festivals. Reach 21 workbench
+recipes from 17 by giving four existing pieces repair-themed recipes after clearing the net.
+Tea table takes 6 driftwood + 2 scrap, Brass clock 3 scrap + 1 glass, Star chart 3 scales +
+2 glass, Moss armchair 8 driftwood + 6 moss. Keep price, Comfort and shop availability.
+Check material value, item web (three uses) and resale. No new inventory IDs.
+
+#### Save contract
+
+- Branch on the raw save **before** merging defaults. Keep the old cabin and voyage keys untouched
+  behind the switch during development. Copy to isolated preview keys once, including autosaves and
+  imports. At release back up each original before its first write, validate the converted copy and
+  commit atomically per voyage. On quota or validation failure leave the source intact and offer export.
+- Add `S.kettle` with schema 1, end templates, dry bays, purpose by frame, unlocked fittings,
+  palette, accents, roof, chimney, preferred bed, display species, vent, raft stage (hidden, offered,
+  braced, moored) and last safe room/floor/x. Save stable IDs, never route, draft or transient pose.
+  Restore shore first, otherwise clamp to a reachable floor. Keep `leg.pend` as job ID with nights
+  left and selected template alongside it. Old paid jobs have one night left. Never charge twice.
+- New voyages start hidden. Every pre-schema voyage keeps its raft as moored, even untouched.
+  Preserve pre-0.4 restored grants. Keep all 24 cells in order. Copy four pots intact to beds 0–3,
+  including dead, moss, wet, age, regrowth and fertilizer flags. Add two empty beds for old players.
+  Open the vent for live gardens Derive paint access from remaining dead beds and completed repairs. Convert owned or pending coil to wicks at no cost and retain
+  first-sale status. Preserve partial cleanup, notes, debris, jobs, pet capacity and guide completion.
+- Keep all eleven slot IDs, owned inventory and wallpapers. Map b_* and bed to Grandpa's cabin,
+  l_* and living to the workshop sitting area, u_* and upper to the galley. Move anchors with rooms.
+  Compare Comfort, tier and max energy exactly. Do not count stored decor twice.
+- Validate legacy HD1 lengths (4/24) before conversion and schema 1 (6/24) after. Check enums,
+  placement uniqueness, layer, bounds, paid jobs and receipt consistency. Reject corrupt imports
+  before confirmation. Keep importId protection, three voyages and device preferences. Repeat
+  load/export/import without new gifts or replaying the scene.
+
+#### Build order and gates
+
+| Part | Deliverable | Required checks in addition to new UI coverage |
+|---|---|---|
+| A | Isolated flag, frame graph, cache and camera | 00, 05, 06, 17, 22. Route every frame and invert taps at zoom extremes, compare day/night combinations and flag-off baseline. |
+| B | Four worn rooms, movement, first night, garden, safe conversion | 01–04, 10, 11, 15, 24. Test early sleep plus all five finds, six clear/plant/water cycles, seasons, partial and full saves, owned and pending coil. |
+| C · midway | Sailing and shore links, deck life, repairs, first paint and pump with both choices | 05–09, 12–14, 16–23, 25–27. Check twins' sticker, pets, Pip, mail, scrape, cooking, crafting, decor, fishing, tow, dock and keyboard. Offer a separate phone preview with fresh and funded test voyages. |
+| D | Both ends, full Build, remaining bays, recipes, Tobi handover | 02–04, 10, 14–16, 24. Test both orders, cancelled previews, blocked swaps, two dawns, reload during scene, no early field, missed invitation and legacy field. Run economy with actual costs and optional jobs. |
+| E | Switch default only after parity, polish sound, guide and performance | Full suite, format and diff checks, simulator, old and new HD1 round trips, release docs and owner release decision. |
+
+Keep the legacy suite on the old path until cutover. Run migrated tests on the new path as each
+feature lands. Never remove, skip or weaken coverage. At each checkpoint
+run focused tests then the full suite. Compare before/after at 390×844, 844×390 and PC, plus
+360×640 overlap checks. Run test:perf after visuals with unchanged ceilings (harbor 2,400,
+sea 2,200, Mesas/Flats 2,500, Room 3,800, dive 1,200). Add maximum hull in rain at night,
+moving, zoom and reflections. Profile frame intervals and cache spikes on a mid-range phone
+against 60 fps. Browser call counts cannot certify that target. Update HANDOFF and push the
+work branch after each part. Stop for Ardy at spec and midway. No main push without permission.
 
 ## Ship building
 
-How she grows is now [One Kettle](#one-kettle-decided-12-december-2026); the stages below are the
-older plan and are folded into its templates in the 0.7.4 spec. The Kettle grows at Tobi's slipway,
-a little and never into a giant; the homestead grows beside her
-as raft sections (see `homestead.md`). **Decided:** at most three floors
-plus a usable roof, each narrower than the one below; the leftover roof of each floor becomes a terrace
-for pots. A fourth floor would force the camera back and shrink everything on a phone. The third floor
-gets a phone mock-up, upright and sideways, before it is built.
-
-| Stage | Looks like | Usually |
-|---|---|---|
-| Inherited | Four worn rooms, the galley boarded up, the greenhouse dull, the hold flooded (One Kettle) | Day 1 |
-| Restored | Floor two open, roof garden alive, mast lamps lit | Spring |
-| Stern deck | A little longer: room for the smoker and an outdoor workbench | Summer |
-| Loft (floor three) | A small loft or wheelhouse plus a terrace of pots | Late Autumn |
-| Preserving room | Now a room of the hold (One Kettle) | With the hold |
-| Roof glasshouse | 12 pots safe from season change | Year two |
+Follow the [growth catalogue](#tobis-catalogue-and-growth). The upper and lower core share a
+footprint. Each end adds one framed place with automatic supports or an exposed roof terrace.
+Keep the third floor narrower and mock it up in both phone orientations before building it.
+The hold follows the hull. The raft grows to the left from the stern in 0.9.
 
 Upgrade tracks (folded into the four places above, 8 December 2026): engine and hull plating are the
 Refits; rod and line, lamp, sonar and bag space are gear from shops; crane and the Teacup's salvage drill (0.12) and nets
@@ -255,9 +401,7 @@ and anchor (catch while idle, 0.9) are Tobi's jobs; the wind sail is a craft.
 
 What motivates most in Stardew is seeing progress: the farm grows bigger and tidier, the house gets
 lovelier, the barns fill with animals. In Halcyon Drift the Kettle is the farmhouse, so she and her
-homestead must visibly change at every stage, inside and out. Today this works well in the opening
-(the wrecked Kettle and the overgrown raft become clean and alive) and then stops; this section keeps
-it going to the end.
+homestead must visibly change at every stage, inside and out. The first clear greenhouse pane starts that change. Tobi's field follows in week two or later.
 
 **Rules**
 
@@ -278,15 +422,16 @@ it going to the end.
 
 | Stage | Outside | Inside | When |
 |---|---|---|---|
-| Inherited | Peeling paint, cracked windows, holed planks | Dark, dusty, broken furniture | In the game |
-| Restored | Fresh paint, mast lamps lit, roof garden alive | Clean and warm, oil lamps | In the game |
+| Inherited | Peeling paint, dull panes, boarded galley | Dust, dry beds, flooded porthole, usable bed and bench | Day 1 |
+| Restored | Chosen paint, glowing mast, green panes | Working stove, tidy shelves as each pile goes | Spring |
+| Dry hold | Lit portholes one at a time | Clear walkway, chosen rooms | After pumping |
+| Bow and stern | Longer silhouette, mooring cleat at stern | One furnished frame per end | Either order |
 | Copper Refit | Copper trim, a tidy chimney, round portholes | A copper stove in the galley, a tool rack | 0.8 (cave floors 1–10) |
-| Stern deck (Build catalogue) | A longer stern; the engine turning in view | An outdoor workbench and the smoker | 0.9 |
+| Stern fittings | Raft tied alongside | Smoker on the open ledge | 0.9 |
 | Iron Refit | Iron-banded hull, lantern brackets | A workshop corner with a wall chart | 0.10 (floors 11–20) |
-| Loft (Build catalogue) | The third floor with its terrace of pots | The room the player chose | 0.11.1 |
+| Loft (Build catalogue) | A narrow third floor with a terrace | The room the player chose | 0.11.1 |
 | Silver Refit | Stained glass, silver railings | A wheelhouse with a round sonar and a telescope | 0.12 (floors 21–30) |
 | Gold Refit | Route lights glowing along the hull, Wayfin motifs | Lamps shaped like fish, a Wayfin mobile | 0.13 to 0.14 |
-| Year two | The roof glasshouse | | After 1.0 |
 
 The four metal stages are the **Refits** (Four places to upgrade, above): at Tobi's job board once that
 metal is in reach, each with a new engine, a tougher hull, the new look and one small gain decided in
@@ -305,7 +450,7 @@ logbook-paper look:
 
 1. **Paint:** hull, stripe, cabin walls, roof and trim.
 2. **Parts:** window shapes, door, railings, chimney, flag.
-3. **Deck and roof:** lamps, pots, barrels, life rings and decorations in set slots.
+3. **Deck and roof:** lamps, barrels, life rings and decorations in set slots.
 4. **Name plate:** the lettering of "The Kettle".
 
 - **Colour swatches, not RGB sliders:** 12 to 16 colours per part, chosen to sit well with the pastel
@@ -323,8 +468,9 @@ logbook-paper look:
 
 | Stage | What you see | When |
 |---|---|---|
-| Start | Old crates, dry soil, piled driftwood (the raft today) | In the game |
-| Clean | Neat wooden beds, plank paths between rows | 0.7.1 (raft and roof pots) |
+| Start | Clouded greenhouse panes and dry beds | Day 1 |
+| Clean | Clear panes, wet soil, shoots and optional blue wicks | First Spring |
+| Field | Half-sunk raft raised into six open plots and eighteen to clear | From day 12 |
 | Tended | Copper sprinklers that visibly sprinkle, scarecrows, rope fences | 0.9 |
 | Lovely | Coral-stone beds, lamps strung over the rows, flowers along the edges, little bridges between sections | 0.11.1 to 0.12 |
 | Peak | The glasshouse shining; coral trees in fruit; glowing crops lit at night | 0.13 to year two |
@@ -364,9 +510,9 @@ pens glowing softly from below. From the surface you can tell the homestead is t
 
 ## Rooms and decor
 
-Going through the cabin door opens a dedicated interior view. The view shows both floors of the
-Kettle; you walk between them, cook, sleep and arrange furniture on a side-view grid. Rooms have purposes (galley, bedroom, living room, study, aquarium). Customise
-wallpaper, floor, windows, lighting, and later the outside: paint, trim, flag, lamps, terrace pots.
+In the [One Kettle proposal](#074-one-kettle-spec), walking through a door brings the Room camera
+closer. Nearby walls dim and waves soften. Tap the door to leave. Keep wallpaper and furniture
+on stable slots until free decorating in 0.11.1. Test bed, exit and ladder discovery on small phones.
 
 In the game now (`tier()` in `js/11-cabin.js`):
 
@@ -383,16 +529,6 @@ effects (Build catalogue); a set bonus (4 matching pieces of one town's style do
 town's own style (Coralcourt glass, Fernwick cloth), festivals, gifts and rewards, and crafting; about
 150 pieces by 1.0 (Depth plan).
 
-**From 0.7.4 (One Kettle, above):** rooms are entered in the same world with the Room camera; the
-separate interior view below is replaced once the new Kettle is ready.
-
-**Interior presentation (0.5.3).** The door switches to an interior camera, with warm lighting,
-quieter waves, and the view outside contained within windows. The bedroom, galley, and workshop
-keep their relative positions so the ladder and decoration slots stay easy to locate. The door in
-the workshop leads outside, alongside the Go out button. Reduce motion removes the door fade.
-Playtest how easily people find the exit, bed, and ladder on a small phone before trying a tighter
-room-by-room camera.
-
 ## Boat upkeep (built in 0.4)
 
 A few small things grow on the Kettle overnight. Clearing them takes a tap each and gives materials;
@@ -401,7 +537,7 @@ leaving them costs only a little.
 | Grows overnight | Where | Clear it for | Left alone |
 |---|---|---|---|
 | Barnacles | Hull | Shells | Many of them slow the boat a little |
-| Moss | Deck and roof | Moss, for compost | Can cover a roof pot until cleared |
+| Moss | Deck and roof | Moss, for compost | Can cover a greenhouse bed until cleared |
 | Snagged driftwood | Anchor chain and raft | Driftwood | Nothing; a bonus |
 | Seabird droppings | Roof | Guano, a fertilizer | Nothing; a bonus |
 

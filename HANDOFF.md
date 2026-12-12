@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: the direction is approved and tried in labs, the spec comes next).
+**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: spec proposed on the work branch, awaiting Ardy).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,13 +100,20 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle, the foundation (direction approved by the owner, 12 December 2026; spec not
-yet written).** The owner wants the Kettle explored like Spiritfarer's boat, in our own style: one
-world with decks, ladders and doors; fixed places with free rooms; growth templates; curated colours;
-the hold as an underwater floor; Build, Explore and Room cameras with free zoom. The raft becomes the
-farm and ranch in the same system. Read `docs/design/building.md` (One Kettle),
-`docs/design/homestead.md` (The raft) and the Decision log of 12 December 2026. The roof garden spec
-(11 December) is paused.
+**0.7.4 One Kettle · stop for approval.** Work on `work/0.7.4-one-kettle` from `2d770c6`.
+[Proposed spec and gates](docs/design/building.md#074-one-kettle-spec). Direction approved,
+spec pending. No game, tests, release or main changes. After explicit approval record decisions,
+then start A behind an isolated switch. Preserve the old cabin and saves. Each part needs focused
+and full tests, perf for visuals, before/after phone and PC shots, a short Indonesian update,
+HANDOFF and commit/push to the work branch. Stop after C for Ardy's phone playtest. Prefer an
+isolated branch preview with separate saves. Pages serves main only. Ask before touching main.
+
+Chromium 390×844 via local HTTP checked the Kettle lab (three hold bays, Plum, night, overview,
+walk to Aquarium) and motion lab (tap harvest, water with Reduce motion). No physical phone or
+integrated performance measurement yet. Baseline `npm run sim:economy` passed. Temporary copies
+tested the proposed six beds, 260-coin wicks and day 12 raft. See the spec for assumptions and
+results. Reproduce these in the tracked simulator during implementation. No full suite for this
+documentation checkpoint.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
@@ -118,17 +125,10 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
   snail and rabbit, one waterline place and one wide underwater pen per section. The design of all
   three layers is settled. The raft itself is 0.9 and 0.10, not 0.7.4.
 
-Decided later the same day for the 0.7.4 spec (`docs/design/building.md`, One Kettle, "Decided for
-the 0.7.4 spec"): the inherited Kettle has four rooms (Grandpa's cabin, galley, greenhouse, workshop)
-and a flooded hold; the greenhouse is the first garden and the roof pots and sprinkler are dropped;
-Tobi hands over Grandpa's raft around week 2 or 3; tap to walk and use on foot, the lever for sailing;
-customization opens in steps. The smartest AI designs the full upgrade system and the inherited
-Kettle in detail in the spec, from a draft growth ladder. The raft lab's round two is on `main`
-(`b472038`). The prompt for the spec was given to the owner.
-
-Next steps: write the 0.7.4 spec (open points in building.md, One Kettle, "Open for the 0.7.4
-spec"); build it in parts behind a switch, keeping the old cabin until the
-new one is ready; the owner plays it midway.
+Owner decisions on 12 December are in One Kettle and the Decision log. The owner's four worn
+rooms, usable bed, greenhouse first, delayed raft, tap controls and gradual customization stand.
+Use the proposed spec for the new economy and migration. Older release notes below describe the
+live game.
 
 **0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`
 (Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
