@@ -505,7 +505,7 @@ const MOT_lab = (() => {
   }
 
   function strideLength() {
-    return 11.65 + 0.9 * sin(p.phase * 0.31) + 0.42 * sin(p.phase * 0.74);
+    return 13.6 + 0.9 * sin(p.phase * 0.31) + 0.42 * sin(p.phase * 0.74);
   }
   function pose() {
     const s = p.state,
@@ -539,7 +539,7 @@ const MOT_lab = (() => {
     const armPower = jog * (0.92 + 0.12 * sin(time * 2.7) + 0.08 * rhythm + 0.18 * (jog - abs(p.lag)));
     const compression = 0.51 + 0.47 * push;
     const lean =
-      (calm ? 0.035 : 0.074) * jog +
+      (calm ? 0.035 : 0.115) * jog +
       0.245 * brace +
       drive * (0.07 + 0.09 * tuck + 0.24 * drop) +
       sway * (0.028 * jog * rhythm + 0.08 * (jog - p.lag * p.dir));
@@ -560,7 +560,11 @@ const MOT_lab = (() => {
       pushOff,
       arms,
       shoulder: swing * armPower,
-      counter: calm ? 0 : -lean * 0.7 + 0.025 * jog * sin(time * 3.1),
+      // A small nod on each step, so the head carries the rhythm of the walk.
+      counter: calm ? 0 : -lean * 0.7 + 0.025 * jog * sin(time * 3.1) + 0.035 * jog * sin(2 * p.phase),
+      // Stretch on the way up, squash while loading and landing, a soft bob while walking (1 = no change).
+      stretch: calm ? 1 : clamp(1 + 0.08 * rise - 0.075 * brace + 0.018 * jog * cos(2 * p.phase), 0.9, 1.1),
+      climbH: s === 'climb' ? -p.y : 0,
       jog,
       brace,
       drive,
@@ -662,15 +666,23 @@ const MOT_lab = (() => {
     c.stroke();
     c.restore();
   }
+  // Height (world units above the feet) of a hand or foot on the ladder. Rungs are 8 apart.
+  // For three quarters of each rung it holds still in the world while the body rises past it,
+  // then it lets go and moves up to the next rung; off shifts the two hands half a rung apart.
+  function grip(height, off, base) {
+    const s = height / 8 + off,
+      f = s - Math.floor(s);
+    return base + 8 * (1 - f) + (f > 0.75 ? smooth((f - 0.75) / 0.25) * 8 : 0);
+  }
   // Climbing is seen from behind: hands take the rails in turn, the opposite foot steps up.
   function drawClimber(c, m, k) {
     const L = 'rgba(46,34,70,.85)',
       r = m.reach,
       hy = -23.6;
     for (const i of [-1, 1]) {
-      const lift = 2.4 - 2.4 * i * r,
-        fx = i * 2.3,
-        fy = -lift,
+      // A foot moves together with the opposite hand.
+      const fx = i * 2.3,
+        fy = -grip(m.climbH, i < 0 ? 0 : 0.5, -2) / 1.36,
         hipY = -9.4;
       hose(c, [i * 1.5, hipY, i * 3.4, (hipY + fy) / 2 - 0.4, fx, fy], 2.9, i < 0 ? k.denimS : k.denim, L);
       box(c, fx - 1.6, fy - 0.8, 3.2, 2.1, k.boot, 0.9);
@@ -732,9 +744,8 @@ const MOT_lab = (() => {
     c.strokeStyle = L;
     // arms reach up to the rails, elbows out; the higher hand is the one that just took a new rung
     for (const i of [-1, 1]) {
-      const up = i * r,
-        hx = i * 3.9,
-        handY = -23 - 3.6 * up,
+      const hx = i * 3.9,
+        handY = -grip(m.climbH, i > 0 ? 0 : 0.5, 33) / 1.36,
         sx = i * 3.6,
         sy = -16.9;
       armHose(c, sx, sy, i * 5.4, (sy + handY) / 2 + 0.6, hx, handY, i > 0 ? k.shirt : k.shirtS, k.skin);
@@ -814,6 +825,8 @@ const MOT_lab = (() => {
     }
     c.translate(m.hip, -9 + sink);
     c.rotate(m.bend + m.lean);
+    // Scale about the hips; the width moves the other way so the body keeps its volume.
+    c.scale(1 + (1 - m.stretch) * 0.6, m.stretch);
     c.translate(0, 9);
     function arm(i) {
       const limb = m.arms[i > 0 ? 1 : 0];
@@ -1372,7 +1385,7 @@ const MOT_lab = (() => {
     }
     c.restore();
     const goal = route.filter(a => a.s === 'walk').at(-1);
-    if (goal && route.length === 1) {
+    if (goal && route.length === 1 && !['climb', 'cross', 'board'].includes(p.state)) {
       fillOval(c, goal.x, p.y - 2, 4, 1.5, cream);
     }
     const hint =

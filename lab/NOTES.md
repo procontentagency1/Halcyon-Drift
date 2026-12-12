@@ -14,7 +14,9 @@ Buka motion.html bersama motion.js. Ketuk pot dua kali dengan jeda sampai geraka
 ## Badan lentur dan panjat
 
 - Paha dan betis, lengan atas dan lengan bawah memakai tulang yang sama, tapi digambar sebagai satu lengkungan (`hose`, `armHose`): garis tepi dulu, lalu warna, supaya sendi menekuk dan tidak terlihat seperti engsel boneka kayu. Lengan baju berakhir di manset lembut di siku.
-- Panjat dilihat dari belakang (`drawClimber`): tangan bergantian memegang rel tangga, kaki di sisi berlawanan naik, syal berayun. Tangan masih bergeser bersama badan, belum menempel di satu anak tangga.
+- Panjat dilihat dari belakang (`drawClimber`): tangan bergantian memegang rel tangga, kaki di sisi berlawanan naik, syal berayun.
+- Langkah rata-rata 13,6 u (dulu 11,65), condong saat jalan 0,115 rad, kepala mengangguk sedikit tiap langkah. Badan meregang saat naik dan memipih saat ancang-ancang dan mendarat (`stretch`, 0,9 sampai 1,1, diskalakan di pinggul dengan volume tetap). Kamera tidak ikut.
+- Saat panjat, tangan dan kaki memegang anak tangga (`grip`, jarak 8 u): diam di dunia selama tiga perempat siklus, lalu pindah ke anak tangga berikutnya; kaki bergerak bersama tangan di sisi berlawanan.
 - Belum diubah: dada dan celana kodok tetap terlihat dari depan saat berjalan.
 
 ## Biaya
