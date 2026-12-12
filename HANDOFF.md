@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 11 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 A living roof garden, spec approved).
+**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: the direction is approved and tried in labs, the spec comes next).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -63,7 +63,7 @@ A prompt to build the next version:
 - **Plans first, then one release per version.** Big ideas get a short plan with options, pros and
   risks, and a recommendation. Once agreed, each version gets a spec, then is built in parts that are
   internal checkpoints (tests green before the next part), and released once for the owner to play on
-  a phone. The owner plays midway only in 0.7.6 (the first quiet town on the ring), 0.8 (cave
+  a phone. The owner plays midway only in 0.7.4 (One Kettle), 0.7.6 (the first quiet town on the ring), 0.8 (cave
   prototype) and 0.9 (walkable homestead). Small fixes go into the next version unless they block play (decided 8 December
   2026; `docs/DESIGN.md`, One version, one release).
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
@@ -100,14 +100,27 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 A living roof garden (spec approved by the owner, 11 December 2026).**
-The owner found Grandpa's roof pots far too simple: a panel of buttons. Spec: `docs/design/homestead.md`
-(Roof garden spec). A **vertical garden** that uses the side view's strength: three tiers from sun to
-shade (roof, rail, eaves), crops cared for by hand (hold and walk to water), a light bonus for the
-right tier, rainwater that flows down from a barrel through drip lines (Tobi's sprinkler job becomes
-the barrel and roof line), boxes, coral beds and hanging baskets, this week's wish, quality, giant
-crops and a harmless gull. **One garden system for the whole Kettle:** care by hand, the panel as a
-helper. The raft's and the ranch's view is decided in the 0.9 spec, after the owner plays this.
+**0.7.4 One Kettle, the foundation (direction approved by the owner, 12 December 2026; spec not
+yet written).** The owner wants the Kettle explored like Spiritfarer's boat, in our own style: one
+world with decks, ladders and doors; fixed places with free rooms; growth templates; curated colours;
+the hold as an underwater floor; Build, Explore and Room cameras with free zoom. The raft becomes the
+farm and ranch in the same system. Read `docs/design/building.md` (One Kettle),
+`docs/design/homestead.md` (The raft) and the Decision log of 12 December 2026. The roof garden spec
+(11 December) is paused.
+
+The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
+- `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
+  happy with it for now.
+- `lab/kettle.html` (`lab/KETTLE-NOTES.md`): three rounds; the owner likes the design and mechanics.
+- `lab/raft.html` (`lab/RAFT-NOTES.md`): round one. The owner found it visually odd and the Puffhen far
+  too big. Round two follows the reshaped raft (a big and a small place on deck, one net pen per
+  section, a self-dressing waterline, animals to scale, buildings that grow); its prompt is written by
+  the AI for the owner to give to another model.
+
+Next steps: raft lab round two; then write the 0.7.4 spec (open points in building.md, One Kettle:
+the wrecked start in the new style, the Kettle's size and camera at the harbor and at sea, save
+migration, speech bubble height); build it in parts behind a switch, keeping the old cabin until the
+new one is ready; the owner plays it midway.
 
 **0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`
 (Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
@@ -189,10 +202,10 @@ The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwic
 aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
 existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
 
-The owner approved Arrange Garden for 0.9, and roaming coop yards, shared daily petting state and
-cabin access to underwater habitat panels for 0.10. Since 11 December 2026 crops and animals are cared
-for by hand in the world, and the panels (Tend, habitat) are helpers; the raft's and ranch's view is
-decided in the 0.9 spec.
+Since 12 December 2026 the raft is reshaped (`docs/design/homestead.md`, The raft): sections with a
+big and a small place on deck and one net pen, yards that grow with each coop upgrade, the hold's
+dive room for the underwater pens; Arrange Garden is on hold. Crops and animals are cared for by hand
+in the world, and the panels (Tend, habitat) are helpers.
 See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
 Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,
 housing capacity and Deep Caves progression still apply.
@@ -209,13 +222,13 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
 | 0.7.3 (released) | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| **0.7.4 (next)** | A living roof garden | A vertical garden in three tiers, care by hand, water flowing down from a barrel, boxes, beds and baskets, this week's wish, quality, giant crops ([spec](docs/design/homestead.md)) |
+| **0.7.4 (next)** | One Kettle, the foundation | The Kettle as one world to walk, fixed places with free rooms, growth templates, colours, the hold, three camera distances, the new character ([direction](docs/design/building.md#one-kettle-decided-12-december-2026)); played midway |
 | 0.7.5 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
-| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle, cared for by hand as on the roof (view decided in its spec), Arrange Garden, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
-| 0.10 | 3: the Ranch | Roaming coop yards, the cabin dive ladder and underwater habitat panels, cave floors 11–20 (Iron) |
+| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle in the One Kettle system (sections with a big and a small place and a net pen), cared for by hand, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
+| 0.10 | 3: the Ranch | Coops and barns with yards that grow visibly, the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
 | 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |

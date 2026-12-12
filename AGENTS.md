@@ -155,6 +155,8 @@ tests/                browser tests (Playwright); run with `npm test`
   27-gathering        0.7.3 hook pull, sickle sweep, coral stone, Gullrest Islet
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
+lab/                  standalone prototypes (not linked from the game): motion.html, kettle.html,
+                      raft.html, each with its notes (NOTES.md, KETTLE-NOTES.md, RAFT-NOTES.md)
 AGENTS.md             this file
 docs/DESIGN.md        the design's index: Vision to 1.0, build plan, where the details are
 docs/design/          the design per topic: world, harbor, homestead, building, sea, depth; decisions.md is the Decision log

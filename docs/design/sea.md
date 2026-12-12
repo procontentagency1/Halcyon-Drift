@@ -398,7 +398,7 @@ Kettle" button works at any time. The Teacup is lowered from the Kettle and come
 | Fish | **Never.** Fish come only from the rod, so diving never replaces fishing | Only with the rod, at deep shoals |
 | Limit | Depth only; no oxygen meter; uses energy; tired means a safe return to the Kettle | Hull, lamp, pressure; upgrades open each band |
 | Controls | Free in four directions, the same as the Teacup | Free in four directions |
-| When | From the Kettle in 0.10 (the cabin's dive ladder, which also reaches the homestead's underwater layer) | 0.8: free movement and a small seabed under the harbor; then each chapter adds its route's sites |
+| When | From the Kettle in 0.10 (the hold's dive room, `docs/design/building.md`, One Kettle, which also reaches the raft's underwater pens) | 0.8: free movement and a small seabed under the harbor; then each chapter adds its route's sites |
 
 One **Diving** skill covers both. The Teacup's claw arm is dropped: what it would grab is the diver's
 job. Each later chapter adds its route's sites and one key Teacup upgrade (a brighter lamp, the pressure

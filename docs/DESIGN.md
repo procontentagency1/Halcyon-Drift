@@ -296,14 +296,15 @@ or workbench can open the same personal upgrade goal. See
 
 ### Building your own place
 
-- **Free decorating** inside the Kettle on a snapping grid (floor and walls, move and turn), replacing
-  the fixed slots; a big-button edit mode on phones.
-- **Rooms with a purpose chosen by the player** on floors two and three (workshop, aquarium, small
-  glasshouse, pet room). Still at most three floors.
+- **One Kettle** (decided 12 December 2026, `docs/design/building.md`): a designed shape with framed
+  places whose rooms the player chooses and swaps, growth templates, the hold under water, and one
+  world walked with Build, Explore and Room cameras. Still at most three floors above water.
+- **Free decorating** inside the rooms on a snapping grid (floor and walls, move and turn); a
+  big-button edit mode on phones.
 - **Outside:** paint, sails, flags, lamps, a figurehead; the submarine too.
-- **The homestead aboard:** walk the raft sections lashed to the Kettle. Open the garden plan to tend
-  or arrange it. Animals roam beside the garden, and each building and underwater habitat has a
-  panel for care and harvest. See [Homestead](design/homestead.md).
+- **The homestead aboard:** walk the raft sections lashed to the Kettle, each with a big and a small
+  place on deck and a net pen below. Crops and animals are cared for by hand; each building and pen
+  also has a panel as a helper. See [Homestead](design/homestead.md).
 - **Harbor projects** chosen through Wren's logbook.
 
 ### Upgrading and building
@@ -438,14 +439,14 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); Mira's sanctuary moves to the Coral Mesas lagoon, and her house is redrawn there in the old harbor's look (moved from 0.6.1); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map; rumours at the night cook's stall | [Done (0.7.2, December 2026)](design/harbor.md#072-lantern-harbor-boardwalk-spec) |
 | 0.7.2.1 | A harbor worth walking: the promenade rebuilt on one level with the building kit, textured materials, open shopfronts and panels with a face (`docs/design/harbor.md`, 0.7.2.1 spec) | Done (0.7.2.1 to 0.7.2.3, December 2026): Marisol's shopfront and the terrace town, then one harbor in both views |
 | 0.7.3 | Hands-on gathering: played hook, sickle and scraper actions, coral stone and Gullrest Islet (`docs/design/homestead.md`, Hands-on gathering spec) (approved by the owner, 11 December 2026; the rows below were renumbered the same day) | Done (0.7.3, December 2026) |
-| 0.7.4 | A living roof garden: a vertical garden on the Kettle in three tiers from sun to shade (roof, rail, eaves), care by hand, rainwater that flows down through a barrel and drip lines, boxes, coral beds and hanging baskets, this week's wish, quality, giant crops and the gull (`docs/design/homestead.md`, Roof garden spec); the panel becomes a helper | Approved (11 December 2026) |
+| 0.7.4 | One Kettle, the foundation (changed 12 December 2026; the owner plays it midway): the Kettle rebuilt as one world to walk, with fixed places and free rooms, growth templates, curated colours, the hold as an underwater floor, the Build, Explore and Room cameras with free zoom, and the motion lab's character, ladders and doors (`docs/design/building.md`, One Kettle); built in parts behind a switch, the old cabin kept until the new one is ready. The roof garden spec is paused (`docs/design/homestead.md`) | Direction approved; spec next |
 | 0.7.5 | Year one complete, part 3: festivals (two a season, spread over the home waters), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
 | 0.7.6 | Chapter 1, Beacon Two (the owner also plays it midway: the first quiet town): the right arc of the ring to quiet Hush Atoll and its waking on Beacon Night, with Throttle Up; **Wren's logbook pages as the beacon supplies** (moved from 0.7.7, so Beacon Two is lit the way every later beacon is); the Wayfin calf and the first Beacon Night; the tidal cave with a whole shape; wrecks and rock pools; Wren's secret notes on the arc and his journal in fixed places; the sonar at Hush Atoll; beacon goals as short checklists; something on the horizon, no empty stretches, small stories at sea; climbable beacon towers that fill in the chart | Planned |
 | 0.7.7 | Chapter 1 continued: the Journal with four tabs (Today, Goals, Collections, Legends); the Moon Observatory at Moonglass Flats opens (the library and museum: Collections donations, Wren's writings) with its keeper; skill branches (with Turbo, the Sailing skill's unlock), the shipping crate, Memories; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the crow's nest (moved from 0.7.6), the view at anchor and the Kettle album | Planned |
 | 0.8 | Chapter 2, the Deep Caves: the Teacup (free in four directions; the harbor's dive site and its seabed; first Tidefolk glimpses), auto-aim combat, 10 floors, a boss, 2 weapons, 2 sea companions, Diving skill, the blacksmith and the material ladder (tools: the version's one new upgrade track), the first Kettle Refit (Copper), the Furnace; the blacksmith's character sheet | Planned |
-| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle, cared for by hand as on the roof (its view, from the side or the field from above, decided in this spec), tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.7: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.6, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
-| 0.10 | Chapter 3 continued, the Ranch: coops and roaming yards, the cabin dive ladder (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
-| 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): the Kettle's third floor, free decorating, chosen rooms | Planned |
+| 0.9 | Chapter 3, Homestead and Fernwick: Fernwick's and Hush Atoll's walkable dock streets, the walkable raft lashed to the Kettle in the same system as the Kettle (sections with a big and a small place and a net pen, `docs/design/homestead.md`, The raft), cared for by hand, tides and anchorages, coral trees, Farming skill, processing, chests, Tobi's job board, the Summer regatta; pet bonds and tricks; the Kettle Style screen (moved from 0.7.7: paint and flag, and the homestead's buildings with parts and deck decorations); dock streets built in tiers; Penny's catalogue (moved from 0.7.6, once a second town has shops); the Beacon Guild house opens with Vale | Planned |
+| 0.10 | Chapter 3 continued, the Ranch: coops and barns with yards that grow visibly, the hold's dive room (also used for diving at the dive sites: hand net, shells, pearls), underwater habitats and care panels, fish pens, the Autumn show; cave floors 11–20 and Iron | Planned |
+| 0.11.1 | Chapter 4, part 1, at home (split from 0.11 on 10 December 2026): the Kettle's third floor, free decorating, more rooms and templates (the room system itself comes in 0.7.4) | Planned |
 | 0.11.2 | Chapter 4, part 2, Coralcourt: Beacon Four, the Tidefolk child, Coralcourt's dock street, outside and character customising | Planned |
 | 0.12 | Chapter 5, Saltmarrow: Beacon Five, Saltmarrow's dock street, Juno, the crane and the Teacup's salvage drill, deeper caves, the midpoint | Planned |
 | 0.13 | Chapter 6, Kelp Cathedral: Beacon Six, the Tidefolk's walkway, Hum and the Tidefolk, their village under the sea, songs, the seabed farm | Planned |
@@ -458,7 +459,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 **One version, one release (decided 8 December 2026).** Each row is one release: built, tested, pushed and
 played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
 next part), not separate releases. The owner plays a version midway only in three places where a
-wrong feel is costly to fix late: the first quiet town on the ring (0.7.6), the cave prototype (0.8)
+wrong feel is costly to fix late: the One Kettle foundation (0.7.4, added 12 December 2026), the first quiet town on the ring (0.7.6), the cave prototype (0.8)
 and the walkable homestead (0.9). The Kettle's third floor and chosen rooms are their own release (0.11.1); harbor interiors were dropped on 10 December 2026. Small fixes go into the next version unless they block play; a fix that blocks play
 is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **19 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
 December 2026), so about 22 playtests in all.

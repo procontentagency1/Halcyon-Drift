@@ -472,3 +472,50 @@ grid: a vertical garden in three tiers from sun to shade, with rainwater flowing
 and drip lines. Care by hand with the panel as a helper is the principle for farming and ranching
 alike; the raft's and the ranch's view (all from the side, or the raft's field from above, with the
 underwater pens from the side) is decided in the 0.9 spec, after the owner has played the roof garden.
+
+**12 December 2026, by the owner:** the Kettle and the homestead are rebuilt as **One Kettle**, a home
+explored like Spiritfarer's boat, in the game's own cozy style (`docs/design/building.md`, One Kettle).
+Only some animation and mechanics come from Spiritfarer; the game stays a cozy life-sim paced like
+Stardew. Agreed in chat over several days and tried in three lab rounds (`lab/kettle.html`,
+`lab/KETTLE-NOTES.md`) and a motion lab (`lab/motion.html`, `lab/NOTES.md`):
+- **A fixed shape with free contents:** the Kettle's shape is designed, with framed places; the player
+  chooses what fills each place and can swap it. Growth goes in a few directions in any order, with
+  two or three designed templates per stage and part variants (roof, chimney), so every combination
+  fits. Rooms are about twice the character's height. At most three floors above water.
+- **The outside follows the function:** a room keeps its frame's size but shows its use outside: shape,
+  one hero detail, an accent colour, its own night light and a small hanging sign (no big wall labels).
+- **Curated colours:** hull, walls, trim and roof from a few preset palettes and swatches; room accents
+  adapt to them.
+- **Beauty rules:** one building grammar, a limited palette, the Kettle's silhouette always dominant,
+  automatic connectors, a clutter limit, uniform materials, capped night light, variants designed as a
+  set, and every change checked on a contact sheet of combinations.
+- **One world, three camera distances:** Build (the whole boat), Explore (close follow) and Room (the
+  room fills the screen) in the same world, not a separate cabin scene. Free pinch and wheel zoom that
+  is respected and remembered, with gentle automatic help and one quick way to see the whole boat.
+- **Moving aboard:** walk, ladders and doors with the motion lab's animation; the Kettle stops when not
+  steered; a jump may exist but is never required; falling in the sea is harmless.
+- **The Kettle is home:** Grandpa's cabin, galley, bedroom, workshop, a small greenhouse for special
+  crops and a pet corner (Pip, the cat, the dog). No farm animals aboard the Kettle.
+- **The hold** is an underwater floor with two or three places: aquarium, storage, a preserving room
+  (no alcohol), an underwater bedroom, and a dive room (later the way down to the raft's pens).
+- **Old plans are input, not limits:** where this direction improves on an older plan, the new one
+  wins and the documents follow.
+
+**12 December 2026, by the owner:** the **raft is the farm and ranch** and uses the same system as the
+Kettle (`docs/design/homestead.md`, The raft). It is lashed at the Kettle's stern (left) and grows to
+the left one section at a time, to four or five sections. Each section has the same designed shape:
+a big place and a small place on deck, one wide net pen underwater, and a waterline edge that dresses
+itself (floating pots, nets, salt pans) to match. This replaces the free layout of plots on the raft
+(8 December) and the lab's first grid of nine frames per section. It starts as Grandpa's neglected
+raft: an overgrown field, his old Sea peach tree and a torn net. Coops and barns sit in the big place
+with a fenced yard, and **grow visibly** with each upgrade (wider yard, a loft, more animals). Animals
+are drawn to scale (a Puffhen about a third of the character's height). Animals move live while
+seen; crops show their state; growth and produce come overnight; care is by hand, the panel a helper;
+nothing is punished. Honey jellyfish in a jelly bell stay the "bees" (no ordinary beehive). Plots
+inside the field stay fixed for now; arranging them is added later only if the owner misses it.
+
+**12 December 2026, by the owner:** 0.7.4 becomes the **One Kettle foundation** (the new Kettle,
+camera, movement, rooms and hold, built in parts behind a switch while the old cabin stays until the
+new one is ready; the owner plays it midway). The roof garden spec (11 December) is paused: its ideas
+are reused where the One Kettle and 0.9 specs place them. More templates and modules, the raft (0.9)
+and its animals (0.10) follow in their versions; festivals stay 0.7.5.

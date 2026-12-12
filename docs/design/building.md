@@ -119,8 +119,8 @@ study (a little faster XP from reading Wren's notes).
 
 | Build | Tiers and what they add | Cost (start) | Days | Opens |
 |---|---|---|---|---|
-| Grandpa's raft | 24 spots; lashed to the Kettle in the story | Free | 0 | 0.9 |
-| Raft section | More room; 4 or 5 sections at most | 5,000, then 10,000, then 20,000 coins, with driftwood and scrap bars | 2 | 0.9 |
+| Grandpa's raft | One section: an overgrown field, his old Sea peach tree and a torn net (`homestead.md`, The raft); lashed to the Kettle in the story | Free | 0 | 0.9 |
+| Raft section | One big and one small place on deck and one net pen; 4 or 5 sections at most | 5,000, then 10,000, then 20,000 coins, with driftwood and scrap bars | 2 | 0.9 |
 | Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
 | Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Golden puffhen, auto-feeder) | 2,400 → 6,000 → 12,000 coins, with driftwood and bars | 2 | 0.10 |
 | Kelp Barn | Small (Milk snail) → big → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 coins | 2 | 0.10 |
@@ -138,12 +138,61 @@ can), sprinklers, chests, machines.
 **Tools at the blacksmith** (away one night): Copper 1,200 coins, Iron 3,000, Silver
 6,000, Gold 15,000, each with 5 bars of that metal (Stardew: 2,000, 5,000, 10,000, 25,000).
 
-**Rules:** buildings on the homestead **move freely at no cost**, can be **painted** in a few palettes
+**Rules:** a place's contents on the Kettle and the raft **can be swapped at no cost** (One Kettle;
+`homestead.md`, The raft), buildings can be **painted** in a few palettes
 once built, and every tier looks different; build costs rise per section so growth is a choice.
+
+## One Kettle (decided 12 December 2026)
+
+The Kettle becomes a home explored like Spiritfarer's boat, in our own cozy look: one world where the
+player walks the decks, climbs ladders and goes through doors into rooms, and where building the
+Kettle is felt, not only bought (Decision log, 12 December 2026). Tried in `lab/kettle.html`
+(`lab/KETTLE-NOTES.md`, three rounds) and `lab/motion.html` (`lab/NOTES.md`). The 0.7.4 spec turns
+this into the game; the numbers below are the lab's and may be tuned there.
+
+**Shape: fixed places, free contents.**
+- The Kettle's shape is designed, with framed places: two floors above water, the hold below, and
+  growth at the bow and stern. Grandpa's cabin keeps its place (top left).
+- Growth goes in a few directions, in any order, with two or three designed templates per stage and
+  part variants (roof shapes, chimneys), so every combination fits. At most three floors above water.
+- A room is about twice the character's height (lab frame 96 × 84 units for a character of about 42),
+  with headroom, a hero detail and furniture at the sides, leaving the middle for the character.
+- Rooms can be swapped between places of the same kind (above water with above water, hold with hold).
+- **Rooms of the Kettle:** Grandpa's cabin, galley, bedroom, workshop, a small greenhouse for special
+  crops, a pet corner (Pip, the cat, the dog), a porch. No farm animals aboard (they live on the raft,
+  `homestead.md`, The raft).
+- **The hold** is an underwater floor with two or three places along the hull, joined by one walkway:
+  aquarium, storage, a preserving room (no alcohol), an underwater bedroom with fish at the window, and
+  a dive room (later the way down to the raft's pens and the dive sites).
+
+**Looks.**
+- The outside follows the function: same frame size, but each room shows its use through shape, one
+  hero detail, an accent colour, its own night light and a small hanging sign (no big wall labels).
+- Curated colours: hull, walls, trim and roof from preset palettes (the lab has three) and swatches;
+  room accents adapt. This feeds the Kettle Style screen below.
+- **Beauty rules:** one building grammar; a limited palette; the Kettle's silhouette always dominant;
+  automatic connectors (posts, beams, ladders, roofs that disappear under a room above); a clutter
+  limit; uniform materials; capped night light; variants designed as a set; every change checked on a
+  contact sheet of combinations, by day and night.
+
+**Camera and moving.**
+- One world, three distances: **Build** (the whole boat), **Explore** (close follow) and **Room** (the
+  room fills the screen; the world stays around it, dimmed). No separate cabin scene.
+- Free pinch, wheel and keyboard zoom, remembered per distance; the camera helps on its own (closer on
+  entering a room, wider in Build) and one control shows the whole boat again. Reduce motion makes
+  camera moves instant.
+- Walking, ladders and doors use the motion lab's character and animation. The Kettle stops when not
+  steered. A jump may exist but is never required; falling in the sea is harmless.
+
+**Open for the 0.7.4 spec:** the inherited (wrecked, tarped) start in the new style; the Kettle's size
+and camera at the harbor and at sea; save migration from today's cabin; the taller rooms against the
+speech bubble height (`headTop`); the hold's way into the water; costs and unlocks per stage.
 
 ## Ship building
 
-The Kettle grows at Tobi's slipway, a little and never into a giant; the homestead grows beside her
+How she grows is now [One Kettle](#one-kettle-decided-12-december-2026); the stages below are the
+older plan and are folded into its templates in the 0.7.4 spec. The Kettle grows at Tobi's slipway,
+a little and never into a giant; the homestead grows beside her
 as raft sections (see `homestead.md`). **Decided:** at most three floors
 plus a usable roof, each narrower than the one below; the leftover roof of each floor becomes a terrace
 for pots. A fourth floor would force the camera back and shrink everything on a phone. The third floor
@@ -300,6 +349,9 @@ effects (Build catalogue); a set bonus (4 matching pieces of one town's style do
 **Where furniture comes from:** Marisol's stock of four pieces that changes daily (like Robin's), each
 town's own style (Coralcourt glass, Fernwick cloth), festivals, gifts and rewards, and crafting; about
 150 pieces by 1.0 (Depth plan).
+
+**From 0.7.4 (One Kettle, above):** rooms are entered in the same world with the Room camera; the
+separate interior view below is replaced once the new Kettle is ready.
 
 **Interior presentation (0.5.3).** The door switches to an interior camera, with warm lighting,
 quieter waves, and the view outside contained within windows. The bedroom, galley, and workshop

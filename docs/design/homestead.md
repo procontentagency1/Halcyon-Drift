@@ -20,40 +20,73 @@ more crops and processing. Keep each plot's next action visible and show progres
 even when the plant is dry. Playtest the first radish harvest on a phone, then try ways to give
 players different reasons to grow a crop, such as a meal, a village request, or saving for an upgrade.
 
-### Land: the homestead aboard (decided 8 December 2026)
+### Land: the homestead aboard (decided 8 December 2026; the raft reshaped 12 December 2026)
 
 Farm and ranch travel with the Kettle. In chapter 3 Tobi lashes Grandpa Wren's garden raft to the
 Kettle ("now everything Wren had sails with you"); until then it stays moored at the harbor as it is
-in the game today, and the roof pots stay the first little garden.
+in the game today. **The Kettle is home, the raft is the farm and ranch** (Decision log, 12 December
+2026): no farm animals live aboard the Kettle; her small greenhouse grows only special crops.
+
+#### The raft (decided 12 December 2026)
+
+The raft uses the same system as the Kettle (`docs/design/building.md`, One Kettle): a designed shape
+with places, free contents, walked into and cared for by hand, the panel only a helper. It is lashed at
+the Kettle's stern (left) and grows to the left, one section at a time, to four or five sections.
 
 ```
- [section 3]    [section 2]    [section 1] ==[ KETTLE, at most 3 floors ]
- coop and yard   crops          crops          cabin, galley, workshop, storage
- ~~~~~~~~~~~~~~~~~~~~~~~ waterline ~~~~~~~~~~~~~~~~~~~~~~~
-  ray pen, oyster cages, kelp lines              (the underwater layer, 0.10)
+ [section 3]          [section 2]          [section 1: Grandpa's] == [ KETTLE ]
+ big place  small     big place  small     big place  small
+ ~~~~~~~~~~~ waterline edge: floating pots, nets, salt pan (automatic) ~~~~~~~~~~~
+ [   one net pen   ]  [   one net pen   ]  [   one net pen   ]
 ```
 
-- **Walk it like the cabin.** Step from the cabin onto the deck and raft in a zoomed side view.
-  Walk left or right to the garden or animal building and open its panel nearby. Close the panel
-  to return to the same spot. Pots, crops, pens and animals in the world show the same state as
-  their panels.
-- **Underwater layer** under the raft sections: kelp lines, oyster and pearl cages and pens for water
-  animals. The dive ladder is reached from a dry space inside the Kettle and opens with the underwater
-  layer in 0.10. The first dive requires no separate room purchase. A larger or adjacent dry room
-  remains a possible cabin expansion. Use the helmet and swim left or right between habitats. The
-  same ladder takes the player diving at the dive sites (0.10). The Teacup still goes to the deeper
-  seabed and the Deep Caves (`docs/design/sea.md`, Under the sea).
-- **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days) and laid
-  out freely (plots, coops, machines, chests, decorations). Grandpa's raft (24 spots in the game today)
-  is the first; a Glasshouse section, safe from season change, comes in year two. At most 4 or 5
-  sections, so the boat still reads well on a phone.
+**Every section has the same three layers and three choices:**
+
+| Layer | Places | What can go there |
+|---|---|---|
+| Deck | One big place | A **field** of beds; an **orchard** of two coral trees; the **Shell Coop** with a fenced yard; the **Kelp Barn** with a fenced yard |
+| Deck | One small place | One coral tree, a drying rack, a seat and decorations |
+| Waterline | The section's edge | Dresses itself to match the places above and below: floating herb pots beside a field, floats and a small fish net beside a pen, a salt pan on some sections. Tappable, never arranged |
+| Underwater | One wide net pen | **Wool ray**, **Truffle seal**, **Moon manatee** (late), or an **oyster and kelp garden** (oyster baskets pulled up by rope, kelp curtains). A **jelly bell** with Honey jellyfish can hang under any section |
+
+Coral trees are Sea peach, Lantern plum, Sea lime and Pearl fig. Buildings and the deck may reach two
+storeys above water (a hayloft, a coop loft), never higher than the Kettle.
+
+- **Grandpa's raft is the start, and it is not empty:** an overgrown field (his old beds, cleared as a
+  first job), his old Sea peach tree that fruits again once tended, and a torn net that becomes the
+  first oyster basket once mended. Old saves keep the garden they already grew. Animals come later,
+  starting with the first coop Tobi builds.
+- **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days). A
+  Glasshouse section, safe from season change, comes in year two.
+- **Swap at will:** any place's contents can be changed; a removed coop's animals wait in the panel
+  until a coop is placed again.
+- **Buildings grow where they stand:** a Shell Coop goes from small (two Puffhens, a small yard) to
+  big (a loft, a wider yard, four Puffhens) to deluxe (Golden puffhen, incubator, auto-feeder, lamps
+  and a little flag) inside the same big place, so progress shows from afar.
+- **Scale and life:** a Puffhen stands about a third of the character's height, a Milk snail a little
+  more, a Wool ray and a Truffle seal about the character's size, a Moon manatee the largest. Animals
+  roam their yard or pen and react when seen; a closed building is shown cut away or open-fronted, so
+  the animals inside are visible from outside.
+- **Live, but daily:** animals move in real time when seen and crops always show their state (stage,
+  wet or dry, ripe); growth and produce come overnight, as in Stardew. Nothing is punished: a dry crop
+  waits, an animal not cared for only makes nothing tomorrow.
+- **By hand:** hold the action and walk along a row to water; choose a seed once and walk to plant; tap
+  or hold to harvest (it bounces and flies to the Bag); tap an animal and the character walks over,
+  pets it and a heart rises, with a reaction of its own kind; collect eggs, fill the feeder once; hold to
+  pull an oyster basket up by its rope, like the 0.7.3 hook pull. A morning's round is about two to three
+  minutes.
+- **Underwater:** reached by the raft's ladders or the hold's dive room, with no breath limit and no
+  danger. The hold's dive room also takes the player diving at the dive sites (0.10); the Teacup still
+  goes to the deeper seabed and the Deep Caves (`docs/design/sea.md`, Under the sea). Open questions for the lab and the 0.9 and 0.10 specs: diving or ladders, the camera between
+  the layers on an upright phone, and how many animals show at once.
+- **Lab:** `lab/raft.html` (`lab/RAFT-NOTES.md`). Round one used nine frames per section and a
+  too-large Puffhen; round two follows this section.
+
 - **Where you anchor tonight matters:** Lantern Harbor (shops and friends, no bonus), Coral Mesas (warm
   water: tropical crops and oysters grow faster), Moonglass Flats (glowing crops and moon pearls),
   Fernwick Reeds (rich mud at low tide: bigger harvests, happier animals).
 - **The sea in the garden:** high tide waters the lowest row, low tide uncovers rock pools with shells
   and rare seeds, rain waters everything, the full moon speeds glowing crops, fog lifts quality.
-- **Layout puzzle:** sprinkler patterns, scarecrow reach and the shapes of the raft sections matter.
-  The layout panel shows which plots a proposed placement covers.
 - **No penalty for size:** a bigger homestead does not slow the Kettle or burn more fuel. The camera
   pulls back a little as she grows; at sea the homestead is one cached picture, drawn simpler when far.
 - **Storage:** driftwood chests can be placed, coloured and labelled. The Bag is for carried items,
@@ -71,6 +104,10 @@ leave time for something the player chose that day.
 **Changed by the owner on 11 December 2026:** crops are cared for by hand in the world, on the roof from
 0.7.4 and on the raft from 0.9. The panel below becomes a helper (overview, Water all, seed choice);
 **Arrange Garden** keeps its role. See the Roof garden spec.
+
+**Changed again on 12 December 2026:** the raft's field has fixed, ready-made beds inside its big place
+(The raft, above), so Arrange Garden is not planned for now; it returns only if the owner misses
+arranging plots after playing. Tend stays as the helper's overview.
 
 From 0.9, approach a garden in the side view and choose **Open Garden**. Its top-down plan is the
 main place to grow crops. The early garden uses the same interaction pattern when the new panel
@@ -479,7 +516,12 @@ garden beds (0.9).
 4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
    and the owner's go.
 
-### Roof garden spec (0.7.4, approved by the owner on 11 December 2026)
+### Roof garden spec (0.7.4, approved by the owner on 11 December 2026; paused 12 December 2026)
+
+**Paused (Decision log, 12 December 2026):** 0.7.4 became the One Kettle foundation. This spec stays as
+a source of ideas (care by hand, tiers from sun to shade, water flowing down, this week's wish, giant
+crops); the One Kettle and 0.9 specs decide which parts return, on the Kettle's roof and greenhouse or
+on the raft's fields.
 
 The owner found the first garden, Grandpa's four roof pots, far too simple and no fun: today a tap on
 a pot opens the Garden panel, and planting, watering and harvesting are buttons in a list
@@ -747,11 +789,11 @@ What makes Stardew's farm fun, and how ours gets it:
 
 **Farming**
 
-1. **Physical, from the roof in 0.7.4 and on the raft in 0.9:** walk to a plant and care for it by
-   hand; the panel is a helper (overview, Water all, Arrange). See the Roof garden spec.
-2. **A layout puzzle:** on the roof, water flowing down through drip lines (0.7.4); on the raft, if
-   the 0.9 spec shows its field from above, sprinklers water 3×3, then 5×5; scarecrows cover a radius; trellis nets
-   block the path.
+1. **Physical, on the raft from 0.9** (and in the Kettle's small greenhouse): walk to a plant and care
+   for it by hand; the panel is a helper (overview, Water all). See The raft, above.
+2. **Choices instead of a layout puzzle** (changed 12 December 2026): what fills each place (field,
+   orchard, coop, barn, pen), the crops in the field, and tools that save time (sprinklers, the rain
+   barrel). Water flowing down and scarecrows return where the 0.9 spec finds room for them.
 3. **Three kinds of compost:** quality compost (better with shell lime), tide feed (faster growth), moss
    mulch (keeps the water).
 4. **Gulls as a light threat:** without a scarecrow, now and then a gull pecks one crop; never more than
