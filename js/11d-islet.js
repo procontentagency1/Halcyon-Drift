@@ -417,7 +417,7 @@ function paintPool(c, P, x, y) {
   ell(c, x - 4, y - 0.3, 4, 0.9);
   c.fill();
 }
-function drawGull(c, x, y, flap) {
+function drawIsletGull(c, x, y, flap) {
   c.strokeStyle = '#fbf4ef';
   c.lineWidth = 1.5;
   c.lineCap = 'round';
@@ -515,7 +515,7 @@ function drawIsletScenery(c, P) {
   for (let i = 0; i < 2; i++) {
     const gx = ((T * (CALM ? 0 : 9) + i * 260) % (ISLET.end + 160)) - 80,
       gy = 120 + i * 18 + Math.sin(T * 0.7 + i) * 3;
-    drawGull(c, ISLET.end - gx, gy, CALM ? 0 : Math.sin(T * 5 + i * 2));
+    drawIsletGull(c, ISLET.end - gx, gy, CALM ? 0 : Math.sin(T * 5 + i * 2));
   }
 }
 

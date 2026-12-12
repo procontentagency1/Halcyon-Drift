@@ -44,7 +44,7 @@ new Refit or a new tier on a track the player already knows does not count as a 
 scrap into scrap bars and cave ore into metal bars, burning driftwood, so the player smelts aboard
 instead of sailing to the blacksmith (like Stardew's furnace). The blacksmith still smelts for a fee.
 
-The proposed greenhouse wicks keep Tobi's first watering job. Later field sprinklers are crafted.
+The greenhouse wicks keep Tobi's first watering job. Later field sprinklers are crafted.
 
 **One ladder of materials** for tools, weapons, submarine modules, big chests and deluxe buildings:
 
@@ -101,7 +101,7 @@ shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgr
 Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.7.1) sets the
 real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the material ladder.
 
-**The Kettle.** See the [proposed 0.7.4 catalogue](#tobis-catalogue-and-growth) for every repair,
+**The Kettle.** See the [0.7.4 catalogue](#tobis-catalogue-and-growth) for every repair,
 price, gate and duration. The greenhouse travels from day one. Tobi dries the hold and adds
 a bow or stern in either order. Each extension includes its first room. Changing a layout or
 paint is free. [Rooms and later boundaries](#rooms-and-later-boundaries) covers the Refits,
@@ -197,8 +197,7 @@ this into the game; the numbers below are the lab's and may be tuned there.
 
 ### 0.7.4 One Kettle spec
 
-**Proposed for Ardy's approval · 12 December 2026.** The owner decisions above stand. All new
-choices below, including the catalogue revisions, are proposals. Numbers are tuning inputs.
+**Approved for implementation by Ardy · 12 December 2026.** Numbers are tuning inputs.
 One system, the walkable growing home. Six supporting changes cover the opening, garden, raft
 handover, controls ashore, decoration recipes and save transfer. No new arc, town or festival.
 
@@ -521,7 +520,7 @@ pens glowing softly from below. From the surface you can tell the homestead is t
 
 ## Rooms and decor
 
-In the [One Kettle proposal](#074-one-kettle-spec), walking through a door brings the Room camera
+In the [One Kettle spec](#074-one-kettle-spec), walking through a door brings the Room camera
 closer. Nearby walls dim and waves soften. Tap the door to leave. Keep wallpaper and furniture
 on stable slots until free decorating in 0.11.1. Test bed, exit and ladder discovery on small phones.
 

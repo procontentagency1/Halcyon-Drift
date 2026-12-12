@@ -13,6 +13,13 @@ function enterCabin() {
     return;
   }
   AU.sfx('door');
+  if (kettle) {
+    scene = 'aboard';
+    B.v = 0;
+    deco = false;
+    kettle.enter();
+    return;
+  }
   scene = 'cabin';
   fade = MO(0.5, 0);
   CH.f = 0;
@@ -28,7 +35,8 @@ function enterCabin() {
   }
 }
 function leaveCabin() {
-  if (scene !== 'cabin' || fadeTo) return;
+  if ((scene !== 'cabin' && scene !== 'aboard') || fadeTo) return;
+  kettle?.stop();
   AU.sfx('door');
   scene = 'sea';
   CH.tx = CH.after = null;
@@ -37,6 +45,7 @@ function leaveCabin() {
   deco = false;
 }
 function screenToLocal(px, py) {
+  if (scene === 'aboard') return kettle.toLocal(px, py);
   const sx = (px / innerWidth) * VW,
     sy = (py / innerHeight) * VH;
   const wx = fx + (sx - fx) / zoom,
@@ -44,6 +53,7 @@ function screenToLocal(px, py) {
   return { x: wx - boatPos.x, y: wy - boatPos.y };
 }
 function localToScreen(lx, ly) {
+  if (scene === 'aboard') return kettle.toScreen(lx, ly);
   const wx = boatPos.x + lx,
     wy = boatPos.y + ly,
     sx = fx + (wx - fx) * zoom,

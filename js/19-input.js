@@ -90,9 +90,10 @@ el.act2.addEventListener('click', () => onAction(true));
 el.cab.addEventListener('click', () => {
   if (paused) return;
   if (scene === 'shore') boardKettle();
-  else scene === 'cabin' ? leaveCabin() : enterCabin();
+  else scene === 'cabin' || scene === 'aboard' ? leaveCabin() : enterCabin();
 });
 el.deco.addEventListener('click', () => {
+  if (scene === 'aboard') return kettle.whole();
   deco = !deco;
   if (deco) toast('Tap a dotted spot to place furniture, or a wall for wallpaper.');
 });
@@ -168,6 +169,10 @@ const KM = {
   S: 'd'
 };
 addEventListener('keydown', e => {
+  if (scene === 'aboard' && !paused && !e.ctrlKey && !e.metaKey && !e.altKey && kettle.keys(e)) {
+    e.preventDefault();
+    return;
+  }
   if (e.key === 'Escape') {
     if (!pnl.hidden) closePanel();
     else if (!e.repeat && !paused) openHelm(); // with no panel open, Escape is the helm (the Menu)
@@ -196,6 +201,7 @@ addEventListener('keydown', e => {
   else if ((e.key === 'q' || e.key === 'Q') && scene === 'cabin') deco = !deco;
 });
 addEventListener('keyup', e => {
+  if (scene === 'aboard' && ['arrowleft', 'arrowright', 'a', 'd'].includes(e.key.toLowerCase())) kettle.stop();
   if (KM[e.key]) I[KM[e.key]] = 0;
   if (e.key === ' ' || e.key === 'f' || e.key === 'F' || e.key === 'Enter') {
     I.act = 0;
@@ -203,6 +209,7 @@ addEventListener('keyup', e => {
   }
 });
 addEventListener('blur', () => {
+  kettle?.stop();
   gatherLetGo();
   for (const k2 in I) I[k2] = 0;
 });

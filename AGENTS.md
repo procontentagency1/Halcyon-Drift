@@ -107,6 +107,7 @@ js/                   the game, split by topic; loaded in file-name order
   11b-boardwalk.js    promenade movement, interactions and shore save migration
   11d-islet.js        0.7.3 Gullrest Islet: a variant of the shore scene, snags, boulders, glints, tide pool
   11c-draw-shore.js   cached promenade and lagoon art, illustrated service panels
+  11e-kettle.js       opt-in One Kettle frame layout, motion, sprite caches, camera and input
   12f-gather.js       0.7.3 played gathering: hook pull, sickle sweep, Bag flight, day line
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
@@ -153,6 +154,7 @@ tests/                browser tests (Playwright); run with `npm test`
   25-boardwalk        shore entry and exit, touch walking, reload, stall and furniture
   26-harbor-materials  eight seeded materials, wear, day/night palette and clipping
   27-gathering        0.7.3 hook pull, sickle sweep, coral stone, Gullrest Islet
+  28-one-kettle       preview isolation, frame graph, controls, camera and cache
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 lab/                  standalone prototypes (not linked from the game): motion.html, kettle.html,
@@ -280,7 +282,9 @@ The code uses some very short names for things used on almost every line:
   Boat art is drawn in **boat-local** units: the hull spans x −120 to 140, the deck is at y −28, the lower
   floor at y −88 to −28, the upper floor at −131 to −88, the roof at −138, the mast at x 110.
   `HD.toScreen(x, y)` and `HD.toLocal(px, py)` convert boat-local units to screen pixels and back.
-- **Scenes.** `scene` is `'sea'`, `'dive'` or `'cabin'`. `renderCabin()` gives the interior its own
+- **Scenes.** `scene` is `'sea'`, `'dive'`, `'shore'`, `'cabin'` or `'aboard'`.
+  With `?kettle=1`, Explore opens the new walkable boat. Voyages copy once into `one-kettle:` keys.
+  The unflagged path keeps the original saves and cabin. `renderCabin()` gives the interior its own
   camera and cached room art while keeping the boat-local coordinates for furniture and clutter.
   The sea and its reflections are drawn only in the sea view.
 - **Panels.** `panel(title, html, onClose, kind)` opens the modal and pauses the game. `kind` is

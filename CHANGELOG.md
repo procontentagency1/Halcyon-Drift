@@ -11,7 +11,12 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-Nothing yet.
+**One Kettle · work branch only.** With `?kettle=1`, Explore opens a walkable four-room
+boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
+uses separate voyage copies. Normal play retains the old cabin.
+
+**Fixed.** Gullrest's flying gulls could lose their wing motion because the harbor gull
+painter replaced the islet function. The two painters now have distinct names.
 
 ## 0.7.3 Hands-on gathering (December 2026)
 

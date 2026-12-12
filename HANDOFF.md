@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: spec proposed on the work branch, awaiting Ardy).
+**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: approved, part A complete).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,22 +100,14 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · stop for approval.** Work on `work/0.7.4-one-kettle` from `2d770c6`.
-[Proposed spec and gates](docs/design/building.md#074-one-kettle-spec). Direction approved,
-spec pending. No game, tests, release or main changes. After explicit approval record decisions,
-then start A behind an isolated switch. Preserve the old cabin and saves. Each part needs focused
-and full tests, perf for visuals, before/after phone and PC shots, a short Indonesian update,
-HANDOFF and commit/push to the work branch. Stop after C for Ardy's phone playtest. Prefer an
-isolated branch preview with separate saves. Pages serves main only. Ask before touching main.
-
-Chromium 390×844 via local HTTP checked the Kettle lab (three hold bays, Plum, night, overview,
-walk to Aquarium) and motion lab (tap harvest, water with Reduce motion). No physical phone or
-integrated performance measurement yet. Baseline `npm run sim:economy` passed. Temporary copies
-tested six beds and the day 12 raft. Ardy accepts optional automation only as a challenging
-upgrade. The revised proposal requires Beacon One, a sale, 12 harvested beds, 750 coins,
-8 driftwood, 6 coral stone and two nights. Only the old sprinkler timing check failed in
-the temporary model. The full spec and these numbers still need approval. Reproduce these in the tracked simulator during implementation. No full suite for this
-documentation checkpoint.
+**0.7.4 One Kettle · A complete.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
+[the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
+for a private phone playtest. No permission for main or release.
+- A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
+  copy once, separate from normal voyages. The ordinary game still uses the cabin.
+- 718 checks passed including 23 performance checks. Reviewed DPR 2 portraits, landscape
+  and desktop, day and night with `node tests/tools/kettle.js A`. Physical phone fps unmeasured.
+- Next B connects the opening, worn rooms, gardening and old saves. Then C joins deck and sea.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
@@ -129,7 +121,7 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 
 Owner decisions on 12 December are in One Kettle and the Decision log. The owner's four worn
 rooms, usable bed, greenhouse first, delayed raft, tap controls and gradual customization stand.
-Use the proposed spec for the new economy and migration. Older release notes below describe the
+Use the approved spec for the new economy and migration. Older release notes below describe the
 live game.
 
 **0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`

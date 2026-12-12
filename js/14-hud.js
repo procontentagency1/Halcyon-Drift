@@ -279,10 +279,22 @@ function hud() {
     el.act2.hidden = !alt;
     // Ashore the Cabin button's place becomes the way home, so boarding never moves (0.7.2.3).
     el.cab.style.display = scene === 'dive' ? 'none' : '';
-    setTxt(el.cab, scene === 'cabin' ? 'Go out' : scene === 'shore' ? 'Kettle' : 'Cabin');
-    el.deco.style.display = scene === 'cabin' ? '' : 'none';
+    el.lever.style.display = scene === 'aboard' ? 'none' : '';
+    setTxt(
+      el.cab,
+      scene === 'aboard'
+        ? 'Helm'
+        : scene === 'sea' && kettle
+          ? 'Explore'
+          : scene === 'cabin'
+            ? 'Go out'
+            : scene === 'shore'
+              ? 'Kettle'
+              : 'Cabin'
+    );
+    el.deco.style.display = scene === 'cabin' || scene === 'aboard' ? '' : 'none';
     el.deco.classList.toggle('on', deco);
-    setTxt(el.deco, deco ? 'Done' : 'Decorate');
+    setTxt(el.deco, scene === 'aboard' ? 'Whole boat' : deco ? 'Done' : 'Decorate');
     el.lever.classList.toggle('dive', scene === 'dive');
     el.lever.setAttribute(
       'aria-label',

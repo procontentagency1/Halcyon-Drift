@@ -563,3 +563,8 @@ detail and possible new rooms are designed in the 0.7.4 spec, from a draft growt
 **12 December 2026, by the owner:** greenhouse watering starts by hand. Automatic watering
 is welcome as an optional upgrade if it takes real effort to earn. The requirements and price
 in the One Kettle spec are proposals. The roof sprinkler remains retired.
+
+**12 December 2026, by the owner:** approved the complete revised 0.7.4 One Kettle spec in
+`building.md`, including six beds, the day 12 raft invitation and earned wicks (first sale,
+12 harvested beds, Beacon One, 750 coins, eight driftwood, six coral stone, two nights).
+Build behind a switch on the work branch. Ardy plays after part C. Release remains a separate decision.

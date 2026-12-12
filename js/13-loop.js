@@ -38,6 +38,7 @@ function update(dt) {
   if (scene === 'sea') updateSea(dt);
   else if (scene === 'dive') updateDive(dt);
   else if (scene === 'shore') updateShore(dt);
+  else if (scene === 'aboard') kettle.tick(dt);
   else updateCabin(dt);
   const tgt = scene === 'cabin' ? S.boatX + CABIN_CENTER - VW / 2 : seaCameraX();
   camX = lerp(camX, tgt, 1 - Math.exp(-dt * MO(4, 2.4)));
@@ -302,6 +303,7 @@ function render() {
   if (scene === 'dive') renderDive(P);
   else if (scene === 'cabin') renderCabin(P);
   else if (scene === 'shore') renderShore(P);
+  else if (scene === 'aboard') kettle.draw(P);
   else renderSea(P);
   if (fade > 0) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);

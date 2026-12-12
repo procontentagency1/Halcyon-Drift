@@ -5,7 +5,7 @@
 
 /* ================= boot ================= */
 function start(data) {
-  load(data);
+  load(ONE_KETTLE ? {} : data);
   resize();
   genWorld();
   genPickups();
@@ -46,13 +46,14 @@ function start(data) {
     setTimeout(() => toast("New: Grandpa's roof pots and garden raft. Marisol left you 10 radish seeds."), 1200);
     save();
   }
-  window.claude?.hot?.snapshot?.(() => S);
+  if (!ONE_KETTLE) window.claude?.hot?.snapshot?.(() => S);
   requestAnimationFrame(t => {
     last = t;
     requestAnimationFrame(frame);
   });
 }
 window.HD = {
+  kettle,
   get QS() {
     return QS;
   },

@@ -64,4 +64,29 @@ module.exports = async (t, H) => {
   }
   t.ok(p.errs.length === 0, 'no page errors' + (p.errs.length ? ': ' + p.errs.join(' | ') : ''));
   await ctx.close();
+
+  const boat = await t.open(H.PHONE, '?kettle=1&aq=0');
+  await H.restoredKettle(boat);
+  await boat.evaluate(() => {
+    S.time = 21 * 60;
+    S.wx = 'rain';
+    HD.enterCabin();
+    HD.kettle.configure([2, 1, 2]);
+  });
+  await boat.waitForFunction(() => HD.kettle.view().builds > 0);
+  await boat.evaluate(COUNT);
+  for (const [label,id] of [['whole boat',null],['climbing',8],['room',null]]) {
+    const n = await boat.evaluate(id => new Promise(resolve => {
+      if (id !== null) HD.kettle.visit(id);
+      const start = CC.n;
+      let frames = 0;
+      function count() {
+        if (++frames === 61) resolve((CC.n-start)/60);
+        else requestAnimationFrame(count);
+      }
+      requestAnimationFrame(count);
+    }), id);
+    t.ok(n <= BUDGET.cabin, 'One Kettle '+label+': '+Math.round(n)+' calls/frame (budget '+BUDGET.cabin+')');
+    if (id !== null) await boat.waitForFunction(() => HD.kettle.view().inside===8 && !HD.kettle.view().moving);
+  }
 };
