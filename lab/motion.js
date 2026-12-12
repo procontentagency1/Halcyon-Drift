@@ -666,6 +666,9 @@ const MOT_lab = (() => {
     c.stroke();
     c.restore();
   }
+  // Leg bones (thigh and shin, drawing units). They were 3.6; longer legs lift the whole upper body by LEG_UP.
+  const LEG = 4.3,
+    LEG_UP = 2 * (LEG - 3.6);
   // Height (world units above the feet) of a hand or foot on the ladder. Rungs are 8 apart.
   // For three quarters of each rung it holds still in the world while the body rises past it,
   // then it lets go and moves up to the next rung; off shifts the two hands half a rung apart.
@@ -683,10 +686,13 @@ const MOT_lab = (() => {
       // A foot moves together with the opposite hand.
       const fx = i * 2.3,
         fy = -grip(m.climbH, i < 0 ? 0 : 0.5, -2) / 1.36,
-        hipY = -9.4;
+        hipY = -9.4 - LEG_UP;
       hose(c, [i * 1.5, hipY, i * 3.4, (hipY + fy) / 2 - 0.4, fx, fy], 2.9, i < 0 ? k.denimS : k.denim, L);
       box(c, fx - 1.6, fy - 0.8, 3.2, 2.1, k.boot, 0.9);
     }
+    // everything above the hips sits higher by the extra leg length
+    c.save();
+    c.translate(0, -LEG_UP);
     // back of the shirt and the overall straps crossing
     c.fillStyle = k.shirt;
     c.beginPath();
@@ -745,11 +751,12 @@ const MOT_lab = (() => {
     // arms reach up to the rails, elbows out; the higher hand is the one that just took a new rung
     for (const i of [-1, 1]) {
       const hx = i * 3.9,
-        handY = -grip(m.climbH, i > 0 ? 0 : 0.5, 33) / 1.36,
+        handY = -grip(m.climbH, i > 0 ? 0 : 0.5, 33) / 1.36 + LEG_UP,
         sx = i * 3.6,
         sy = -16.9;
       armHose(c, sx, sy, i * 5.4, (sy + handY) / 2 + 0.6, hx, handY, i > 0 ? k.shirt : k.shirtS, k.skin);
     }
+    c.restore();
   }
   function drawPerson2(c, x, y, dir, m) {
     const L = 'rgba(46,34,70,.85)',
@@ -798,21 +805,21 @@ const MOT_lab = (() => {
         m.drive * (forward ? 3.8 + 1.45 * m.tuck - 3.8 * m.drop : 1.87 + 2.5 * m.tuck + 0.74 * m.drop);
       const pitch =
         m.jog * foot.pitch + m.pushOff * (forward ? 0.03 : 0.26) + m.drive * (forward ? -0.21 * (1 - m.drop) : 0.69);
-      const y = 7.2 - lift;
-      sink = Math.max(sink, y - Math.sqrt(Math.max(0, 7.2 ** 2 - x * x)));
+      const y = 2 * LEG - lift;
+      sink = Math.max(sink, y - Math.sqrt(Math.max(0, (2 * LEG) ** 2 - x * x)));
       return { i, hipX, x, y, pitch };
     });
     for (const { i, hipX, x, y, pitch } of legs) {
       const angle = Math.atan2(x, y - sink);
-      const knee = Math.acos(clamp(Math.hypot(x, y - sink) / 7.2, 0, 1));
+      const knee = Math.acos(clamp(Math.hypot(x, y - sink) / (2 * LEG), 0, 1));
       // Same bones as before, drawn as one soft limb so the knee bends instead of hinging.
       const r1 = -angle - knee,
         r2 = r1 + 2 * knee,
-        hy = -9.2 + sink,
-        kx = hipX - 3.6 * sin(r1),
-        ky = hy + 3.6 * cos(r1),
-        ax = kx - 3.6 * sin(r2),
-        ay = ky + 3.6 * cos(r2);
+        hy = -9.2 - LEG_UP + sink,
+        kx = hipX - LEG * sin(r1),
+        ky = hy + LEG * cos(r1),
+        ax = kx - LEG * sin(r2),
+        ay = ky + LEG * cos(r2);
       hose(c, [hipX, hy - 0.6, kx, ky, ax, ay], 2.9, i < 0 ? denimS : denim, L);
       line(c, '#6f8fc4', 2.3, kx + (ax - kx) * 0.72, ky + (ay - ky) * 0.72, ax, ay);
       c.save();
@@ -823,7 +830,7 @@ const MOT_lab = (() => {
       c.fillRect(-1.3, 1.3, 3.9, 0.55);
       c.restore();
     }
-    c.translate(m.hip, -9 + sink);
+    c.translate(m.hip, -9 - LEG_UP + sink);
     c.rotate(m.bend + m.lean);
     // Scale about the hips; the width moves the other way so the body keeps its volume.
     c.scale(1 + (1 - m.stretch) * 0.6, m.stretch);

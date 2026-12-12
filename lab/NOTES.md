@@ -17,6 +17,7 @@ Buka motion.html bersama motion.js. Ketuk pot dua kali dengan jeda sampai geraka
 - Panjat dilihat dari belakang (`drawClimber`): tangan bergantian memegang rel tangga, kaki di sisi berlawanan naik, syal berayun.
 - Langkah rata-rata 13,6 u (dulu 11,65), condong saat jalan 0,115 rad, kepala mengangguk sedikit tiap langkah. Badan meregang saat naik dan memipih saat ancang-ancang dan mendarat (`stretch`, 0,9 sampai 1,1, diskalakan di pinggul dengan volume tetap). Kamera tidak ikut.
 - Saat panjat, tangan dan kaki memegang anak tangga (`grip`, jarak 8 u): diam di dunia selama tiga perempat siklus, lalu pindah ke anak tangga berikutnya; kaki bergerak bersama tangan di sisi berlawanan.
+- Kaki lebih panjang: tulang paha dan betis 4,3 satuan gambar (dulu 3,6), `LEG` dan `LEG_UP`. Badan atas, kepala dan baju naik 1,4 satuan gambar tanpa berubah bentuk. Karakter jadi sekitar 2 u lebih tinggi. Kalau dipindah ke game, `headTop` dan posisi gelembung ucapan ikut naik.
 - Belum diubah: dada dan celana kodok tetap terlihat dari depan saat berjalan.
 
 ## Biaya
