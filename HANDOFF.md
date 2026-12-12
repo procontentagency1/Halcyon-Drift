@@ -111,8 +111,10 @@ isolated branch preview with separate saves. Pages serves main only. Ask before 
 Chromium 390×844 via local HTTP checked the Kettle lab (three hold bays, Plum, night, overview,
 walk to Aquarium) and motion lab (tap harvest, water with Reduce motion). No physical phone or
 integrated performance measurement yet. Baseline `npm run sim:economy` passed. Temporary copies
-tested the proposed six beds, 260-coin wicks and day 12 raft. See the spec for assumptions and
-results. Reproduce these in the tracked simulator during implementation. No full suite for this
+tested six beds and the day 12 raft. Ardy accepts optional automation only as a challenging
+upgrade. The revised proposal requires Beacon One, a sale, 12 harvested beds, 750 coins,
+8 driftwood, 6 coral stone and two nights. Only the old sprinkler timing check failed in
+the temporary model. The full spec and these numbers still need approval. Reproduce these in the tracked simulator during implementation. No full suite for this
 documentation checkpoint.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):

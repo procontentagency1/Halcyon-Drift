@@ -243,7 +243,7 @@ room repair. The player may still prioritize the engine.
 | Engine | 250 + 4 driftwood + 3 kelp · 1 | Steady exhaust and travel beyond the Shallows. Keep Tidal and fish hold gear separate. |
 | Hull | 350 + 10 driftwood · 1 | Dry seams, repair ceiling rises from 70 to 100. Keep patching. |
 | Mast | 200 + 4 scales + 1 sea glass · 1 | Light the string from mast to clock. |
-| Greenhouse wicks | 260 + 2 driftwood · 1 | After first harvest sale. Blue capillary strips draw water at dawn for the six beds only. Optional relief for travelling, no roof sprinkler. |
+| Greenhouse wicks | 750 + 8 driftwood + 6 coral stone · 2 | Sell a harvest, light Beacon One and harvest 12 greenhouse beds cumulatively. Blue capillary strips water the six greenhouse beds at dawn. The raft stays manual. |
 | Pet Corner | 450 + 8 driftwood + 3 kelp · 1 | Galley and four Tobi hearts. A third berth in the workshop immediately. Its own room is a free layout choice once an end exists. Never double capacity. |
 | Restored · weeks 1–2 | Free · 0 | Galley open, all beds cleared and mast lit. Wash the siding and unlock Sunset, Bay and Plum presets. Hull and engine still show their actual condition. |
 | Pump · late Spring | 360 + 6 driftwood + 2 scrap · 1 | Beacon One and repaired hull. Open the hatch and a dry corridor with one lit bay. Choose Storage or Aquarium and which side lights first. |
@@ -310,19 +310,30 @@ three layers for 0.9–0.10.
 | 84-day model, three styles × seeds 31, 47, 83 | Harvest | Engine | Water aid | Beacon One |
 |---|---|---|---|---|
 | 0.7.3 baseline | 6 | 6 | 7–12 | 8–16 |
-| Four beds, day 12 field, 260 wicks | 6 | 6 | 7–15 | 8–18 |
-| Six fixed beds, day 12 field, 260 wicks | 6 | 6 | 7–12 | 8–15 |
-| Eight beds, day 12 field, 260 wicks | 6 | 6 | 7–12 | 8–15 |
-| Six beds, field delayed to day 15 or skipped | 6 | 6 | 7–12 | 8–15 |
+| Six fixed beds, day 12 field, proposed wicks | 6 | 6 | 21–42 | 8–13 |
 
-Measured with `npm run sim:economy` and temporary copies. Cap each style's usual 8/2/5 plots
-until receipt, allow one job per night, retain day-two sowing and first-sale watering purchase.
-Four beds miss the ±3-day watering limit. Eight would already satisfy the busiest simulated farmer. Six
-beds leave a reason to visit Tobi. Seed 31 farmer finishes with 7,205 coins versus 7,195 before,
-6,534 without the field. Spring closing cash across proposed runs is 930–2,464 **before**
-optional hull, lights and growth. The model assumes daily fishing and gathering. Verify actual
-affordability, travel, extra purchases and a slow player separately before tuning. Keep seasons,
-compost, grades, regrowth, moss protection, rain through the vent and dry-day pauses.
+**Earned watering (owner direction, 12 December).** Tend by hand until installation, with rain
+through the vent. The first sale reveals Tobi's checklist. Count each harvested greenhouse cell
+once per picking, including earlier harvests and bulk actions. Bonus produce gives no extra
+credit. Save `kettle.bedsHarvested` capped at 12 across seasons and HD1. Start at zero when
+history is unknown. Honor every paid coil immediately or on its original due date, bypassing
+all gates. No streaks, expiry or mandatory automation. The materials make exploration worthwhile.
+Three Gullrest boulders give six stones even with the basic scraper. Keep the first-sale gate,
+shortfall, single charge and dawn checks in test 15. Add 11/12, 12/12, Beacon, two-night,
+reload, rain and raft exclusion cases.
+
+In a temporary `npm run sim:economy` model, limit the usual 8/2/5 plots to six until day 12,
+sow on day two, sell harvests, allow one job at a time and assume three rocks on day 12
+(9 energy, no travel overhead). Farmers finish wicks on days 21–22, mixed on 22 and fishers
+on 42. At 18 required harvests the two-bed fisher missed the upgrade all year. Twelve keeps
+the gardening requirement achievable. Six beds leave room to grow into the field.
+
+The old sprinkler timing check fails by design. Keep its baseline regression and add separate
+proposed pacing checks for earned wicks in the new model after approval. Preserve harvest,
+engine, Beacon, solvency and winter checks. The model assumes daily fishing and gathering.
+Test travel and competing purchases, especially the pump. Farmer cash at Spring end falls to
+395–514 before hull and lights. Keep seasons, compost, grades, regrowth, moss protection and
+dry-day pauses.
 
 #### Walking, looking and listening
 
@@ -357,7 +368,7 @@ Check material value, item web (three uses) and resale. No new inventory IDs.
 - New voyages start hidden. Every pre-schema voyage keeps its raft as moored, even untouched.
   Preserve pre-0.4 restored grants. Keep all 24 cells in order. Copy four pots intact to beds 0–3,
   including dead, moss, wet, age, regrowth and fertilizer flags. Add two empty beds for old players.
-  Open the vent for live gardens Derive paint access from remaining dead beds and completed repairs. Convert owned or pending coil to wicks at no cost and retain
+  Open the vent for live gardens. Derive paint access from remaining dead beds and completed repairs. Convert owned or pending coil to wicks at no cost and retain
   first-sale status. Preserve partial cleanup, notes, debris, jobs, pet capacity and guide completion.
 - Keep all eleven slot IDs, owned inventory and wallpapers. Map b_* and bed to Grandpa's cabin,
   l_* and living to the workshop sitting area, u_* and upper to the galley. Move anchors with rooms.
@@ -469,7 +480,7 @@ logbook-paper look:
 | Stage | What you see | When |
 |---|---|---|
 | Start | Clouded greenhouse panes and dry beds | Day 1 |
-| Clean | Clear panes, wet soil, shoots and optional blue wicks | First Spring |
+| Clean | Clear panes, wet soil, shoots and later optional blue wicks | From Spring |
 | Field | Half-sunk raft raised into six open plots and eighteen to clear | From day 12 |
 | Tended | Copper sprinklers that visibly sprinkle, scarecrows, rope fences | 0.9 |
 | Lovely | Coral-stone beds, lamps strung over the rows, flowers along the edges, little bridges between sections | 0.11.1 to 0.12 |
