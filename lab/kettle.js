@@ -846,6 +846,7 @@ const KET_lab = (() => {
         icons[s] +
         '"/></svg>'
       : '';
+  let extension;
   const hint = $('#hint');
   // Stable IDs keep a room attached to its extension when the template changes.
   function layout() {
@@ -949,7 +950,7 @@ const KET_lab = (() => {
         ? slots.find(s => s.id === inside).x + 25
         : goal
           ? goal.f !== p.f
-            ? 0
+            ? extension?.ladder(goal) ?? 0
             : goal.x + (goal.id >= 0 && inside < 0 ? 25 : 0)
           : null;
       const d = target === null ? held : sign(target - p.x);
@@ -957,7 +958,7 @@ const KET_lab = (() => {
         p.x = target;
         p.v = 0;
         if (!exit && goal.f !== p.f) {
-          action = { f: goal.f };
+          action = { f: p.f * goal.f < 0 ? 0 : goal.f };
           state('climb');
         } else if (exit || (goal.id >= 0 && inside < 0)) {
           face(-1);
@@ -969,7 +970,7 @@ const KET_lab = (() => {
         }
       } else {
         face(d);
-        p.v = approach(p.v, d * cfg.speed, calm ? 40 : 17, dt);
+        p.v = approach(p.v, d * (extension?.speed(target) ?? cfg.speed), calm ? 40 : 17, dt);
         if (abs(p.v) < 0.35) p.v = 0;
         let x = clamp(p.x + p.v * dt, ...floors[p.f]);
         if (target !== null && (target - x) * d <= 0) x = target;
@@ -1720,6 +1721,7 @@ const KET_lab = (() => {
     panX = panY = 0;
   }
   function framing() {
+    if (extension) return extension.framing(W, H, inside);
     const short = H <= 510 && W > H,
       room = slots.find(s => s.id === inside);
     const key = mode !== 'Jelajah' ? 'edit' : overview ? 'map' : room ? 'room' : 'walk';
@@ -1765,8 +1767,8 @@ const KET_lab = (() => {
     ratios[key] = target / base;
     const ax = px - ((px - dx - X) * target) / z,
       ay = py - ((py - dy - Y) * target) / z;
-    const cx = clamp((ox - ax) / target, left, right);
-    const cy = clamp((oy - ay) / target, -240, (draft || model.parts)[2] ? 110 : 4);
+    const cx = clamp((ox - ax) / target, extension?.left() ?? left, right);
+    const cy = clamp((oy - ay) / target, -240, extension ? 125 : (draft || model.parts)[2] ? 110 : 4);
     panX = (x - cx) * target;
     panY = (y - cy) * target;
     follow(0, true);
@@ -1858,6 +1860,7 @@ const KET_lab = (() => {
         fish(s);
         g.restore();
       }
+    extension?.draw(ctx, time, calm);
     const focus = slots.find(s => s.fade > 0.01);
     if (focus && shade > 0.01) {
       g.save();
@@ -1869,13 +1872,15 @@ const KET_lab = (() => {
       g.fill('evenodd');
       g.restore();
     }
-    const img = sprite(pose());
+    const motion = pose();
+    extension?.pose(motion);
+    const img = sprite(motion);
     g.save();
     g.translate(p.x, p.y);
     g.scale(p.dir, 1);
     g.drawImage(img, -40, -52, 80, 64);
     g.restore();
-    if (p.y < 0 && !model.parts[2]) {
+    if (p.y < 0 && !model.parts[2] && p.x > left) {
       g.save();
       g.globalAlpha = 0.18;
       g.scale(p.dir, -0.43);
@@ -2093,6 +2098,7 @@ const KET_lab = (() => {
     const s = slots.find(
       r => abs(r.x - x) <= Math.max(48, 22 / z) && abs(r.y - 42 - y) <= Math.max(45, 22 / z)
     );
+    if (extension?.tap(x, y, s)) return;
     if (s) {
       visit(s);
       return;
@@ -2114,6 +2120,7 @@ const KET_lab = (() => {
       resetView();
       return;
     }
+    if (extension?.key(k, e)) return;
     if (k === 'm' && mode === 'Jelajah') {
       ratios.map = 1;
       recenter();
@@ -2173,10 +2180,12 @@ const KET_lab = (() => {
   window.onresize = resize;
   function frame(now) {
     for (let t = Math.min(0.08, (now - previous) / 1000); t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
+    extension?.tick(Math.min(0.08, (now - previous) / 1000), time, inside);
     follow(Math.min(0.08, (now - previous) / 1000));
     previous = now;
     render();
-    if (mode === 'Jelajah') {
+    if (extension) extension.overlay(ctx, {W,H,X,Y,z,dpr,time,calm});
+    else if (mode === 'Jelajah') {
       const name = overview
         ? 'Pilih tujuan · Jelajah untuk kembali'
         : inside >= 0
@@ -2193,8 +2202,18 @@ const KET_lab = (() => {
     requestAnimationFrame(frame);
   }
   layout();
+  // Optional companion lab. The regular page keeps its original controller.
+  if (typeof RAFT_create === 'function') {
+    extension = RAFT_create({
+      canvas, p, model, slots, floors, go, visit, face, camera, recenter, resetView,
+      motion: () => ({goal, action, inside, held, calm}),
+      stop: () => {goal = null; held = p.v = 0;},
+      paint: {surface, begin, rect, oval, stroke, path, gradient, glow, pane, plant, icon, clamp}
+    });
+    extension.init();
+  }
   resize();
-  ui();
+  if (!extension) ui();
   requestAnimationFrame(frame);
   return {
     model,
@@ -2206,6 +2225,6 @@ const KET_lab = (() => {
     update,
     follow,
     changeMode,
-    view: () => ({ slots, X, Y, z, inside, goal, overview, mode })
+    view: () => ({ raft: extension?.world, slots, X, Y, z, inside, goal, overview, mode })
   };
 })();

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Rakit Kakek · Halcyon Drift</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      color: #47374a;
+      background: #a9d9d5;
+      font: 650 14px system-ui;
+      user-select: none;
+      overscroll-behavior: none;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    button,
+    .card,
+    output {
+      background: #fff3d7;
+      color: inherit;
+      border: 1.5px solid #584252;
+      border-radius: 16px;
+      box-shadow:
+        0 3px #634754,
+        inset 0 -3px #e9cfa1;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 45px;
+      min-width: 45px;
+      padding: 7px 12px;
+      font: inherit;
+      white-space: nowrap;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    button:focus-visible {
+      outline: 3px solid #ffcf59;
+    }
+    button.on,
+    button[aria-pressed='true'] {
+      background: #316c69;
+      color: #fff6d5;
+      box-shadow:
+        0 3px #403651,
+        inset 0 -3px #275459;
+    }
+    button.hold {
+      touch-action: none;
+      background: #ffcd74;
+    }
+    button.hold.pressed {
+      background: #eb9962;
+      transform: translateY(2px);
+    }
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+    header,
+    nav,
+    section,
+    footer {
+      position: fixed;
+      display: flex;
+      gap: 8px;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      pointer-events: auto;
+    }
+    header {
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+    }
+    .card {
+      padding: 7px 13px;
+      margin-right: auto;
+    }
+    b {
+      font: bold italic 21px Georgia;
+    }
+    small {
+      display: block;
+      text-transform: uppercase;
+      font: bold 10px system-ui;
+      letter-spacing: 1.1px;
+    }
+    nav,
+    footer,
+    section,
+    output {
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 96vw;
+    }
+    nav {
+      bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    footer,
+    section {
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 63px);
+      flex-wrap: wrap;
+    }
+    section {
+      width: min(96vw, 600px);
+    }
+    output {
+      position: fixed;
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 123px);
+      pointer-events: none;
+      text-align: center;
+      font-size: 13px;
+      padding: 7px 13px;
+      border: 0;
+      box-shadow: none;
+      background: #fff6dfef;
+    }
+    output:empty,
+    [hidden] {
+      display: none;
+    }
+    #bag {
+      font-variant-numeric: tabular-nums;
+    }
+    #items {
+      padding: 14px 18px;
+      max-width: 94vw;
+      line-height: 1.8;
+      text-align: center;
+    }
+    @media (max-width: 620px) {
+      body {
+        font-size: 13px;
+      }
+      nav {
+        gap: 5px;
+      }
+      nav button {
+        flex-direction: column;
+        font-size: 11px;
+        gap: 2px;
+        min-width: 60px;
+        padding: 6px 10px;
+      }
+      button {
+        padding: 7px 9px;
+      }
+      section {
+        gap: 6px;
+      }
+      section button {
+        font-size: 12px;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      header {
+        flex-direction: column;
+        right: auto;
+        align-items: flex-start;
+      }
+      .card {
+        padding: 5px 8px;
+      }
+      b {
+        font-size: 17px;
+      }
+      nav {
+        left: auto;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: 50%;
+        transform: translateY(50%);
+        flex-direction: column;
+      }
+      nav button {
+        width: 125px;
+        font-size: 12px;
+        padding: 6px;
+      }
+      footer,
+      section,
+      output {
+        left: 48%;
+        max-width: calc(100vw - 265px);
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      section {
+        gap: 5px;
+        width: max-content;
+      }
+      section button {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+      output {
+        bottom: 64px;
+        font-size: 12px;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+  <canvas
+    aria-label="Rakit Kakek. Ketuk tanaman atau hewan, cubit untuk zoom, geser untuk melihat sekitar. Panah bergerak."
+  ></canvas>
+  <header>
+    <div class="card"><small id="when"></small><b>Rakit Kakek</b></div>
+    <button id="light"></button><button id="bag" aria-label="Isi tas"></button>
+  </header>
+  <output id="hint" aria-live="polite"></output>
+  <section></section>
+  <footer></footer>
+  <nav></nav>
+  <script src="raft.js"></script>
+  <script src="kettle.js"></script>
+</html>
