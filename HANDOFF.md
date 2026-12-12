@@ -112,15 +112,22 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
   happy with it for now.
 - `lab/kettle.html` (`lab/KETTLE-NOTES.md`): three rounds; the owner likes the design and mechanics.
-- `lab/raft.html` (`lab/RAFT-NOTES.md`): round one. The owner found it visually odd and the Puffhen far
-  too big. Round two follows the raft as settled on 12 December (`docs/design/homestead.md`,
+- `lab/raft.html` (`lab/RAFT-NOTES.md`): round two is on `main` (`b472038`); the owner's phone
+  impressions are still to come. Round one looked odd, with a far too big Puffhen. Round two follows the raft as settled on 12 December (`docs/design/homestead.md`,
   The raft): the deck as in the lab, animals to scale, houses for one then two animals, the goat, sea
   snail and rabbit, one waterline place and one wide underwater pen per section. The design of all
-  three layers is settled; the prompt for round two is next.
+  three layers is settled. The raft itself is 0.9 and 0.10, not 0.7.4.
 
-Next steps: raft lab round two; then write the 0.7.4 spec (open points in building.md, One Kettle:
-the wrecked start in the new style, the Kettle's size and camera at the harbor and at sea, save
-migration, speech bubble height); build it in parts behind a switch, keeping the old cabin until the
+Decided later the same day for the 0.7.4 spec (`docs/design/building.md`, One Kettle, "Decided for
+the 0.7.4 spec"): the inherited Kettle has four rooms (Grandpa's cabin, galley, greenhouse, workshop)
+and a flooded hold; the greenhouse is the first garden and the roof pots and sprinkler are dropped;
+Tobi hands over Grandpa's raft around week 2 or 3; tap to walk and use on foot, the lever for sailing;
+customization opens in steps. The smartest AI designs the full upgrade system and the inherited
+Kettle in detail in the spec, from a draft growth ladder. The raft lab's round two is on `main`
+(`b472038`). The prompt for the spec was given to the owner.
+
+Next steps: write the 0.7.4 spec (open points in building.md, One Kettle, "Open for the 0.7.4
+spec"); build it in parts behind a switch, keeping the old cabin until the
 new one is ready; the owner plays it midway.
 
 **0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`

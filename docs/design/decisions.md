@@ -549,3 +549,13 @@ jellyfish are dropped (their products copied land animals); the Moon manatee bec
 grazer. A daily visit is welcome (it is the routine that makes Stardew fun); links between layers are
 visible bonuses only; the hold's underwater bedroom looks into the pens. All three layers of the raft
 are now settled (`docs/design/homestead.md`, The raft).
+
+**12 December 2026, by the owner:** **the inherited Kettle and the first garden** for the 0.7.4 spec
+(`docs/design/building.md`, One Kettle). The Kettle starts with four worn rooms: Grandpa's cabin (the
+first bedroom), the boarded-up galley, a small greenhouse and the workshop; the hold is flooded. The
+first garden is the greenhouse: Grandpa's four roof pots and the roof sprinkler are dropped. Grandpa's
+raft is not there from day one: Tobi, who kept it for Wren, hands it over around week 2 or 3, half
+sunk at his slipway; repaired, it is a field at the harbor until he lashes it to the Kettle in 0.9.
+On foot the player taps to walk and to use things, as in the labs; the lever stays for sailing.
+Customization opens in steps as the Kettle grows. The full upgrade system, the inherited Kettle in
+detail and possible new rooms are designed in the 0.7.4 spec, from a draft growth ladder.

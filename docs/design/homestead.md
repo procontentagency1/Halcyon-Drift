@@ -22,9 +22,11 @@ players different reasons to grow a crop, such as a meal, a village request, or 
 
 ### Land: the homestead aboard (decided 8 December 2026; the raft reshaped 12 December 2026)
 
-Farm and ranch travel with the Kettle. In chapter 3 Tobi lashes Grandpa Wren's garden raft to the
-Kettle ("now everything Wren had sails with you"); until then it stays moored at the harbor as it is
-in the game today. **The Kettle is home, the raft is the farm and ranch** (Decision log, 12 December
+Farm and ranch travel with the Kettle. Grandpa Wren left his garden raft in Tobi's care; Tobi hands
+it over in year one, around week 2 or 3, half sunk at the slipway, and the player repairs it into a
+field moored at the harbor (decided 12 December 2026; until then the first garden is the Kettle's
+greenhouse, `building.md`, One Kettle). In chapter 3 Tobi lashes the raft to the Kettle ("now
+everything Wren had sails with you"). **The Kettle is home, the raft is the farm and ranch** (Decision log, 12 December
 2026): no farm animals live aboard the Kettle; her small greenhouse grows only special crops.
 
 #### The raft (decided 12 December 2026)

@@ -101,11 +101,11 @@ shop in Stardew; in the game it is **Tobi's job board** (one job at a time, Upgr
 Costs are **starting numbers** scaled from Stardew's (about 0.6×); the economy simulator (0.7.1) sets the
 real ones. "Bars" are scrap bars (smelted scrap) or the cave metals of the material ladder.
 
-**The Kettle** (each stage opens something to do, not only a new look):
+**The Kettle** (each stage opens something to do, not only a new look; the 0.7.4 spec redesigns these rows around One Kettle's growth ladder):
 
 | Build | Adds | Cost (start) | Days | Opens |
 |---|---|---|---|---|
-| Restoration jobs | Galley, engine, hull, mast lamps, roof sprinkler, Pet Corner | In the game | 1 | In the game |
+| Restoration jobs | Galley, engine, hull, mast lamps, roof sprinkler, Pet Corner (today); from 0.7.4 the greenhouse replaces the roof pots and sprinkler, and the pet corner becomes a room (One Kettle) | In the game | 1 | In the game |
 | Stern deck | Room for the smoker and an outdoor workbench, 4 pots | 6,000 coins, 60 driftwood, 20 scrap bars | 2 | 0.9 |
 | Loft (floor three) | A room of the player's choice and a terrace of pots | 25,000 coins, 120 driftwood, 30 scrap bars, 10 sea glass | 3 | 0.11.1 |
 | Preserving room (in the hold) | Ripens cheese, keeps jams and juices (no alcohol); replaces the year-two pantry cellar (One Kettle, 12 December 2026) | Set in its spec | 2 | With the hold |
@@ -123,7 +123,7 @@ study (a little faster XP from reading Wren's notes).
 
 | Build | Tiers and what they add | Cost (start) | Days | Opens |
 |---|---|---|---|---|
-| Grandpa's raft | One section: an overgrown field, his old Sea peach tree and a torn net (`homestead.md`, The raft); lashed to the Kettle in the story | Free | 0 | 0.9 |
+| Grandpa's raft | One section: an overgrown field, his old Sea peach tree and a torn net (`homestead.md`, The raft); handed over by Tobi in year one and repaired as a field at the harbor, lashed to the Kettle in 0.9 | Free | 0 | Year one (placed by the 0.7.4 spec); lashed in 0.9 |
 | Raft section | Three deck places of equal size, with waterline and underwater places below (`homestead.md`, The raft); 4 or 5 sections at most | 5,000, then 10,000, then 20,000 coins, with driftwood and scrap bars | 2 | 0.9 |
 | Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
 | Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Golden puffhen, auto-feeder) | 2,400 → 6,000 → 12,000 coins, with driftwood and bars | 2 | 0.10 |
@@ -188,9 +188,45 @@ this into the game; the numbers below are the lab's and may be tuned there.
 - Walking, ladders and doors use the motion lab's character and animation. The Kettle stops when not
   steered. A jump may exist but is never required; falling in the sea is harmless.
 
-**Open for the 0.7.4 spec:** the inherited (wrecked, tarped) start in the new style; the Kettle's size
-and camera at the harbor and at sea; save migration from today's cabin; the taller rooms against the
-speech bubble height (`headTop`); the hold's way into the water; costs and unlocks per stage.
+**Decided for the 0.7.4 spec (by the owner, 12 December 2026):**
+- **The inherited Kettle has four rooms**, all worn: Grandpa's cabin (top left; dusty and cluttered,
+  but its bed works, so it is the player's bedroom at first), the galley (top right; boarded up, opened
+  by the first restoration job), a **small greenhouse** (deck left; dull glass, dry beds) and the
+  workshop (deck right; full of junk, its bench usable). The hold is flooded and dark, seen through a
+  round window; pumping it dry later opens the first underwater room. Engine, hull and mast lamps stay
+  repair jobs. The bow and stern are not built yet.
+- **The first garden is the greenhouse**, not the roof: Grandpa's four roof pots and the roof
+  sprinkler are dropped. Cleaning the greenhouse is the first project, and Marisol's radish seeds go
+  there. The garden travels with the Kettle. Once the raft is the main field (0.9), the greenhouse
+  turns to its special crops (out of season, rare).
+- **Grandpa's raft is handed over by Tobi** in year one, around week 2 or 3, when the greenhouse feels
+  small: Wren left it in Tobi's care, half sunk at the slipway. Repaired with Tobi, it is a field moored
+  at the harbor until Tobi lashes it to the Kettle in 0.9 (`homestead.md`, Land).
+- **Controls:** on foot (aboard, on the promenade, on the islet) the player taps a place to walk there
+  and taps a thing to use it, as in the labs; the sailing lever stays for sailing; the keyboard works
+  everywhere. Action buttons stay only for actions without a clear thing to tap (Cast, Dock).
+- **Customization opens in steps**, as the Kettle grows: little choice at first, more with each stage.
+- **Draft growth ladder** (input for the spec, which designs the full upgrade system):
+
+  | Stage | Roughly | The Kettle gains | Customization opens |
+  |---|---|---|---|
+  | Inherited | Day 1 | Four worn rooms | None; only tidying |
+  | Restored | Weeks 1–2 | Galley open, greenhouse alive, mast lamps lit | Paint: one of three palettes |
+  | Hold pumped | Late Spring | The first underwater room (storage or aquarium, the player's choice) | A hold room's purpose |
+  | Bow | Summer | One new place: bedroom, pet corner or porch | Swapping rooms; colours per room |
+  | Stern | Autumn | One new place and the raft's tie point (for 0.9) | Roof and chimney variants |
+  | Refits | 0.8 on | Copper, Iron, Silver, Gold looks | With the cave tiers |
+  | Floor three | 0.11.1 | The loft | Free decorating |
+
+- **Rooms:** the twelve in the list above may be too few for decorating and for swapping to matter; the
+  spec may propose more (a study, a music room, Grandpa's chart room), each with a use in play, not
+  only looks.
+
+**Open for the 0.7.4 spec:** the inherited Kettle in detail (what is broken in each room and how it is
+mended); the full upgrade system (costs, materials, building days, unlocks, the Build menu, swapping,
+painting) and what of it ships in 0.7.4; the Kettle's size and camera at the harbor and at sea; save
+migration from today's cabin, roof pots and raft; the taller rooms against the speech bubble height
+(`headTop`); the hold's way into the water.
 
 ## Ship building
 
@@ -204,7 +240,7 @@ gets a phone mock-up, upright and sideways, before it is built.
 
 | Stage | Looks like | Usually |
 |---|---|---|
-| Inherited | Floor one dirty, floor two boarded up, roof garden dead | Day 1 |
+| Inherited | Four worn rooms, the galley boarded up, the greenhouse dull, the hold flooded (One Kettle) | Day 1 |
 | Restored | Floor two open, roof garden alive, mast lamps lit | Spring |
 | Stern deck | A little longer: room for the smoker and an outdoor workbench | Summer |
 | Loft (floor three) | A small loft or wheelhouse plus a terrace of pots | Late Autumn |
