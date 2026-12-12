@@ -1,0 +1,65 @@
+// The two phone trials must never share progress or buy the same repair twice.
+module.exports=async(t,H)=>{
+ for(const [side,purpose] of [[6,8],[7,7]]){
+  const p=await t.open(H.PHONE,'?kettle=1&midway=1');
+  p.setDefaultTimeout(8000);
+  const ev=f=>p.evaluate(f);
+  const tap=async sel=>p.locator(sel).first().tap();
+  await H.closePanels(p);
+  await ev(()=>HD.setCalm(true));
+  t.eq(await ev(()=>[KEY,S.coins,S.gd.pots.length,!!readSaveCode(exportSaveCode())]),['midway:halcyon-drift-alpha-1',1500,6,true],'separate funded voyage');
+  await tap('#bMenu');await tap('[data-act=build]');
+  await tap('[data-choice=color][data-value="2"]');
+  await tap('[data-light]');
+  await H.shot(p,'plan-'+side);
+  await H.closePanels(p);
+  t.eq(await ev(()=>[S.kettle.color,S.coins,S.leg.pend]),[0,1500,null],'draft leaves voyage untouched');
+  await tap('#bMenu');await tap('[data-act=build]');
+  await tap('[data-choice=color][data-value="1"]');await tap('[data-paint]');
+  await tap('[data-choice=bay][data-value="'+side+'"]');await tap('[data-choice=purpose][data-value="'+purpose+'"]');
+  await tap('[data-order]');
+  t.eq(await ev(()=>[S.coins,S.items.driftwood,S.items.scrap,S.leg.pend,S.kettle.color,orderRepair(REST.find(q=>q.id==='pump'))]),[1140,18,6,'pump',1,false],'one debit and free paint');
+  await H.closePanels(p);
+  await p.reload();await p.waitForSelector('#bCabin');await H.closePanels(p);
+  await ev(()=>{newDay(false);save()});
+  await H.closePanels(p);
+  await tap('#bCabin');
+  await p.waitForFunction(()=>HD.scene==='aboard');
+  t.eq(await ev(()=>HD.kettle.view().slots.filter(s=>s.f<0).map(s=>[s.id,s.type])),[[side,purpose]],'only chosen bay is dry after reload and dawn');
+  const walk=async(x,y)=>{await H.tapLocal(p,x,y);await p.waitForFunction(()=>!HD.kettle.view().moving)};
+  await walk(side===6?-57:57,56);
+  t.eq(await ev(()=>[HD.kettle.view().inside,!!readSaveCode(exportSaveCode())]),[side,true],'hold accessible and transferable');
+  t.eq(await ev(()=>[S.hold.length,Object.keys(S.fishLog).length]),[0,3],'three recorded species without live inventory');
+  t.ok(await ev(()=> {
+    const bad=structuredClone(S);
+    bad.kettle.bay=99;
+    if(validImportedSave(bad))return false;
+    bad.kettle.bay=S.kettle.bay;
+    bad.kettle.nights=2;
+    return !validImportedSave(bad);
+  }),'reject unknown placement and orphaned construction');
+  await tap('#bRoom');
+  await p.getByText(side===6?'Ready to craft':'Fish collection',{exact:true}).tap();
+  await p.waitForFunction(()=>!pnl.hidden && pT.textContent!=='In this room');
+  await H.closePanels(p);
+  if(side===7)continue;
+  await tap('#bDeco');await ev(()=>{S.twins.shownFish=true;S.twins.searched=false});
+  await walk(57,-70);await tap('#bRoom');await p.getByText('Look by bench',{exact:true}).tap();
+  await p.waitForFunction(()=>S.twins.searched);
+  t.eq(await ev(()=>S.furn.starsticker),1,'sticker by workbench');
+  await tap('#bDeco');await ev(()=>{S.deb=[{s:0,t:'barn'}]});
+  await walk(-112,-9);
+  t.eq(await ev(()=>S.deb.length),0,'walk and scrape');
+  await tap('#bRoom');await p.getByText('Mail',{exact:true}).first().tap();
+  await p.waitForFunction(()=>!pnl.hidden && pT.textContent!=='On deck');
+  await H.closePanels(p);
+  await tap('#bAct');await p.waitForFunction(()=>HD.scene==='dive');
+  await tap('#bAct');await p.waitForFunction(()=>HD.scene==='aboard');
+  t.ok(await ev(()=>kettle.onDeck()),'reel up returns to deck');
+  await tap('#bCabin');await p.waitForFunction(()=>HD.scene==='sea');
+  await H.tapLocal(p,0,-50);await p.waitForFunction(()=>HD.scene==='aboard');
+  t.eq(await ev(()=>[S.coins,S.goals.cast,HD.scene]),[1160,2,'aboard'],'tap boat to walk with the first cast reward');
+  await p.goto(H.GAME+'?kettle=1');
+  t.eq(await ev(()=>[S.coins,S.leg.tarp,S.kettle.raft]),[150,0,'hidden'],'fresh trial untouched');
+ }
+};

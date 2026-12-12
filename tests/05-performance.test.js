@@ -75,6 +75,11 @@ module.exports = async (t, H) => {
   });
   await boat.waitForFunction(() => HD.kettle.view().builds > 0);
   await boat.evaluate(COUNT);
+  await boat.evaluate(()=>{
+    S.pets.companions=['harbor','puppy','rescued'].map(type=>({type,name:type,aboard:true}));
+    S.leg.rest.petCorner=1;
+    HD.upkeepNight();
+  });
   for (const [label,id] of [['whole boat',null],['climbing',8],['room',null]]) {
     const n = await boat.evaluate(id => new Promise(resolve => {
       if (id !== null) HD.kettle.visit(id);
@@ -88,5 +93,20 @@ module.exports = async (t, H) => {
     }), id);
     t.ok(n <= BUDGET.cabin, 'One Kettle '+label+': '+Math.round(n)+' calls/frame (budget '+BUDGET.cabin+')');
     if (id !== null) await boat.waitForFunction(() => HD.kettle.view().inside===8 && !HD.kettle.view().moving);
+  }
+  await boat.evaluate(()=>{HD.leaveCabin();S.leg.rest.pump=1;HD.kettle.sync();S.time=1260;});
+  for(const [place,x] of [['harbor',470],['sea',1500]]){
+    await boat.evaluate(x=>{S.boatX=x;camX=seaCameraX()},x);
+    await boat.waitForFunction(()=>HD.scene==='sea'&&fade<=0&&!fadeTo);
+    const calls=await boat.evaluate(()=>new Promise(resolve=>{
+      let frames=0,start;
+      function frame(){
+        if(!frames)start=CC.n;
+        if(++frames===61)return resolve((CC.n-start)/60);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }));
+    t.ok(calls<=BUDGET[place],'One Kettle '+place+' with hold, rain and pets: '+Math.round(calls)+' / '+BUDGET[place]);
   }
 };

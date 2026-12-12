@@ -189,7 +189,7 @@ function updatePip(dt) {
     PIP.proud = false;
     PIP.cheer = 2.4;
     sparkBurst(S.boatX + PIP.rx, boatPos.y - 150, MO(8, 3));
-    toast('Pip dances on the roof. What a catch!');
+    toast(ONE_KETTLE ? 'Pip dances on deck. What a catch!' : 'Pip dances on the roof. What a catch!');
   }
   let tx;
   if (scene === 'cabin') {

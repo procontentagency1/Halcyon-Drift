@@ -97,7 +97,9 @@ function tips() {
   once(
     'shore-walk',
     scene === 'shore' && S.leg.tarp && !G.el?.matches(':not([hidden])'),
-    'Use the lever or tap to walk. The Kettle button takes you back aboard.'
+    ONE_KETTLE
+      ? 'Tap to walk or use something. Kettle takes you back aboard.'
+      : 'Use the lever or tap to walk. The Kettle button takes you back aboard.'
   );
   once(
     'ring',
@@ -135,13 +137,21 @@ function tips() {
   once(
     'scrape',
     S.day >= 2 && S.leg.tarp && S.deb.length >= 3 && scene === 'sea',
-    'Things grew on the Kettle overnight. Stop and tap them to scrape. They give materials.'
+    ONE_KETTLE
+      ? 'Open Explore and tap a patch to scrape it. Deck lists every spot.'
+      : 'Things grew on the Kettle overnight. Stop and tap them to scrape. They give materials.'
   );
   once(
     'pip',
     S.leg.tarp && pipHungry() && scene === 'sea',
-    'Pip the lantern crab lives on the roof. He would like breakfast every morning: tap him, with kelp or a fish aboard.'
+    ONE_KETTLE
+      ? 'Pip waits on deck. Tap Explore, then Pip, to share some kelp or a fish.'
+      : 'Pip the lantern crab lives on the roof. He would like breakfast every morning: tap him, with kelp or a fish aboard.'
   );
+  if (ONE_KETTLE && scene === 'aboard' && !G.el?.matches(':not([hidden])')) {
+    once('first-build', S.leg.tarp && !S.leg.rest.pump, 'Open Menu, then Build to see the paint and hold plans.');
+    once('dry-hold', S.leg.rest.pump, 'The hatch is open. Choose Whole boat and tap the lit window below deck.');
+  }
   once('late', S.time >= 24 * 60, "It's midnight. Get to bed before 2 AM, or you'll fall asleep at the wheel.");
 }
 function intro() {

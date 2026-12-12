@@ -64,7 +64,7 @@ function addXP(id, n) {
   }
 }
 function nearDock() {
-  if (scene !== 'sea' || Math.abs(B.v) >= 40) return null;
+  if ((scene !== 'sea' && scene !== 'aboard') || Math.abs(B.v) >= 40) return null;
   return DOCKS.find(d => Math.abs(S.boatX - d.x) < 150) || (canVisitMira() ? { id: 'lagoon', x: LAGOON_X } : null);
 }
 const inRoute = () => !!S.lit.b1 && S.boatX > ROUTE1[0] && S.boatX < ROUTE1[1];

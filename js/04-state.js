@@ -6,12 +6,13 @@
 /* ================= state ================= */
 /* Voyages (save slots): Voyage 1 keeps the key every older save used; Voyages 2 and 3 add ':2' and ':3'.
    The active voyage is remembered on the device. KEY always names the active voyage's save. */
-const previewPrefix = ONE_KETTLE ? 'one-kettle:' : '';
+const midway = ONE_KETTLE && new URLSearchParams(location.search).get('midway') === '1';
+const previewPrefix = midway ? 'midway:' : ONE_KETTLE ? 'one-kettle:' : '';
 const VOYAGES = 3,
   VOY_KEY = previewPrefix + 'halcyon-drift-voyage';
 const voyKey = n => previewPrefix + (n > 1 ? `halcyon-drift-alpha-1:${n}` : 'halcyon-drift-alpha-1');
 // Seed a separate copy once. Deleting a preview voyage must not resurrect it on reload.
-if (ONE_KETTLE) {
+if (ONE_KETTLE && !midway) {
   try {
     if (!localStorage.getItem(VOY_KEY + ':seeded')) {
       for (const key of [VOY_KEY, ...Array.from({ length: VOYAGES }, (_, i) => voyKey(i + 1))]) {
@@ -47,7 +48,17 @@ function newPets() {
   };
 }
 function newKettle() {
-  return { schema: 1, raft: 'hidden', vent: false, bedsHarvested: 0, nights: 0, room: -1 };
+  return {
+    schema: 1,
+    raft: 'hidden',
+    vent: false,
+    bedsHarvested: 0,
+    nights: 0,
+    room: -1,
+    color: 0,
+    bay: 6,
+    purpose: 8
+  };
 }
 function newState() {
   return {
@@ -203,6 +214,18 @@ function load(d) {
     };
     while (S.gd.pots.length < 6) S.gd.pots.push({ st: 'empty' });
   }
+  if (ONE_KETTLE) S.kettle = { ...newKettle(), ...S.kettle };
+  if (midway && !o && VOY === 1) {
+    Object.assign(S, { intro: 1, tutDone: 1, time: 540, coins: 1500, leg: newLeg(true), gd: newGarden(false) });
+    S.gd.pots.forEach(q => (q.st = 'empty'));
+    S.kettle.vent = true;
+    S.lit.b1 = 1;
+    S.met.pell = 1;
+    S.goals.pell = S.day;
+    // Records only. Aquarium replicas never take a fish out of the hold.
+    for (const id of ['glassfin', 'puffcod', 'ribbon']) S.fishLog[id] = { n: 1, best: FM[id].size[0] };
+    Object.assign(S.items, { driftwood: 24, scrap: 8 });
+  }
   stateReady = true;
   if (imported) save();
 }
@@ -325,9 +348,16 @@ function validImportedSave(data) {
       k.bedsHarvested > 12 ||
       !count(k.nights) ||
       k.nights > 2 ||
+      Boolean(k.nights) !== Boolean(data.leg.pend) ||
+      (k.nights === 2 && data.leg.pend !== 'coil') ||
+      (data.leg.pend && data.leg.rest[data.leg.pend]) ||
+      (data.leg.rest.pump && !data.leg.rest.hull) ||
       !Number.isInteger(k.room) ||
       k.room < -1 ||
-      k.room > 3 ||
+      (k.room > 3 && !(data.leg.rest.pump && k.room === k.bay)) ||
+      ![0, 1, 2].includes(k.color ?? 0) ||
+      ![6, 7].includes(k.bay ?? 6) ||
+      ![7, 8].includes(k.purpose ?? 8) ||
       (k.raft === 'hidden' && data.gd.raft?.some(q => q.st === 'crop'))
     )
       return false;

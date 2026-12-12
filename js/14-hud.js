@@ -159,7 +159,8 @@ function hud() {
   if (kettle) {
     const aboard = scene === 'aboard';
     el.hudEl.classList.toggle('aboard', aboard);
-    $('#bRoom').hidden = !aboard || !kettle.inRoom();
+    $('#bRoom').hidden = !aboard;
+    if (aboard) setTxt($('#bRoom'), kettle.inRoom() ? 'Room' : 'Deck');
   }
   ringHud();
   guideTick();
@@ -268,7 +269,7 @@ function hud() {
     hot = D.state === 'bite';
     dis = D.state === 'nib';
   } else {
-    const l = actions();
+    const l = ONE_KETTLE && scene === 'shore' ? [] : actions();
     label = l[0] ? l[0].label : '';
     alt = l[1] ? l[1].label : '';
   }
@@ -284,7 +285,7 @@ function hud() {
     el.act2.hidden = !alt;
     // Ashore the Cabin button's place becomes the way home, so boarding never moves (0.7.2.3).
     el.cab.style.display = scene === 'dive' ? 'none' : '';
-    el.lever.style.display = scene === 'aboard' ? 'none' : '';
+    el.lever.style.display = scene === 'aboard' || (ONE_KETTLE && scene === 'shore') ? 'none' : '';
     setTxt(
       el.cab,
       scene === 'aboard'

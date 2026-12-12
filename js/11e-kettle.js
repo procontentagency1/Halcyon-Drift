@@ -117,10 +117,14 @@ function createKettle() {
     };
   }
 
-  function strideLength() {
-    return 13.6 + 0.9 * sin(p.phase * 0.31) + 0.42 * sin(p.phase * 0.74);
+  function strideLength(phase = p.phase) {
+    return 13.6 + 0.9 * sin(phase * 0.31) + 0.42 * sin(phase * 0.74);
   }
-  function pose() {
+  const restingArms = arms.map(l => ({ ...l }));
+  function pose(actor = p, clock = time, limbs = arms) {
+    const p = actor,
+      time = clock,
+      arms = limbs;
     const s = p.state,
       a = p.amount,
       t = p.t;
@@ -147,7 +151,7 @@ function createKettle() {
       blink: time % 4.7 < 0.14,
       look: idle && t % 8 > 5.6 && t % 8 < 6.9,
       br: idle ? Math.round(breathe * 10) / 10 : breathe * (1 - a) - a * cos(p.phase) ** 2 * 0.34 * sway,
-      feet: [foot(cycle + 0.5, strideLength(), energy), foot(cycle, strideLength(), energy)],
+      feet: [foot(cycle + 0.5, strideLength(p.phase), energy), foot(cycle, strideLength(p.phase), energy)],
       sink: jog * (calm ? 0.28 : compression),
       hip: 0,
       pushOff: 0,
@@ -747,8 +751,8 @@ function createKettle() {
       [center, 0],
       side && [end, side - 1],
       rear && [-end, rear - 1],
-      down && [-center, -1],
-      down && [center, -1],
+      down && model.bay !== 7 && [-center, -1],
+      down && model.bay !== 6 && [center, -1],
       down === 2 && [extraLeft ? -end : end, -1]
     ]
       .map(
@@ -842,7 +846,7 @@ function createKettle() {
           const use = goal.use;
           goal = null;
           state('idle');
-          if (inside >= 0 && inside < 4) S.kettle.room = inside;
+          if (inside >= 0) S.kettle.room = inside;
           else S.kettle.room = -1;
           use?.();
         }
@@ -1185,13 +1189,18 @@ function createKettle() {
     }
   }
   function fish(s) {
-    for (let i = 0; i < (s.type === 7 ? 3 : 1); i++) {
+    const caught = FISH.filter(f => S.fishLog[f.id]?.n).slice(0, 3);
+    for (let i = 0; i < (s.type === 7 ? caught.length : 1); i++) {
       const u = (calm ? 0 : time * 0.54) + i * 2.1 + 0.7;
       const x = (s.type === 7 ? 21 : 14) * sin(u),
         y = -65 + i * 14 + 2 * cos(u * 2),
         d = cos(u) > 0 ? 1 : -1;
+      if (s.type === 7) {
+        drawFish(g, caught[i], x, y, 17, d, calm ? 0 : time + i);
+        continue;
+      }
       path([x - d * 4, y, x - d * 11, y - 4, x - d * 11, y + 4], gold, 0.8);
-      oval(x, y, 7, 4, i === 1 ? red : gold, 0.8);
+      oval(x, y, 7, 4, gold, 0.8);
       oval(x + 3 * d, y - 1, 1, 1, outline);
     }
   }
@@ -1383,7 +1392,14 @@ function createKettle() {
       });
       add(31, -32, 'Garden', () => openGarden(false, 'pots'));
     }
+    if (s.type === 6 && S.twins.shownFish && !S.twins.searched) add(12, -22, 'Look by bench', findBasSticker);
+    if (s.type === 7) add(0, -42, 'Fish collection', () => openLog('fish'));
+    if (s.type === 8) {
+      add(-22, -36, 'Materials', () => openBag('items'));
+      add(22, -36, 'Ready to craft', () => openStorage());
+    }
     if (s.type === 4) add(-25, -12, 'Sleep', openSleep);
+    if (s.type === 6 && S.leg.rest.petCorner) add(23, -15, 'Pet Corner', () => openLog('pets'));
     if (s.type === 6) add(-23, -37, 'Craft', openCraft);
     if (s.type === 1) add(-25, -16, 'Cook', openCook);
     for (const i of S.leg.clutter) {
@@ -1698,6 +1714,38 @@ function createKettle() {
       for (let i = 0; i < 4; i++) oval(x + 6.5 * cos((i * PI) / 2), -21 + 6.5 * sin((i * PI) / 2), 2, 2, white);
     }
     for (const s of slots) room(s);
+    if (!S.leg.rest.hull)
+      for (const x of [-112, 58]) {
+        rect(x, -24, 30, 12, timber, 2, 1);
+        for (const off of [4, 26]) oval(x + off, -18, 1.6, 1.6, gold);
+      }
+    if (model.bay) {
+      const x = model.bay === 6 ? 57 : -57;
+      oval(x, 54, 19, 19, trim, 1);
+      oval(x, 54, 15, 15, '#20334b', 1);
+      stroke('#458d9e', 2, x - 11, 57, x, 55, x + 12, 57);
+    }
+    if (S.leg.pend) {
+      const x = S.leg.pend === 'upper' ? 59 : S.leg.pend === 'mast' ? 132 : -72;
+      const y = S.leg.pend === 'upper' ? -120 : -32;
+      for (const dx of [-21, 21]) rect(x + dx, y - 36, 3, 36, timber, 1, 0.8);
+      rect(x - 25, y - 28, 52, 6, gold, 1, 0.8);
+      stroke(timber, 2, x - 19, y - 2, x + 21, y - 21);
+    }
+    // A brass wheel marks the same helm target as the keyboard and Deck menu.
+    rect(140, -60, 4, 31, timber, 1, 1);
+    for (let i = 0; i < 4; i++) {
+      const x = 13 * cos((i * PI) / 4),
+        y = 13 * sin((i * PI) / 4);
+      stroke(timber, 2.2, 142 - x, -60 - y, 142 + x, -60 + y);
+    }
+    g.beginPath();
+    g.arc(142, -60, 9, 0, PI * 2);
+    g.lineWidth = 3;
+    g.strokeStyle = gold;
+    g.stroke();
+    oval(142, -60, 3, 3, gold, 1);
+    drawDebris(g, 1, 0);
     if (down) {
       rect(-9, -29, 18, 128, '#303247', 3, 1.3);
       rect(-11, -30, 22, 3, gold, 1, 1);
@@ -1857,6 +1905,23 @@ function createKettle() {
       canvas.width / dpr,
       canvas.height / dpr
     );
+    // Anchor the same waterfront behind the Kettle as the camera follows a climb.
+    if (atHarbor()) {
+      const scale = Math.min(W / 460, H / 330);
+      const focus = S.boatX - HARBOR_X;
+      g.save();
+      g.translate(W * 0.5, horizon);
+      g.scale(scale, scale);
+      g.translate(-focus, SEA_HARBOR_DY - WL);
+      g.globalAlpha = 0.64;
+      drawSeaHarborRow(g, palette(S.time), focus - W / scale, focus + W / scale);
+      g.restore();
+    }
+    if (inside < 0 || overview) {
+      g.save();
+      drawWeather(g);
+      g.restore();
+    }
     g.translate(X, Y);
     g.scale(z, z);
     g.drawImage(boat, left - 8, -270, right - left + 16, 400);
@@ -1923,6 +1988,7 @@ function createKettle() {
         fish(s);
         g.restore();
       }
+    if (inside < 0 || overview) deckLife(g, palette(S.time), false);
     const focus = slots.find(s => s.fade > 0.01);
     if (focus && shade > 0.01) {
       g.save();
@@ -2009,6 +2075,16 @@ function createKettle() {
       go(s.x + clamp(dx, -38, 38), s.f, s.id);
       return;
     }
+    if (inside < 0 || overview) {
+      const hits = deckTargets()
+        .map(q => ({ q, d: Math.hypot(q.x - x, q.y - y) }))
+        .filter(r => r.d <= Math.max(11, 22 / z))
+        .sort((a, b) => a.d - b.d);
+      if (hits.length && (!s || abs(y - s.y + 42) > 23 || abs(x - s.x) > 40)) {
+        if (hits.length > 1) return deckMenu(hits.map(r => r.q));
+        return useDeck(hits[0].q);
+      }
+    }
     if (s) {
       visit(s);
       return;
@@ -2021,7 +2097,11 @@ function createKettle() {
       if (wallKey[s.type]) decorateRoom(s);
       return true;
     }
-    if ([' ', 'Enter'].includes(e.key) && inside >= 0) {
+    if (e.key === 'Enter' && (inside < 0 || overview)) {
+      if (!e.repeat) deckMenu();
+      return true;
+    }
+    if ([' ', 'Enter'].includes(e.key) && inside >= 0 && !overview) {
       if (!e.repeat) roomMenu(slots.find(s => s.id === inside));
       return true;
     }
@@ -2053,6 +2133,10 @@ function createKettle() {
       const f = clamp(p.f + (k === 'arrowup' ? 1 : -1), model.parts[2] ? -1 : 0, 1);
       if (f !== p.f) go(0, f);
     }
+    if (k === 'e' && p.f === 0 && p.x > 110 && inside < 0) {
+      leaveCabin();
+      return true;
+    }
     if (k === 'e') visit(slots.filter(s => s.f === p.f && s.type).sort((a, b) => abs(a.x - p.x) - abs(b.x - p.x))[0]);
 
     return true;
@@ -2068,9 +2152,22 @@ function createKettle() {
     recenter();
     follow(0, true);
   }
+  function sync() {
+    const k = S.kettle;
+    model.color = k.color;
+    model.parts = [0, 0, S.leg.rest.pump ? 1 : 0];
+    model.bay = S.leg.rest.pump ? k.bay : 0;
+    model.types[k.bay] = k.purpose;
+    layout();
+    if (W) camera();
+  }
   function enter() {
     stop();
-    layout();
+    sync();
+    // The helm always returns to a reachable deck, even if the last walk ended in the hold.
+    p.f = 0;
+    p.y = deck;
+    p.x = S.kettle.vent ? 33 : -34;
     calm = CALM;
     overview = true;
     ratios.map = 1;
@@ -2096,9 +2193,9 @@ function createKettle() {
     follow(dt);
   }
   let wear = '';
-  function draw(P) {
+  function updateWear() {
     const current =
-      JSON.stringify([S.placed, S.walls]) +
+      JSON.stringify([S.placed, S.walls, S.deb, S.leg.pend]) +
       S.gd.ver +
       ':' +
       S.leg.clutter.join(',') +
@@ -2108,6 +2205,9 @@ function createKettle() {
       wear = current;
       dirty = true;
     }
+  }
+  function draw(P) {
+    updateWear();
     if (W !== innerWidth || H !== innerHeight || sky?.width !== Math.ceil(innerWidth * dpr)) resize();
     if (model.night !== P.li > 0.5) {
       model.night = P.li > 0.5;
@@ -2115,11 +2215,145 @@ function createKettle() {
     }
     render();
   }
+  function pipSpot() {
+    return S.pip.follow && p.f >= 0
+      ? { x: clamp(p.x - p.dir * 17, ...floors[p.f]), y: p.y, f: p.f }
+      : { x: 119, y: deck, f: 0 };
+  }
+  function deckLife(c, P, helm) {
+    c.save();
+    drawMailbox(c);
+    drawPip(c, P, false, helm ? { x: 106, y: deck } : pipSpot());
+    petsAboard().forEach((pet, i) => {
+      const x = -77 + i * 31;
+      cached(c, 'deck-' + pet.type, 0, x - 14, deck - 15, 28, 17, layer => drawPetBody(layer, x, deck, pet.type));
+    });
+    if (!helm) drawDebris(c, 0, 1);
+    c.restore();
+  }
+  function deckTargets() {
+    const pip = pipSpot();
+    const list = [
+      { ...MAILBOX, f: 0, label: 'Mail', run: () => openLog('mail') },
+      { ...pip, y: pip.y - 8, label: 'Pip', run: pipTap },
+      { x: 142, y: -60, f: 0, label: 'Helm', run: leaveCabin },
+      ...petsAboard().map((pet, i) => ({
+        x: -77 + i * 31,
+        y: deck - 8,
+        f: 0,
+        label: pet.name,
+        run: () => openLog('pets')
+      })),
+      ...S.deb.map(d => ({
+        ...DSL[d.s],
+        f: DSL[d.s].k === 'roof' ? 1 : 0,
+        label: 'Scrape · ' + ITEMS[DYIELD[d.t]].name,
+        run: () => {
+          const i = S.deb.indexOf(d);
+          if (i >= 0) scrapeAt(i);
+        }
+      }))
+    ];
+    return list;
+  }
+  function useDeck(q) {
+    go(q.x, q.f, -1, q.run);
+  }
+  function deckMenu(list = deckTargets()) {
+    panel(
+      'On deck',
+      list.map((q, i) => '<button class="btn big" data-target="' + i + '">' + esc(q.label) + '</button>').join('')
+    );
+    pB.onclick = e => {
+      const b = e.target.closest('[data-target]');
+      if (!b) return;
+      closePanel();
+      useDeck(list[+b.dataset.target]);
+    };
+  }
+  const seaScale = () => Math.min(0.72, (0.7 * VW) / (right - left));
+  function sea(c, P) {
+    if (!slots) sync();
+    calm = CALM;
+    updateWear();
+    if (!boat || model.night !== P.li > 0.5 || dirty) {
+      night = model.night = P.li > 0.5;
+      [, red, trim, wall, accent] = colors[model.color];
+      rebuild();
+    }
+    const scale = seaScale();
+    c.scale(scale, scale);
+    c.drawImage(boat, left - 8, -270, right - left + 16, 400);
+    deckLife(c, P, true);
+    traveler(c, 136, deck, 1, 0, false);
+  }
+  // Keep helm and shore poses independent from an interrupted ladder or door action.
+  function traveler(c, x, y, dir, phase, moving) {
+    calm = CALM;
+    const walking = moving && !calm;
+    const actor = { state: walking ? 'walk' : 'idle', phase, amount: +walking, t: T, dir, turn: 0, lag: 0 };
+    const m = pose(actor, calm ? 1 : T, restingArms);
+    if (walking) m.arms = restingArms.map(l => ({ ...l, upper: l.side * 0.46 * Math.cos(phase), lower: -0.12 }));
+    c.save();
+    c.translate(x, y);
+    c.scale(dir, 1);
+    c.drawImage(sprite(m), -40, -52, 80, 64);
+    c.restore();
+  }
   return {
+    sync,
+    sea,
+    traveler,
+    paint(color) {
+      model.color = color;
+      [, red, trim, wall, accent] = colors[color];
+      dirty = true;
+    },
+    preview(target, draft) {
+      if (!slots) sync();
+      // Render the draft into a private surface without moving the walker or changing a route.
+      const current = { ...model };
+      const oldSlots = slots,
+        oldBoat = boat,
+        oldReflection = reflection,
+        oldDirty = dirty;
+      try {
+        slots = slots.filter(s => s.f >= 0).map(s => ({ ...s }));
+        if (draft.pump)
+          slots.push({ id: draft.bay, x: draft.bay === 6 ? -57 : 57, f: -1, y: lower, type: draft.purpose, fade: 0 });
+        model.bay = draft.pump ? draft.bay : 0;
+        model.parts = [0, 0, +draft.pump];
+        night = draft.night;
+        [, red, trim, wall, accent] = colors[draft.color];
+        rebuild();
+        const c = target.getContext('2d');
+        c.fillStyle = night ? '#393653' : '#fce4ba';
+        c.fillRect(0, 0, 704, 800);
+        c.fillStyle = night ? '#203652' : '#7ac8cc';
+        c.fillRect(0, 540, 704, 260);
+        c.drawImage(boat, 0, 0, 704, 800);
+      } finally {
+        slots = oldSlots;
+        boat = oldBoat;
+        reflection = oldReflection;
+        dirty = oldDirty;
+        Object.assign(model, current);
+        night = model.night;
+        [, red, trim, wall, accent] = colors[model.color];
+      }
+    },
+    hit: q =>
+      !!slots &&
+      q.x > left * seaScale() &&
+      q.x < right * seaScale() &&
+      q.y > -225 * seaScale() &&
+      q.y < (model.parts[2] ? 118 : 14) * seaScale(),
+    onDeck: () => (inside < 0 || overview) && p.f === 0 && !goal && !action,
     enter,
     inRoom: () => inside >= 0 && !overview,
     menu: () => {
-      if (inside >= 0) roomMenu(slots.find(s => s.id === inside));
+      if (inside >= 0 && !overview) roomMenu(slots.find(s => s.id === inside));
+      else deckMenu();
     },
     tick,
     draw,
@@ -2142,6 +2376,7 @@ function createKettle() {
     }),
     // Apply a validated layout in one step, cancelling any route to an obsolete door.
     configure(parts, types = model.types) {
+      model.bay = 0;
       model.parts = parts.slice();
       model.types = types.slice();
       layout();

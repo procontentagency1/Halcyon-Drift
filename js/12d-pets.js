@@ -72,7 +72,9 @@ const turtleReady = () => S.pets.turtleRescued && !ownsPet('rescued');
 const petOfferLines = {
   harbor: 'She steps onto the Kettle and looks up at you.',
   puppy: 'Tobi hands you a sleepy puppy with a red patch over one ear.',
-  rescued: 'The turtle cranes its neck toward the sunny roof pots.'
+  rescued: ONE_KETTLE
+    ? 'The turtle stretches toward the sunny greenhouse.'
+    : 'The turtle cranes its neck toward the sunny roof pots.'
 };
 const ownsPet = type => S.pets.companions.some(pet => pet.type === type);
 const adoptionStock = () => ADOPTION_PAIRS[weekOf(S.day) % ADOPTION_PAIRS.length].filter(type => !ownsPet(type));
@@ -263,7 +265,7 @@ function petLogHTML() {
         `<div class="npc"><b>${esc(pet.name)}</b> · ${esc(PET_TYPES[pet.type].label)}<br>
     <button class="btn alt big" data-pet-pat="${pet.type}">Pat ${esc(pet.name)}</button>
     ${pet.type === 'harbor' && S.pets.catGift ? '<button class="btn big" data-cat-gift>Take the shell</button>' : ''}
-    ${pet.type === 'rescued' && S.pets.turtleGift ? '<button class="btn big" data-turtle-gift>Take the roof shell</button>' : ''}
+    ${pet.type === 'rescued' && S.pets.turtleGift ? '<button class="btn big" data-turtle-gift>Take the little shell</button>' : ''}
     ${pet.type === 'parrot' ? '<p>“Good morning, Kettle!”</p>' : ''}</div>`
     )
     .join('');
@@ -297,7 +299,7 @@ function petLogClick(e) {
     S.pets.turtleGift = false;
     S.items.shell = (S.items.shell || 0) + 1;
     save();
-    toast('A little shell tucked between the roof pots.');
+    toast(ONE_KETTLE ? 'A little shell by the greenhouse.' : 'A little shell tucked between the roof pots.');
     openLog('pets');
     return true;
   }

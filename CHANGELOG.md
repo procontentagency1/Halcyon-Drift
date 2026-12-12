@@ -15,6 +15,12 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
 uses separate voyage copies. Normal play retains the old cabin.
 
+**One Kettle · midway preview.** The helm and Explore now show the same hull, including
+repairs, paint and the first dry bay. Cast from deck, tap to tend pets and Pip, collect mail
+or scrape the hull. The Deck list also reaches small or overlapping targets. Tap to walk
+ashore. Build at the helm menu or Tobi's slipway previews paint and either side of the hold
+by day or night. Fit Storage or display three recorded species in the Aquarium.
+
 **One Kettle · inheritance preview.** Lift the tarp and walk into four worn rooms.
 Grandpa's bed and the workshop bench work from the first evening. Clear six greenhouse
 beds, plant Marisol's seeds and water by hand. Selling a harvest, picking twelve greenhouse

@@ -154,6 +154,19 @@ function collect(p) {
    the big button runs the first, the small one beside it the second. Taps on the
    picture (19-input.js) reach everything else, so nothing hides behind anything. */
 function actions() {
+  if (scene === 'aboard' && kettle.onDeck()) {
+    const l = [{ label: 'Cast', run: startDive }];
+    const dk = nearDock();
+    if (dk)
+      l.push({
+        label: 'Dock',
+        run: () => {
+          leaveCabin();
+          openDockConfirm(dk);
+        }
+      });
+    return l;
+  }
   if (scene === 'shore') return shoreActions();
   if (scene === 'sea') {
     const ashore = canStepAshore() ? [{ label: 'Step ashore', run: stepAshore }] : [];
@@ -243,6 +256,7 @@ function newDay(pass) {
   if (ONE_KETTLE && S.kettle.nights) S.kettle.nights--;
   if (fin) {
     S.leg.rest[fin] = 1;
+    if (fin === 'pump') kettle?.sync();
     S.leg.pend = null;
     gv();
   }

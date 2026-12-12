@@ -75,6 +75,8 @@ module.exports = async (t, H) => {
 
   const ring = p.locator('#ringBar');
   await p.evaluate(() => ringExpand());
+  // Boot has loaded the voyage before the first HUD frame makes this button focusable.
+  await ring.waitFor({state:'visible'});
   await ring.focus();
   await p.keyboard.press('Enter');
   t.eq(await p.locator('#pT').textContent(), "Wren's chart", 'keyboard opens the chart from the bar');

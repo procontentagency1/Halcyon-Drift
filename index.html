@@ -329,22 +329,38 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 .garden-extras{margin-top:10px}.garden-extras summary{cursor:pointer;padding:6px 0}
 .pet-name{display:block;min-height:44px;width:min(100%,20em);margin:4px 0 12px;padding:8px;font:inherit;color:#fff;background:#383064;border:1px solid #a394cb;border-radius:8px}
 @media (max-width:520px){.plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+#hud .siderow [hidden]{display:none}
 #hud.aboard .siderow{left:var(--lft);right:auto}
 #hud.aboard.lefty .siderow{right:var(--rgt);left:auto}
 #hud.aboard .siderow .pill{min-height:44px}
-#hud .siderow [hidden]{display:none}
+#hud.aboard .act,#hud.aboard .act2{width:74px;height:44px;border-radius:22px;bottom:calc(var(--bot) + 64px);right:var(--rgt);left:auto}
+#hud.aboard .act2{right:calc(var(--rgt) + 82px)}
+#hud.aboard.lefty .act{left:var(--lft);right:auto}
+#hud.aboard.lefty .act2{left:calc(var(--lft) + 82px);right:auto}
+#hud.aboard .baggrp{left:var(--lft);right:auto;bottom:calc(var(--bot) + 64px)}
+#hud.aboard.lefty .baggrp{left:auto;right:var(--rgt)}
 @media(orientation:portrait){
-#hud.aboard .siderow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+#hud.aboard .siderow,#hud.aboard.lefty .siderow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;bottom:var(--bot)}
 #hud.aboard .guide{bottom:150px}
 #hud.aboard #hint{display:none}
-#hud.aboard .baggrp{bottom:88px}
 }
 @media(orientation:landscape) and (max-height:510px){
 #hud.aboard .siderow{left:auto;right:var(--rgt);flex-direction:column;bottom:var(--bot)}
 #hud.aboard.lefty .siderow{left:var(--lft);right:auto}
-#hud.aboard .baggrp{bottom:calc(var(--bot) + 160px);right:var(--rgt);left:auto}
-#hud.aboard.lefty .baggrp{left:var(--lft);right:auto}
+#hud.aboard .baggrp{bottom:calc(var(--bot) + 114px)}
 #hud.aboard .guide{max-width:22vw}
+#hud.aboard .act,#hud.aboard .act2{bottom:var(--bot);left:var(--lft);right:auto}
+#hud.aboard .act2{bottom:calc(var(--bot) + 52px)}
+#hud.aboard.lefty .act,#hud.aboard.lefty .act2{left:auto;right:var(--rgt)}
+}
+.boat-plan{text-align:center}
+.boat-plan canvas{max-height:30vh;max-width:100%;border-radius:16px}
+.boat-plan .btn{min-height:44px}
+.boat-plan [aria-pressed=true]{background:#ffe0ac;color:#383456}
+@media(min-width:620px){
+.boat-plan{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:start}
+.boat-plan>div:first-child{position:sticky;top:0}
+.boat-plan canvas{max-height:54vh}
 }
 </style>
 </head>

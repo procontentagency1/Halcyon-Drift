@@ -65,6 +65,7 @@ function spawnFish(reach) {
     cool: 0
   });
 }
+let deckCast = false;
 function startDive() {
   if (fogTurn.active) return;
   if (S.stamina < 1) {
@@ -73,6 +74,8 @@ function startDive() {
   }
   S.stamina = Math.max(0, S.stamina - 1);
   B.v = 0;
+  deckCast = scene === 'aboard';
+  if (deckCast) kettle.whole();
   goal('cast');
   if (S.hold.length >= holdCap()) toast('Your hold is full. Sell or fillet some fish first.');
   D.state = 'aim';
@@ -109,7 +112,8 @@ function startDive() {
 function endDive() {
   AU.sfx('reelup');
   transition(() => {
-    scene = 'sea';
+    scene = deckCast ? 'aboard' : 'sea';
+    deckCast = false;
     D.eng = null;
     D.reel = null;
   });

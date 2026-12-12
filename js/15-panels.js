@@ -179,6 +179,7 @@ function openHarbor(tab = 'sell', focus = null) {
         h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room${S.ownWalls.includes(id) ? '' : costHint(w.price)}</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} coins</button>`}</div>`;
   } else if (tab === 'tobi') {
     h += npcCard('tobi');
+    if (kettle && S.leg.tarp) h += '<button class="btn big" data-act="build">Build · Paint and hold</button>';
     if (REST.some(r => !S.leg.rest[r.id])) {
       h += `<h3>Restoring the Kettle</h3><p class="note">Tobi works overnight, one job at a time.</p>`;
       for (const r of REST) {
@@ -237,6 +238,7 @@ function openHarbor(tab = 'sell', focus = null) {
       )
     )
       return;
+    if (a === 'build') return openKettleBuild();
     if (a === 'step-ashore') return stepAshore();
     if (boardAct(b)) return openHarbor('requests');
     if (a === 'learn-tools' && !S.year.tools && S.leg.tarp && (S.deb.length < 4 || S.leg.rest.engine)) {
@@ -289,11 +291,9 @@ function openHarbor(tab = 'sell', focus = null) {
       buyMissing(need);
     } else if (a === 'rest') {
       const r = REST.find(x => x.id === id);
+      if (id === 'pump') return openKettleBuild();
       if (S.leg.pend || jobUnlock(r.id) || S.coins < disc(r.cost) || !haveNeed(r.mat)) return;
-      S.coins -= disc(r.cost);
-      useNeed(r.mat);
-      S.leg.pend = id;
-      if (ONE_KETTLE) S.kettle.nights = id === 'coil' ? 2 : 1;
+      if (!orderRepair(r)) return;
       toast(`Tobi: "${r.name}? Leave her with me tonight."`);
     } else if (a === 'fuel') {
       const add = Math.min(+b.dataset.n || 100, 100 - S.fuel),
@@ -553,9 +553,9 @@ function helpHTML() {
   <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, the Kettle crawls slowly, or Call a tow and Old Pell brings you home.</p>
   <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
   <h3>Grandpa's garden</h3><p>${ONE_KETTLE ? 'Tap the greenhouse beds' : "Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor,"} to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
-  <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. Tap the Kettle for her repair list. Tobi does the big jobs overnight at his slipway.</p>
+  <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. ${ONE_KETTLE ? 'Menu opens Build for paint and repairs.' : 'Tap the Kettle for her repair list.'} Tobi does the big jobs overnight at his slipway.</p>
   <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
-  <h3>Home</h3><p>Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave. Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. Press <b>Decorate</b> to place furniture and change wallpaper. Comfort raises your max energy.</p>
+  <h3>Home</h3><p>${ONE_KETTLE ? 'Tap Explore to walk. Tap a door to go in. Room lists what you can use, including Decorate. Whole boat shows every door. Choose Helm to sail.' : 'Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave.'} Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. ${ONE_KETTLE ? '' : 'Press <b>Decorate</b> to place furniture and change wallpaper.'} Comfort raises your max energy.</p>
   <h3>Days</h3><p>A day runs from 6 AM to 2 AM. Sleep before 2 AM or you'll be towed home. Different fish appear by zone, depth, time and moon.</p>`;
 }
 function openDockConfirm(destination) {
@@ -909,6 +909,7 @@ function openHelm() {
   panel(
     'The helm',
     `<div class="tiles">${tile('log', 'Logbook', '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/>')}${tile('map', 'Map', '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>')}${tile('settings', 'Settings', '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>')}</div>` +
+      (kettle && S.leg.tarp && scene !== 'dive' ? '<button class="btn big" data-act="build">Build</button>' : '') +
       `<div class="sws">${sw('snd', 'Sound', AU.pref.on)}${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}<button class="sw" data-act="save"><span>Save now</span><b>Save</b></button></div>` +
       `<p class="note" id="helmSaved">Voyage ${VOY} · ${savedAgo()}</p>` +
       `<div class="acts" style="justify-content:flex-start"><button class="btn alt" data-act="msgs">Recent messages</button></div>`,
@@ -920,6 +921,7 @@ function openHelm() {
     if (!b) return;
     const a = b.dataset.act,
       flip = on => b.setAttribute('aria-checked', on);
+    if (a === 'build') return openKettleBuild();
     if (a === 'log') openLog();
     else if (a === 'map') openMap($('#bMenu'));
     else if (a === 'settings') openSettings();
@@ -1122,4 +1124,106 @@ function openSettings() {
       b.classList.toggle('alt', !AU.pref.on);
     }
   };
+}
+
+function orderRepair(r) {
+  const cost = tobiDisc(r.cost);
+  if (S.leg.rest[r.id] || S.leg.pend || jobUnlock(r.id) || S.coins < cost || !haveNeed(r.mat)) return false;
+  S.coins -= cost;
+  useNeed(r.mat);
+  S.leg.pend = r.id;
+  if (ONE_KETTLE) S.kettle.nights = r.id === 'coil' ? 2 : 1;
+  return true;
+}
+function openStorage() {
+  const recipes = craftList().filter(r => !missing(r.need).length);
+  panel(
+    'Storage',
+    '<p>Ready at the workbench</p>' +
+      (recipes.map(r => '<p>' + esc(r.name) + ' · ' + needStr(r.need) + '</p>').join('') ||
+        '<p>Gather a few more materials.</p>') +
+      ['items', 'meals', 'crops', 'furn']
+        .map(
+          (tab, i) =>
+            '<button class="btn big" data-stock="' +
+            tab +
+            '">' +
+            ['Materials', 'Meals & gear', 'Crops & seeds', 'Furniture'][i] +
+            '</button>'
+        )
+        .join('')
+  );
+  pB.onclick = e => {
+    const b = e.target.closest('[data-stock]');
+    if (b) openBag(b.dataset.stock);
+  };
+}
+function openKettleBuild() {
+  if (!kettle || !S.leg.tarp) return;
+  const k = S.kettle,
+    r = REST.find(q => q.id === 'pump');
+  const restored = () => S.leg.rest.upper && S.leg.rest.mast && S.gd.pots.every(q => q.st !== 'dead');
+  const home = () => moored() && !isletOn();
+  const draft = {
+    color: k.color,
+    bay: k.bay,
+    purpose: k.purpose,
+    night: palette(S.time).li > 0.5,
+    pump: !!(S.leg.rest.pump || S.leg.pend === 'pump' || !jobUnlock('pump'))
+  };
+  function draw() {
+    const lock = jobUnlock('pump'),
+      cost = tobiDisc(r.cost);
+    const choice = (key, options, base = 0) =>
+      options
+        .map(
+          (name, i) =>
+            `<button class="btn alt" data-choice="${key}" data-value="${base + i}" aria-pressed="${draft[key] === base + i}">${draft[key] === base + i ? '✓ ' : ''}${name}</button>`
+        )
+        .join(' ');
+    const hold =
+      S.leg.rest.pump || S.leg.pend === 'pump'
+        ? `<p>${k.purpose === 8 ? 'Storage' : 'Aquarium'} · ${k.bay === 6 ? 'Left' : 'Right'} · ${S.leg.rest.pump ? 'Dry' : 'Ready tomorrow morning'}</p>`
+        : lock
+          ? '<p>' + lock + '</p>'
+          : `<p>${choice('bay', ['Left', 'Right'], 6)}</p><p>${choice('purpose', ['Aquarium', 'Storage'], 7)}</p>
+       <p>One night · ${needStr(r.mat)}${costHint(cost, r.mat, S.leg.pend ? 'Tobi is busy.' : !home() ? 'Return to Lantern Harbor.' : '')}</p>
+       <button class="btn big" data-order ${!home() || S.leg.pend || cost > S.coins || !haveNeed(r.mat) ? 'disabled' : ''}>Pump and fit · ${cost} coins</button>`;
+    panel(
+      'Build',
+      `<div class="boat-plan"><div><canvas width="704" height="800" id="plan"></canvas><br>
+      <button class="btn alt" data-light>${draft.night ? 'See daylight' : 'See at night'}</button></div><div>
+      <h3>Paint</h3>${restored() ? choice('color', ['Sunset', 'Bay', 'Plum']) + '<p><button class="btn" data-paint ' + (!home() || draft.color === k.color ? 'disabled' : '') + '>Apply paint · Free</button></p>' : '<p>Open the galley, clear all six beds and repair the mast lamps.</p>'}
+      <h3>Hold</h3>${hold}
+      <button class="btn alt big" data-slip ${home() ? '' : 'disabled'}>Repairs at Lantern Harbor</button></div></div>`
+    );
+    kettle.preview($('#plan'), draft);
+    pB.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      if (b.dataset.choice) draft[b.dataset.choice] = +b.dataset.value;
+      if (b.hasAttribute('data-light')) draft.night = !draft.night;
+      if (b.hasAttribute('data-slip') && home()) return openHarbor('tobi');
+      if (b.hasAttribute('data-paint') && restored() && home()) {
+        k.color = draft.color;
+        kettle.paint(k.color);
+        save();
+        AU.sfx('chime');
+      }
+      if (b.hasAttribute('data-order') && home() && orderRepair(r)) {
+        k.bay = draft.bay;
+        k.purpose = draft.purpose;
+        save();
+        AU.sfx('chime');
+      }
+      const next = b.hasAttribute('data-light')
+        ? '[data-light]'
+        : b.dataset.choice
+          ? '[data-choice="' + b.dataset.choice + '"][data-value="' + b.dataset.value + '"]'
+          : null;
+      draw();
+      if (next) pB.querySelector(next)?.focus({ preventScroll: true });
+    };
+  }
+  draw();
 }

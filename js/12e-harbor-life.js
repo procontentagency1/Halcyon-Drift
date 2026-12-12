@@ -347,7 +347,12 @@ function openTwins(focus, gift) {
 }
 
 function findBasSticker() {
-  if (!S.twins.shownFish || S.twins.searched || CH.f !== 0 || Math.abs(CH.x + 66) > 15) return;
+  if (
+    !S.twins.shownFish ||
+    S.twins.searched ||
+    (scene === 'aboard' ? kettle.view().inside !== 3 : CH.f !== 0 || Math.abs(CH.x + 66) > 15)
+  )
+    return;
   S.twins.searched = true;
   S.furn.starsticker = 1;
   save();

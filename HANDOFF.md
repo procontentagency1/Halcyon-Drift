@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: approved, part B complete).
+**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: midway phone playtest ready).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,7 +100,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · B complete.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
+**0.7.4 One Kettle · C ready for Ardy’s phone playtest.** Continue on `work/0.7.4-one-kettle` only. Ardy approved
 [the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
 for a private phone playtest. No permission for main or release.
 - A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
@@ -115,7 +115,23 @@ for a private phone playtest. No permission for main or release.
   control intercepted taps on the lever. Test 18 now checks visibility and the original tap.
   Test 20 measures the first bite frame before transport latency consumes the timer.
 - All B checks passed across runs. The full run had 737 passes and three linked gathering failures under load. The unchanged gathering suite passed 51/51 on rerun.
-- Next C joins deck and sea. Keep the ordinary voyage and the funded trial separate.
+- C links the helm, harbor, shore and deck. Menu → Build or Slipway previews the first paint
+  and pump. Check `?kettle=1` for inheritance and `?kettle=1&midway=1` for a separate funded
+  voyage in slot 1. The latter starts with repairs, Beacon One, materials, three fish records
+  and 1,500 coins. Preview-only keys, no changes to Pages. To restore a private preview serve
+  copies of index.html and js/ on the Cloud HTTP port, keeping the repository outside its root.
+- Reviewed `node tests/tools/midway.js` at 390×844, 844×390, 360×640 and 1280×720. Also
+  played the HTTP preview through sleep into a left Aquarium. Tests 31–32 exercise both bay
+  choices, mail, Pip, pets, fishing, landings and larger mirrored controls. Test 21 waits for
+  the first visible ring button after reload before focusing it. Performance 25/25 including
+  2,161 calls at harbor and 1,462 at sea with rain, pets and a dry bay. No physical fps data.
+- Midway verification on 12 December 2026 passed all 777 checks in 33 files in a single
+  npm test run. Format and diff checks passed. The baseline economy replay is unchanged.
+- **Stop here.** Ask for the owner's phone impressions before D. The trial has no new end
+  frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
+  alongside the real economy replay. E covers default cutover, backup and recovery, audio,
+  guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
+  checks and move the relevant scenarios to the new default. No permission to push main.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is

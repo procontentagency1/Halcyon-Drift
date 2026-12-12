@@ -23,7 +23,7 @@ const SURPRISES = {
 const SURPRISE_REACH = 155;
 const SURPRISE_PRIZES = { treasure: 75, tow: 90, friendship: 20 };
 const DOLPHIN_SPEED = 1.35;
-const MAILBOX = { x: 55, y: -48 };
+const MAILBOX = ONE_KETTLE ? { x: -126, y: -43 } : { x: 55, y: -48 };
 const RUSTY = { x: HARBOR_X - 91, y: 225 };
 const WREN_LETTERS = [
   {

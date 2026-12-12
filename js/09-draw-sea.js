@@ -137,7 +137,10 @@ const hexA = (h, a) => rgba(hx(h), a);
 /* ================= sea scene render ================= */
 // near things (piers, boat, lighthouse) only live in a band around the waterline: clear, tint and copy just that band
 function nearBand(s, h) {
-  return [Math.max(0, Math.floor(toPxY(WL - 216) * s)), Math.min(h, Math.ceil(toPxY(WL + 22) * s))];
+  return [
+    Math.max(0, Math.floor(toPxY(WL - 216) * s)),
+    Math.min(h, Math.ceil(toPxY(WL + (ONE_KETTLE && S.leg.rest.pump && s === 1 ? 96 : 22)) * s))
+  ];
 }
 // 1 while the near layer is drawn for the screen, RS for its half-size reflection (words skip the reflection)
 let nearS = 1;

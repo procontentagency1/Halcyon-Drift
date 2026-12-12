@@ -194,6 +194,7 @@ function plotTap(g, i) {
   return msg;
 }
 function jobUnlock(id) {
+  if (id === 'pump' && (!S.leg.rest.hull || !S.lit.b1)) return 'Repair the hull and light Beacon One.';
   if (id === 'coil' && !S.leg.farmSold) return 'Sell a garden harvest to Marisol first.';
   if (ONE_KETTLE && id === 'coil') {
     const todo = [];
@@ -972,6 +973,19 @@ function seaTap(px, py) {
   if (!S.leg.tarp) {
     if (onBoat) uncover();
     else friendTap(px, py);
+    return;
+  }
+  if (kettle) {
+    if (kettle.hit(p)) {
+      enterCabin();
+      return;
+    }
+    if (friendTap(px, py)) return;
+    const src = nearbyYearSource();
+    if (src && Math.abs(wx - src.x) < 28 && Math.abs(wy - WL) < 25) return gatherYearSource(src);
+    if (surpriseTap(wx, wy)) return;
+    if (hasField() && wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8)
+      openGarden(false, 'raft');
     return;
   }
   let bi = -1,

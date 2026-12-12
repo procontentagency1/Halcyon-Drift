@@ -12,6 +12,11 @@ function drawBoat(c, P) {
   if (bx < -200 || bx > VW + 200) return;
   c.save();
   c.translate(bx, by);
+  if (kettle && S.leg.tarp) {
+    kettle.sea(c, P);
+    c.restore();
+    return;
+  }
   c.rotate(Math.sin(T * 0.9) * MO(0.008, 0.002));
   const hull = '#f2ebd8',
     hullS = '#d9ccb0',

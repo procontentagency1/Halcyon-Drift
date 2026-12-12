@@ -157,6 +157,9 @@ tests/                browser tests (Playwright); run with `npm test`
   28-one-kettle       preview isolation, frame graph, controls, camera and cache
   29-inheritance      first night, six beds, room actions and two-night irrigation
   30-kettle-transfer  old HD1, three voyages, crops, comfort and paid watering jobs
+  31-kettle-deck      funded trial, paint, hold, fishing, deck objects and save isolation
+  32-kettle-links     mirrored HUD, pets, galley, docking, landings and tow
+  tools/midway.js     two orientations, desktop and small-phone preview captures
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
 lab/                  standalone prototypes (not linked from the game): motion.html, kettle.html,

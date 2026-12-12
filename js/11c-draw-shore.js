@@ -545,7 +545,9 @@ function renderShore(P) {
       cached(c, 'pet2-' + pet.type, 0, x - 14, y - 16, 28, 17, c => drawPetBody(c, x, y - 1, pet.type));
     }
   }
-  drawPerson2(c, x, y, SHORE_WALK.dir, SHORE_WALK.walk, false, Number(SHORE_WALK.moving && !CALM));
+  if (kettle)
+    kettle.traveler(c, x, y, SHORE_WALK.dir, (SHORE_WALK.walk * Math.PI) / (STRIDE * 1.6 * 14), SHORE_WALK.moving);
+  else drawPerson2(c, x, y, SHORE_WALK.dir, SHORE_WALK.walk, false, Number(SHORE_WALK.moving && !CALM));
   drawShoreRain(c);
 }
 function drawShoreRain(c) {

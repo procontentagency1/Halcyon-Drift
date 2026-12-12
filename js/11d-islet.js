@@ -536,7 +536,9 @@ function renderIslet(P) {
       cached(c, 'pet2-' + pet.type, 0, px - 14, y - 16, 28, 17, c => drawPetBody(c, px, y - 1, pet.type));
     }
   }
-  drawPerson2(c, x, y, SHORE_WALK.dir, SHORE_WALK.walk, false, Number(SHORE_WALK.moving && !CALM));
+  if (kettle)
+    kettle.traveler(c, x, y, SHORE_WALK.dir, (SHORE_WALK.walk * Math.PI) / (STRIDE * 1.6 * 14), SHORE_WALK.moving);
+  else drawPerson2(c, x, y, SHORE_WALK.dir, SHORE_WALK.walk, false, Number(SHORE_WALK.moving && !CALM));
   if (GA?.src.islet) drawHookGauge(c, x, y - 50, 15, clamp(GA.t / HOOK_ARC, 0, 1), GA.hold, 0.5);
   c.textAlign = 'center';
   c.font = '600 5px Fredoka, sans-serif';
