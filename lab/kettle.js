@@ -944,6 +944,8 @@ const KET_lab = (() => {
           state('idle');
         }
       }
+    } else if (p.f === -1 && extension?.swim(dt, goal)) {
+      state('swim');
     } else {
       const exit = inside >= 0 && (held || (goal && goal.id !== inside));
       const target = exit
@@ -1768,7 +1770,7 @@ const KET_lab = (() => {
     const ax = px - ((px - dx - X) * target) / z,
       ay = py - ((py - dy - Y) * target) / z;
     const cx = clamp((ox - ax) / target, extension?.left() ?? left, right);
-    const cy = clamp((oy - ay) / target, -240, extension ? 125 : (draft || model.parts)[2] ? 110 : 4);
+    const cy = clamp((oy - ay) / target, -240, extension ? 210 : (draft || model.parts)[2] ? 110 : 4);
     panX = (x - cx) * target;
     panY = (y - cy) * target;
     follow(0, true);
@@ -1878,6 +1880,7 @@ const KET_lab = (() => {
     g.save();
     g.translate(p.x, p.y);
     g.scale(p.dir, 1);
+    extension?.swimmer(g);
     g.drawImage(img, -40, -52, 80, 64);
     g.restore();
     if (p.y < 0 && !model.parts[2] && p.x > left) {
