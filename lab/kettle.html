@@ -204,10 +204,51 @@
         padding: 6px;
       }
     }
+    section {
+      gap: 6px;
+    }
+    section button {
+      padding-inline: 8px;
+    }
+    @media (max-width: 480px) {
+      section button {
+        font-size: 12px;
+        padding-inline: 7px;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 510px) {
+      section {
+        width: 78%;
+      }
+    }
+    b {
+      background: #fff5dbe8;
+      padding: 5px 10px;
+      border-radius: 14px;
+      font-size: 24px;
+    }
+    .night b {
+      background: #292544d9;
+    }
+    @media (max-height: 510px) and (orientation: landscape) {
+      b {
+        font-size: 21px;
+      }
+      small {
+        font-size: 8px;
+      }
+    }
+    header {
+      pointer-events: none;
+    }
+    #light {
+      pointer-events: auto;
+    }
   </style>
   <canvas aria-label="Kettle. Ketuk ruangan atau dek. Panah untuk bergerak, E untuk pintu."></canvas>
   <header>
-    <b><small>Halcyon Drift</small>Kettle</b><button id="light"></button>
+    <b><small>Halcyon Drift</small><span id="title">Kettle</span></b
+    ><button id="light"></button>
   </header>
   <div id="hint" role="status"></div>
   <section></section>

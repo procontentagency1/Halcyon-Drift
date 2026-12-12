@@ -1,13 +1,30 @@
 'use strict';
 
 const KET_data = {
-  rooms: ['Kosong', 'Dapur', 'Rumah kaca', 'Kandang', 'Kabin Kakek'],
+  rooms: [
+    'Kosong',
+    'Dapur',
+    'Rumah kaca',
+    'Pojok hewan',
+    'Kabin Kakek',
+    'Kamar',
+    'Bengkel',
+    'Akuarium',
+    'Gudang'
+  ],
   colors: [
     ['Senja', '#c66049', '#397273', '#fff0cd', '#edac58'],
     ['Teluk', '#327677', '#454967', '#ffebc3', '#ed9061'],
     ['Plum', '#865576', '#495474', '#ffe2bd', '#f3b957']
   ],
-  growth: ['Samping', 'Buritan', 'Palka'],
+  growth: ['Haluan →', '← Buritan', '↓ Palka'],
+  options: [
+    ['Dek kanan', 'Atas kanan'],
+    ['Dek kiri', 'Atas kiri'],
+    ['Kaca kiri', 'Kaca kanan']
+  ],
+  modules: [0, 1, 2, 3, 5, 6],
+  hold: [7, 8],
   icons: {
     Jelajah: 'M12 2a10 10 0 1 0 .01 0M16 8l-3 6-6 3 3-6Z',
     Bangun: 'M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7',
@@ -22,7 +39,7 @@ const KET_lab = (() => {
   // Rig dan sprite dari lab/motion.js. Tidak menjalankan UI atau loop lab gerak.
   const $ = selector => document.querySelector(selector);
   const canvas = $('canvas'),
-    ctx = canvas.getContext('2d');
+    ctx = canvas.getContext('2d', { alpha: false });
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const approach = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   const { sin, cos, PI, abs, sign } = Math;
@@ -775,12 +792,18 @@ const KET_lab = (() => {
     calm = e.matches;
     cache.clear();
   });
+  const touch = matchMedia('(pointer:coarse)').matches;
   let time = 0,
     air;
   const length = { door: 0.5 };
   const { rooms, colors, growth, icons } = KET_data;
-  const model = { parts: [0, 0, 0], types: [4, 0, 2, 1, 0, 0, 0], color: 0, roof: 0, stack: 0, night: false };
-  let swap = -1,
+  const model = { parts: [0, 0, 0], types: [4, 3, 2, 1, 5, 6, 7], color: 0, roof: 0, stack: 0, night: false };
+  let overview = false,
+    draft = null,
+    origin = null,
+    shade = 0,
+    lastSky,
+    swap = -1,
     slots,
     floors,
     left,
@@ -818,7 +841,7 @@ const KET_lab = (() => {
     inside = -1;
     held = p.v = 0;
     state('idle');
-    const [side, rear, down] = model.parts;
+    const [side, rear, down] = draft || model.parts;
     left = -120 - (rear ? 72 : 0);
     right = 140 + (side ? 72 : 0);
     mast = right - 30;
@@ -854,12 +877,17 @@ const KET_lab = (() => {
     dirty = true;
   }
   function go(x, f, id = -1) {
+    overview = false;
     held = 0;
     goal = { x: clamp(x, ...floors[f]), f, id };
   }
   function visit(s) {
     if (!s) return;
     if (mode === 'Bangun') {
+      if (swap > 0 && (!s.id || s.id === 6)) {
+        hint.textContent = 'Pilih ruang lain di atas air';
+        return;
+      }
       if (swap > 0 && s.id) {
         const t = model.types;
         [t[swap], t[s.id]] = [t[s.id], t[swap]];
@@ -993,12 +1021,12 @@ const KET_lab = (() => {
     g = c;
     g.lineJoin = g.lineCap = 'round';
   }
-  function scenery() {
+  function scenery(H) {
     const c = surface(W, H, dpr);
     begin(c);
     let seed = 61;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const horizon = Y - 14 * z,
+    const horizon = H * 0.54,
       u = Math.min(W / 410, H / 420);
     rect(
       0,
@@ -1014,7 +1042,7 @@ const KET_lab = (() => {
     const w = W / u,
       h = horizon / u,
       sx = w * 0.71,
-      sy = h * 0.37;
+      sy = h * 0.68;
     if (night)
       for (let i = 0; i < 115; i++) {
         const x = rand() * w,
@@ -1146,19 +1174,90 @@ const KET_lab = (() => {
       path([-4, 5, -3, -2, 5, -5, 4, 2], '#56945d', 0.9);
       stroke(outline, 1, -4, 5, 2, -2);
     } else if (t === 3) {
-      oval(0, -4, 3, 2, red, 0.7);
-      oval(-1, 0, 4, 4, white, 0.8);
-      path([2, -1, 6, 1, 2, 2], gold, 0.6);
-      oval(0, -1, 0.8, 0.8, outline);
+      oval(0, 2, 4, 3, red);
+      for (const x of [-4, 0, 4]) oval(x, x ? -2 : -4, 1.5, 1.8, red);
+    } else if (t === 5) {
+      oval(0, 0, 5, 5, gold);
+      oval(2, -2, 4, 4, white);
+    } else if (t === 6) {
+      stroke(timber, 2, -3, 4, 2, -3);
+      stroke(trim, 3, -1, -5, 5, -1);
     } else {
       oval(0, 0, 5, 5, white, 1);
       stroke(outline, 1, 0, -3, 0, 0, 3, 1);
     }
     g.restore();
   }
+  function pet(x, y, cat) {
+    g.save();
+    g.translate(x, y);
+    const coat = cat ? '#f5b560' : '#ae6947';
+    oval(0, 4, 8, 3, white, 1);
+    for (const d of [-1, 1]) {
+      if (cat) path([d * 6, 0, d * 6, -9, d * 1, -4], coat, 1);
+      else oval(d * 6, -1, 2.5, 5, timber, 1);
+    }
+    oval(0, -1, 6, 5, coat, 1);
+    oval(0, 1, 3, 2.5, white);
+    oval(0, 0, 1, 0.7, outline);
+    for (const d of [-1, 1]) oval(d * 2.7, -2, 0.75, 1, outline);
+    g.restore();
+  }
+  function pip(x, y) {
+    glow(x, y - 6, 11, '#ffdf6ccb');
+    stroke(outline, 1, x, y, x, y - 6);
+    oval(x, y - 7, 2, 2, gold, 0.7);
+    oval(x, y, 5, 3.3, '#eb7050', 0.8);
+    for (const d of [-1, 1]) {
+      oval(x + d * 6, y - 1, 2, 2, red, 0.6);
+      oval(x + d * 2, y - 1, 0.7, 1, outline);
+      stroke(outline, 1, x + d * 2, y + 2, x + d * 5, y + 4);
+    }
+  }
   function facade(s, inner) {
     const t = s.type,
-      a = [trim, red, '#579173', accent, trim][t];
+      a = [trim, red, '#579173', accent, trim, '#926688', trim, trim, timber][t];
+    if (s.f === -1) {
+      rect(-36, -54, 72, 56, gold, 10, 1.6);
+      rect(-33, -51, 66, 50, trim, 8, 1);
+      rect(-30, -48, 60, 44, gradient(-47, -4, night ? '#28618a' : '#74cfce', '#265677'), 7, 1);
+      for (let i = 0; i < 9; i++) {
+        const x = -26 + i * 6;
+        stroke(i % 2 ? '#488579' : '#7fbe87', 2, x, -6, x + 1, -11, x - 1, -13 - (i % 3) * 4);
+        oval(x, -6, 4, 2, i % 2 ? accent : '#bf8461', 0.4);
+      }
+      if (t === 7) {
+        for (const [x, y, d] of [
+          [-17, -30, 1],
+          [16, -24, -1],
+          [8, -39, -1]
+        ]) {
+          path([x - 3 * d, y, x - 8 * d, y - 3, x - 8 * d, y + 3], gold, 0.6);
+          oval(x, y, 5, 3, x < 0 ? red : gold, 0.7);
+          oval(x + d * 2, y - 1, 0.7, 0.7, outline);
+          oval(x + 6 * d, y - 5, 1, 1, null, 0.5);
+        }
+      } else {
+        for (const [x, y] of [
+          [-25, -20],
+          [-23, -36],
+          [10, -21]
+        ]) {
+          rect(x, y, 16, 15, timber, 1, 1.2);
+          stroke(accent, 2, x + 2, y + 2, x + 14, y + 13);
+          stroke(accent, 2, x + 14, y + 2, x + 2, y + 13);
+        }
+      }
+      if (night) glow(0, -23, 39, '#5acde65a');
+      if (!inner) {
+        for (const x of [-9, 9]) rect(x, -49, 2.5, 46, trim, 1, 1);
+        stroke('#ffffff80', 2, -25, -31, -18, -42);
+      } else {
+        rect(-30, -6, 60, 5, timber, 1, 1);
+        glow(0, -25, 36, '#ffed9e55');
+      }
+      return;
+    }
     rect(-35, -53, 70, 53, inner ? '#ba7750' : wall, 2, 1.5);
     for (let i = 1; i < 7; i++) stroke('#75423b36', 0.7, -34, -i * 7, 34, -i * 7);
     for (let i = 0; i < 12; i++) {
@@ -1194,6 +1293,12 @@ const KET_lab = (() => {
       rect(11, -14, 19, 14, a, 2, 1);
       rect(9, -16, 22, 4, white, 1, 1);
       if (t === 1) {
+        stroke(trim, 1, 12, -37, 27, -37);
+        for (const x of [15, 23]) {
+          stroke(outline, 1, x, -37, x, -31);
+          oval(x, -30, 2, 3, x === 15 ? accent : trim, 0.6);
+        }
+        rect(-28, -10, 20, 6, trim, 1, 1);
         for (let i = 0; i < 3; i++) {
           rect(-28 + i * 7, -29, 5, 7, [white, red, accent][i], 1, 1);
           oval(-25 + i * 7, -5, 2, 2, outline);
@@ -1206,10 +1311,23 @@ const KET_lab = (() => {
         plant(-17, -10, 0);
       }
       if (t === 3) {
-        for (const x of [-22, 19]) {
-          oval(x, x < 0 ? -14 : -20, 9, 4, gold, 1);
-          emblem(3, x, x < 0 ? -18 : -24);
-        }
+        pet(-19, -16, true);
+        pet(21, -22, false);
+        pip(-19, -31);
+      }
+      if (t === 5) {
+        rect(-30, -12, 33, 10, a, 2, 1);
+        oval(-23, -13, 7, 3, white, 1);
+        rect(14, -26, 9, 10, gold, 3, 1);
+        glow(19, -23, 14, '#ffe16ea0');
+        emblem(5, -19, -33);
+      }
+      if (t === 6) {
+        rect(-29, -41, 18, 17, wall, 2, 1);
+        emblem(6, -20, -33);
+        oval(19, -24, 7, 7, gold, 1);
+        oval(19, -24, 3, 3, trim, 1);
+        stroke(outline, 1, 11, -30, 24, -17);
       }
       if (t === 4) {
         rect(-29, -11, 30, 9, red, 3, 1);
@@ -1226,22 +1344,37 @@ const KET_lab = (() => {
     pane(14, -32, 10, 12, 4);
     oval(14, -13, 1.7, 1.7, gold, 0.7);
     if (t === 2) {
-      pane(-29, -43, 33, 35);
+      rect(-31, -46, 38, 42, a, 4, 1);
+      pane(-28, -42, 32, 32);
+      stroke('#488260', 2, -13, -12, -13, -32);
+      path([-13, -26, -24, -34, -22, -25, -13, -21], '#85ac57', 0.7);
+      path([-13, -26, -3, -36, -3, -28, -13, -22], '#579852', 0.7);
       for (let i = 0; i < 3; i++) {
         oval(-23 + i * 10, -14, 4, 6, i === 1 ? '#4b8266' : '#80a550', 0.5);
         oval(-23 + i * 10, -19, 2, 2, gold);
       }
       rect(-31, -10, 37, 5, a, 1, 1);
     } else if (t === 3) {
-      rect(-29, -38, 33, 29, a, 3, 1);
-      rect(-25, -34, 25, 20, night ? '#ffc268' : '#674958', 8, 1);
-      emblem(3, -13, -23);
-      for (let i = 0; i < 6; i++) rect(-29 + i * 6, -19, 4, 15, white, 2, 0.7);
-      rect(-30, -13, 35, 3, timber, 1, 0.8);
+      path([-30, -27, -28, -44, -20, -38, -7, -38, 2, -44, 4, -27], a, 1.4);
+      rect(-30, -35, 34, 29, a, 12, 1.2);
+      rect(-26, -31, 26, 22, night ? '#ffd584' : trim, 10, 1);
+      pet(-13, -19, true);
+      rect(-29, -14, 32, 7, red, 3, 1);
+    } else if (t === 5) {
+      pane(-27, -39, 28, 28, 12);
+      for (const x of [-29, -5]) rect(x, -41, 8, 33, a, 3, 1);
+      oval(-13, -25, 8, 8, gold, 0.6);
+      oval(-10, -28, 7, 7, night ? '#ffdfa3' : '#86b8b9');
+    } else if (t === 6) {
+      rect(-30, -41, 34, 34, trim, 3, 1);
+      oval(-13, -24, 13, 13, accent, 1);
+      for (let i = 0; i < 8; i++)
+        stroke(trim, 2, -13, -24, -13 + 12 * cos((i * PI) / 4), -24 + 12 * sin((i * PI) / 4));
+      oval(-13, -24, 6, 6, night ? '#ffdc7a' : wall, 1);
     } else {
       pane(-27, -35, 29, 21, t === 4 ? 9 : 3);
       if (t === 1) {
-        for (let i = 0; i < 6; i++) rect(-30 + i * 6, -41, 6, 10, i % 2 ? white : a, 2, 0.7);
+        for (let i = 0; i < 6; i++) rect(-31 + i * 6, -44, 6, 15, i % 2 ? white : a, 2, 0.7);
         rect(-30, -14, 35, 4, red, 1, 1);
       } else {
         rect(-29, -13, 32, 5, trim, 1, 1);
@@ -1258,20 +1391,24 @@ const KET_lab = (() => {
     facade(s, false);
     if (s.type) {
       const c = g,
-        tile = surface(72, 54, Math.min(3, z * dpr));
+        tile = surface(72, 54, 5);
       begin(tile);
       g.translate(36, 53);
       facade(s, true);
-      rect(-36, -3, 72, 3, timber);
-      rect(-36, -3, 72, 1.5, accent);
+      if (s.f >= 0) rect(-36, -3, 72, 3, timber);
+      if (s.f >= 0) rect(-36, -3, 72, 1.5, accent);
       s.inner = tile.canvas;
       begin(c);
     }
     const top = s.f === 1 || (s.f === 0 && !slots.some(r => r.x === s.x && r.f === 1));
+    if (s.f < 0) {
+      g.restore();
+      return;
+    }
     if (top) {
       const h = s.id === 0 ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
       path([-37, -53, -28, -57, 0, -56 - h, 28, -57, 37, -53], s.type === 2 ? '#94c7b4' : wall, 1.5);
-      const roofColor = s.type === 2 ? trim : red;
+      const roofColor = s.type === 2 ? '#44806e' : s.type === 5 ? '#926688' : s.type === 6 ? trim : red;
       for (const [c, w] of [
         [outline, 7],
         [roofColor, 4.7],
@@ -1293,8 +1430,8 @@ const KET_lab = (() => {
     g.restore();
   }
   function rebuild() {
-    const [side, rear, down] = model.parts;
-    const c = surface(right - left + 16, 300, Math.min(3, z * dpr));
+    const [side, rear, down] = draft || model.parts;
+    const c = surface(right - left + 16, 300, 3);
     begin(c);
     g.translate(8 - left, 204);
     // deck, supports, mast
@@ -1331,11 +1468,30 @@ const KET_lab = (() => {
     rect(chimney - 8, -189, 16, 5, red, 1, 1);
     if (model.stack) path([chimney - 10, -189, chimney, -198, chimney + 10, -189], trim, 1.3);
     if (down) {
-      const a = down === 1 ? -87 : -13;
-      rect(a, -14, 100, 88, trim, 15, 2);
-      rect(a + 3, -7, 94, 77, gold, 13, 1);
-      rect(a + 5, -5, 90, 73, '#366578', 12, 1);
-      for (let i = 0; i < 9; i++) oval(a + 10 + i * 10, 71, 1, 1, outline);
+      // Continuous curved keel from stern to bow, with a glass observation bay.
+      g.beginPath();
+      g.moveTo(left, -14);
+      g.bezierCurveTo(left + 2, 25, left + 18, 76, -72, 80);
+      g.quadraticCurveTo(0, 87, 68, 80);
+      g.bezierCurveTo(right - 33, 73, right - 19, 7, right, -36);
+      g.lineTo(right - 40, -22);
+      g.closePath();
+      paint(gradient(0, 85, trim, night ? '#163453' : '#286578', '#1d415b'), 2);
+      g.save();
+      g.clip();
+      for (let i = 0; i < 8; i++) stroke('#85d5cb40', 0.8, left, i * 10, right, i * 10);
+      for (let x = left + 9; x < right; x += 15) oval(x, 6, 1, 1, gold, 0.4);
+      stroke(gold, 2, -105, 70, 0, 77, 105, 70);
+      const x = down === 1 ? 39 : -39;
+      oval(x, 37, 18, 18, trim, 1.5);
+      oval(x, 37, 16, 16, gold, 1);
+      oval(x, 37, 13, 13, night ? '#f6b869' : '#77bfc1', 1);
+      stroke(white, 2, x - 9, 36, x - 4, 29);
+      stroke(outline, 1, x - 13, 37, x + 13, 37);
+      stroke(outline, 1, x, 24, x, 50);
+      if (night) glow(x, 37, 30, '#ffbb4488');
+      rect(-9, -1, 18, 66, outline, 3, 1);
+      g.restore();
     }
     g.beginPath();
     g.moveTo(left + 2, -27);
@@ -1370,6 +1526,10 @@ const KET_lab = (() => {
         oval(x + 6.5 * cos((i * PI) / 2), -21 + 6.5 * sin((i * PI) / 2), 2, 2, white);
     }
     for (const s of slots) room(s);
+    if (down) {
+      rect(-9, -29, 18, 94, '#303247', 3, 1.3);
+      rect(-11, -30, 22, 3, gold, 1, 1);
+    }
     for (const f of [0, 1]) {
       const [a, b, y] = floors[f];
       rect(a - 5, y, b - a + 10, 4, trim, 1, 1);
@@ -1392,7 +1552,7 @@ const KET_lab = (() => {
       if (night) glow(a, -54, 28, '#ffb439b0');
     }
     boat = c.canvas;
-    const rc = surface(right - left + 16, 89, z * dpr);
+    const rc = surface(right - left + 16, 89, 1.5);
     rc.translate(0, -1);
     rc.scale(1, -0.43);
     rc.drawImage(boat, 0, -204, right - left + 16, 300);
@@ -1400,43 +1560,77 @@ const KET_lab = (() => {
     rc.globalCompositeOperation = 'destination-in';
     begin(rc);
     rect(0, 0, rc.canvas.width, rc.canvas.height, gradient(0, rc.canvas.height, '#0009', '#0000'));
-    if (down)
-      rc.clearRect(((down === 1 ? -87 : -13) - left + 8) * z * dpr, 0, 100 * z * dpr, rc.canvas.height);
+    if (down) {
+      rc.globalCompositeOperation = 'destination-out';
+      rc.drawImage(boat, 0, -204 * 1.5, rc.canvas.width, 450);
+    }
     reflection = rc.canvas;
     dirty = false;
   }
   function resize() {
     W = innerWidth;
     H = innerHeight;
-    dpr = Math.min(devicePixelRatio, 1.5);
+    dpr = Math.min(devicePixelRatio, 4 / 3);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
+    lastSky = undefined;
     camera();
+    follow(0, true);
   }
   function camera() {
-    const short = H <= 510 && W > H;
-    const low = model.parts[2] ? 80 : 32;
-    const area = short ? H - 92 : H - 258;
-    z = Math.min((W - (short ? 236 : 18)) / (right - left + 10), area / (204 + low), 3.1);
-    z = Math.max(0.4, z) * (mode === 'Jelajah' ? 1 : 0.94);
-    X = (short ? W * 0.48 : W * 0.5) - ((left + right) * z) / 2;
-    Y = (short ? (H - 56) * 0.5 : Math.min(H * 0.48, (H - 90) * 0.5)) + ((200 - low) * z) / 2;
     night = model.night;
     document.body.classList.toggle('night', night);
     [, red, trim, wall, accent] = colors[model.color];
-    scenery();
+    if (lastSky !== night) {
+      scenery(H * 2);
+      lastSky = night;
+    }
     dirty = true;
+  }
+  // Track feet, never the animated head. No overshoot or camera bob.
+  function follow(dt, snap = false) {
+    const short = H <= 510 && W > H,
+      wide = mode !== 'Jelajah' || overview;
+    const room = !wide && slots.find(s => s.id === inside);
+    const low = (draft || model.parts)[2] ? 88 : 32;
+    const span = W - (short ? 238 : 16);
+    const fit = Math.min(span / (right - left + 6), (H - (short ? 86 : 270)) / (204 + low), 3.2);
+    const near = Math.min(span / 77, (H - (short ? 80 : 226)) / 60, 10);
+    const walk = Math.min(near * 0.61, Math.max(fit * 1.26, Math.min(W / 153, H / 154, 4.2)));
+    const zoom = wide ? fit : room ? near : walk;
+    const x = wide ? (left + right) / 2 : room ? room.x : p.x;
+    const y = wide ? (low - 200) / 2 : room ? room.y - 26 : p.y - 25;
+    const k = snap || calm ? 1 : 1 - Math.exp(-dt * (wide || room ? 5 : 6.5));
+    // Interpolate scale and translation together so stationary points never reverse.
+    const tx = (short ? W * 0.48 : W * 0.5) - x * zoom;
+    const ty = (short ? (H - 60) / 2 : H / 2 - 48) - y * zoom;
+    z = (z ?? zoom) + (zoom - (z ?? zoom)) * k;
+    shade += ((room ? 0.58 : 0) - shade) * k;
+    X = (X ?? tx) + (tx - (X ?? tx)) * k;
+    Y = (Y ?? ty) + (ty - (Y ?? ty)) * k;
   }
   function render() {
     if (dirty) rebuild();
     begin(ctx);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.drawImage(sky, 0, 0, W, H);
+    const horizon = clamp(Y - 14 * z, 0.09 * H, 0.99 * H);
+    g.drawImage(
+      sky,
+      0,
+      Math.round((H * 1.08 - horizon) * dpr),
+      canvas.width,
+      canvas.height,
+      0,
+      0,
+      canvas.width / dpr,
+      canvas.height / dpr
+    );
     g.translate(X, Y);
     g.scale(z, z);
     g.drawImage(boat, left - 8, -204, right - left + 16, 300);
     const w = right - left + 16;
     for (let i = 0; i < 12; i++) {
+      if (Y + (i * 89 * z) / 12 > H) break;
       const h = reflection.height / 12;
       g.drawImage(
         reflection,
@@ -1457,22 +1651,15 @@ const KET_lab = (() => {
         y = s.y - 53;
       g.globalAlpha = s.fade;
       g.drawImage(s.inner, x, y, 72, 54);
-      if (s.f >= 0) {
+      if (s.f >= 0 && !model.parts[2]) {
         g.save();
         g.scale(1, -0.43);
-        if (model.parts[2]) {
-          const a = model.parts[2] === 1 ? -87 : -13;
-          g.beginPath();
-          g.rect(left, -200, a - left, 200);
-          g.rect(a + 100, -200, right - a - 100, 200);
-          g.clip();
-        }
         g.globalAlpha *= s.f ? 0.16 : 0.4;
         g.drawImage(s.inner, x, y, 72, 54);
         g.restore();
       }
       if (s.fade < 0.97) {
-        g.globalAlpha = 1 - s.fade;
+        g.globalAlpha = s.f < 0 ? 0 : 1 - s.fade;
         rect(s.x + 10, s.y - 36, 18, 35, outline, 3);
         rect(s.x + 10, s.y - 36, 18 * (1 - s.fade) ** 4, 35, timber, 1, 1);
       }
@@ -1491,13 +1678,30 @@ const KET_lab = (() => {
         );
       }
     }
+    if ((draft || model.parts)[2]) {
+      for (let i = 0; i < 6; i++) {
+        const x = -84 + i * 31 + (calm ? 0 : 3 * sin(time + i));
+        stroke('#c4f7ea55', 0.72, x, 14 + (i % 3) * 18, x + 9, 13 + (i % 3) * 18, x + 15, 14 + (i % 3) * 18);
+      }
+    }
+    const focus = slots.find(s => s.fade > 0.01);
+    if (focus && shade > 0.01) {
+      g.save();
+      g.globalAlpha = shade;
+      g.fillStyle = '#201c38';
+      g.beginPath();
+      g.rect(-X / z, -Y / z, W / z, H / z);
+      g.roundRect(focus.x - 36, focus.y - 54, 72, 56, 3);
+      g.fill('evenodd');
+      g.restore();
+    }
     const img = sprite(pose());
     g.save();
     g.translate(p.x, p.y);
     g.scale(p.dir, 1);
     g.drawImage(img, -40, -52, 80, 64);
     g.restore();
-    if (p.y < 0 && (!model.parts[2] || abs(p.x - (model.parts[2] === 1 ? -37 : 37)) > 58)) {
+    if (p.y < 0 && !model.parts[2]) {
       g.save();
       g.globalAlpha = 0.18;
       g.scale(p.dir, -0.43);
@@ -1519,21 +1723,51 @@ const KET_lab = (() => {
           stroke(outline, 2, s.x, s.y - 30, s.x, s.y - 20);
         }
       }
+    if (draft) {
+      const s = slots.find(s => s.id === 4 + menu);
+      if (s) {
+        g.save();
+        rect(s.x - 36, s.y - 55, 72, 56, '#ffe6a14a', 4);
+        g.setLineDash([6, 4]);
+        g.strokeStyle = '#fff6ad';
+        g.lineWidth = 3;
+        g.stroke();
+        g.restore();
+        path([s.x - 7, s.y - 73, s.x + 7, s.y - 73, s.x, s.y - 60], gold, 1.5);
+      }
+    }
     if (goal && mode === 'Jelajah') {
       const y = floors[goal.f][2] - 47;
       path([goal.x - 5, y - 6, goal.x + 5, y - 6, goal.x, y], gold, 1);
     }
   }
+  function finishPreview(apply) {
+    if (apply) model.parts = draft;
+    draft = null;
+    menu = -1;
+    Object.assign(p, origin);
+    origin = null;
+    layout();
+  }
   function changeMode(next) {
+    overview = next === 'Jelajah' && mode === next && !overview;
+    if (draft) finishPreview(false);
     mode = next;
     swap = selection = menu = -1;
     held = 0;
     if (mode !== 'Jelajah') {
-      layout();
+      // Browsing tools only changes the view. Keep the baked hull and room tiles.
+      action = goal = null;
+      inside = -1;
+      p.v = 0;
+      p.y = floors[p.f][2];
+      state('idle');
+      for (const s of slots) s.fade = 0;
     }
-    camera();
   }
   function ui() {
+    $('small').textContent = draft ? 'Pratinjau' : 'Halcyon Drift';
+    $('#title').textContent = draft ? ['Haluan', 'Buritan', 'Palka'][menu] : 'Kettle';
     const nav = $('nav'),
       panel = $('section');
     nav.replaceChildren();
@@ -1558,34 +1792,44 @@ const KET_lab = (() => {
     if (mode === 'Bangun') {
       if (swap > 0) hint.textContent = 'Ketuk bingkai kedua untuk bertukar';
       else if (selection > 0) {
-        rooms.slice(0, 4).forEach((name, i) =>
+        const hold = selection === 6;
+        for (const i of hold ? KET_data.hold : KET_data.modules)
           button(
-            name,
+            rooms[i],
             () => {
               model.types[selection] = i;
               layout();
             },
             model.types[selection] === i
-          )
-        );
-        button('Tukar', () => (swap = selection));
+          );
+        if (!hold) button('Tukar', () => (swap = selection));
       } else hint.textContent = 'Ketuk bingkai untuk mengisi atau mengganti';
     }
     if (mode === 'Tumbuh') {
-      if (menu < 0) growth.forEach((name, i) => button(name, () => (menu = i), !!model.parts[i]));
-      else {
-        button('‹', () => (menu = -1));
-        ['Lepas', ...(menu === 2 ? ['Kiri', 'Kanan'] : ['Dek', 'Atas'])].forEach((name, i) =>
+      if (menu < 0)
+        growth.forEach((name, i) =>
           button(
             name,
             () => {
-              model.parts[menu] = i;
+              origin = { x: p.x, f: p.f };
+              menu = i;
+              draft = model.parts.slice();
+              draft[i] = draft[i] === 1 ? 2 : 1;
               layout();
-              camera();
             },
-            model.parts[menu] === i
+            !!model.parts[i]
           )
         );
+      else {
+        const choose = i => {
+          draft[menu] = i;
+          layout();
+        };
+        KET_data.options[menu].forEach((name, i) => button(name, () => choose(i + 1), draft[menu] === i + 1));
+        if (model.parts[menu]) button('Lepas', () => choose(0), !draft[menu]);
+
+        button('Batal', () => finishPreview(false));
+        button(draft[menu] ? 'Pasang' : 'Lepas bagian', () => finishPreview(true), true);
       }
     }
     if (mode === 'Cat') {
@@ -1627,7 +1871,9 @@ const KET_lab = (() => {
   canvas.onpointerdown = e => {
     const x = (e.clientX - X) / z,
       y = (e.clientY - Y) / z;
-    const s = slots.find(r => abs(r.x - x) <= 36 && y >= r.y - 58 && y < r.y + 2);
+    const s = slots.find(
+      r => abs(r.x - x) <= Math.max(36, 22 / z) && abs(r.y - 28 - y) <= Math.max(30, 22 / z)
+    );
     if (s) {
       visit(s);
       return;
@@ -1640,14 +1886,35 @@ const KET_lab = (() => {
   window.onkeydown = e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     const k = e.key.toLowerCase();
+    if (k === 'm' && mode === 'Jelajah') {
+      overview = !overview;
+      return;
+    }
     if (k === 'escape') {
-      changeMode('Jelajah');
+      if (draft) {
+        finishPreview(false);
+        ui();
+        return;
+      }
+      if (swap > 0) swap = -1;
+      else if (overview) overview = false;
+      else if (inside >= 0) visit(slots.find(s => s.id === inside));
+      else if (mode !== 'Jelajah') changeMode('Jelajah');
       ui();
     }
     if (mode === 'Bangun' && ['arrowleft', 'arrowright'].includes(k)) {
-      const ids = slots.slice(1).map(s => s.id);
+      const ids = slots
+        .slice(1)
+        .filter(s => swap < 0 || s.id !== 6)
+        .map(s => s.id);
       const i = ids.indexOf(selection);
       selection = ids[(i < 0 ? 0 : i + (k === 'arrowleft' ? -1 : 1) + ids.length) % ids.length];
+      ui();
+      $('section button')?.focus();
+      return;
+    }
+    if (mode === 'Bangun' && k === 'e' && selection < 0) {
+      selection = 1;
       ui();
       return;
     }
@@ -1657,8 +1924,9 @@ const KET_lab = (() => {
     }
     if (mode !== 'Jelajah') return;
     if (k === 'arrowleft' || k === 'arrowright') {
+      overview = false;
       held = k === 'arrowleft' ? -1 : 1;
-      goal = null;
+      goal = inside < 0 ? null : { id: -1, f: p.f, x: slots.find(s => s.id === inside).x + 19 };
     }
     if (k === 'arrowup' || k === 'arrowdown') {
       const f = clamp(p.f + (k === 'arrowup' ? 1 : -1), model.parts[2] ? -1 : 0, 1);
@@ -1674,17 +1942,19 @@ const KET_lab = (() => {
   window.onresize = resize;
   function frame(now) {
     for (let t = Math.min(0.08, (now - previous) / 1000); t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
+    follow(Math.min(0.08, (now - previous) / 1000));
     previous = now;
     render();
     if (mode === 'Jelajah') {
-      const name =
-        inside >= 0
-          ? rooms[model.types[inside]] + '  ·  Ketuk lagi untuk keluar'
+      const name = overview
+        ? 'Pilih tujuan · Jelajah untuk kembali'
+        : inside >= 0
+          ? rooms[model.types[inside]] + ' · Ketuk ruang untuk keluar'
           : goal
             ? ''
-            : matchMedia('(pointer:coarse)').matches
-              ? 'Ketuk ruangan atau dek'
-              : 'Klik ruangan   ·   Panah berjalan   ·   E pintu';
+            : touch
+              ? 'Ketuk ruang · Jelajah untuk peta'
+              : 'Panah berjalan · E pintu · M peta';
       if (hint.textContent !== name) hint.textContent = name;
     }
     requestAnimationFrame(frame);
@@ -1693,5 +1963,16 @@ const KET_lab = (() => {
   resize();
   ui();
   requestAnimationFrame(frame);
-  return { model, p, layout, camera, render, visit, update, view: () => ({ slots, X, Y, z, inside, goal }) };
+  return {
+    model,
+    p,
+    layout,
+    camera,
+    render,
+    visit,
+    update,
+    follow,
+    changeMode,
+    view: () => ({ slots, X, Y, z, inside, goal, overview, mode })
+  };
 })();
