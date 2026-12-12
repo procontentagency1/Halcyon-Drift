@@ -503,16 +503,18 @@ Stardew. Agreed in chat over several days and tried in three lab rounds (`lab/ke
 
 **12 December 2026, by the owner:** the **raft is the farm and ranch** and uses the same system as the
 Kettle (`docs/design/homestead.md`, The raft). It is lashed at the Kettle's stern (left) and grows to
-the left one section at a time, to four or five sections. Each section has the same designed shape:
-a big place and a small place on deck, one wide net pen underwater, and a waterline edge that dresses
-itself (floating pots, nets, salt pans) to match. This replaces the free layout of plots on the raft
-(8 December) and the lab's first grid of nine frames per section. It starts as Grandpa's neglected
-raft: an overgrown field, his old Sea peach tree and a torn net. Coops and barns sit in the big place
-with a fenced yard, and **grow visibly** with each upgrade (wider yard, a loft, more animals). Animals
-are drawn to scale (a Puffhen about a third of the character's height). Animals move live while
-seen; crops show their state; growth and produce come overnight; care is by hand, the panel a helper;
-nothing is punished. Honey jellyfish in a jelly bell stay the "bees" (no ordinary beehive). Plots
-inside the field stay fixed for now; arranging them is added later only if the owner misses it.
+the left one section at a time, to four or five sections. Each section keeps the lab's shape: three
+columns with a deck, a waterline and an underwater place, all places of a layer the same size and
+swappable. This replaces the free layout of plots on the raft (8 December). **The deck:** fields,
+coral trees, a drying rack, and animal houses. Animals stay inside their house, drawn cut away, with no
+yard; a house starts with one animal and holds two after its upgrade. Animals are drawn to scale (a
+Puffhen about knee-high to the character). Every animal gives something that makes sense for it:
+Puffhen eggs, **goat** milk (replacing the Milk snail: snail milk does not exist), **sea snail** slime
+for soap and lotion (never eaten), **rabbit** wool. Grandpa's raft starts with an overgrown field and
+his old Sea peach tree. Animals move live while seen; crops show their state; growth and produce come
+overnight; care is by hand, the panel a helper; nothing is punished. Plots inside a field stay fixed
+for now. **The waterline and underwater layers are discussed next;** the underwater animals (Wool
+ray, Truffle seal, Moon manatee, Honey jellyfish) are under review for the same reason as the snail.
 
 **12 December 2026, by the owner:** 0.7.4 becomes the **One Kettle foundation** (the new Kettle,
 camera, movement, rooms and hold, built in parts behind a switch while the old cabin stays until the

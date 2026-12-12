@@ -113,9 +113,10 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
   happy with it for now.
 - `lab/kettle.html` (`lab/KETTLE-NOTES.md`): three rounds; the owner likes the design and mechanics.
 - `lab/raft.html` (`lab/RAFT-NOTES.md`): round one. The owner found it visually odd and the Puffhen far
-  too big. Round two follows the reshaped raft (a big and a small place on deck, one net pen per
-  section, a self-dressing waterline, animals to scale, buildings that grow); its prompt is written by
-  the AI for the owner to give to another model.
+  too big. Round two follows the raft as settled on 12 December (`docs/design/homestead.md`,
+  The raft): the deck as in the lab, animals to scale, houses for one then two animals, the goat, sea
+  snail and rabbit. The waterline and underwater layers are discussed with the owner next; the
+  prompt for round two waits for that.
 
 Next steps: raft lab round two; then write the 0.7.4 spec (open points in building.md, One Kettle:
 the wrecked start in the new style, the Kettle's size and camera at the harbor and at sea, save
@@ -202,9 +203,10 @@ The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwic
 aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
 existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
 
-Since 12 December 2026 the raft is reshaped (`docs/design/homestead.md`, The raft): sections with a
-big and a small place on deck and one net pen, yards that grow with each coop upgrade, the hold's
-dive room for the underwater pens; Arrange Garden is on hold. Crops and animals are cared for by hand
+Since 12 December 2026 the raft's deck is settled (`docs/design/homestead.md`, The raft): three
+equal places per section as in the lab, animal houses without yards for one then two animals
+(Puffhen, goat, sea snail, rabbit); the waterline and underwater layers are still open; Arrange
+Garden is on hold. Crops and animals are cared for by hand
 in the world, and the panels (Tend, habitat) are helpers.
 See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
 Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,
@@ -227,8 +229,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
-| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle in the One Kettle system (sections with a big and a small place and a net pen), cared for by hand, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
-| 0.10 | 3: the Ranch | Coops and barns with yards that grow visibly, the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
+| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle in the One Kettle system (three equal deck places per section; Puffhens, goats, sea snails and rabbits), cared for by hand, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
+| 0.10 | 3: the Ranch | Animal houses for one then two animals, the underwater animals (under review), the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
 | 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
 | 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
 | 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |

@@ -30,57 +30,64 @@ in the game today. **The Kettle is home, the raft is the farm and ranch** (Decis
 #### The raft (decided 12 December 2026)
 
 The raft uses the same system as the Kettle (`docs/design/building.md`, One Kettle): a designed shape
-with places, free contents, walked into and cared for by hand, the panel only a helper. It is lashed at
-the Kettle's stern (left) and grows to the left, one section at a time, to four or five sections.
+with places of equal size, free contents that can be swapped, walked into and cared for by hand, the
+panel only a helper. It is lashed at the Kettle's stern (left) and grows to the left, one section at a
+time, to four or five sections. Each section keeps the lab's shape (`lab/raft.html`): three columns,
+each with a deck place, a waterline place and an underwater place.
 
 ```
- [section 3]          [section 2]          [section 1: Grandpa's] == [ KETTLE ]
- big place  small     big place  small     big place  small
- ~~~~~~~~~~~ waterline edge: floating pots, nets, salt pan (automatic) ~~~~~~~~~~~
- [   one net pen   ]  [   one net pen   ]  [   one net pen   ]
+ [section 2]                 [section 1: Grandpa's]           == [ KETTLE ]
+ deck:  place  place  place   deck:  place  place  place
+ ~~~~~~ waterline places ~~~~~~~~~~~~~~ waterline places ~~~~~~~~~~~~~~
+ under: place  place  place   under: place  place  place
 ```
 
-**Every section has the same three layers and three choices:**
+**The deck (decided by the owner, 12 December 2026).** Three places of the same size per section, as
+in the lab; any content fits any place and can be swapped:
 
-| Layer | Places | What can go there |
-|---|---|---|
-| Deck | One big place | A **field** of beds; an **orchard** of two coral trees; the **Shell Coop** with a fenced yard; the **Kelp Barn** with a fenced yard |
-| Deck | One small place | One coral tree, a drying rack, a seat and decorations |
-| Waterline | The section's edge | Dresses itself to match the places above and below: floating herb pots beside a field, floats and a small fish net beside a pen, a salt pan on some sections. Tappable, never arranged |
-| Underwater | One wide net pen | **Wool ray**, **Truffle seal**, **Moon manatee** (late), or an **oyster and kelp garden** (oyster baskets pulled up by rope, kelp curtains). A **jelly bell** with Honey jellyfish can hang under any section |
+| Content | What it gives |
+|---|---|
+| Field | A row of beds for seasonal crops, watered by walking along them |
+| Coral tree | Sea peach, Lantern plum, Sea lime or Pearl fig: planted once, fruits in its season for years |
+| Puffhen coop | Puff eggs |
+| Goat barn | Milk (cheese and yoghurt in the galley) |
+| Sea snail house | Snail slime for soap and lotion (gifts and crafts; never eaten) |
+| Rabbit hutch | Wool for yarn and cloth |
+| Drying rack, seat, decorations | Dried fruit and fish; comfort and looks |
 
-Coral trees are Sea peach, Lantern plum, Sea lime and Pearl fig. Buildings and the deck may reach two
-storeys above water (a hayloft, a coop loft), never higher than the Kettle.
-
+- **Animals stay inside their house.** It is drawn cut away, as in the lab, so they are seen walking
+  about inside; there is no yard. A house starts with **one animal and holds two after its upgrade**.
+  Further upgrades make it lovelier and better (a loft, lamps, a little flag, better produce, an
+  auto-feeder; the Golden puffhen only in a deluxe coop), not fuller.
+- **Animals to scale:** a Puffhen about knee-high to the character (the lab's first one was far too
+  big), a rabbit and a snail small, a goat about half the character's height.
+- **Few, so each is personal:** animals can be named, and their nature shows in how they behave (a
+  cuddly one comes to the glass, a shy one hides in the corner, a greedy one waits by the feeder). A
+  goat likes to climb inside its barn; a Puffhen fluffs up when petted.
 - **Grandpa's raft is the start, and it is not empty:** an overgrown field (his old beds, cleared as a
-  first job), his old Sea peach tree that fruits again once tended, and a torn net that becomes the
-  first oyster basket once mended. Old saves keep the garden they already grew. Animals come later,
-  starting with the first coop Tobi builds.
+  first job) and his old Sea peach tree, which fruits again once tended. Old saves keep the garden
+  they already grew. The first animal house comes later from Tobi.
 - **Sections** are bought from Tobi one by one (coin plus materials, built in 1 to 2 days). A
   Glasshouse section, safe from season change, comes in year two.
-- **Swap at will:** any place's contents can be changed; a removed coop's animals wait in the panel
-  until a coop is placed again.
-- **Buildings grow where they stand:** a Shell Coop goes from small (two Puffhens, a small yard) to
-  big (a loft, a wider yard, four Puffhens) to deluxe (Golden puffhen, incubator, auto-feeder, lamps
-  and a little flag) inside the same big place, so progress shows from afar.
-- **Scale and life:** a Puffhen stands about a third of the character's height, a Milk snail a little
-  more, a Wool ray and a Truffle seal about the character's size, a Moon manatee the largest. Animals
-  roam their yard or pen and react when seen; a closed building is shown cut away or open-fronted, so
-  the animals inside are visible from outside.
 - **Live, but daily:** animals move in real time when seen and crops always show their state (stage,
   wet or dry, ripe); growth and produce come overnight, as in Stardew. Nothing is punished: a dry crop
   waits, an animal not cared for only makes nothing tomorrow.
 - **By hand:** hold the action and walk along a row to water; choose a seed once and walk to plant; tap
   or hold to harvest (it bounces and flies to the Bag); tap an animal and the character walks over,
-  pets it and a heart rises, with a reaction of its own kind; collect eggs, fill the feeder once; hold to
-  pull an oyster basket up by its rope, like the 0.7.3 hook pull. A morning's round is about two to three
-  minutes.
-- **Underwater:** reached by the raft's ladders or the hold's dive room, with no breath limit and no
-  danger. The hold's dive room also takes the player diving at the dive sites (0.10); the Teacup still
-  goes to the deeper seabed and the Deep Caves (`docs/design/sea.md`, Under the sea). Open questions for the lab and the 0.9 and 0.10 specs: diving or ladders, the camera between
-  the layers on an upright phone, and how many animals show at once.
-- **Lab:** `lab/raft.html` (`lab/RAFT-NOTES.md`). Round one used nine frames per section and a
-  too-large Puffhen; round two follows this section.
+  pets it and a heart rises, with a reaction of its own kind; collect eggs, fill the feeder once, hold
+  to milk (never failed). A morning's round is about two minutes.
+
+**The waterline and underwater layers: not settled yet.** The owner discusses them next. Until then
+the lab's layout stands (salt pan, floating pots and fish net at the waterline; pens, oyster baskets
+and kelp curtains below, an oyster basket pulled up by rope like the 0.7.3 hook pull). The underwater
+animals in Ranching below (Wool ray, Truffle seal, Moon manatee, Honey jellyfish) are under review,
+because their products were forced copies of land animals; each animal should give something that
+makes sense for it. Underwater is reached with no breath limit and no danger, by the raft's ladders or
+the hold's dive room, which also takes the player diving at the dive sites (0.10); the Teacup still
+goes to the deeper seabed and the Deep Caves (`docs/design/sea.md`, Under the sea).
+
+- **Lab:** `lab/raft.html` (`lab/RAFT-NOTES.md`). Round one: the shape is kept; the Puffhen was far too
+  big and the raft looked like a grid of boxes rather than a raft of logs, rope and floats.
 
 - **Where you anchor tonight matters:** Lantern Harbor (shops and friends, no bonus), Coral Mesas (warm
   water: tropical crops and oysters grow faster), Moonglass Flats (glowing crops and moon pearls),
@@ -105,7 +112,7 @@ leave time for something the player chose that day.
 0.7.4 and on the raft from 0.9. The panel below becomes a helper (overview, Water all, seed choice);
 **Arrange Garden** keeps its role. See the Roof garden spec.
 
-**Changed again on 12 December 2026:** the raft's field has fixed, ready-made beds inside its big place
+**Changed again on 12 December 2026:** the raft's field has fixed, ready-made beds inside its place
 (The raft, above), so Arrange Garden is not planned for now; it returns only if the owner misses
 arranging plots after playing. Tend stays as the helper's overview.
 
@@ -693,21 +700,22 @@ the feeder) raises hearts and product quality.
 |---|---|---|---|
 | Puffhen | Shell Coop (deck) | Puff egg | Chicken |
 | Golden puffhen (rare) | Shell Coop, upgraded | Cloud egg, very valuable | Rare chicken |
-| Milk snail | Kelp Barn (deck, on the raft posts) | Snail milk | Cow |
+| Goat | Goat barn (deck) | Milk | Cow (replaces the Milk snail, 12 December 2026) |
+| Sea snail | Sea snail house (deck) | Snail slime for soap and lotion | (new, 12 December 2026) |
+| Rabbit | Rabbit hutch (deck) | Wool | Sheep (new, 12 December 2026) |
 | Wool ray | Ray pen (underwater) | Fluff for the loom | Sheep |
 | Honey jellyfish | Jelly bell (underwater) | Sea honey | Bees |
 | Truffle seal | Seal pool (underwater) | Sea truffles and pearls dug from the seabed on fair days | Truffle pig |
 | Moon manatee (late) | Lagoon pen (underwater) | Sea cream | Large cow |
 
-Oyster cages and kelp lines are underwater crops, not animals.
+Oyster cages and kelp lines are underwater crops, not animals. **12 December 2026:** the deck animals
+above are settled (The raft); the underwater ones are under review.
 
-**Coop and yard.** Approach the Shell Coop and open one panel for the building and its attached yard.
-Tap a feeder to fill it, a nest to collect a ready egg, or a Puffhen to pet it. Every resident can be
-selected, with its location shown (for example, **In the yard**). An animal outside responds there.
-On the raft, tapping a nearby Puffhen shows **Pet** and the character approaches it. The two entry
-points show the same daily petting status and give that day's care benefit once. Opening the panel
-leaves the animals where they are. The Kelp Barn follows the same pattern with its own care and
-products. Roaming and visible upgrades are described in [Visible progress](building.md#visible-progress-decided-8-december-2026).
+**Animal houses (no yards since 12 December 2026).** Tap a Puffhen in its cut-away coop and the
+character walks over and pets it; tap the feeder to fill it, the nest to collect a ready egg. The
+optional panel shows the same daily care state and gives that day's care benefit once. The goat barn
+(hold to milk), the sea snail house (collect slime) and the rabbit hutch (brush, collect wool) follow
+the same pattern. Roaming and visible upgrades are described in [Visible progress](building.md#visible-progress-decided-8-december-2026).
 
 **Underwater work (0.10).** Swim to a habitat and open its own panel. A Ray Pen shows the feeder,
 the Wool ray and ready fluff. Fill the feeder, brush the ray or collect the fluff. An Oyster Cage
@@ -716,7 +724,7 @@ growth and harvest when ready. One dive can visit several habitats near the raft
 the actions appropriate to that habitat, and closing it returns the player to the same dive spot.
 
 **Products, deeper (decided 8 December 2026):** every product has star quality from the animal's hearts
-and care; at 5 hearts an animal also gives the large kind (large Puff egg, rich snail milk). Puffhens
+and care; at 5 hearts an animal also gives the large kind (large Puff egg, rich milk). Puffhens
 now and then drop a puff feather (crafting, gifts). Sea honey takes the flavour of the nearest flower
 (Starflower honey, Mist tulip honey) and the price with it. Sea truffles go to the oil press, sea cream
 churns to butter, fluff goes to the loom for cloth that Ondo turns into clothes.
@@ -724,16 +732,16 @@ churns to butter, fluff goes to the loom for cloth that Ondo turns into clothes.
 | Building | Upgrades |
 |---|---|
 | Shell Coop | Small (Puffhen), big, deluxe (Golden puffhen, incubator, auto-feeder) |
-| Kelp Barn | Small (Milk snail), big, deluxe |
+| Goat barn, sea snail house, rabbit hutch | One animal, then two, then deluxe |
 | Ray pen, seal pool, lagoon pen | Each in two or three sizes |
 | Jelly bell | One per section |
 | Kelp feeder | Turns the kelp lines into feed automatically (like a silo) |
 
-Earlier numbers to start from: Shell Coop 2,400 coins, 20 driftwood, 6 scrap; Kelp Barn 3,600 coins, 30
-driftwood, 10 scrap, 2 glass; Puffhen 450 coins, grown in 3 days, then a Puff egg (28 coins) a day; Milk
-snail 900 coins, grown in 5 days, then snail milk (70 coins) a day; at 5 hearts large products; 1 feed a day
-from free kelp lines or 12 coins at Marisol's; a coop with four hens costs about 4,200 coins and pays back in
-about 20 days when the eggs become custard. The simulator tunes them.
+Earlier numbers to start from (before houses held one or two animals; the 0.10 spec and the simulator
+retune them): Shell Coop 2,400 coins, 20 driftwood, 6 scrap; a barn 3,600 coins, 30 driftwood, 10
+scrap, 2 glass; Puffhen 450 coins, grown in 3 days, then a Puff egg (28 coins) a day; a goat 900 coins,
+grown in 5 days, then milk (70 coins) a day; at 5 hearts large products; 1 feed a day from free kelp
+lines or 12 coins at Marisol's.
 
 ### Tools (upgraded at the blacksmith's with cave ores, away one night)
 
@@ -808,7 +816,7 @@ What makes Stardew's farm fun, and how ours gets it:
 **Ranching**
 
 8. **Mira sells ranch animals** from 0.10 (she already looks after the harbor's animals), as Marnie does.
-9. **A physical routine:** visit the coop and yard or swim to a pen. Pet a nearby animal or use
+9. **A physical routine:** visit the animal houses on deck or go down to a pen. Pet a nearby animal or use
    its habitat panel, which shows feeders and ready products at their visible locations.
 10. **Small events:** a birth in the night (the player names the young), animals swimming out on fair
     days, the Truffle seal digging up sea truffles.
@@ -854,7 +862,7 @@ player prefers the rhythm or wants another day needs a playtest.
 | Spring 10–15 | Beacon One usually lit | |
 | Spring 14 | Flower Festival, pearlberry seeds | Egg Festival |
 | Spring 14–18 | Shell Coop; Farming 4, pickle jar (for a new game once 0.10 is out) | Late Spring |
-| Summer | Summer crops, Kelp Barn, Farming 6 | Summer |
+| Summer | Summer crops, the goat barn, Farming 6 | Summer |
 | Autumn | Farming 8, juice presses, second raft extension; money flows | Fall |
 | Winter | Crops rest; animals, fishing, the Lantern Festival | Winter |
 

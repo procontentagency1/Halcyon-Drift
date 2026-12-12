@@ -120,10 +120,10 @@ study (a little faster XP from reading Wren's notes).
 | Build | Tiers and what they add | Cost (start) | Days | Opens |
 |---|---|---|---|---|
 | Grandpa's raft | One section: an overgrown field, his old Sea peach tree and a torn net (`homestead.md`, The raft); lashed to the Kettle in the story | Free | 0 | 0.9 |
-| Raft section | One big and one small place on deck and one net pen; 4 or 5 sections at most | 5,000, then 10,000, then 20,000 coins, with driftwood and scrap bars | 2 | 0.9 |
+| Raft section | Three deck places of equal size, with waterline and underwater places below (`homestead.md`, The raft); 4 or 5 sections at most | 5,000, then 10,000, then 20,000 coins, with driftwood and scrap bars | 2 | 0.9 |
 | Glasshouse section | Any crop in any season | A logbook reward | 2 | Year two |
 | Shell Coop | Small (Puffhen) → big (more hens, incubator) → deluxe (Golden puffhen, auto-feeder) | 2,400 → 6,000 → 12,000 coins, with driftwood and bars | 2 | 0.10 |
-| Kelp Barn | Small (Milk snail) → big → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 coins | 2 | 0.10 |
+| Goat barn, sea snail house, rabbit hutch | One animal → two → deluxe (auto-feeder) | 3,600 → 7,500 → 15,000 coins (starting numbers, set per animal in the spec) | 2 | 0.10 |
 | Ray pen | Two sizes (Wool ray) | 5,000 → 11,000 coins | 2 | 0.10 |
 | Seal pool | Two sizes (Truffle seal) | 6,000 → 12,000 coins | 2 | 0.10 |
 | Lagoon pen | Two sizes (Moon manatee) | 9,000 → 18,000 coins | 2 | Late, 0.10 |
@@ -227,9 +227,8 @@ it going to the end.
    gears, a round sonar like an old clock. Never chrome or sci-fi; keep the soft pastel, textured look.
 3. **Every stage reads on a phone by its silhouette**, not by small details. At most three floors and
    four or five raft sections (decided); the camera pulls back a little as the homestead grows.
-4. **What you own is what you see:** the habitat shows its residents up to the building's visual
-   limit of 12. The panel lists every resident. The number roaming outside at once follows the
-   space in the yard and on screen. Each upgrade shows on the tool, building or boat.
+4. **What you own is what you see:** the house shows its one or two residents (since
+   12 December 2026). The panel lists every resident. Each upgrade shows on the tool, building or boat.
 5. **Performance:** stages are cached sprites redrawn only when they change; live drawing is kept to
    moving animals, water and lights, and checked against the canvas budget (`AGENTS.md`).
 6. **Style is the player's:** hull paint, trim colour, window shapes and a flag are chosen freely, so a
@@ -294,21 +293,15 @@ logbook-paper look:
 
 | Tier | What you see |
 |---|---|
-| Small | A simple shell hut, one window, 4 nests; up to 4 Puffhens in view |
-| Big | Two floors, a little ladder, a porch; up to 8 hens |
-| Deluxe | A pearl-shell roof, lamps, a glowing incubator, an auto-feeder that moves; up to 12 hens with Golden puffhens |
+| Small | A simple shell hut, one window, one nest; one Puffhen |
+| Big | A little loft and ladder, a second nest; two Puffhens |
+| Deluxe | A pearl-shell roof, lamps, a little flag, a glowing incubator, an auto-feeder that moves; two Puffhens, one may be a Golden puffhen |
 
-Animals wander the raft by day, sleep in a heap at night, and their young follow them. On fair
-days, Puffhens leave the porch for an attached yard that can reach the edge of the garden.
-Give them places to peck, rest and sun themselves along the side of the path. Animals can cross
-the path without blocking the player or trampling crops. Place plot and animal targets far
-enough apart for reliable taps on a phone.
-
-An extra raft section can extend the yard. Start testing with one or two animals outside on a
-small raft and about three or four active in one screen view on a larger raft. These are
-prototype targets for view density. Housing capacity still comes from building upgrades.
-Residents naturally take turns leaving and returning, and groups can be seen along different
-parts of the raft as the camera follows the player. All residents remain accessible from their
+**Changed 12 December 2026 (owner):** animals stay inside their house, drawn cut away so they are
+seen walking about inside; there are no yards and no roaming on the raft. A house holds one animal,
+then two after its upgrade (`homestead.md`, The raft). By day they peck, climb, nibble and doze inside;
+at night they sleep in a heap. Keep animal and plot targets far enough apart for reliable taps on a
+phone. All residents remain accessible from their
 [habitat panel](homestead.md#ranching-decided-original-sea-creatures-with-familiar-roles).
 
 **The underwater layer, seen from above** (0.10): a row of kelp floats on the surface, Wool ray
