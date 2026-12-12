@@ -32,13 +32,13 @@ in the game today. **The Kettle is home, the raft is the farm and ranch** (Decis
 The raft uses the same system as the Kettle (`docs/design/building.md`, One Kettle): a designed shape
 with places of equal size, free contents that can be swapped, walked into and cared for by hand, the
 panel only a helper. It is lashed at the Kettle's stern (left) and grows to the left, one section at a
-time, to four or five sections. Each section keeps the lab's shape (`lab/raft.html`): three columns,
-each with a deck place, a waterline place and an underwater place.
+time, to four or five sections. Each section has three deck places (as in the lab, `lab/raft.html`),
+one waterline place along its edge, and places under water.
 
 ```
  [section 2]                 [section 1: Grandpa's]           == [ KETTLE ]
  deck:  place  place  place   deck:  place  place  place
- ~~~~~~ waterline places ~~~~~~~~~~~~~~ waterline places ~~~~~~~~~~~~~~
+ ~~~~~~ one waterline place ~~~~~~~~~~~~ one waterline place ~~~~~~~~~~~~
  under: place  place  place   under: place  place  place
 ```
 
@@ -77,9 +77,31 @@ in the lab; any content fits any place and can be swapped:
   pets it and a heart rises, with a reaction of its own kind; collect eggs, fill the feeder once, hold
   to milk (never failed). A morning's round is about two minutes.
 
-**The waterline and underwater layers: not settled yet.** The owner discusses them next. Until then
-the lab's layout stands (salt pan, floating pots and fish net at the waterline; pens, oyster baskets
-and kelp curtains below, an oyster basket pulled up by rope like the 0.7.3 hook pull). The underwater
+**The waterline (decided by the owner, 12 December 2026).** One place per section: a wide strip along
+the raft's front edge, right at the water's surface, worked from the deck (the character kneels at the
+edge; no swimming). The rest of the edge dresses itself (floats, rope, a little moss). Choose one:
+
+| Content | What it gives | By hand |
+|---|---|---|
+| Salt pan | Shallow trays of sea water dry in the sun; sea salt for cheese, pickles, the smoker and cooking | Hold the action and walk along the pans to rake the salt, like watering |
+| Trap line | Three traps hung from floats; each morning shrimp, small fish, a crab, now and then a small find (sea glass, driftwood). Bait is optional and improves the catch | Hold to pull the rope; the catch bounces to the Bag, like the oyster pull |
+| Floating bed | Water plants (water spinach, lotus, water celery) whose roots sit in the sea, so they **never need watering**; lotus also scents soap | Plant and harvest like a field |
+
+- Sun makes salt faster; rain only delays it, nothing is lost. Floating plants have their own seasons;
+  salt is slower in Winter. Nothing is ever punished.
+- One hold works the whole strip, so four or five sections stay a short round; later upgrades rake the
+  salt and empty the traps into a chest on their own.
+- The traps bob gently, gulls land on the floats, small fish nibble the roots, salt glints in the sun,
+  and a small lantern hangs on a float at night (less motion with Reduce motion).
+- **Phone checks:** the strip has its own touch band between the deck and the water, drawn above the
+  reflections, and an action button appears when the character stands near it (one tap, one meaning).
+  The repeated hold-to-pull (oysters, traps) is checked in the lab for monotony; the trap catch stays
+  small and every item useful, so the Bag does not fill with junk. Crab is halal by MUI's fatwa; the
+  owner reviews this line.
+
+**The underwater layer: not settled yet.** The owner discusses it next. Until then the lab's layout
+stands (pens, oyster baskets and kelp curtains, an oyster basket pulled up by rope like the 0.7.3 hook
+pull). The underwater
 animals in Ranching below (Wool ray, Truffle seal, Moon manatee, Honey jellyfish) are under review,
 because their products were forced copies of land animals; each animal should give something that
 makes sense for it. Underwater is reached with no breath limit and no danger, by the raft's ladders or
@@ -722,8 +744,10 @@ machine is a cached picture with only its small moving part drawn live.
 7. **Room is the limit:** a room holds a few machines (the number is set in the 0.9 and 0.10 specs), so
    choosing which rooms to build is part of the plan, but it must never feel cramped.
 
-The honey and the underwater goods (fish pens, oysters, kelp) join this table once the waterline and
-underwater layers are settled.
+From the waterline (12 December 2026): **sea salt** goes into cheese, pickles, the smoker and cooking,
+so it feeds most of the table above; **lotus** is one of the soap pot's scents; shrimp and small fish
+from the traps go to the galley and the smoker. The honey and the underwater goods (fish pens,
+oysters, kelp) join this table once the underwater layer is settled.
 
 ### Ranching (decided: original sea creatures with familiar roles)
 

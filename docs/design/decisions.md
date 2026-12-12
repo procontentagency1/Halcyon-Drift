@@ -532,3 +532,10 @@ animal (goat-milk lotion); quality runs down the chain and cheese ripens in the 
 room replaces the year-two pantry cellar; the pickle jar becomes the preserves jar, the dryer the
 raft's drying rack, and the custard churn a churn that also makes yoghurt and butter. 13 machines in
 all.
+
+**12 December 2026, by the owner:** **the raft's waterline is one place per section**, a wide strip
+along the front edge worked from the deck, instead of the lab's three small places (they were hard to
+tap, repeated the other layers and crowded the raft). Its choices: a **salt pan** (sea salt for
+cheese, pickles, the smoker and cooking), a **trap line** (shrimp, small fish, crab, small finds;
+bait optional) and a **floating bed** (water spinach, lotus, water celery; never needs watering). The
+rest of the edge dresses itself (`docs/design/homestead.md`, The raft). The underwater layer is next.
