@@ -11,7 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-**Fixed · harbor sailing (work branch).** Crossing Lantern Harbor could stutter when the town
+**Fixed · harbor sailing.** Crossing Lantern Harbor could stutter when the town
 repainted several blocks at once. Both voyages now spread lighting changes across frames,
 reuse daylight buildings and draw the islands once for the scene and water. The original
 boat also shares its lit harbor with the reflection.
