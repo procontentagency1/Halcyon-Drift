@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 13 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: midway camera revision).
+**Last updated: 13 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: growth and touch controls).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,9 +100,8 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · C revised after phone feedback.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
-[the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
-for the phone playtest. On 12 December Ardy authorized publishing the opt-in midway build
+**0.7.4 One Kettle · D on the work branch.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
+[the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Ardy played C and requested the touch revision and D. On 12 December Ardy authorized publishing the opt-in midway build
 on main. Normal play stays at 0.7.3. The script build key keeps the preview and cached
 0.7.3 scripts from mixing. Remove the extra key when bumping the release version.
 - A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
@@ -153,9 +152,23 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   desktop at 09:00 and 21:00. Phone stalls improved in emulation. Desktop timings varied
   and adaptive midway was slower on average. No confirmed 60 fps. Ardy approved the performance push on 13 December. Main advanced to 2715e8c.
   Verified the standard and opt-in Pages builds, separate save keys and midway zoom and Explore.
-- Ardy approved D after the control revision. Restored the life ring, slim zoom, shared Bag and coins, hidden song title. 63 checks passed (31–33). Ask again before any further main push. The trial has no new end
-  frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
-  alongside the real economy replay. E covers default cutover, backup and recovery, audio,
+- Ardy approved D after the control revision. Restored the life ring, slim zoom, shared Bag
+  and coins, hidden song title. The first control pass passed 63 checks (31–33).
+- D adds both ends, both remaining bays, free refits, swaps, accents, roofs, chimney caps,
+  bedroom wake points, Porch fishing, Pet Corner and the four plans from the workshop net.
+  Tap Menu → Build or visit the Slipway. After day 11 Tobi offers Wren's raft, independently
+  of paid work. The net and brace scene resumes after reload. Old rafts stay moored.
+- Run test 35 to regenerate controls, growth and room screenshots at 390×844, 844×390
+  and 1280×720. The added funds in that test are local to the test. The midway starter
+  still has 1,500 coins. Play the same flags on the work branch. Main still serves 2715e8c.
+- Verification: 00, 02, 03, 05, 10, 14–16, 24, 28–33 and 35 across runs. Test 31
+  intermittently timed out on return from fishing at line 57. The original test passed
+  in isolation with pointer tracing and again unmodified (21/21). Twelve short cycles did not reproduce
+  it. Cause unconfirmed. Recheck during E. Test 35 has 27 checks including all growth
+  orders, wake, refits, raft resume and material charges. All 36 economy runs passed.
+  The modified JS files pass formatting. The repository-wide format check also flags
+  unchanged 07c and 07d. No physical phone frame rate claim.
+- **Next.** E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
   checks and move the relevant scenarios to the new default. Ask again before any further main push or release.
 

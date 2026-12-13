@@ -321,7 +321,24 @@ Three Gullrest boulders give six stones even with the basic scraper. Keep the fi
 shortfall, single charge and dawn checks in test 15. Add 11/12, 12/12, Beacon, two-night,
 reload, rain and raft exclusion cases.
 
-In a temporary `npm run sim:economy` model, limit the usual 8/2/5 plots to six until day 12,
+**D replay (13 December).** `npm run sim:economy` runs 36 voyages. Each row covers
+three styles and three seeds. These are model dates, not guaranteed player outcomes.
+
+| Scenario | Harvest / engine | Beacon One | Water aid | Both ends and three bays |
+|---|---|---|---|---|
+| Legacy | 6 / 6 | 8–16 | 7–12 | — |
+| Greenhouse and raft | 6 / 6 | 8–13 | 21–42 | — |
+| Expand, reserve for wicks at 8 pickings | 6 / 6 | 8–13 | 21–42 | 48–67 |
+| Spend on growth whenever possible | 6 / 6 | 8–13 | 23–45 | 40–69 |
+
+The replay charges fuel for a day-12 detour, assumes three boulders on that trip
+and one glass find per week, and uses actual undiscounted job quotes
+with one queue. The last row tests competing purchases against the three-day
+tolerance. Saving at eight pickings is a simulated spending choice only. Buyers
+who rush the hull can delay wicks, especially fishers. Keep the twelve-picking
+gate and manual field care. No negative balance or lost winter income in these runs.
+
+**Original estimate.** In a temporary `npm run sim:economy` model, limit the usual 8/2/5 plots to six until day 12,
 sow on day two, sell harvests, allow one job at a time and assume three rocks on day 12
 (9 energy, no travel overhead). Farmers finish wicks on days 21–22, mixed on 22 and fishers
 on 42. At 18 required harvests the two-bed fisher missed the upgrade all year. Twelve keeps

@@ -194,6 +194,11 @@ function plotTap(g, i) {
   return msg;
 }
 function jobUnlock(id) {
+  const r = S.leg.rest;
+  if (id === 'secondBay' && !r.pump) return 'Pump the hold first.';
+  if (id === 'firstEnd' && (!r.engine || !S.lit.b1)) return 'Patch the engine and light Beacon One.';
+  if (id === 'otherEnd' && !r.firstEnd) return 'Finish the first extension.';
+  if (id === 'thirdBay' && (!r.secondBay || !r.firstEnd)) return 'Fit two bays and one extension.';
   if (id === 'pump' && (!S.leg.rest.hull || !S.lit.b1)) return 'Repair the hull and light Beacon One.';
   if (id === 'coil' && !S.leg.farmSold) return 'Sell a garden harvest to Marisol first.';
   if (ONE_KETTLE && id === 'coil') {
@@ -578,7 +583,36 @@ function drawPlot(c, cl, x, y) {
     c.fill();
   }
 }
+const raftDue = () => ONE_KETTLE && !hasField() && S.day >= 12 && S.leg.tarp;
+function drawSunkenRaft(c, x, y) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(S.kettle.raft === 'braced' ? 0.025 : 0.09);
+  c.fillStyle = '#70485a';
+  c.fillRect(0, 0, 124, 9);
+  for (let i = 0; i < 10; i++) {
+    c.fillStyle = i % 2 ? '#c88658' : '#e3ac79';
+    c.fillRect(i * 12, -3, 11, 7);
+  }
+  c.fillStyle = '#754855';
+  c.fillRect(6, -23, 5, 25);
+  c.strokeStyle = '#ffda99';
+  c.lineWidth = 2;
+  for (let i = 0; i < 3; i++) {
+    c.beginPath();
+    c.moveTo(7, -20 + i * 3);
+    c.quadraticCurveTo(24, 5, 53 + i * 6, 0);
+    c.stroke();
+  }
+  c.restore();
+}
 function drawRaft(c, P) {
+  if (raftDue()) {
+    const x = RAFT_X - camX;
+    if (x < -160 || x > VW + 20) return;
+    drawSunkenRaft(c, x, WL - 8);
+    return;
+  }
   if (!hasField()) return;
   const x0 = RAFT_X - camX;
   if (x0 < -RAFT_W - 30 || x0 > VW + 30) return;
@@ -938,7 +972,7 @@ function clearClutter(k) {
     msg = '+2 Moonleaf tea';
   } else if (cl.k === 'net') {
     S.items.kelp = (S.items.kelp || 0) + 2;
-    msg = '+2 Kelp';
+    msg = ONE_KETTLE ? '+2 Kelp · 4 workbench plans' : '+2 Kelp';
   } else {
     msg = "A page of Grandpa's logbook";
     if (!S.notes.includes(0)) {
@@ -984,6 +1018,8 @@ function seaTap(px, py) {
     const src = nearbyYearSource();
     if (src && Math.abs(wx - src.x) < 28 && Math.abs(wy - WL) < 25) return gatherYearSource(src);
     if (surpriseTap(wx, wy)) return;
+    if (raftDue() && wx > RAFT_X - 6 && wx < RAFT_X + 130 && Math.abs(wy - WL) < 28)
+      return toast('Tobi is waiting at the Slipway.');
     if (hasField() && wx > RAFT_X - 6 && wx < RAFT_X + RAFT_W + 6 && wy > WL - 100 && wy < WL + 8)
       openGarden(false, 'raft');
     return;
@@ -1028,10 +1064,12 @@ function kettleHTML() {
     cap = Math.min(80, hm),
     canPatch = S.hull < cap - 0.5 && (S.items.driftwood || 0) >= 2;
   let h = `<p>Grandpa Wren's Kettle. Tobi does the big repairs at his slipway in the harbor, one job a night.</p><h3>Restoring her</h3>`;
-  h += REST.map(
-    r =>
-      `<div class="goal ${L.rest[r.id] ? 'done' : ''}"><i>${L.rest[r.id] ? '✓' : ''}</i><span>${esc(r.name)} <span class="note">· ${L.rest[r.id] ? 'done' : L.pend === r.id ? 'Tobi is on it, ready tomorrow' : `${tobiDisc(r.cost)} coins and ${esc(needStr(r.mat))} at Tobi's`}</span></span></div>`
-  ).join('');
+  h += REST.filter(j => !j.growth || L.rest[j.id] || !jobUnlock(j.id))
+    .map(
+      r =>
+        `<div class="goal ${L.rest[r.id] ? 'done' : ''}"><i>${L.rest[r.id] ? '✓' : ''}</i><span>${esc(r.name)} <span class="note">· ${L.rest[r.id] ? 'done' : L.pend === r.id ? (ONE_KETTLE && S.kettle.nights === 2 ? 'Two nights left' : 'Ready tomorrow') : `${tobiDisc(r.cost)} coins and ${esc(needStr(r.mat))} at Tobi's`}</span></span></div>`
+    )
+    .join('');
   h += `<h3>Hull ${Math.round(S.hull)}/${hm}</h3><div class="row"><img src="${icon('item', 'driftwood')}" alt=""><div><div class="nm">Patch it yourself</div><div class="sub">2 driftwood mends 10, up to ${cap}. Tobi can mend it all the way${hm < 100 ? ' once the hull is re-planked' : ''}. You have ${S.items.driftwood || 0} driftwood.</div></div><button class="btn" data-act="patch" ${canPatch ? '' : 'disabled'}>Patch</button></div>`;
   const nb = barnN();
   h += `<h3>Upkeep</h3><p>${S.deb.length ? `${S.deb.length} spot${S.deb.length > 1 ? 's' : ''} to scrape on the Kettle.` : 'Nothing to scrape right now.'} Barnacles, moss, snagged driftwood and seabird droppings appear overnight. Stop the boat and tap them: 2 energy each, and they give materials.${nb >= 5 ? ` <b>${nb} barnacle patches are slowing the Kettle down.</b>` : ''}</p>`;

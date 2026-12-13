@@ -179,10 +179,12 @@ function openHarbor(tab = 'sell', focus = null) {
         h += `<div class="row"><img src="${icon('wall', id)}" alt=""><div><div class="nm">${w.name}</div><div class="sub">+${w.comfort} comfort per room${S.ownWalls.includes(id) ? '' : costHint(w.price)}</div></div>${S.ownWalls.includes(id) ? '<span class="sub">Owned</span>' : `<button class="btn" data-act="buyw" data-id="${id}" ${S.coins < w.price ? 'disabled' : ''}>${w.price} coins</button>`}</div>`;
   } else if (tab === 'tobi') {
     h += npcCard('tobi');
-    if (kettle && S.leg.tarp) h += '<button class="btn big" data-act="build">Build · Paint and hold</button>';
-    if (REST.some(r => !S.leg.rest[r.id])) {
+    if (raftDue()) h += '<button class="btn big" data-act="raft">Wren’s raft · Help Tobi</button>';
+    if (kettle && S.leg.tarp) h += '<button class="btn big" data-act="build">Build · Grow, rooms and paint</button>';
+    if (REST.some(r => !r.growth && !S.leg.rest[r.id])) {
       h += `<h3>Restoring the Kettle</h3><p class="note">Tobi works overnight, one job at a time.</p>`;
       for (const r of REST) {
+        if (r.growth) continue;
         const unlock = jobUnlock(r.id);
         const done = S.leg.rest[r.id],
           pend = S.leg.pend === r.id,
@@ -238,6 +240,7 @@ function openHarbor(tab = 'sell', focus = null) {
       )
     )
       return;
+    if (a === 'raft') return openRaftLaunch();
     if (a === 'build') return openKettleBuild();
     if (a === 'step-ashore') return stepAshore();
     if (boardAct(b)) return openHarbor('requests');
@@ -763,13 +766,15 @@ function openCook(experimentCrop = '', experimentBinder = 'kelp') {
   };
 }
 const craftList = () =>
-  RECIPES_CRAFT.filter(id => id !== 'steadyfloat' || S.met.steadyFloat).map(id => ({
-    id,
-    need: FURN[id]?.craft || FLOAT_RECIPE,
-    name: (FURN[id] || ITEMS[id]).name,
-    img: icon(FURN[id] ? 'furn' : 'item', id),
-    gain: FURN[id] ? `+${FURN[id].comfort} comfort` : 'Less tension when equipped'
-  }));
+  RECIPES_CRAFT.concat(kettle && !S.leg.clutter.includes(4) ? Object.keys(REPAIR_PLANS) : [])
+    .filter(id => id !== 'steadyfloat' || S.met.steadyFloat)
+    .map(id => ({
+      id,
+      need: FURN[id]?.craft || REPAIR_PLANS[id] || FLOAT_RECIPE,
+      name: (FURN[id] || ITEMS[id]).name,
+      img: icon(FURN[id] ? 'furn' : 'item', id),
+      gain: FURN[id] ? `+${FURN[id].comfort} comfort` : 'Less tension when equipped'
+    }));
 function openCraft() {
   const list = craftList();
   panel('Workbench', `<p>Make furniture and gear with your materials.</p>${recipeRows(list, 'Craft')}`);
@@ -1126,13 +1131,17 @@ function openSettings() {
   };
 }
 
-function orderRepair(r) {
+function orderRepair(r, fit = null) {
+  if (r.growth && (!slipwayReady() || !validBoat({ ...S.kettle, fit }, { ...S.leg, pend: r.id }))) return false;
   const cost = tobiDisc(r.cost);
   if (S.leg.rest[r.id] || S.leg.pend || jobUnlock(r.id) || S.coins < cost || !haveNeed(r.mat)) return false;
   S.coins -= cost;
   useNeed(r.mat);
   S.leg.pend = r.id;
-  if (ONE_KETTLE) S.kettle.nights = r.id === 'coil' ? 2 : 1;
+  if (ONE_KETTLE) {
+    S.kettle.fit = fit;
+    S.kettle.nights = r.id === 'coil' ? 2 : r.nights || 1;
+  }
   return true;
 }
 function openStorage() {
@@ -1158,71 +1167,356 @@ function openStorage() {
     if (b) openBag(b.dataset.stock);
   };
 }
-function openKettleBuild() {
+function openRaftLaunch() {
+  if (!raftDue() || !moored() || isletOn()) return;
+  const braced = S.kettle.raft === 'braced';
+  panel(
+    "Wren's raft",
+    `<h3>Tobi</h3><p>${
+      braced
+        ? "I've got the float. Slip that loop over the post. Aye, just there."
+        : 'See that lopsided knot? Wren tied one just like it the day he towed me home.'
+    }</p>
+ <p>${braced ? 'The old boards lift clear of the water.' : 'A torn net drags one corner under. Tobi hands you the loose end.'}</p>
+ <button class="btn big" data-launch>${braced ? 'Secure the raft' : 'Pull the net clear'}</button>`,
+    null,
+    'paper'
+  );
+  const next = pB.querySelector('[data-launch]');
+  next.focus({ preventScroll: true });
+  next.onclick = () => {
+    if (!raftDue() || !moored() || isletOn()) return;
+    S.kettle.raft = braced ? 'moored' : 'braced';
+    save();
+    if (!braced) return openRaftLaunch();
+    gv();
+    AU.sfx('chime');
+    panel(
+      "Wren's raft",
+      '<p>Tobi taps a plank with his heel. “Six beds ready. Leave that knot alone, mind.”</p><button class="btn big" data-field>Visit the field</button>',
+      null,
+      'paper'
+    );
+    pB.querySelector('[data-field]').onclick = () => {
+      if (scene === 'shore') boardKettle();
+      openGarden(false, 'raft');
+    };
+  };
+}
+const slipwayReady = () => moored() && !isletOn();
+function bookExtension(job, fit) {
+  if (!job?.growth || !slipwayReady()) return false;
+  const order =
+    job.id === 'firstEnd' || job.id === 'otherEnd' ? { frame: fit.frame, level: fit.level, type: fit.type } : null;
+  if (!orderRepair(job, order)) return false;
+  save();
+  return true;
+}
+function openKettleBuild(tab = 'Home') {
   if (!kettle || !S.leg.tarp) return;
   const k = S.kettle,
-    r = REST.find(q => q.id === 'pump');
-  const restored = () => S.leg.rest.upper && S.leg.rest.mast && S.gd.pots.every(q => q.st !== 'dead');
-  const home = () => moored() && !isletOn();
+    r = S.leg.rest,
+    base = boatLayout(k, r);
+  const original = base.types,
+    rooms = original.slice();
+  const painted = r.upper && r.mast && S.gd.pots.every(q => q.st !== 'dead');
+  const ends = [0, 5, ...(r.petCorner ? [3] : [])];
+  const available = ends.filter(t => !rooms.includes(t));
+  const options = REST.filter(j => j.growth && !r[j.id] && !jobUnlock(j.id));
   const draft = {
     color: k.color,
     bay: k.bay,
     purpose: k.purpose,
     night: palette(S.time).li > 0.5,
-    pump: !!(S.leg.rest.pump || S.leg.pend === 'pump' || !jobUnlock('pump'))
+    frame: k.bow ? 5 : 4,
+    level: 1,
+    type: available.includes(5) ? 5 : available[0],
+    roof: k.roof,
+    stack: k.stack,
+    accents: k.accents.slice(),
+    selected: 2,
+    job: options[0]?.id
   };
-  function draw() {
-    const lock = jobUnlock('pump'),
-      cost = tobiDisc(r.cost);
-    const choice = (key, options, base = 0) =>
-      options
-        .map(
-          (name, i) =>
-            `<button class="btn alt" data-choice="${key}" data-value="${base + i}" aria-pressed="${draft[key] === base + i}">${draft[key] === base + i ? '✓ ' : ''}${name}</button>`
-        )
-        .join(' ');
-    const hold =
-      S.leg.rest.pump || S.leg.pend === 'pump'
-        ? `<p>${k.purpose === 8 ? 'Storage' : 'Aquarium'} · ${k.bay === 6 ? 'Left' : 'Right'} · ${S.leg.rest.pump ? 'Dry' : 'Ready tomorrow morning'}</p>`
-        : lock
-          ? '<p>' + lock + '</p>'
-          : `<p>${choice('bay', ['Left', 'Right'], 6)}</p><p>${choice('purpose', ['Aquarium', 'Storage'], 7)}</p>
-       <p>One night · ${needStr(r.mat)}${costHint(cost, r.mat, S.leg.pend ? 'Tobi is busy.' : !home() ? 'Return to Lantern Harbor.' : '')}</p>
-       <button class="btn big" data-order ${!home() || S.leg.pend || cost > S.coins || !haveNeed(r.mat) ? 'disabled' : ''}>Pump and fit · ${cost} coins</button>`;
+  const layer = i => [1, 1, 0, 0, (draft.bow ?? k.bow) - 1, (draft.stern ?? k.stern) - 1, -1, -1, -1][i];
+  const canSwap = (i, j) =>
+    i !== j &&
+    rooms[i] != null &&
+    rooms[j] != null &&
+    layer(i) === layer(j) &&
+    (i >= 6 ? r.secondBay : r.firstEnd && i !== 0 && j !== 0 && (r.upper || ![i, j].includes(1)));
+  const button = (attr, name, disabled = false, on = false) =>
+    `<button class="btn alt" ${attr} ${disabled ? 'disabled' : ''} aria-pressed="${!!on}">${on ? '✓ ' : ''}${esc(name)}</button>`;
+  const choice = (key, entries) =>
+    entries
+      .map(([v, label]) => button(`data-choice="${key}" data-value="${v}"`, label, false, draft[key] === v))
+      .join(' ');
+  const busy = () => (S.leg.pend ? 'Tobi is busy.' : !slipwayReady() ? 'Return to Lantern Harbor.' : '');
+  function quote(j) {
+    const cost = tobiDisc(j.cost),
+      block = busy() || jobUnlock(j.id);
+    return (
+      `<p>${esc(j.text)} · ${j.nights || 1} night${j.nights ? 's' : ''}</p><p>${needStr(j.mat)}${costHint(cost, j.mat, block)}</p>` +
+      button(
+        j.growth ? 'data-grow' : 'data-order',
+        (j.growth ? 'Build' : 'Pump and fit') + ' · ' + fmt(cost) + ' coins',
+        block || S.coins < cost || !haveNeed(j.mat)
+      )
+    );
+  }
+  function draw(focus) {
+    const j = options.find(q => q.id === draft.job);
+    const view = { ...k, rooms: rooms.slice(), ...draft },
+      rest = { ...r };
+    const i = draft.selected,
+      t = rooms[i];
+    const current = S.leg.pend && REST.find(q => q.id === S.leg.pend);
+    let h = current
+      ? '<p>' + esc(current.name) + ' · ' + k.nights + ' night' + (k.nights === 1 ? '' : 's') + ' left</p>'
+      : '';
+    if (!slipwayReady()) h += '<p>Preview only · Return to Lantern Harbor to build.</p>';
+    if (tab === 'Repair') {
+      const repairs = REST.filter(q => !q.growth && !r[q.id] && q.id !== 'pump');
+      h +=
+        repairs
+          .map(
+            q =>
+              '<h3>' +
+              esc(q.name) +
+              '</h3><p>' +
+              esc(jobUnlock(q.id) || q.text) +
+              '</p><p>' +
+              fmt(tobiDisc(q.cost)) +
+              ' coins · ' +
+              needStr(q.mat) +
+              '</p>'
+          )
+          .join('') || '<p>All repairs complete.</p>';
+    }
+    if (tab === 'Grow') {
+      h += options.map(q => button('data-job="' + q.id + '"', q.name, false, j === q)).join(' ');
+      if (j && !current && !r.pump && !jobUnlock('pump')) h += button('data-section="Home"', 'Pump the hold');
+      if (j && !current) {
+        if (['firstEnd', 'otherEnd'].includes(j.id)) {
+          if (!r.firstEnd)
+            h +=
+              '<h3>End</h3>' +
+              choice('frame', [
+                [4, 'Bow'],
+                [5, 'Stern']
+              ]);
+          else h += '<h3>' + KETTLE_FRAMES[draft.frame] + '</h3>';
+          h +=
+            '<p>' +
+            choice('level', [
+              [1, 'Deck'],
+              [2, 'Upper']
+            ]) +
+            '</p>' +
+            choice(
+              'type',
+              available.map(v => [v, KETTLE_ROOMS[v]])
+            );
+        }
+        growBoat(view, j.id, draft, r);
+        rest[j.id] = 1;
+        h += quote(j);
+      }
+      const locked = REST.find(q => q.growth && !r[q.id] && jobUnlock(q.id));
+      if (locked) h += '<p>' + esc(locked.name + ' · ' + jobUnlock(locked.id)) + '</p>';
+      if (!locked && !options.length) h += '<p>Both ends and all three bays are ready.</p>';
+    }
+    if (tab === 'Home' && !current) {
+      const next = REST.find(q => !q.growth && !r[q.id] && !jobUnlock(q.id)) || j;
+      if (next) h += '<p>Next at the Slipway · ' + esc(next.name) + '</p>';
+    }
+    if (tab === 'Home' || tab === 'Paint') {
+      h += '<h3>Paint</h3>';
+      if (painted)
+        h += choice('color', [
+          [0, 'Sunset'],
+          [1, 'Bay'],
+          [2, 'Plum']
+        ]);
+      else h += '<p>Open the galley, clear all six beds and repair the mast lamps.</p>';
+      if (r.otherEnd)
+        h +=
+          '<p>' +
+          choice('roof', [
+            [0, 'Peak'],
+            [1, 'Hip roof']
+          ]) +
+          '</p>' +
+          choice('stack', [
+            [0, 'Flat cap'],
+            [1, 'Pointed cap']
+          ]);
+      if (painted || r.otherEnd)
+        h +=
+          '<p>' +
+          button(
+            'data-paint',
+            'Apply finish · Free',
+            !slipwayReady() || (draft.color === k.color && draft.roof === k.roof && draft.stack === k.stack)
+          ) +
+          '</p>';
+    }
+    if (tab === 'Home' || (tab === 'Grow' && !j)) {
+      if (!r.pump && !current && !jobUnlock('pump')) {
+        view.rooms[draft.bay] = draft.purpose;
+        rest.pump = 1;
+        h +=
+          '<h3>First hold bay</h3>' +
+          choice('bay', [
+            [6, 'Left'],
+            [7, 'Right']
+          ]) +
+          '<p>' +
+          choice('purpose', [
+            [7, 'Aquarium'],
+            [8, 'Storage']
+          ]) +
+          '</p>' +
+          quote(REST.find(q => q.id === 'pump'));
+      } else if (!r.pump && !current) h += '<p>Hold · ' + esc(jobUnlock('pump')) + '</p>';
+    }
+    if (tab === 'Rooms') {
+      h +=
+        '<p>Pick a room below or tap it on the boat.</p>' +
+        choice(
+          'selected',
+          rooms.flatMap((v, n) => (v == null ? [] : [[n, KETTLE_FRAMES[n] + ' · ' + KETTLE_ROOMS[v]]]))
+        );
+      const swaps = rooms.flatMap((v, n) =>
+        canSwap(i, n) ? [button('data-swap="' + n + '"', 'Swap with ' + KETTLE_ROOMS[v])] : []
+      );
+      h += '<h3>' + esc(KETTLE_ROOMS[t]) + '</h3>' + (swaps.join(' ') || '<p>No swap on this floor yet.</p>');
+      if ((i === 4 || i === 5) && ends.includes(t)) {
+        h +=
+          '<p>' +
+          ends
+            .filter(v => !rooms.includes(v))
+            .map(v => button('data-refit="' + v + '"', 'Fit ' + KETTLE_ROOMS[v]))
+            .join(' ') +
+          '</p>';
+        h += button('data-level', layer(i) ? 'Move to deck' : 'Move upstairs');
+      }
+      if (r.firstEnd && i < 6)
+        h +=
+          '<p>' +
+          ['Original', 'Rose', 'Mint']
+            .map((v, n) => button('data-tint="' + n + '"', v, false, draft.accents[t] === n))
+            .join(' ') +
+          '</p>';
+      const changed =
+        JSON.stringify([rooms, view.bow, view.stern, draft.accents]) !==
+        JSON.stringify([original, k.bow, k.stern, k.accents]);
+      if (!rooms.includes(k.wake)) h += '<p>You will wake in Grandpa’s cabin.</p>';
+      h += '<p>' + button('data-apply', 'Apply rooms · Free', !!busy() || !changed) + '</p>';
+    }
+    const tabs = ['Repair', 'Grow', 'Rooms', 'Paint'];
     panel(
       'Build',
-      `<div class="boat-plan"><div><canvas width="704" height="800" id="plan"></canvas><br>
-      <button class="btn alt" data-light>${draft.night ? 'See daylight' : 'See at night'}</button></div><div>
-      <h3>Paint</h3>${restored() ? choice('color', ['Sunset', 'Bay', 'Plum']) + '<p><button class="btn" data-paint ' + (!home() || draft.color === k.color ? 'disabled' : '') + '>Apply paint · Free</button></p>' : '<p>Open the galley, clear all six beds and repair the mast lamps.</p>'}
-      <h3>Hold</h3>${hold}
-      <button class="btn alt big" data-slip ${home() ? '' : 'disabled'}>Repairs at Lantern Harbor</button></div></div>`
+      `<div class="boat-plan"><div><canvas width="704" height="800" id="plan" aria-label="Boat preview"></canvas><br>
+ ${button('data-light', draft.night ? 'See daylight' : 'See at night')}</div><div>
+ <div class="tabs">${tabs.map(v => `<button data-section="${v}" aria-pressed="${v === tab}">${v}</button>`).join('')}</div>
+ ${h}${button('data-slip', 'Repairs at Lantern Harbor', !slipwayReady())}</div></div>`
     );
-    kettle.preview($('#plan'), draft);
+    const canvas = $('#plan');
+    const plan = canvas.closest('.boat-plan');
+    plan.onkeydown = e => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      const buttons = [...plan.querySelectorAll('button:not(:disabled)')];
+      const index = buttons.indexOf(e.target);
+      if (index < 0) return;
+      e.preventDefault();
+      buttons[(index + buttons.length + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1)) % buttons.length].focus();
+    };
+    kettle.preview(canvas, { ...draft, selected: tab === 'Rooms' ? i : null, layout: boatLayout(view, rest) });
+    canvas.onclick = e => {
+      const bounds = canvas.getBoundingClientRect();
+      const hit = canvas.frames.find(
+        a =>
+          Math.abs(a.x - ((e.clientX - bounds.left) * 704) / bounds.width) <= a.w &&
+          Math.abs(a.y - ((e.clientY - bounds.top) * 800) / bounds.height) <= a.h
+      );
+      if (hit && rooms[hit.id] != null) {
+        draft.selected = hit.id;
+        tab = 'Rooms';
+        draw();
+      }
+    };
+    if (focus) pB.querySelector(focus)?.focus({ preventScroll: true });
+    else {
+      pnl.querySelector('.sheet').scrollTop = 0;
+      plan.querySelector('[data-section][aria-pressed=true]')?.focus({ preventScroll: true });
+    }
     pB.onclick = e => {
       const b = e.target.closest('button');
       if (!b || b.disabled) return;
-      if (b.dataset.choice) draft[b.dataset.choice] = +b.dataset.value;
-      if (b.hasAttribute('data-light')) draft.night = !draft.night;
-      if (b.hasAttribute('data-slip') && home()) return openHarbor('tobi');
-      if (b.hasAttribute('data-paint') && restored() && home()) {
-        k.color = draft.color;
-        kettle.paint(k.color);
+      const d = b.dataset;
+      if (d.slip != null && slipwayReady()) return openHarbor('tobi');
+      if (d.section) {
+        if (d.section === tab) return;
+        return openKettleBuild(d.section);
+      }
+      if (d.job) draft.job = d.job;
+      if (d.choice) draft[d.choice] = +d.value;
+      if (d.light != null) draft.night = !draft.night;
+      if (d.tint != null) draft.accents[t] = +d.tint;
+      if (d.swap != null && canSwap(i, +d.swap)) {
+        [rooms[i], rooms[d.swap]] = [rooms[d.swap], rooms[i]];
+        draft.selected = +d.swap;
+      }
+      if (d.refit != null && ends.includes(t) && !rooms.includes(+d.refit)) rooms[i] = +d.refit;
+      if (d.level != null && ends.includes(t)) {
+        const side = i === 4 ? 'bow' : 'stern';
+        draft[side] = 3 - view[side];
+      }
+      if (d.apply != null && !busy()) {
+        const next = {
+          ...k,
+          rooms,
+          bow: view.bow,
+          stern: view.stern,
+          accents: draft.accents,
+          room: -1,
+          wake: rooms.includes(k.wake) ? k.wake : 4
+        };
+        if (!validBoat(next, S.leg)) return toast('Return the inherited rooms to their floor.');
+        Object.assign(k, next);
+        kettle.sync();
+        kettle.whole();
+        save();
+        AU.sfx('chime');
+        return openKettleBuild('Rooms');
+      }
+      if (d.paint != null && slipwayReady()) {
+        if (painted) k.color = draft.color;
+        if (r.otherEnd) {
+          k.roof = draft.roof;
+          k.stack = draft.stack;
+        }
+        kettle.paint(k.color, k.roof, k.stack);
         save();
         AU.sfx('chime');
       }
-      if (b.hasAttribute('data-order') && home() && orderRepair(r)) {
+      if (d.order != null && slipwayReady() && orderRepair(REST.find(q => q.id === 'pump'))) {
         k.bay = draft.bay;
         k.purpose = draft.purpose;
         save();
         AU.sfx('chime');
+        return openKettleBuild();
       }
-      const next = b.hasAttribute('data-light')
-        ? '[data-light]'
-        : b.dataset.choice
-          ? '[data-choice="' + b.dataset.choice + '"][data-value="' + b.dataset.value + '"]'
-          : null;
-      draw();
-      if (next) pB.querySelector(next)?.focus({ preventScroll: true });
+      if (d.grow != null && bookExtension(j, draft)) {
+        AU.sfx('chime');
+        return openKettleBuild('Grow');
+      }
+      const attr = b.getAttributeNames().find(v => v.startsWith('data-'));
+      draw(
+        attr
+          ? '[' + attr + '="' + b.getAttribute(attr) + '"]' + (d.choice ? '[data-value="' + d.value + '"]' : '')
+          : null
+      );
     };
   }
   draw();

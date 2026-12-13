@@ -732,6 +732,14 @@ function createKettle() {
     inside = -1;
     held = p.v = 0;
     state('idle');
+    geometry();
+    if (!model.parts[2] && p.f === -1) p.f = 0;
+    p.y = floors[p.f][2];
+    p.x = clamp(p.x, ...floors[p.f]);
+    dirty = true;
+  }
+  // Preview and play share the exact same silhouette and floor bounds.
+  function geometry() {
     const [side, rear, down] = model.parts;
     const extraLeft = down === 2 && (rear || !side);
     left = -158 - (rear || extraLeft ? bay : 0);
@@ -767,10 +775,6 @@ function createKettle() {
       1: [rear === 2 ? -198 : -102, side === 2 ? 198 : 102, deck - pitch],
       '-1': [extraLeft ? -198 : -102, down === 2 && !extraLeft ? 198 : 102, lower]
     };
-    if (!down && p.f === -1) p.f = 0;
-    p.y = floors[p.f][2];
-    p.x = clamp(p.x, ...floors[p.f]);
-    dirty = true;
   }
   function go(x, f, id = -1, use = null) {
     overview = false;
@@ -786,7 +790,7 @@ function createKettle() {
       );
       return;
     }
-    go(s.x, s.f, s.type && inside !== s.id ? s.id : -1);
+    go(s.x, s.f, inside !== s.id ? s.id : -1);
   }
   function update(dt) {
     time += dt;
@@ -1175,9 +1179,8 @@ function createKettle() {
       }
 
       if (t === 3) {
-        pet(-19, -16, true);
-        pet(21, -22, false);
-        pip(-19, -31);
+        rect(-33, -10, 66, 9, accent, 4, 1);
+        oval(-21, -12, 9, 3, white, 1);
       }
       if (t === 5) {
         rect(-30, -12, 33, 10, a, 2, 1);
@@ -1289,7 +1292,19 @@ function createKettle() {
       add(-22, -36, 'Materials', () => openBag('items'));
       add(22, -36, 'Ready to craft', () => openStorage());
     }
-    if (s.type === 4) add(-25, -12, 'Sleep', openSleep);
+    if ([4, 5, 10].includes(s.type)) {
+      add(-25, -12, 'Sleep', openSleep);
+      add(21, -17, S.kettle.wake === s.type ? 'Wake here ✓' : 'Wake here', () => {
+        S.kettle.wake = s.type;
+        save();
+        toast('Morning bed · ' + KETTLE_ROOMS[s.type]);
+      });
+    }
+    if (s.type === 3) add(0, -20, 'Care for pets', () => openLog('pets'));
+    if (s.type === 0) {
+      add(18, -30, 'Cast', startDive);
+      add(-18, -24, 'Fish collection', () => openLog('fish'));
+    }
     if (s.type === 6 && S.leg.rest.petCorner) add(23, -15, 'Pet Corner', () => openLog('pets'));
     if (s.type === 6) add(-23, -37, 'Craft', openCraft);
     if (s.type === 1) add(-25, -16, 'Cook', openCook);
@@ -1357,6 +1372,7 @@ function createKettle() {
     };
   }
   function details(s, inner) {
+    if (inner && s.type === 3) petsAboard().forEach((animal, i) => drawPetBody(g, -26 + i * 24, -5, animal.type));
     if (inner && wallKey[s.type]) {
       for (const slot of SLOTS) {
         const id = S.placed[slot.id];
@@ -1447,12 +1463,12 @@ function createKettle() {
       );
     }
   }
-  function room(s) {
+  function room(s, exteriorOnly) {
     g.save();
     g.translate(s.x, s.y);
     facade(s, false);
     details(s, false);
-    if (s.type) {
+    if (!exteriorOnly && s.type != null) {
       const c = g,
         tile = surface(bay, height + 2, 4);
       begin(tile);
@@ -1498,9 +1514,9 @@ function createKettle() {
     rect(-48, -3, 96, 1.5, accent);
     g.restore();
   }
-  function rebuild() {
+  function rebuild(exteriorOnly = false) {
     const [side, rear, down] = model.parts;
-    const c = surface(right - left + 16, 400, 3);
+    const c = surface(right - left + 16, 400, exteriorOnly ? 2 : 3);
     begin(c);
     g.translate(8 - left, 270);
     // deck, supports, mast
@@ -1604,7 +1620,23 @@ function createKettle() {
       oval(x, -21, 4, 4, wall, 1);
       for (let i = 0; i < 4; i++) oval(x + 6.5 * cos((i * PI) / 2), -21 + 6.5 * sin((i * PI) / 2), 2, 2, white);
     }
-    for (const s of slots) room(s);
+    for (const s of slots) {
+      const saved = accent,
+        edge = trim;
+      const tint = model.accents?.[s.type];
+      if (tint) {
+        accent = tint === 1 ? '#f89c99' : '#98e4cd';
+        trim = tint === 1 ? '#955269' : '#357773';
+      }
+      room(s, exteriorOnly);
+      accent = saved;
+      trim = edge;
+    }
+    if (rear) {
+      rect(left + 9, -33, 32, 6, timber, 2, 1);
+      rect(left + 17, -40, 6, 9, trim, 1, 1);
+      rect(left + 13, -42, 14, 4, gold, 1, 1);
+    }
     if (!S.leg.rest.hull)
       for (const x of [-112, 58]) {
         rect(x, -24, 30, 12, timber, 2, 1);
@@ -1617,13 +1649,23 @@ function createKettle() {
       stroke('#458d9e', 2, x - 11, 57, x, 55, x + 12, 57);
     }
     if (S.leg.pend) {
-      const x = S.leg.pend === 'upper' ? 59 : S.leg.pend === 'mast' ? 132 : -72;
+      const x = S.kettle.fit
+        ? S.kettle.fit.frame === 4
+          ? right - 28
+          : left + 28
+        : S.leg.pend === 'upper'
+          ? 59
+          : S.leg.pend === 'mast'
+            ? 132
+            : -72;
       const y = S.leg.pend === 'upper' ? -120 : -32;
       for (const dx of [-21, 21]) rect(x + dx, y - 36, 3, 36, timber, 1, 0.8);
       rect(x - 25, y - 28, 52, 6, gold, 1, 0.8);
       stroke(timber, 2, x - 19, y - 2, x + 21, y - 21);
     }
     // A brass wheel marks the same helm target as the keyboard and Deck menu.
+    g.save();
+    g.translate(right - 178, 0);
     rect(140, -60, 4, 31, timber, 1, 1);
     for (let i = 0; i < 4; i++) {
       const x = 13 * cos((i * PI) / 4),
@@ -1636,6 +1678,7 @@ function createKettle() {
     g.strokeStyle = gold;
     g.stroke();
     oval(142, -60, 3, 3, gold, 1);
+    g.restore();
     drawDebris(g, 1, 0);
     if (down) {
       rect(-9, -29, 18, 128, '#303247', 3, 1.3);
@@ -1673,7 +1716,7 @@ function createKettle() {
         }
     boat = c.canvas;
     dirty = false;
-    builds++;
+    if (!exteriorOnly) builds++;
   }
 
   function resize() {
@@ -1809,7 +1852,7 @@ function createKettle() {
       }
     if (inside < 0 || overview) deckLife(g, P);
     if (scene === 'sea') {
-      traveler(g, 136, deck, 1, 0, false);
+      traveler(g, right - 42, deck, 1, 0, false);
       return;
     }
     const motion = pose();
@@ -1940,11 +1983,11 @@ function createKettle() {
       const f = clamp(p.f + (k === 'arrowup' ? 1 : -1), model.parts[2] ? -1 : 0, 1);
       if (f !== p.f) go(0, f);
     }
-    if (k === 'e' && p.f === 0 && p.x > 110 && inside < 0) {
+    if (k === 'e' && p.f === 0 && p.x > right - 68 && inside < 0) {
       leaveCabin();
       return true;
     }
-    if (k === 'e') visit(slots.filter(s => s.f === p.f && s.type).sort((a, b) => abs(a.x - p.x) - abs(b.x - p.x))[0]);
+    if (k === 'e') visit(slots.filter(s => s.f === p.f).sort((a, b) => abs(a.x - p.x) - abs(b.x - p.x))[0]);
 
     return true;
   }
@@ -1968,10 +2011,7 @@ function createKettle() {
   }
   function sync() {
     const k = S.kettle;
-    model.color = k.color;
-    model.parts = [0, 0, S.leg.rest.pump ? 1 : 0];
-    model.bay = S.leg.rest.pump ? k.bay : 0;
-    model.types[k.bay] = k.purpose;
+    Object.assign(model, boatLayout(k, S.leg.rest));
     layout();
     if (W) camera();
   }
@@ -1981,7 +2021,7 @@ function createKettle() {
     // The helm always returns to a reachable deck, even if the last walk ended in the hold.
     p.f = 0;
     p.y = deck;
-    p.x = 136;
+    p.x = right - 42;
     p.dir = 1;
     calm = CALM;
     overview = true;
@@ -2017,7 +2057,13 @@ function createKettle() {
   let wear = '';
   function updateWear() {
     const current =
-      JSON.stringify([S.placed, S.walls, S.deb, S.leg.pend]) +
+      JSON.stringify([
+        S.placed,
+        S.walls,
+        S.deb,
+        S.leg.pend,
+        model.types.includes(3) ? petsAboard().map(a => a.type) : null
+      ]) +
       S.gd.ver +
       ':' +
       S.leg.clutter.join(',') +
@@ -2081,7 +2127,7 @@ function createKettle() {
     inside = -1;
     overview = true;
     p.f = 0;
-    p.x = 136;
+    p.x = right - 42;
     p.dir = 1;
     p.y = deck;
     p.v = p.amount = 0;
@@ -2105,16 +2151,17 @@ function createKettle() {
   function pipSpot() {
     return S.pip.follow && p.f >= 0
       ? { x: clamp(p.x - p.dir * 17, ...floors[p.f]), y: p.y, f: p.f }
-      : { x: 119, y: deck, f: 0 };
+      : { x: right - 59, y: deck, f: 0 };
   }
   function deckLife(c, P) {
     c.save();
     drawMailbox(c);
     drawPip(c, P, false, pipSpot());
-    petsAboard().forEach((pet, i) => {
-      const x = -77 + i * 31;
-      cached(c, 'deck-' + pet.type, 0, x - 14, deck - 15, 28, 17, layer => drawPetBody(layer, x, deck, pet.type));
-    });
+    if (!model.types.includes(3))
+      petsAboard().forEach((pet, i) => {
+        const x = -77 + i * 31;
+        cached(c, 'deck-' + pet.type, 0, x - 14, deck - 15, 28, 17, layer => drawPetBody(layer, x, deck, pet.type));
+      });
     drawDebris(c, 0, 1);
     c.restore();
   }
@@ -2123,8 +2170,8 @@ function createKettle() {
     const list = [
       { ...MAILBOX, f: 0, label: 'Mail', run: () => openLog('mail') },
       { ...pip, y: pip.y - 8, label: 'Pip', run: pipTap },
-      { x: 142, y: -60, f: 0, label: 'Helm', run: leaveCabin },
-      ...petsAboard().map((pet, i) => ({
+      { x: right - 36, y: -60, f: 0, label: 'Helm', run: leaveCabin },
+      ...(model.types.includes(3) ? [] : petsAboard()).map((pet, i) => ({
         x: -77 + i * 31,
         y: deck - 8,
         f: 0,
@@ -2177,9 +2224,16 @@ function createKettle() {
   }
   return {
     sync,
+    wake() {
+      const bed = slots.find(s => s.type === S.kettle.wake);
+      S.kettle.room = bed?.id ?? 0;
+      enter();
+    },
     sea,
     traveler,
-    paint(color) {
+    paint(color, roof = model.roof, stack = model.stack) {
+      model.roof = roof;
+      model.stack = stack;
       model.color = color;
       [, red, trim, wall, accent] = colors[color];
       dirty = true;
@@ -2188,30 +2242,40 @@ function createKettle() {
       if (!slots) sync();
       // Render the draft into a private surface without moving the walker or changing a route.
       const current = { ...model };
-      const oldSlots = slots,
-        oldBoat = boat,
-        oldDirty = dirty;
+      const previous = [slots, boat, dirty, left, right, mast, floors, g, night];
       try {
-        slots = slots.filter(s => s.f >= 0).map(s => ({ ...s }));
-        if (draft.pump)
-          slots.push({ id: draft.bay, x: draft.bay === 6 ? -57 : 57, f: -1, y: lower, type: draft.purpose, fade: 0 });
-        model.bay = draft.pump ? draft.bay : 0;
-        model.parts = [0, 0, +draft.pump];
+        Object.assign(model, draft.layout);
+        geometry();
         night = draft.night;
         [, red, trim, wall, accent] = colors[draft.color];
-        rebuild();
+        // The Build sheet only needs facades. Skip nine high-density cutaway canvases.
+        rebuild(true);
         const c = target.getContext('2d');
         c.fillStyle = night ? '#393653' : '#fce4ba';
         c.fillRect(0, 0, 704, 800);
         c.fillStyle = night ? '#203652' : '#7ac8cc';
         c.fillRect(0, 540, 704, 260);
-        c.drawImage(boat, 0, 0, 704, 800);
+        const scale = Math.min(2, 704 / (right - left + 16));
+        target.frames = slots.map(s => ({
+          id: s.id,
+          x: (s.x - left + 8) * scale,
+          y: 540 + (s.y - 42) * scale,
+          w: 48 * scale,
+          h: 42 * scale
+        }));
+        c.drawImage(boat, 0, 540 - 270 * scale, (right - left + 16) * scale, 400 * scale);
+        const selected = target.frames.find(a => a.id === draft.selected);
+        if (selected) {
+          const { x, y, w, h } = selected;
+          c.lineWidth = 7;
+          c.strokeStyle = '#a0ffe9';
+          c.shadowColor = '#183552';
+          c.shadowBlur = 6;
+          c.strokeRect(x - w + 3, y - h + 3, 2 * w - 6, 2 * h - 6);
+        }
       } finally {
-        slots = oldSlots;
-        boat = oldBoat;
-        dirty = oldDirty;
+        [slots, boat, dirty, left, right, mast, floors, g, night] = previous;
         Object.assign(model, current);
-        night = model.night;
         [, red, trim, wall, accent] = colors[model.color];
       }
     },
@@ -2254,7 +2318,7 @@ function createKettle() {
       moving: !!(goal || action)
     }),
     // Apply a validated layout in one step, cancelling any route to an obsolete door.
-    configure(parts, types = model.types) {
+    configure(parts, types = [4, 1, 2, 6, 5, 3, 7, 8, 10]) {
       model.bay = 0;
       model.parts = parts.slice();
       model.types = types.slice();

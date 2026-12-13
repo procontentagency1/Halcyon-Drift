@@ -149,6 +149,12 @@ function tips() {
       : 'Pip the lantern crab lives on the roof. He would like breakfast every morning: tap him, with kelp or a fish aboard.'
   );
   if (ONE_KETTLE && scene === 'aboard' && !G.el?.matches(':not([hidden])')) {
+    once('wren-raft', raftDue(), 'Tobi found Grandpa’s raft. Visit the Slipway when you’re ready.');
+    once(
+      'swap-room',
+      S.leg.rest.firstEnd || S.leg.rest.secondBay,
+      'Open Build, then Rooms to swap rooms on the same floor.'
+    );
     once('first-build', S.leg.tarp && !S.leg.rest.pump, 'Open Menu, then Build to see the paint and hold plans.');
     once('dry-hold', S.leg.rest.pump, 'The hatch is open. Choose Whole boat and tap the lit window below deck.');
   }

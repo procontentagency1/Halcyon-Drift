@@ -76,3 +76,13 @@ const MARISOL_MEET = [['Marisol', "Ahoy there! You must be... oh. You're Wren's 
   ['Marisol', ONE_KETTLE ? 'Ten bubble radish seeds and his old scraper. Wren knew that glass would need a scrub.' : 'He left these with me for you: bubble radish seeds for his roof pots, and his old scraper.'],
   ['You', "Thank you. I'll take good care of her."],
   ['Marisol', ONE_KETTLE ? 'Lift the tarp. Try the greenhouse on the left. His bed’s upstairs when you’re tired.' : 'Pull off the tarp, sweep out the cabin and get some sleep. Tomorrow the harbor can show you the rest.']];
+
+const KETTLE_ROOMS = ['Porch','Galley','Greenhouse','Pet Corner',"Grandpa's cabin",'Bedroom','Workshop','Aquarium','Storage',null,'Sea bedroom'];
+const KETTLE_FRAMES = ['Upper left','Upper right','Deck left','Deck right','Bow','Stern','Hold left','Hold right','Outer hold'];
+const REPAIR_PLANS = { teatable:{driftwood:6,scrap:2}, clock:{scrap:3,glass:1}, chart:{scales:3,glass:2}, armchair:{driftwood:8,moss:6} };
+if (ONE_KETTLE) REST.push(
+  {id:'secondBay', name:'Second hold bay', text:'Dry the other side and swap hold rooms.',cost:480,mat:{driftwood:8,glass:2},growth:true},
+  {id:'firstEnd',name:'First extension',text:'Add a room and unlock room swaps and accents.',cost:950,mat:{driftwood:12,scrap:4},growth:true,nights:2},
+  {id:'otherEnd',name:'Other extension',text:'Choose a roof and chimney for your new silhouette.',cost:1550,mat:{driftwood:18,scrap:6,glass:2},growth:true,nights:2},
+  {id:'thirdBay',name:'Third hold bay',text:'Sleep beside the passing fish.',cost:780,mat:{driftwood:10,scrap:4},growth:true,nights:2}
+);

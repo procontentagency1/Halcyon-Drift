@@ -517,6 +517,7 @@ function renderShore(P) {
   const z = shoreZoom();
   c.setTransform(k * z, 0, 0, k * z, -shoreCamera * k * z, (shoreScreenY() - SHORE_Y * z) * k);
   drawShoreScenery(c, P);
+  if (raftDue()) drawSunkenRaft(c, SHORE_PLACES.slipway - 58, SHORE_Y + 32);
   {
     for (const id of SHORE_NEIGHBORS.filter(npcAwake)) {
       const a = npcAt[id];

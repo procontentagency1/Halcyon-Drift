@@ -47,10 +47,114 @@ function newPets() {
     nextTurtleGift: 0
   };
 }
+// Frame numbers never change. Furniture and fittings belong to the purpose, not the frame.
+function boatLayout(k, rest) {
+  const types = k.rooms?.slice() || [4, 1, 2, 6, null, null, null, null, null];
+  if (rest.pump && !k.rooms) types[k.bay] = k.purpose;
+  return {
+    types,
+    parts: [k.bow, k.stern, rest.thirdBay ? 2 : rest.pump ? 1 : 0],
+    bay: rest.pump && !rest.secondBay ? k.bay : 0,
+    roof: k.roof,
+    stack: k.stack,
+    color: k.color,
+    accents: k.accents
+  };
+}
+function growBoat(k, id, fit, rest) {
+  const rooms = boatLayout(k, rest).types;
+  if (id === 'pump') rooms[k.bay] = k.purpose;
+  if (id === 'secondBay') rooms[13 - k.bay] = 15 - k.purpose;
+  if (id === 'thirdBay') rooms[8] = 10;
+  if (id === 'firstEnd' || id === 'otherEnd') {
+    rooms[fit.frame] = fit.type;
+    k[fit.frame === 4 ? 'bow' : 'stern'] = fit.level;
+  }
+  k.rooms = rooms;
+}
+function validBoat(raw, leg) {
+  const k = { ...newKettle(), ...raw },
+    r = leg.rest;
+  if (
+    ![k.bow, k.stern].every(v => [0, 1, 2].includes(v)) ||
+    +!!k.bow + +!!k.stern !== +!!r.firstEnd + +!!r.otherEnd ||
+    (r.otherEnd && !r.firstEnd) ||
+    (r.secondBay && !r.pump) ||
+    (r.thirdBay && (!r.secondBay || !r.firstEnd)) ||
+    ![k.roof, k.stack].every(v => v === 0 || (r.otherEnd && v === 1)) ||
+    !Array.isArray(k.accents) ||
+    k.accents.length !== 11 ||
+    !k.accents.every(a => a === 0 || (r.firstEnd && [1, 2].includes(a))) ||
+    (k.rooms !== null && (!Array.isArray(k.rooms) || k.rooms.length !== 9))
+  )
+    return false;
+  const types = boatLayout(k, r).types;
+  const levels = [1, 1, 0, 0, k.bow - 1, k.stern - 1];
+  const original = [4, 1, 2, 6];
+  const active = [
+    true,
+    true,
+    true,
+    true,
+    !!k.bow,
+    !!k.stern,
+    r.secondBay || (r.pump && k.bay === 6),
+    r.secondBay || (r.pump && k.bay === 7),
+    r.thirdBay
+  ];
+  if (
+    !types.every((v, i) =>
+      !active[i]
+        ? v === null
+        : types.indexOf(v) === i &&
+          (i < 6
+            ? original.includes(v)
+              ? v === 4 || (!r.upper && v === 1) || !r.firstEnd
+                ? original[i] === v
+                : levels[original.indexOf(v)] === levels[i]
+              : [0, 5].includes(v) || (v === 3 && r.petCorner)
+            : r.secondBay
+              ? [7, 8, 10].includes(v)
+              : v === k.purpose)
+    ) ||
+    !original.every(v => types.includes(v)) ||
+    (!r.thirdBay && types.includes(10)) ||
+    ![4, 5, 10].includes(k.wake) ||
+    !types.includes(k.wake) ||
+    (k.room !== -1 && types[k.room] == null)
+  )
+    return false;
+  const job = REST.find(q => q.id === leg.pend);
+  if (job?.growth) {
+    if (job.id === 'secondBay') return !!r.pump && !k.fit;
+    if (job.id === 'thirdBay') return !!(r.secondBay && r.firstEnd && !k.fit);
+    const f = k.fit;
+    return !!(
+      f &&
+      !!r.firstEnd === (job.id === 'otherEnd') &&
+      r.engine &&
+      [4, 5].includes(f.frame) &&
+      types[f.frame] === null &&
+      [1, 2].includes(f.level) &&
+      ([0, 5].includes(f.type) || (f.type === 3 && r.petCorner)) &&
+      !types.includes(f.type)
+    );
+  }
+  return !k.fit;
+}
+
 function newKettle() {
   return {
     schema: 1,
     raft: 'hidden',
+    bow: 0,
+    stern: 0,
+    rooms: null,
+    roof: 0,
+    stack: 0,
+    wake: 4,
+    fit: null,
+    accents: Array(11).fill(0),
     vent: false,
     bedsHarvested: 0,
     nights: 0,
@@ -342,23 +446,25 @@ function validImportedSave(data) {
       k.schema !== 1 ||
       !data.gd ||
       !data.leg ||
-      !['moored', 'hidden'].includes(k.raft) ||
+      !['moored', 'hidden', 'offered', 'braced'].includes(k.raft) ||
+      (['offered', 'braced'].includes(k.raft) && !(data.day >= 12)) ||
+      !validBoat(k, data.leg) ||
       typeof k.vent !== 'boolean' ||
       !count(k.bedsHarvested) ||
       k.bedsHarvested > 12 ||
       !count(k.nights) ||
       k.nights > 2 ||
       Boolean(k.nights) !== Boolean(data.leg.pend) ||
-      (k.nights === 2 && data.leg.pend !== 'coil') ||
+      (k.nights === 2 && data.leg.pend !== 'coil' && !REST.find(j => j.id === data.leg.pend)?.nights) ||
       (data.leg.pend && data.leg.rest[data.leg.pend]) ||
       (data.leg.rest.pump && !data.leg.rest.hull) ||
       !Number.isInteger(k.room) ||
       k.room < -1 ||
-      (k.room > 3 && !(data.leg.rest.pump && k.room === k.bay)) ||
+      k.room > 8 ||
       ![0, 1, 2].includes(k.color ?? 0) ||
       ![6, 7].includes(k.bay ?? 6) ||
       ![7, 8].includes(k.purpose ?? 8) ||
-      (k.raft === 'hidden' && data.gd.raft?.some(q => q.st === 'crop'))
+      (k.raft !== 'moored' && data.gd.raft?.some(q => q.st === 'crop'))
     )
       return false;
   }

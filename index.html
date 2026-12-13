@@ -338,7 +338,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 #hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever,.baggrp){position:absolute;bottom:var(--bot);height:var(--cell);width:var(--wing);min-width:0;left:auto;right:var(--rgt)}
 #hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever){background:var(--glass);border:1px solid rgba(255,255,255,.24);border-radius:30px;box-shadow:0 2px 5px #1c143327;color:#fff;padding:0 6px;font:600 calc(14px * var(--ts))/1.05 Fredoka,sans-serif}
 /* The life ring stays under the same thumb when Dock changes shortcut. */
-#hud #track{display:none}
+#track:empty{display:none}
 #hud.voyaging{--ring:clamp(66px,19vw,76px);--lift:calc(var(--ring) - var(--cell))}
 #hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2{
  width:var(--ring);height:var(--ring);border-radius:50%;padding:0;
@@ -347,6 +347,8 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
  font-size:min(15px,calc(14px * var(--ts)))}
 #hud.voyaging:not(.deck-dock) .act2,#hud.voyaging.deck-dock .act{width:var(--ring);bottom:calc(var(--bot) + var(--ring) + var(--gap))}
 #hud.voyaging .act span{background:none;box-shadow:none;width:100%;height:100%;font:inherit;color:inherit;border-radius:0;padding:0}
+#hud.voyaging:not(.deck-dock) .act span{max-width:72%;overflow-wrap:normal;font-size:clamp(12px,calc(.18 * var(--ring)),15px)}
+#hud.voyaging:not(.deck-dock) .act2{white-space:normal}
 #hud.voyaging .act:active,#hud.voyaging .pill:active{background:#df969c}
 #hud.voyaging :is(.lever,.lens-tools,#bRoom){left:var(--lft);right:auto}
 #hud.voyaging.lefty :is(.act,.act2,.baggrp){left:var(--lft);right:auto}
@@ -376,8 +378,12 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 }
 .boat-plan{text-align:center}
 .boat-plan canvas{max-height:30vh;max-width:100%;border-radius:16px}
-.boat-plan .btn{min-height:44px}
-.boat-plan [aria-pressed=true]{background:#ffe0ac;color:#383456}
+.boat-plan button{min-height:44px}
+.boat-plan .tabs{justify-content:center;gap:4px}
+.boat-plan .tabs button{padding:0 8px}
+.boat-plan .btn{margin:2px 0}
+.boat-plan [data-apply]:enabled,.boat-plan [data-order]:enabled,.boat-plan [data-grow]:enabled,.boat-plan [data-paint]:enabled{background:#96e8dc;color:#212047}
+.boat-plan .tabs button[aria-pressed=true],.boat-plan .btn[aria-pressed=true]{background:#b6dcff;color:#201e4f}
 @media(min-width:620px){
 .boat-plan{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:start}
 .boat-plan>div:first-child{position:sticky;top:0}
@@ -410,7 +416,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
       <span><b id="ringRight"></b><small id="ringRightTime"></small></span>
     </button>
     <div class="lcol">
-    <div class="chip sm" id="track">♫ Low Tide Lullaby</div>
+    <div class="chip sm" id="track"></div>
     <div class="guide" id="guide" hidden><b></b><p></p><button class="gok btn" hidden>Got it</button><button class="gx" aria-label="Hide tips">✕</button></div>
     </div>
     <div class="lever gl" id="lever" role="slider" tabindex="0" aria-label="Sail left or right" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
@@ -441,45 +447,45 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
-<script src="js/01-utils.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/02-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03-legacy-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03b-life-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03c-surprises-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03d-ring-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03e-year-one.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/03f-shore-data.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/04-state.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/05-canvas.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/06-world.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/06b-ring-sea.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/07-draw-world.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/07b-draw-ring.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/07c-harbor-materials.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/07d-harbor-buildings.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/08-draw-boat.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/08b-people.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/09-draw-sea.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/10-dive.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/11-cabin.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/11b-boardwalk.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/11c-draw-shore.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/11d-islet.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/11e-kettle.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12-legacy.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12b-life.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12c-surprises.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12d-pets.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12e-harbor-life.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/12f-gather.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/13-loop.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/14-hud.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/15-panels.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/15b-shore-services.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/16-friends-days.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/17-guide.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/18-sound.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/19-input.js?v=0.7.3&amp;build=harbor-1"></script>
-<script src="js/20-boot.js?v=0.7.3&amp;build=harbor-1"></script>
+<script src="js/01-utils.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/02-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03-legacy-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03b-life-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03c-surprises-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03d-ring-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03e-year-one.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/03f-shore-data.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/04-state.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/05-canvas.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/06-world.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/06b-ring-sea.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/07-draw-world.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/07b-draw-ring.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/07c-harbor-materials.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/07d-harbor-buildings.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/08-draw-boat.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/08b-people.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/09-draw-sea.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/10-dive.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/11-cabin.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/11b-boardwalk.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/11c-draw-shore.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/11d-islet.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/11e-kettle.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12-legacy.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12b-life.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12c-surprises.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12d-pets.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12e-harbor-life.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/12f-gather.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/13-loop.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/14-hud.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/15-panels.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/15b-shore-services.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/16-friends-days.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/17-guide.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/18-sound.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/19-input.js?v=0.7.3&amp;build=rooms-1"></script>
+<script src="js/20-boot.js?v=0.7.3&amp;build=rooms-1"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@ const el = {
   knob: $('#knob'),
   wake: $('#wake'),
   bag: $('#baggrp'),
+  wallet: $('#bBag'),
   actL: $('#bActL'),
   coins: $('#coins'),
   track: $('#track'),
@@ -159,7 +160,7 @@ function hud() {
   if (kettle) {
     const aboard = scene === 'aboard';
     el.hudEl.classList.toggle('voyaging', aboard || (scene === 'sea' && !!S.leg.tarp));
-    const wallet = el.hudEl.classList.contains('voyaging') ? $('#bBag') : $('#baggrp');
+    const wallet = el.hudEl.classList.contains('voyaging') ? el.wallet : el.bag;
     if (el.coins.parentNode !== wallet) wallet.append(el.coins);
     $('#bRoom').hidden = !aboard;
     if (aboard) setTxt($('#bRoom'), kettle.inRoom() ? 'Room' : 'Deck');
@@ -190,23 +191,9 @@ function hud() {
   setTxt(el.coins, fmt(S.coins));
   if (hudCache.bagL !== S.coins) {
     hudCache.bagL = S.coins;
-    $('#bBag').setAttribute('aria-label', `Bag, ${fmt(S.coins)} coins`); // the coin icon says it on screen
+    el.wallet.setAttribute('aria-label', `Bag, ${fmt(S.coins)} coins`); // the coin icon says it on screen
   }
-  const h = S.time / 60;
-  setTxt(
-    el.track,
-    scene === 'dive'
-      ? '♫ Blue Below'
-      : scene === 'cabin'
-        ? `♫ Kettle Radio · Comfort ${comfort()} (${tier()[0]})`
-        : h < 9
-          ? '♫ Low Tide Lullaby'
-          : h < 17
-            ? '♫ Kelp and Kettle'
-            : h < 20
-              ? '♫ The Pink Hour'
-              : '♫ Lanterns Over Water'
-  );
+  setTxt(el.track, scene === 'cabin' ? `Comfort ${comfort()} (${tier()[0]})` : '');
   const sta = clamp((S.stamina / maxSta()) * 100, 0, 100);
   setW(el.sta, sta);
   setW(el.fuel, S.fuel);
