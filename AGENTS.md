@@ -497,8 +497,9 @@ under Releases on GitHub.
 
 **Branches.** `main` is what players get: GitHub Pages serves it at
 https://procontentagency1.github.io/Halcyon-Drift/ about a minute after each push. Work in progress
-goes on its own branch (for example `work/0.5.2-weather`); it reaches `main` only when it is tested and
-the owner says go. Documentation-only commits may go straight to `main` when the owner asks.
+goes on its own branch (for example `work/0.5.2-weather`); on 13 December 2026 Ardy gave standing
+approval to push completed, tested updates directly to `main` without asking again. Verify Pages
+after pushing. Keep previews opt-in until the owner approves the version release.
 
 **Commits.** English, short imperative subject ("Add morning fog"), one topic per commit, with its
 `CHANGELOG.md` entry in the same commit. Never commit screenshots, saves, `node_modules`, `tests/out`

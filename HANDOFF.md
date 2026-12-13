@@ -79,7 +79,8 @@ A prompt to build the next version:
     a burden; pacing quick at first and slower in the middle.
   - Simple to use but not too simple: controls should never block each other.
   - This is a personal side project, not for sale.
-- **Git and releases:** commit and push only when the owner asks or approves a release. A push to
+- **Git and releases:** Ardy gave standing approval on 13 December 2026 to push each tested
+  update directly to `main` without a separate confirmation. Verify Pages after pushing. A push to
   `main` goes live on GitHub Pages at once, so `main` only gets finished, tested work (see `AGENTS.md`,
   Versions, branches and releasing).
 
@@ -144,7 +145,7 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   suites serially. The deck walk timed out under concurrent Chromium load and passed
   21/21 in isolation. Test 33 checks exact morning/night harbor strips after the sprite
   cache settles, projection continuity, real pinch input, controls and Reduce Motion.
-  Full suite last run on the original midway build. Ask again before any further main push or release.
+  Full suite last run on the original midway build.
 - 13 December, performance before D. Ardy reported stutter on both live paths. The work
   branch reuses the lit harbor and reflection sprites, staggers tile refreshes and keeps
   sprite density stable across adaptive resizes. See [measurements](tests/tools/harbor-profile.md).
@@ -160,7 +161,7 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   of paid work. The net and brace scene resumes after reload. Old rafts stay moored.
 - Run test 35 to regenerate controls, growth and room screenshots at 390×844, 844×390
   and 1280×720. The added funds in that test are local to the test. The midway starter
-  still has 1,500 coins. Play the same flags on the work branch. Main still serves 2715e8c.
+  still has 1,500 coins. Use `?kettle=1&midway=1` on Pages for D (bda1da0).
 - Verification: 00, 02, 03, 05, 10, 14–16, 24, 28–33 and 35 across runs. Test 31
   intermittently timed out on return from fishing at line 57. The original test passed
   in isolation with pointer tracing and again unmodified (21/21). Twelve short cycles did not reproduce
@@ -170,7 +171,7 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   unchanged 07c and 07d. No physical phone frame rate claim.
 - **Next.** E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
-  checks and move the relevant scenarios to the new default. Ask again before any further main push or release.
+  checks and move the relevant scenarios to the new default. Get release approval for 0.7.4.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is

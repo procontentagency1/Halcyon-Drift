@@ -11,14 +11,14 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-**One Kettle · growing the boat (work branch).** Choose the bow or stern first at
+**One Kettle · growing the boat.** Choose the bow or stern first at
 Tobi's Slipway. Preview the new room in daylight or at night. Swap rooms on the
 same floor, add a porch or a bedroom, fit a Pet Corner, and finish the hold with
 a bed beside the fish. Pick accents, roof and chimney as the boat grows.
 Clearing the torn net reveals four furniture plans. From day 12, Tobi can help
 bring Wren's raft afloat. Older voyages keep their existing field.
 
-**Touch controls (work branch).** The life ring returns for the main action.
+**Touch controls.** The life ring returns for the main action.
 Bag and coins share one button. The zoom controls take less visual space while
 keeping full touch targets. Music continues without a track title on the HUD.
 
