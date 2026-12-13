@@ -337,24 +337,37 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 #hud.voyaging .siderow{display:contents}
 #hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever,.baggrp){position:absolute;bottom:var(--bot);height:var(--cell);width:var(--wing);min-width:0;left:auto;right:var(--rgt)}
 #hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever){background:var(--glass);border:1px solid rgba(255,255,255,.24);border-radius:30px;box-shadow:0 2px 5px #1c143327;color:#fff;padding:0 6px;font:600 calc(14px * var(--ts))/1.05 Fredoka,sans-serif}
-#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2{background:#f8d594;border-color:#fff0c2;color:#402e45}
+/* The life ring stays under the same thumb when Dock changes shortcut. */
+#hud #track{display:none}
+#hud.voyaging{--ring:clamp(66px,19vw,76px);--lift:calc(var(--ring) - var(--cell))}
+#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2{
+ width:var(--ring);height:var(--ring);border-radius:50%;padding:0;
+ background:radial-gradient(circle,#f8f5ff 49%,#c7bbd3 50% 52%,transparent 53%),repeating-conic-gradient(from -22.5deg,var(--accent) 0 45deg,var(--cream) 45deg 90deg);
+ color:#2a1f55;border:2px solid var(--cream);box-shadow:0 3px 0 #bc789b,0 4px 7px #21183d44;
+ font-size:min(15px,calc(14px * var(--ts)))}
+#hud.voyaging:not(.deck-dock) .act2,#hud.voyaging.deck-dock .act{width:var(--ring);bottom:calc(var(--bot) + var(--ring) + var(--gap))}
 #hud.voyaging .act span{background:none;box-shadow:none;width:100%;height:100%;font:inherit;color:inherit;border-radius:0;padding:0}
 #hud.voyaging .act:active,#hud.voyaging .pill:active{background:#df969c}
 #hud.voyaging :is(.lever,.lens-tools,#bRoom){left:var(--lft);right:auto}
 #hud.voyaging.lefty :is(.act,.act2,.baggrp){left:var(--lft);right:auto}
 #hud.voyaging.lefty :is(.lever,.lens-tools,#bRoom){right:var(--rgt);left:auto}
-#hud.voyaging .lens-tools{display:flex;pointer-events:auto;padding:0;overflow:hidden;align-items:center}
-.lens-tools button{width:50%;height:100%;font:500 23px Fredoka,sans-serif;color:white;background:none;border:none;touch-action:manipulation}
+#hud.voyaging .lens-tools{display:flex;pointer-events:auto;padding:0;align-items:center;width:92px;background:none;border:0;box-shadow:none}
+#hud.voyaging .lens-tools:before{content:"";position:absolute;inset:calc(50% - 14px) 3px;border:1px solid #ffffff55;border-radius:18px;background:var(--glass);pointer-events:none}
+.lens-tools button{position:relative;width:50%;height:100%;font:400 18px Fredoka,sans-serif;color:white;background:none;border:none;touch-action:manipulation}
 .lens-tools button:active{background:#ffffff30}
-.lens-tools button+button{border-left:1px solid #ffffff40}
+.lens-tools button+button{background:linear-gradient(#ffffff55,#ffffff55) left center/1px 14px no-repeat}
 #hud.voyaging :is(.lens-tools,.act2){bottom:calc(var(--bot) + var(--row))}
-#hud.voyaging.deck-dock .act{bottom:calc(var(--bot) + var(--row))}
+
 #hud.voyaging.deck-dock .act2{bottom:var(--bot)}
-#hud.voyaging .baggrp{bottom:calc(var(--bot) + 2 * var(--row));justify-content:space-between}
+#hud.voyaging .baggrp{bottom:calc(var(--bot) + var(--lift) + 2 * var(--row));width:auto;gap:0}
+#hud.voyaging #bBag{background:var(--glass);border:1px solid #ffffff52;width:auto;min-width:var(--cell);border-radius:28px;display:flex;gap:7px;padding:0 11px}
+#hud.voyaging .coins{font:600 14px Fredoka,sans-serif;color:white;font-variant-numeric:tabular-nums}
+#hud.voyaging .coins:before{background:#ffda86;box-shadow:inset 0 0 0 2px #d88d46,0 0 0 1px #ffe5a8}
+#hud.voyaging #bBag:active{background:#574269}
 #hud.voyaging :is(#bCabin,#bDeco){left:50%;right:auto;transform:translateX(-50%)}
 #hud.voyaging #bDeco{bottom:calc(var(--bot) + var(--row))}
 #hud.voyaging.idle :is(.lens-tools,.pill){opacity:0;pointer-events:none}
-#hud.voyaging .guide{bottom:calc(var(--bot) + 3 * var(--row) + 6px)}
+#hud.voyaging .guide{bottom:calc(var(--bot) + 3 * var(--row) + var(--lift) + 6px)}
 @media(orientation:landscape) and (min-width:600px){
  #hud.voyaging{--wing:min(18vw,126px)}
  #hud.voyaging .guide{bottom:auto;max-width:21vw}

@@ -153,7 +153,7 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   desktop at 09:00 and 21:00. Phone stalls improved in emulation. Desktop timings varied
   and adaptive midway was slower on average. No confirmed 60 fps. Ardy approved the performance push on 13 December. Main advanced to 2715e8c.
   Verified the standard and opt-in Pages builds, separate save keys and midway zoom and Explore.
-- **Stop here.** Await playtest feedback before D. Ask again before any further main push. The trial has no new end
+- Ardy approved D after the control revision. Restored the life ring, slim zoom, shared Bag and coins, hidden song title. 63 checks passed (31–33). Ask again before any further main push. The trial has no new end
   frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
   alongside the real economy replay. E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy

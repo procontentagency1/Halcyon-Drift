@@ -159,6 +159,8 @@ function hud() {
   if (kettle) {
     const aboard = scene === 'aboard';
     el.hudEl.classList.toggle('voyaging', aboard || (scene === 'sea' && !!S.leg.tarp));
+    const wallet = el.hudEl.classList.contains('voyaging') ? $('#bBag') : $('#baggrp');
+    if (el.coins.parentNode !== wallet) wallet.append(el.coins);
     $('#bRoom').hidden = !aboard;
     if (aboard) setTxt($('#bRoom'), kettle.inRoom() ? 'Room' : 'Deck');
   }
