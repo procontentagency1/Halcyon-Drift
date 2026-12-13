@@ -96,7 +96,7 @@ $('#bRoom').addEventListener('click', () => {
   if (!paused && scene === 'aboard') kettle.menu();
 });
 el.deco.addEventListener('click', () => {
-  if (scene === 'aboard') return kettle.whole();
+  if (kettle && (scene === 'aboard' || scene === 'sea')) return kettle.whole();
   deco = !deco;
   if (deco) toast('Tap a dotted spot to place furniture, or a wall for wallpaper.');
 });
@@ -117,6 +117,14 @@ el.toast.addEventListener('click', () => {
 for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => (lastInput = performance.now()), true);
 $('#bBag').addEventListener('click', () => openBag());
 $('#bMenu').addEventListener('click', () => openHelm());
+for (const [id, factor] of [
+  ['zoomIn', 1.22],
+  ['zoomOut', 1 / 1.22]
+]) {
+  $('#' + id).addEventListener('click', () => {
+    if (!paused && kettle) kettle.changeZoom(factor);
+  });
+}
 let dragDepth = null,
   dragStart = null,
   downAt = null;
@@ -172,6 +180,21 @@ const KM = {
   S: 'd'
 };
 addEventListener('keydown', e => {
+  if (
+    scene === 'sea' &&
+    kettle &&
+    S.leg.tarp &&
+    !paused &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    ['+', '=', '-', '0'].includes(e.key)
+  ) {
+    e.preventDefault();
+    if (e.key === '0') kettle.whole();
+    else kettle.changeZoom(e.key === '-' ? 1 / 1.22 : 1.22);
+    return;
+  }
   if (scene === 'aboard' && !paused && !e.ctrlKey && !e.metaKey && !e.altKey && kettle.keys(e)) {
     e.preventDefault();
     return;

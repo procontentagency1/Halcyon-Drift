@@ -41,12 +41,16 @@ function leaveCabin() {
   AU.sfx('door');
   scene = 'sea';
   CH.tx = CH.after = null;
-  camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
-  fade = MO(0.5, 0);
+  if (kettle) kettle.returnToHelm();
+  else {
+    camX = clamp(S.boatX - VW * 0.4, 0, WORLD - VW);
+    fade = MO(0.5, 0);
+  }
   deco = false;
 }
 function screenToLocal(px, py) {
   if (scene === 'aboard') return kettle.toLocal(px, py);
+  if (scene === 'sea' && kettle && S.leg.tarp) return kettle.seaPoint(px, py);
   const sx = (px / innerWidth) * VW,
     sy = (py / innerHeight) * VH;
   const wx = fx + (sx - fx) / zoom,
@@ -55,6 +59,7 @@ function screenToLocal(px, py) {
 }
 function localToScreen(lx, ly) {
   if (scene === 'aboard') return kettle.toScreen(lx, ly);
+  if (scene === 'sea' && kettle && S.leg.tarp) return kettle.seaScreen(lx, ly);
   const wx = boatPos.x + lx,
     wy = boatPos.y + ly,
     sx = fx + (wx - fx) * zoom,

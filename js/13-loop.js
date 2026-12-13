@@ -44,6 +44,7 @@ function update(dt) {
   camX = lerp(camX, tgt, 1 - Math.exp(-dt * MO(4, 2.4)));
   fx = S.boatX - camX - 28;
   fy = WL - 76;
+  if (kettle && S.leg.tarp && scene === 'sea') kettle.track(dt);
   saveT += dt;
   if (saveT > 20) {
     saveT = 0;
@@ -318,8 +319,14 @@ function render() {
   if (scene === 'dive') renderDive(P);
   else if (scene === 'cabin') renderCabin(P);
   else if (scene === 'shore') renderShore(P);
-  else if (scene === 'aboard') kettle.draw(P);
-  else renderSea(P);
+  else {
+    if (kettle && S.leg.tarp) seaLens = kettle.project(P);
+    try {
+      renderSea(P);
+    } finally {
+      seaLens = null;
+    }
+  }
   if (fade > 0) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = `rgba(14,12,40,${1 - Math.abs(fade - 0.5) * 2})`;

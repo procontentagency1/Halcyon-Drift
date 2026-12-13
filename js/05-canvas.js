@@ -88,13 +88,20 @@ function resize() {
 function cabinZoom() {
   return Math.min(1.85, (VW - 96) / 242);
 }
+// One world-to-device projection for the water, near layer, reflections and close-ups.
+let seaLens = null;
 function view(c, s = 1) {
+  if (seaLens) {
+    const { scale, x, y } = seaLens;
+    c.setTransform(scale * s, 0, 0, scale * s, x * s, y * s);
+    return;
+  }
   c.setTransform(k * s, 0, 0, k * s, 0, k * oy * s);
   c.translate(fx, fy);
   c.scale(zoom, zoom);
   c.translate(-fx, -fy);
 }
-const toPxY = y => (oy + fy + (y - fy) * zoom) * k;
+const toPxY = y => (seaLens ? seaLens.y + y * seaLens.scale : (oy + fy + (y - fy) * zoom) * k);
 
 /* ================= sprite cache =================
    Heavy art that barely changes (moon, clouds, mesas, island rock, the boat's body, the harbor, the
@@ -108,7 +115,8 @@ let spBudget = 0,
 const PSC = new Map();
 function cached(c, id, ver, x0, y0, w, h, paint, store = SPC, cap = 160) {
   const m = c.getTransform(),
-    q = Math.hypot(m.a, m.b);
+    // Keep scenery at sailing resolution while the lens moves. The boat has its own high-resolution art.
+    q = Math.hypot(m.a, m.b) * (seaLens ? k / seaLens.scale : 1);
   if (!q) return;
   const key = id + '@' + q.toFixed(4);
   let e = store.get(key);

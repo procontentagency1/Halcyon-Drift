@@ -7,7 +7,7 @@
 let boatPos = { x: 0, y: WL };
 function drawBoat(c, P) {
   const bx = S.boatX - camX,
-    by = WL + Math.sin(T * 1.3) * MO(1.2, 0.35);
+    by = WL + (kettle && S.leg.tarp ? kettle.bob() : Math.sin(T * 1.3) * MO(1.2, 0.35));
   boatPos = { x: bx, y: by };
   if (bx < -200 || bx > VW + 200) return;
   c.save();

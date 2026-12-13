@@ -21,14 +21,13 @@ function createKettle() {
     speed: 58,
     height: 54,
     sway: 0.55,
-    lag: 0.75,
-    zoom: innerWidth > innerHeight ? 1.15 : 1.45
+    lag: 0.75
   };
   const p = {
-    x: 33,
-    y: -28,
+    x: 136,
+    y: deck,
     f: 0,
-    dir: -1,
+    dir: 1,
     state: 'idle',
     t: 0,
     v: 0,
@@ -723,12 +722,8 @@ function createKettle() {
     z,
     X,
     Y,
-    sky,
     boat,
-    reflection,
     dirty = true,
-    shade = 0,
-    lastSky,
     builds = 0;
   // Stable IDs keep a room attached to its extension when the template changes.
   function layout() {
@@ -922,110 +917,6 @@ function createKettle() {
   function begin(c) {
     g = c;
     g.lineJoin = g.lineCap = 'round';
-  }
-  function scenery(H) {
-    const c = surface(W, H, dpr);
-    begin(c);
-    let seed = 61;
-    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const horizon = H * 0.54,
-      u = Math.min(W / 410, H / 420);
-    rect(
-      0,
-      0,
-      W,
-      horizon + 1,
-      night
-        ? gradient(0, horizon, '#232443', '#494481', '#af7792')
-        : gradient(0, horizon, '#75c2d3', '#c4e8df', '#ffe0b6')
-    );
-    g.save();
-    g.scale(u, u);
-    const w = W / u,
-      h = horizon / u,
-      sx = w * 0.71,
-      sy = h * 0.68;
-    if (night)
-      for (let i = 0; i < 115; i++) {
-        const x = rand() * w,
-          y = rand() * h;
-        oval(x, y, 1, 1, '#fff9dcac');
-        if (i % 9 === 0) {
-          stroke(white, 0.9, x - 3, y, x + 3, y);
-          stroke(white, 0.9, x, y - 4, x, y + 4);
-        }
-      }
-    glow(sx, sy, 98, night ? '#fff6d44a' : '#fff5b791');
-    oval(sx, sy, 25, 25, night ? '#fff0be' : '#fff5d5');
-    if (night) for (let i = 0; i < 5; i++) oval(sx - 14 + rand() * 26, sy - 14 + rand() * 26, 4, 3, '#f2d69d');
-    for (let j = 0; j < 10; j++) {
-      const x = (j % 2 ? w : 0) + (rand() - 0.5) * w * 0.48,
-        y = h * (0.18 + Math.floor(j / 2) * 0.155),
-        r = 36 + rand() * 68;
-      g.save();
-      g.translate(x, y);
-      g.scale(r / 90, r / 90);
-      g.globalAlpha = night ? 0.15 : 0.76;
-      g.beginPath();
-      g.moveTo(-112, 0);
-      g.bezierCurveTo(-104, -12, -82, 0, -71, -13);
-      g.bezierCurveTo(-64, -26, -48, -19, -43, -24);
-      g.bezierCurveTo(-29, -62, 13, -54, 21, -24);
-      g.bezierCurveTo(52, -38, 49, -8, 65, -9);
-      g.quadraticCurveTo(88, -8, 104, 0);
-      paint(gradient(-48, 0, '#fffef2', '#ffe6cf'));
-      rect(-60, 5, 150, 3, white, 2);
-      rect(98, 5, 19, 3, white, 2);
-      g.restore();
-    }
-    for (let j = 0; j < 3; j++) {
-      const col = (night ? ['#665884', '#494773', '#303858'] : ['#b2c7bb', '#87b3ad', '#568d91'])[j];
-      for (let i = 0; i < 12; i++) {
-        const x = rand() * w,
-          y = h - (0.3 + rand()) * (78 - j * 24) * (0.55 + abs(x / w - 0.5));
-        g.beginPath();
-        g.moveTo(x - 150, h);
-        g.bezierCurveTo(x - 75, h, x - 36, y, x, y);
-        g.bezierCurveTo(x + 37, y, x + 69, h, x + 150, h);
-        paint(col);
-        if (j === 2)
-          for (let k = 0; k < 20; k++) {
-            const a = x + rand() * 68 - 34,
-              b = y + abs(a - x) * 0.39;
-            path([a - 5, b + 7, a, b - 4 - rand() * 15, a + 5, b + 7], col);
-          }
-      }
-    }
-    if (!night)
-      for (let i = 0; i < 4; i++) {
-        const x = w * 0.26 + i * 14,
-          y = h * 0.38 + sin(i * 4) * 9;
-        stroke('#567781', 1.6, x - 5, y - 2, x, y + 1, x + 4, y - 3);
-      }
-    g.restore();
-    rect(
-      0,
-      horizon,
-      W,
-      H - horizon,
-      night
-        ? gradient(horizon, H, '#675e8c', '#294766', '#162e49')
-        : gradient(horizon, H, '#9bd7ce', '#53afba', '#226985')
-    );
-    for (let i = 0; i < 480; i++) {
-      const y = rand() ** 2 * (H - horizon),
-        x = rand() * W,
-        l = (2 + rand() * 21) * u;
-      rect(
-        x,
-        horizon + y,
-        l,
-        u * (0.5 + rand() * 1.5),
-        abs(x - W * 0.71) < rand() * 58 * u ? '#fff5cc70' : i % 2 ? '#fffde62d' : '#20335a15',
-        3
-      );
-    }
-    sky = c.canvas;
   }
   function plant(x, y, n = 1) {
     rect(x - 5, y - 7, 10, 7, red, 2, 1);
@@ -1781,19 +1672,6 @@ function createKettle() {
           g.restore();
         }
     boat = c.canvas;
-    const rc = surface(right - left + 16, 89, 1.5);
-    rc.translate(0, -1);
-    rc.scale(1, -0.43);
-    rc.drawImage(boat, 0, -270, right - left + 16, 400);
-    rc.setTransform(1, 0, 0, 1, 0, 0);
-    rc.globalCompositeOperation = 'destination-in';
-    begin(rc);
-    rect(0, 0, rc.canvas.width, rc.canvas.height, gradient(0, rc.canvas.height, '#0009', '#0000'));
-    if (down) {
-      rc.globalCompositeOperation = 'destination-out';
-      rc.drawImage(boat, 0, -270 * 1.5, rc.canvas.width, 600);
-    }
-    reflection = rc.canvas;
     dirty = false;
     builds++;
   }
@@ -1804,18 +1682,14 @@ function createKettle() {
     recenter();
     W = innerWidth;
     H = innerHeight;
-    lastSky = undefined;
     camera();
+    if (!z) track(0, true);
     follow(0, true);
   }
   function camera() {
     night = model.night;
 
     [, red, trim, wall, accent] = colors[model.color];
-    if (lastSky !== night) {
-      scenery(H * 2);
-      lastSky = night;
-    }
     dirty = true;
   }
   // Session zoom ratios are relative to the automatic framing for each context.
@@ -1854,6 +1728,7 @@ function createKettle() {
     };
   }
   function follow(dt, snap = false) {
+    if (scene === 'sea') return track(dt, snap);
     const { key, base, fit, x, y, ox, oy } = framing();
     if (!snap && gesture?.moved) return;
     if (currentView !== key) {
@@ -1865,7 +1740,7 @@ function createKettle() {
     const tx = ox - x * zoom + panX,
       ty = oy - y * zoom + panY;
     z = (z ?? zoom) + (zoom - (z ?? zoom)) * k;
-    shade += ((key === 'room' ? 0.58 : 0) - shade) * k;
+
     X = (X ?? tx) + (tx - (X ?? tx)) * k;
     Y = (Y ?? ty) + (ty - (Y ?? ty)) * k;
   }
@@ -1889,58 +1764,9 @@ function createKettle() {
     zoomTimers[key] = setTimeout(() => setPref('zoom_' + key, ratios[key]), 180);
   }
 
-  function render() {
-    if (dirty) rebuild();
-    begin(ctx);
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const horizon = clamp(Y - 14 * z, 0.09 * H, 0.99 * H);
-    g.drawImage(
-      sky,
-      0,
-      Math.round((H * 1.08 - horizon) * dpr),
-      canvas.width,
-      canvas.height,
-      0,
-      0,
-      canvas.width / dpr,
-      canvas.height / dpr
-    );
-    // Anchor the same waterfront behind the Kettle as the camera follows a climb.
-    if (atHarbor()) {
-      const scale = Math.min(W / 460, H / 330);
-      const focus = S.boatX - HARBOR_X;
-      g.save();
-      g.translate(W * 0.5, horizon);
-      g.scale(scale, scale);
-      g.translate(-focus, SEA_HARBOR_DY - WL);
-      g.globalAlpha = 0.64;
-      drawSeaHarborRow(g, palette(S.time), focus - W / scale, focus + W / scale);
-      g.restore();
-    }
-    if (inside < 0 || overview) {
-      g.save();
-      drawWeather(g);
-      g.restore();
-    }
-    g.translate(X, Y);
-    g.scale(z, z);
+  function paintHome(c, P) {
+    begin(c);
     g.drawImage(boat, left - 8, -270, right - left + 16, 400);
-    const w = right - left + 16;
-    for (let i = 0; i < 12; i++) {
-      if (Y + (i * 89 * z) / 12 > H) break;
-      const h = reflection.height / 12;
-      g.drawImage(
-        reflection,
-        0,
-        i * h,
-        reflection.width,
-        h,
-        left - 8 + (calm ? 0 : sin(i * 7 + time * 2) * (1 + i * 0.26)),
-        (i * 89) / 12,
-        w,
-        89 / 12 + 0.2
-      );
-    }
     for (const s of slots) {
       if (!s.inner || !s.fade) continue;
       g.save();
@@ -1948,13 +1774,6 @@ function createKettle() {
         y = s.y - height;
       g.globalAlpha = s.fade;
       g.drawImage(s.inner, x, y, bay, height + 2);
-      if (s.f >= 0 && !model.parts[2]) {
-        g.save();
-        g.scale(1, -0.43);
-        g.globalAlpha *= s.f ? 0.16 : 0.4;
-        g.drawImage(s.inner, x, y, bay, height + 2);
-        g.restore();
-      }
       if (s.fade < 0.97) {
         g.globalAlpha = s.f < 0 ? 0 : 1 - s.fade;
         rect(s.x + 13, s.y - 48, 24, 47, outline, 3);
@@ -1988,17 +1807,10 @@ function createKettle() {
         fish(s);
         g.restore();
       }
-    if (inside < 0 || overview) deckLife(g, palette(S.time), false);
-    const focus = slots.find(s => s.fade > 0.01);
-    if (focus && shade > 0.01) {
-      g.save();
-      g.globalAlpha = shade;
-      g.fillStyle = '#201c38';
-      g.beginPath();
-      g.rect(-X / z, -Y / z, W / z, H / z);
-      g.roundRect(focus.x - 48, focus.y - 84, 96, 86, 3);
-      g.fill('evenodd');
-      g.restore();
+    if (inside < 0 || overview) deckLife(g, P);
+    if (scene === 'sea') {
+      traveler(g, 136, deck, 1, 0, false);
+      return;
     }
     const motion = pose();
     const img = sprite(motion);
@@ -2007,13 +1819,6 @@ function createKettle() {
     g.scale(p.dir, 1);
     g.drawImage(img, -40, -52, 80, 64);
     g.restore();
-    if (p.y < 0 && !model.parts[2] && p.x > left) {
-      g.save();
-      g.globalAlpha = 0.18;
-      g.scale(p.dir, -0.43);
-      g.drawImage(img, p.x * p.dir - 40, p.y - 52, 80, 64);
-      g.restore();
-    }
     if (goal) {
       const y = floors[goal.f][2] - 47;
       path([goal.x - 5, y - 6, goal.x + 5, y - 6, goal.x, y], gold, 1);
@@ -2026,7 +1831,7 @@ function createKettle() {
       : { ...a, d: 1 };
   }
   canvas.onpointerdown = e => {
-    if (scene !== 'aboard' || paused || e.button !== 0) return;
+    if ((scene !== 'aboard' && !(scene === 'sea' && S.leg.tarp)) || paused || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     gesture = { ...point(), moved: pointers.size > 1 || !!gesture?.moved };
@@ -2040,29 +1845,31 @@ function createKettle() {
     if (!gesture.moved && Math.hypot(dx, dy) < 8) return;
     const factor = next.d / gesture.d;
     gesture = { ...next, moved: true };
-    adjust(factor, next.x, next.y, dx, dy);
+    downAt = null;
+    changeZoom(factor, next.x, next.y, dx, dy);
   };
   function release(e) {
     if (!pointers.delete(e.pointerId)) return;
     const tap =
       e.type === 'pointerup' && !gesture.moved && Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) < 8;
     gesture = pointers.size ? { ...point(), moved: true } : null;
+    if (!tap) downAt = null;
     if (tap && scene === 'aboard' && !paused) choosePoint(e);
   }
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release;
   canvas.addEventListener(
     'wheel',
     e => {
-      if (scene !== 'aboard' || paused) return;
+      if ((scene !== 'aboard' && !(scene === 'sea' && S.leg.tarp)) || paused) return;
       e.preventDefault();
       const delta = e.deltaY * (e.deltaMode ? 16 : 1);
-      adjust(Math.exp(-clamp(delta * (e.ctrlKey ? 0.009 : 0.0018), -0.45, 0.45)), e.clientX, e.clientY);
+      changeZoom(Math.exp(-clamp(delta * (e.ctrlKey ? 0.009 : 0.0018), -0.45, 0.45)), e.clientX, e.clientY);
     },
     { passive: false }
   );
   function choosePoint(e) {
     const x = (e.clientX - X) / z,
-      y = (e.clientY - Y) / z;
+      y = (e.clientY - waterY()) / z;
     const s = slots.find(r => abs(r.x - x) <= Math.max(48, 22 / z) && abs(r.y - 42 - y) <= Math.max(45, 22 / z));
     if (s && inside === s.id && !overview) {
       const dx = x - s.x,
@@ -2147,6 +1954,13 @@ function createKettle() {
     pointers.clear();
   }
   function whole() {
+    if (scene === 'sea') {
+      helmZoom = 1;
+      helmPanX = helmPanY = 0;
+      returning = true;
+      track(0, CALM);
+      return;
+    }
     overview = true;
     ratios.map = 1;
     recenter();
@@ -2167,12 +1981,19 @@ function createKettle() {
     // The helm always returns to a reachable deck, even if the last walk ended in the hold.
     p.f = 0;
     p.y = deck;
-    p.x = S.kettle.vent ? 33 : -34;
+    p.x = 136;
+    p.dir = 1;
     calm = CALM;
     overview = true;
     ratios.map = 1;
     model.night = palette(S.time).li > 0.5;
-    resize();
+    recenter();
+    if (W !== innerWidth || H !== innerHeight) resize();
+    else {
+      ratios.map = Math.max(1, (z * 1.08) / framing().fit);
+      follow(0, calm);
+    }
+    camera();
     const saved = slots.find(s => s.id === S.kettle.room);
     if (saved && !(saved.type === 1 && !S.leg.rest.upper)) {
       inside = saved.id;
@@ -2189,7 +2010,8 @@ function createKettle() {
       calm = CALM;
       cache.clear();
     }
-    for (let t = dt; !paused && t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
+    // Shorten guided travel in Reduce Motion, especially the full crossing from the wheel.
+    for (let t = calm && goal ? dt * 1.5 : dt; !paused && t > 0; t -= 1 / 120) update(Math.min(t, 1 / 120));
     follow(dt);
   }
   let wear = '';
@@ -2206,29 +2028,94 @@ function createKettle() {
       dirty = true;
     }
   }
-  function draw(P) {
+  // X,Y locate the waterline origin in CSS pixels. z is pixels per boat unit.
+  // The helm is another follow target, so changing controls never resets the lens.
+  let helmZoom = 1,
+    helmPanX = 0,
+    helmPanY = 0,
+    returning = false;
+  const bob = () => (CALM ? 0 : Math.sin(T * 1.3) * 1.2);
+  // Keep the entire silhouette inside the sailing frame, with room to ease closer on entry.
+  function seaScale() {
+    const height = Math.max(120, innerHeight - (innerHeight <= 510 ? 116 : 305));
+    const fit = Math.min((innerWidth - 24) / (right - left + 6), height / (model.parts[2] ? 395 : 300));
+    return Math.min(0.72, (0.7 * VW) / (right - left), (0.8 * fit * dpr) / k);
+  }
+  function track(dt, snap = false) {
+    if (!slots) sync();
+    if (gesture?.moved && !snap) return;
+    const unit = k / dpr,
+      scale = seaScale();
+    const baseX = (S.boatX - camX) * unit,
+      baseY = (WL + oy) * unit;
+    const tx = baseX + (innerWidth / 2 - baseX) * (1 - 1 / helmZoom) + helmPanX;
+    const ty = baseY + (innerHeight / 2 + 75 * unit * scale * helmZoom - baseY) * (1 - 1 / helmZoom) + helmPanY;
+    const target = unit * scale * helmZoom;
+    const blend = snap || CALM || !z || !returning ? 1 : 1 - Math.exp(-dt * 6);
+    X = (X ?? tx) + (tx - (X ?? tx)) * blend;
+    Y = (Y ?? ty) + (ty - (Y ?? ty)) * blend;
+    z = (z ?? target) + (target - (z ?? target)) * blend;
+    if (abs(X - tx) + abs(Y - ty) + abs(target - z) < 0.15) returning = false;
+    if (scene === 'sea') {
+      for (const s of slots) s.fade = Math.max(0, s.fade - (CALM ? 1 : dt * 3));
+      time += dt;
+    }
+  }
+  function project(P) {
+    if (!slots) sync();
+    calm = CALM;
+    if (W !== innerWidth || H !== innerHeight) resize();
     updateWear();
-    if (W !== innerWidth || H !== innerHeight || sky?.width !== Math.ceil(innerWidth * dpr)) resize();
     if (model.night !== P.li > 0.5) {
       model.night = P.li > 0.5;
       camera();
     }
-    render();
+    if (dirty) rebuild();
+    const scale = (z * dpr) / seaScale();
+    return { scale, x: X * dpr - (S.boatX - camX) * scale, y: Y * dpr - WL * scale };
+  }
+  function returnToHelm() {
+    returning = true;
+    goal = action = null;
+    held = 0;
+    inside = -1;
+    overview = true;
+    p.f = 0;
+    p.x = 136;
+    p.dir = 1;
+    p.y = deck;
+    p.v = p.amount = 0;
+    state('idle');
+    track(0, CALM);
+  }
+  const waterY = () => Y + (bob() * z) / seaScale();
+  function changeZoom(factor, px = W / 2, py = H / 2, dx = 0, dy = 0) {
+    if (scene !== 'sea') return adjust(factor, px, py, dx, dy);
+    const oldZ = z,
+      oldX = X,
+      oldY = Y;
+    helmZoom = clamp(helmZoom * factor, 1, 3.5);
+    helmPanX = helmPanY = 0;
+    track(0, true);
+    const limit = (helmZoom - 1) / helmZoom;
+    helmPanX = clamp(px - ((px - dx - oldX) * z) / oldZ - X, -W * 0.45 * limit, W * 0.45 * limit);
+    helmPanY = clamp(py - ((py - dy - oldY) * z) / oldZ - Y, -H * 0.35 * limit, H * 0.35 * limit);
+    track(0, true);
   }
   function pipSpot() {
     return S.pip.follow && p.f >= 0
       ? { x: clamp(p.x - p.dir * 17, ...floors[p.f]), y: p.y, f: p.f }
       : { x: 119, y: deck, f: 0 };
   }
-  function deckLife(c, P, helm) {
+  function deckLife(c, P) {
     c.save();
     drawMailbox(c);
-    drawPip(c, P, false, helm ? { x: 106, y: deck } : pipSpot());
+    drawPip(c, P, false, pipSpot());
     petsAboard().forEach((pet, i) => {
       const x = -77 + i * 31;
       cached(c, 'deck-' + pet.type, 0, x - 14, deck - 15, 28, 17, layer => drawPetBody(layer, x, deck, pet.type));
     });
-    if (!helm) drawDebris(c, 0, 1);
+    drawDebris(c, 0, 1);
     c.restore();
   }
   function deckTargets() {
@@ -2271,21 +2158,9 @@ function createKettle() {
       useDeck(list[+b.dataset.target]);
     };
   }
-  const seaScale = () => Math.min(0.72, (0.7 * VW) / (right - left));
   function sea(c, P) {
-    if (!slots) sync();
-    calm = CALM;
-    updateWear();
-    if (!boat || model.night !== P.li > 0.5 || dirty) {
-      night = model.night = P.li > 0.5;
-      [, red, trim, wall, accent] = colors[model.color];
-      rebuild();
-    }
-    const scale = seaScale();
-    c.scale(scale, scale);
-    c.drawImage(boat, left - 8, -270, right - left + 16, 400);
-    deckLife(c, P, true);
-    traveler(c, 136, deck, 1, 0, false);
+    c.scale(seaScale(), seaScale());
+    paintHome(c, P);
   }
   // Keep helm and shore poses independent from an interrupted ladder or door action.
   function traveler(c, x, y, dir, phase, moving) {
@@ -2315,7 +2190,6 @@ function createKettle() {
       const current = { ...model };
       const oldSlots = slots,
         oldBoat = boat,
-        oldReflection = reflection,
         oldDirty = dirty;
       try {
         slots = slots.filter(s => s.f >= 0).map(s => ({ ...s }));
@@ -2335,7 +2209,6 @@ function createKettle() {
       } finally {
         slots = oldSlots;
         boat = oldBoat;
-        reflection = oldReflection;
         dirty = oldDirty;
         Object.assign(model, current);
         night = model.night;
@@ -2356,13 +2229,19 @@ function createKettle() {
       else deckMenu();
     },
     tick,
-    draw,
+    project,
+    track,
+    bob,
+    returnToHelm,
+    changeZoom,
+    seaPoint: (x, y) => ({ x: ((x - X) * seaScale()) / z, y: ((y - waterY()) * seaScale()) / z }),
+    seaScreen: (x, y) => ({ x: X + (x * z) / seaScale(), y: waterY() + (y * z) / seaScale() }),
     whole,
     visit: id => visit(slots.find(s => s.id === id)),
     keys,
     stop,
-    toLocal: (x, y) => ({ x: (x - X) / z, y: (y - Y) / z }),
-    toScreen: (x, y) => ({ x: X + x * z, y: Y + y * z }),
+    toLocal: (x, y) => ({ x: (x - X) / z, y: (y - waterY()) / z }),
+    toScreen: (x, y) => ({ x: X + x * z, y: waterY() + y * z }),
     view: () => ({
       slots: slots.map(({ id, x, y, f, type }) => ({ id, x, y, f, type })),
       left,

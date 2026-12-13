@@ -568,3 +568,8 @@ in the One Kettle spec are proposals. The roof sprinkler remains retired.
 `building.md`, including six beds, the day 12 raft invitation and earned wicks (first sale,
 12 harvested beds, Beacon One, 750 coins, eight driftwood, six coral stone, two nights).
 Build behind a switch on the work branch. Ardy plays after part C. Release remains a separate decision.
+
+**13 December 2026, by the owner:** after the midway phone trial, use the sailing world and
+one camera from helm to room. Keep the same sky, water, town, lighting and reflections.
+Ease in and out, allow pinch and zoom buttons at the helm and keep controls in fixed slots.
+The lever stays available when sailing. Compare morning and night phone captures at matching times.

@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 12 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: midway phone playtest ready).
+**Last updated: 13 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: midway camera revision).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,7 +100,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · C ready for Ardy’s phone playtest.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
+**0.7.4 One Kettle · C revised after phone feedback.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
 [the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Stop after C
 for the phone playtest. On 12 December Ardy authorized publishing the opt-in midway build
 on main. Normal play stays at 0.7.3. The script build key keeps the preview and cached
@@ -129,7 +129,22 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   2,161 calls at harbor and 1,462 at sea with rain, pets and a dry bay. No physical fps data.
 - Midway verification on 12 December 2026 passed all 777 checks in 33 files in a single
   npm test run. Format and diff checks passed. The baseline economy replay is unchanged.
-- **Stop here.** Ask for the owner's phone impressions before D. The trial has no new end
+- 13 December: Ardy found the helm and Explore too different. Both now call renderSea()
+  with one lens, one lit boat and one HUD grid. Zoom works while steering. Scenery stays
+  cached at sailing resolution during zoom. Keep the new build key on the work branch.
+  Main is still the original opt-in midway build at 4292908.
+- Compare with `node tests/tools/one-camera.js after` and run the same script with
+  `before` against 4292908. Clear harbor at 09:00 and 21:00, helm, 10/60 s after Explore
+  and galley, both phone orientations and desktop. Keep the captures out of Git.
+- Performance passed 25/25. Whole boat, climbing and room measured 1,844, 1,690 and 1,390
+  canvas calls per frame respectively. Harbor and sea with rain and pets measured 1,374
+  and 1,489. Physical phone frame rate remains unmeasured.
+- Targeted checks passed across runs: 00, 05, 07, 28, 29 and 31–33. Run browser
+  suites serially. The deck walk timed out under concurrent Chromium load and passed
+  21/21 in isolation. Test 33 checks exact morning/night harbor strips after the sprite
+  cache settles, projection continuity, real pinch input, controls and Reduce Motion.
+  Full suite last run on the original midway build. No release or new main push authorized.
+- **Stop here.** Show the revised camera to Ardy before D. The trial has no new end
   frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
   alongside the real economy replay. E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy

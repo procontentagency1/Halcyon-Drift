@@ -8,7 +8,9 @@ const SKY = { cv: document.createElement('canvas'), v: -1, h: 0 };
 function drawSky(c, P) {
   c.setTransform(k, 0, 0, k, 0, 0);
   const hzs = toPxY(HZ) / k;
-  const sh = Math.ceil((hzs + 2) * k);
+  // The horizon can leave the screen when following a ladder below the water.
+  if (hzs <= 0) return;
+  const sh = Math.min(cv.height * 3, Math.ceil((hzs + 2) * k));
   if (SKY.v !== PV || SKY.h !== sh) {
     SKY.v = PV;
     SKY.h = sh;

@@ -114,7 +114,7 @@ function ringExpand(ms = 6000) {
   ringUntil = performance.now() + ms;
 }
 function ringHud() {
-  const hide = scene !== 'sea' || paused;
+  const hide = (scene !== 'sea' && scene !== 'aboard') || paused;
   if (el.ring.hidden !== hide) el.ring.hidden = hide;
   if (hide) return;
   const { left, center, right } = ringNeighbors();
@@ -158,7 +158,7 @@ const HUD_REST = 6000;
 function hud() {
   if (kettle) {
     const aboard = scene === 'aboard';
-    el.hudEl.classList.toggle('aboard', aboard);
+    el.hudEl.classList.toggle('voyaging', aboard || (scene === 'sea' && !!S.leg.tarp));
     $('#bRoom').hidden = !aboard;
     if (aboard) setTxt($('#bRoom'), kettle.inRoom() ? 'Room' : 'Deck');
   }
@@ -250,7 +250,7 @@ function hud() {
   }
   const idle =
     !!SETS.minimal &&
-    (scene === 'sea' || (scene === 'shore' && !SHORE_WALK.moving)) &&
+    (scene === 'sea' || scene === 'aboard' || (scene === 'shore' && !SHORE_WALK.moving)) &&
     !paused &&
     !msg &&
     Math.abs(B.v) < 3 &&
@@ -273,9 +273,11 @@ function hud() {
     label = l[0] ? l[0].label : '';
     alt = l[1] ? l[1].label : '';
   }
+  // Keep the harbor buttons under the same thumbs. Space still casts from the deck and G docks.
+  if (kettle) el.hudEl.classList.toggle('deck-dock', scene === 'aboard' && alt === 'Dock');
   setTxt(el.actL, label);
   setTxt(el.act2, alt);
-  const hk = scene + '|' + deco + '|' + hot + '|' + dis + '|' + !label + '|' + !alt;
+  const hk = scene + S.leg.tarp + '|' + deco + '|' + hot + '|' + dis + '|' + !label + '|' + !alt;
   if (hudKey !== hk) {
     hudKey = hk;
     el.hudEl.classList.toggle('ashore', scene === 'shore');
@@ -298,9 +300,10 @@ function hud() {
               ? 'Kettle'
               : 'Cabin'
     );
-    el.deco.style.display = scene === 'cabin' || scene === 'aboard' ? '' : 'none';
+    el.deco.style.display =
+      scene === 'cabin' || scene === 'aboard' || (kettle && scene === 'sea' && S.leg.tarp) ? '' : 'none';
     el.deco.classList.toggle('on', deco);
-    setTxt(el.deco, scene === 'aboard' ? 'Whole boat' : deco ? 'Done' : 'Decorate');
+    setTxt(el.deco, kettle ? 'Whole boat' : deco ? 'Done' : 'Decorate');
     el.lever.classList.toggle('dive', scene === 'dive');
     el.lever.setAttribute(
       'aria-label',

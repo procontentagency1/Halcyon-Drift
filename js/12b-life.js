@@ -97,7 +97,17 @@ const talk = { id: null, text: '', t: 0 },
   lastLine = {};
 let saying = null; // where this frame's speech bubble goes, set by drawFriend
 function drawSaying(c) {
-  if (saying && talk.id) speech(c, saying.x, saying.y, talk.text);
+  if (saying && talk.id && seaLens) {
+    // Project the measured head once. Text keeps its screen size and never enters the water pass.
+    const x = (saying.x * seaLens.scale + seaLens.x) / k;
+    const y = (saying.y * seaLens.scale + seaLens.y) / k;
+    if (x >= 0 && x <= VW && y >= 35 && y < VH && !kettle.inRoom()) {
+      c.save();
+      c.setTransform(k, 0, 0, k, 0, 0);
+      speech(c, x, y, talk.text);
+      c.restore();
+    }
+  } else if (saying && talk.id) speech(c, saying.x, saying.y, talk.text);
   saying = null;
 }
 let talkT = 3;

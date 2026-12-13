@@ -159,6 +159,7 @@ tests/                browser tests (Playwright); run with `npm test`
   30-kettle-transfer  old HD1, three voyages, crops, comfort and paid watering jobs
   31-kettle-deck      funded trial, paint, hold, fishing, deck objects and save isolation
   32-kettle-links     mirrored HUD, pets, galley, docking, landings and tow
+  33-one-camera       helm/deck projection, zoom, touch gestures, fixed control slots and Reduce Motion
   tools/midway.js     two orientations, desktop and small-phone preview captures
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
@@ -291,7 +292,8 @@ The code uses some very short names for things used on almost every line:
   With `?kettle=1`, Explore opens the new walkable boat. Voyages copy once into `one-kettle:` keys.
   The unflagged path keeps the original saves and cabin. `renderCabin()` gives the interior its own
   camera and cached room art while keeping the boat-local coordinates for furniture and clutter.
-  The sea and its reflections are drawn only in the sea view.
+  In One Kettle, sea and aboard are input contexts sharing renderSea() and kettle.project().
+  The helm and deck retain one camera across handovers. Keep reflections and taps on its transform.
 - **Panels.** `panel(title, html, onClose, kind)` opens the modal and pauses the game. `kind` is
   `'paper'` for records (Log, letters, chart, day summary, scenes) or glass by default (shops, menus);
   on phones every panel is a bottom sheet. Buttons inside use

@@ -11,6 +11,11 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+**One Kettle · one camera (work branch).** Explore eases in from the wheel and Helm pulls back
+over the same harbor, sky, light and ripples. Pinch, use the zoom buttons or scroll while
+sailing. The controls stay in place as the lever becomes Deck or Room. Reduce Motion skips
+the camera glide and shortens guided walks from the wheel.
+
 **One Kettle · optional Pages preview.** With `?kettle=1`, Explore opens a walkable four-room
 boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
 uses separate voyage copies. Normal play retains the old cabin.

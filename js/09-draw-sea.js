@@ -165,7 +165,7 @@ function paintNear(x, cvs, s, P) {
   drawBoat(x, P);
   drawGulls(x);
   if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
-  if (s === 1 && !edgeFog()) drawSaying(x);
+  if (s === 1 && !seaLens && !edgeFog()) drawSaying(x);
   const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 1);
   if (tintA > 0.01) {
     x.setTransform(1, 0, 0, 1, 0, 0);
@@ -184,17 +184,21 @@ function paintNear(x, cvs, s, P) {
   }
 }
 function renderSea(P) {
-  // near layer first (tinted): once at full size for the screen, once at half size for the reflection
+  // Paint the lit harbor and boat together before projecting the reflection.
   glows = [];
   panes = [];
   paintNear(nc, near, 1, P);
-  const gl = glows,
-    pn = panes;
-  glows = [];
-  panes = [];
-  paintNear(nr, nearR, RS, P);
-  glows = gl;
-  panes = pn;
+  // The same lit pixels feed the screen and ripples at every camera distance.
+  // Keep the old half-size pass for the legacy boat, which bakes speech into the first pass.
+  if (!seaLens) {
+    const gl = glows,
+      pn = panes;
+    glows = [];
+    panes = [];
+    paintNear(nr, nearR, RS, P);
+    glows = gl;
+    panes = pn;
+  }
   // main: sky
   const c = ctx;
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -211,7 +215,7 @@ function renderSea(P) {
   if (zoomT < 0.5 && S.ev?.id === 'rainbow') drawSurprise(c);
   drawBirds(c, P);
   // reflection canvas
-  const hzPx = Math.max(0, Math.floor(toPxY(HZ))),
+  const hzPx = clamp(Math.floor(toPxY(HZ)), 0, cv.height),
     hzR = Math.floor(hzPx * RS);
   rc.setTransform(1, 0, 0, 1, 0, 0);
   rc.clearRect(0, hzR, refl.width, refl.height - hzR);
@@ -226,7 +230,11 @@ function renderSea(P) {
   const wlPx = toPxY(WL);
   rc.setTransform(1, 0, 0, -1, 0, 2 * wlPx * RS);
   rc.globalAlpha = 0.9;
-  {
+  if (seaLens) {
+    const [top, bottom] = nearBand(1, near.height);
+    const h = Math.min(bottom, Math.ceil(wlPx)) - top;
+    if (h > 0) rc.drawImage(near, 0, top, near.width, h, 0, top * RS, near.width * RS, h * RS);
+  } else {
     const [b0, b1] = nearBand(RS, nearR.height);
     if (b1 > b0) rc.drawImage(nearR, 0, b0, nearR.width, b1 - b0, 0, b0, nearR.width, b1 - b0);
   }
@@ -254,7 +262,7 @@ function renderSea(P) {
   }
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.globalAlpha = 0.5;
-  c.drawImage(wcv, 0, hzR, wcv.width, rh, 0, hzR / RS, wcv.width / RS, rh / RS);
+  if (rh > 0) c.drawImage(wcv, 0, hzR, wcv.width, rh, 0, hzR / RS, wcv.width / RS, rh / RS);
   c.globalAlpha = 1;
   // sheen & moon path
   view(c);
@@ -362,8 +370,9 @@ function renderSea(P) {
   if (edgeFog()) {
     drawRingFog(c);
     view(c);
-    drawSaying(c);
+    if (!seaLens) drawSaying(c);
   }
+  if (seaLens) drawSaying(c);
 }
 function drawFore(c, P, a) {
   drawFore0(c, P, a);
@@ -535,7 +544,8 @@ function updateFX(dt) {
   FX.shoot = FX.shoot.filter(q => q.t < 0.9);
   // fish jumping
   FX.jt -= dt;
-  if (FX.jt <= 0 && scene === 'sea') {
+  const atSurface = scene === 'sea' || scene === 'aboard';
+  if (FX.jt <= 0 && atSurface) {
     FX.jt = MO(2.5, 7) + rnd() * 5;
     let sx = 40 + rnd() * (VW - 80);
     const bxs = S.boatX - camX;
@@ -565,7 +575,7 @@ function updateFX(dt) {
   }
   FX.jumps = FX.jumps.filter(j => j.t < 1.05);
   // boat wake & idle ripples
-  if (scene === 'sea') {
+  if (atSurface) {
     const sp = Math.abs(B.v),
       d = Math.sign(B.v);
     if (sp > 8) {

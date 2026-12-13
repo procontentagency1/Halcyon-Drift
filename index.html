@@ -330,28 +330,36 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 .pet-name{display:block;min-height:44px;width:min(100%,20em);margin:4px 0 12px;padding:8px;font:inherit;color:#fff;background:#383064;border:1px solid #a394cb;border-radius:8px}
 @media (max-width:520px){.plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
 #hud .siderow [hidden]{display:none}
-#hud.aboard .siderow{left:var(--lft);right:auto}
-#hud.aboard.lefty .siderow{right:var(--rgt);left:auto}
-#hud.aboard .siderow .pill{min-height:44px}
-#hud.aboard .act,#hud.aboard .act2{width:74px;height:44px;border-radius:22px;bottom:calc(var(--bot) + 64px);right:var(--rgt);left:auto}
-#hud.aboard .act2{right:calc(var(--rgt) + 82px)}
-#hud.aboard.lefty .act{left:var(--lft);right:auto}
-#hud.aboard.lefty .act2{left:calc(var(--lft) + 82px);right:auto}
-#hud.aboard .baggrp{left:var(--lft);right:auto;bottom:calc(var(--bot) + 64px)}
-#hud.aboard.lefty .baggrp{left:auto;right:var(--rgt)}
-@media(orientation:portrait){
-#hud.aboard .siderow,#hud.aboard.lefty .siderow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;bottom:var(--bot)}
-#hud.aboard .guide{bottom:150px}
-#hud.aboard #hint{display:none}
-}
-@media(orientation:landscape) and (max-height:510px){
-#hud.aboard .siderow{left:auto;right:var(--rgt);flex-direction:column;bottom:var(--bot)}
-#hud.aboard.lefty .siderow{left:var(--lft);right:auto}
-#hud.aboard .baggrp{bottom:calc(var(--bot) + 114px)}
-#hud.aboard .guide{max-width:22vw}
-#hud.aboard .act,#hud.aboard .act2{bottom:var(--bot);left:var(--lft);right:auto}
-#hud.aboard .act2{bottom:calc(var(--bot) + 52px)}
-#hud.aboard.lefty .act,#hud.aboard.lefty .act2{left:auto;right:var(--rgt)}
+/* A single helm and deck grid. The steering slot becomes the list of reachable things. */
+.lens-tools{display:none}
+#hud.voyaging{--cell:clamp(44px,calc(46px * var(--hs,1)),54px);--gap:7px;--row:calc(var(--cell) + var(--gap));--wing:min(29vw,126px);--lh:var(--cell);--lw:var(--wing);--sub:var(--cell)}
+#hud.voyaging #hint{display:none}
+#hud.voyaging .siderow{display:contents}
+#hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever,.baggrp){position:absolute;bottom:var(--bot);height:var(--cell);width:var(--wing);min-width:0;left:auto;right:var(--rgt)}
+#hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever){background:var(--glass);border:1px solid rgba(255,255,255,.24);border-radius:30px;box-shadow:0 2px 5px #1c143327;color:#fff;padding:0 6px;font:600 calc(14px * var(--ts))/1.05 Fredoka,sans-serif}
+#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2{background:#f8d594;border-color:#fff0c2;color:#402e45}
+#hud.voyaging .act span{background:none;box-shadow:none;width:100%;height:100%;font:inherit;color:inherit;border-radius:0;padding:0}
+#hud.voyaging .act:active,#hud.voyaging .pill:active{background:#df969c}
+#hud.voyaging :is(.lever,.lens-tools,#bRoom){left:var(--lft);right:auto}
+#hud.voyaging.lefty :is(.act,.act2,.baggrp){left:var(--lft);right:auto}
+#hud.voyaging.lefty :is(.lever,.lens-tools,#bRoom){right:var(--rgt);left:auto}
+#hud.voyaging .lens-tools{display:flex;pointer-events:auto;padding:0;overflow:hidden;align-items:center}
+.lens-tools button{width:50%;height:100%;font:500 23px Fredoka,sans-serif;color:white;background:none;border:none;touch-action:manipulation}
+.lens-tools button:active{background:#ffffff30}
+.lens-tools button+button{border-left:1px solid #ffffff40}
+#hud.voyaging :is(.lens-tools,.act2){bottom:calc(var(--bot) + var(--row))}
+#hud.voyaging.deck-dock .act{bottom:calc(var(--bot) + var(--row))}
+#hud.voyaging.deck-dock .act2{bottom:var(--bot)}
+#hud.voyaging .baggrp{bottom:calc(var(--bot) + 2 * var(--row));justify-content:space-between}
+#hud.voyaging :is(#bCabin,#bDeco){left:50%;right:auto;transform:translateX(-50%)}
+#hud.voyaging #bDeco{bottom:calc(var(--bot) + var(--row))}
+#hud.voyaging.idle :is(.lens-tools,.pill){opacity:0;pointer-events:none}
+#hud.voyaging .guide{bottom:calc(var(--bot) + 3 * var(--row) + 6px)}
+@media(orientation:landscape) and (min-width:600px){
+ #hud.voyaging{--wing:min(18vw,126px)}
+ #hud.voyaging .guide{bottom:auto;max-width:21vw}
+ #hud.voyaging :is(#bCabin,#bDeco){left:auto;right:calc(var(--rgt) + var(--wing) + var(--gap));transform:none}
+ #hud.voyaging.lefty :is(#bCabin,#bDeco){right:auto;left:calc(var(--lft) + var(--wing) + var(--gap))}
 }
 .boat-plan{text-align:center}
 .boat-plan canvas{max-height:30vh;max-width:100%;border-radius:16px}
@@ -403,6 +411,7 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
       <button class="gl round" id="bBag" aria-label="Bag"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 6h12l-1 10H4z"/><path d="M6 6a3 3 0 0 1 6 0"/></svg></button>
       <span class="coins" id="coins">150</span>
     </div>
+    <div class="lens-tools gl"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
     <div class="siderow">
       <button class="pill gl" id="bRoom" hidden>Room</button>
       <button class="pill gl" id="bDeco">Decorate</button>
@@ -419,45 +428,45 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
   <div id="loading">Halcyon Drift</div>
 </div>
 <!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
-<script src="js/01-utils.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/02-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03-legacy-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03b-life-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03c-surprises-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03d-ring-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03e-year-one.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/03f-shore-data.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/04-state.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/05-canvas.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/06-world.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/06b-ring-sea.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/07-draw-world.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/07b-draw-ring.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/07c-harbor-materials.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/07d-harbor-buildings.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/08-draw-boat.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/08b-people.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/09-draw-sea.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/10-dive.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/11-cabin.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/11b-boardwalk.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/11c-draw-shore.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/11d-islet.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/11e-kettle.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12-legacy.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12b-life.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12c-surprises.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12d-pets.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12e-harbor-life.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/12f-gather.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/13-loop.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/14-hud.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/15-panels.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/15b-shore-services.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/16-friends-days.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/17-guide.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/18-sound.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/19-input.js?v=0.7.3&amp;build=4bd527d"></script>
-<script src="js/20-boot.js?v=0.7.3&amp;build=4bd527d"></script>
+<script src="js/01-utils.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/02-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03-legacy-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03b-life-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03c-surprises-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03d-ring-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03e-year-one.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/03f-shore-data.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/04-state.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/05-canvas.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/06-world.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/06b-ring-sea.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/07-draw-world.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/07b-draw-ring.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/07c-harbor-materials.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/07d-harbor-buildings.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/08-draw-boat.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/08b-people.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/09-draw-sea.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/10-dive.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/11-cabin.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/11b-boardwalk.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/11c-draw-shore.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/11d-islet.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/11e-kettle.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12-legacy.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12b-life.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12c-surprises.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12d-pets.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12e-harbor-life.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/12f-gather.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/13-loop.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/14-hud.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/15-panels.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/15b-shore-services.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/16-friends-days.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/17-guide.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/18-sound.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/19-input.js?v=0.7.3&amp;build=one-camera-1"></script>
+<script src="js/20-boot.js?v=0.7.3&amp;build=one-camera-1"></script>
 </body>
 </html>
