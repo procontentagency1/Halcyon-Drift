@@ -132,7 +132,9 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
 - 13 December: Ardy found the helm and Explore too different. Both now call renderSea()
   with one lens, one lit boat and one HUD grid. Zoom works while steering. Scenery stays
   cached at sailing resolution during zoom. Keep the new build key on the work branch.
-  Main is still the original opt-in midway build at 4292908.
+  Ardy authorized publishing the camera revision on 13 December. Main advanced from
+  4292908 to 731d928. Verified all three live Pages URLs at 390 × 844, including the
+  separate save keys, 40 updated scripts, midway zoom and Explore without browser errors.
 - Compare with `node tests/tools/one-camera.js after` and run the same script with
   `before` against 4292908. Clear harbor at 09:00 and 21:00, helm, 10/60 s after Explore
   and galley, both phone orientations and desktop. Keep the captures out of Git.
@@ -143,8 +145,8 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   suites serially. The deck walk timed out under concurrent Chromium load and passed
   21/21 in isolation. Test 33 checks exact morning/night harbor strips after the sprite
   cache settles, projection continuity, real pinch input, controls and Reduce Motion.
-  Full suite last run on the original midway build. No release or new main push authorized.
-- **Stop here.** Show the revised camera to Ardy before D. The trial has no new end
+  Full suite last run on the original midway build. Ask again before any further main push or release.
+- **Stop here.** Await feedback on the live camera revision before D. The trial has no new end
   frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
   alongside the real economy replay. E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
