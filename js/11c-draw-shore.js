@@ -645,21 +645,41 @@ function seaHarborStreets() {
 const SEA_TILE = 180;
 function drawSeaHarborRow(c, P, left, right) {
   const state = [LIQ, Number(nightStallOpen()), Number(Object.values(S.leg.rest).some(Boolean))].join(':');
+  // A light change affects every tile. Keep last frame's art while replacing one warm
+  // tile per frame. A newly exposed tile must still paint immediately, even on a fast tow.
+  const budget = spBudget;
   for (let x = -SEA_TILE * 3; x < 640; x += SEA_TILE) {
     if (x + SEA_TILE < left || x > right) continue;
     // A whole tile is costly to paint, so it follows the light every 20 game minutes, and the
     // tiles take turns (offset by a few minutes) instead of all repainting in the same frame.
-    const step = Math.floor((S.time + (x / SEA_TILE) * 4) / 20);
-    hcached(c, 'sea-harbor-' + x, step + ':' + state, x, 40, SEA_TILE, SHORE_Y - 2, c => {
-      c.save();
-      c.beginPath();
-      c.rect(x, 40, SEA_TILE, SHORE_Y - 2);
-      c.clip();
-      harborDirect = true;
-      paintSeaHarborRow(c, P, x - 2, x + SEA_TILE + 2);
-      harborDirect = false;
-      c.restore();
-    });
+    // In full daylight the materials, lamp state and window colors are constant.
+    // Keep a stable daylight tile until the ambient tint returns.
+    const step = !P.aa && !P.li ? 'day' : Math.floor((S.time + (x / SEA_TILE) * 4) / 20);
+    cached(
+      c,
+      'sea-harbor-' + x,
+      step + ':' + state,
+      x,
+      40,
+      SEA_TILE,
+      SHORE_Y - 2,
+      c => {
+        c.save();
+        c.beginPath();
+        c.rect(x, 40, SEA_TILE, SHORE_Y - 2);
+        c.clip();
+        harborDirect = true;
+        try {
+          paintSeaHarborRow(c, P, x - 2, x + SEA_TILE + 2);
+        } finally {
+          harborDirect = false;
+          c.restore();
+        }
+      },
+      HARBOR_SPC,
+      480,
+      spBudget === budget
+    );
   }
   const marisol = HARBOR_PACK.buildings.find(building => building.id === 'marisol');
   drawShopTankFish(c, { ...marisol, x: marisol.sea }, SHORE_Y - 4);

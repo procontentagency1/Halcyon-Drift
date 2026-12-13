@@ -160,6 +160,7 @@ tests/                browser tests (Playwright); run with `npm test`
   31-kettle-deck      funded trial, paint, hold, fishing, deck objects and save isolation
   32-kettle-links     mirrored HUD, pets, galley, docking, landings and tow
   33-one-camera       helm/deck projection, zoom, touch gestures, fixed control slots and Reduce Motion
+  34-harbor-render    single-pass harbor, live mirrors and staggered tile refresh in both voyages
   tools/midway.js     two orientations, desktop and small-phone preview captures
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
@@ -329,8 +330,10 @@ frame to about 1,700–3,000 without changing the look. Keep it there:
 2. **When you change data that a sprite shows, bump its version.** For the garden call `gv()`.
 3. **Animated details are drawn live on top** of the cached sprite (smoke, flags, sparkles, glowing panes).
 4. **People** use `drawPerson2`, which caches the idle pose. Do not draw people with raw paths each frame.
-5. The near layer, including the boat, is drawn twice: full size and half size for the reflection.
-   Live work there costs double.
+5. Draw the lit near layer once. Mirror its visible region at half size before adding speech.
+   Stamp the distant sprites into both targets during one traversal. Keep harbor tile refreshes
+   staggered. For real frame intervals run `node tests/tools/harbor-profile.js` on an idle host.
+   Set `PROFILE=1` for inclusive timings. Canvas counts alone cannot detect slow rasterization.
 6. Run `npm run test:perf` after visual changes. Budgets are in `tests/05-performance.test.js`.
 7. `?aq=0` turns off adaptive quality (useful for measuring). `?tex=0`, `?pix=N`, `?chr=0` are art-lab flags.
 
@@ -461,8 +464,8 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
   did nothing; do it when the panel opens.
 - **Canvas resizes clear the canvas.** Change the resolution before drawing a frame, never after
   (this caused the cabin flicker).
-- **The near layer is drawn twice** (full size and the half-size reflection, with the global `nearS`).
-  Live drawing there costs double, and text (speech bubbles) must be skipped in the reflection.
+- **Reuse the lit boat and harbor.** Painting a second town for the water doubles expensive
+  cache misses. Test 34 checks that both voyages share one near pass with their reflection.
 - **Draw words last.** Speech bubbles are drawn after everything else (`drawSaying`) and clamped to the
   view at the current zoom, or the cabin cuts them off.
 - **People move; check where they stand at every hour.** A routine spot can hide a friend behind the

@@ -146,7 +146,13 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   21/21 in isolation. Test 33 checks exact morning/night harbor strips after the sprite
   cache settles, projection continuity, real pinch input, controls and Reduce Motion.
   Full suite last run on the original midway build. Ask again before any further main push or release.
-- **Stop here.** Await feedback on the live camera revision before D. The trial has no new end
+- 13 December, performance before D. Ardy reported stutter on both live paths. The work
+  branch reuses the lit harbor and reflection sprites, staggers tile refreshes and keeps
+  sprite density stable across adaptive resizes. See [measurements](tests/tools/harbor-profile.md).
+  145 checks passed in 00, 05, 06, 17, 26, 33 and 34. Reviewed both phone orientations and
+  desktop at 09:00 and 21:00. Phone stalls improved in emulation. Desktop timings varied
+  and adaptive midway was slower on average. No confirmed 60 fps. Main remains 731d928.
+- **Stop here.** Get approval before publishing the performance changes. Keep D on hold. The trial has no new end
   frames, swaps, second or third bay, four extra recipes or day-12 raft event. Those are D,
   alongside the real economy replay. E covers default cutover, backup and recovery, audio,
   guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy

@@ -135,23 +135,22 @@ function drawFish(c, f, x, y, L, dir, t) {
 const hexA = (h, a) => rgba(hx(h), a);
 
 /* ================= sea scene render ================= */
-// near things (piers, boat, lighthouse) only live in a band around the waterline: clear, tint and copy just that band
+// near things (piers, boat, lighthouse) only live in a band around the waterline: tint and copy just that band
 function nearBand(s, h) {
   return [
     Math.max(0, Math.floor(toPxY(WL - 216) * s)),
     Math.min(h, Math.ceil(toPxY(WL + (ONE_KETTLE && S.leg.rest.pump && s === 1 ? 96 : 22)) * s))
   ];
 }
-// 1 while the near layer is drawn for the screen, RS for its half-size reflection (words skip the reflection)
+// Only the full-size pass draws people. Speech is composited after the mirror copy.
 let nearS = 1;
 function paintNear(x, cvs, s, P) {
   nearS = s;
   const [y0, y1] = nearBand(s, cvs.height);
   x.setTransform(1, 0, 0, 1, 0, 0);
-  if (cvs._b !== y0 + ',' + y1) {
-    cvs._b = y0 + ',' + y1;
-    x.clearRect(0, 0, cvs.width, cvs.height);
-  } else x.clearRect(0, y0, cvs.width, y1 - y0);
+  // Nothing survives between frames. Full clears let the browser discard the old
+  // backing store instead of copying it while the previous reflection is in flight.
+  x.clearRect(0, 0, cvs.width, cvs.height);
   view(x, s);
   drawHarbor(x, P);
   paintLagoonSanctuary(x, P);
@@ -165,7 +164,6 @@ function paintNear(x, cvs, s, P) {
   drawBoat(x, P);
   drawGulls(x);
   if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
-  if (s === 1 && !seaLens && !edgeFog()) drawSaying(x);
   const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 1);
   if (tintA > 0.01) {
     x.setTransform(1, 0, 0, 1, 0, 0);
@@ -188,17 +186,6 @@ function renderSea(P) {
   glows = [];
   panes = [];
   paintNear(nc, near, 1, P);
-  // The same lit pixels feed the screen and ripples at every camera distance.
-  // Keep the old half-size pass for the legacy boat, which bakes speech into the first pass.
-  if (!seaLens) {
-    const gl = glows,
-      pn = panes;
-    glows = [];
-    panes = [];
-    paintNear(nr, nearR, RS, P);
-    glows = gl;
-    panes = pn;
-  }
   // main: sky
   const c = ctx;
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -208,36 +195,35 @@ function renderSea(P) {
   drawClouds(c, P, false);
   drawMoon(c, P);
   drawMesas(c, P, true);
-  drawClouds(c, P, true);
-  drawMesas(c, P, false);
-  drawFeatures(c, P);
-  drawIslands(c, P);
-  if (zoomT < 0.5 && S.ev?.id === 'rainbow') drawSurprise(c);
-  drawBirds(c, P);
   // reflection canvas
   const hzPx = clamp(Math.floor(toPxY(HZ)), 0, cv.height),
     hzR = Math.floor(hzPx * RS);
   rc.setTransform(1, 0, 0, 1, 0, 0);
-  rc.clearRect(0, hzR, refl.width, refl.height - hzR);
+  rc.clearRect(0, 0, refl.width, refl.height);
   view(rc, RS);
   rc.translate(0, 2 * HZ);
   rc.scale(1, -1);
   drawMoon(rc, P);
-  drawClouds(rc, P, true);
-  drawMesas(rc, P, false);
-  drawFeatures(rc, P);
-  drawIslands(rc, P);
+  mirrorScenery = hzR < refl.height;
+  try {
+    drawClouds(c, P, true);
+    drawMesas(c, P, false);
+    drawFeatures(c, P);
+    drawIslands(c, P);
+  } finally {
+    mirrorScenery = false;
+  }
+  if (zoomT < 0.5 && S.ev?.id === 'rainbow') drawSurprise(c);
+  drawBirds(c, P);
   const wlPx = toPxY(WL);
   rc.setTransform(1, 0, 0, -1, 0, 2 * wlPx * RS);
   rc.globalAlpha = 0.9;
-  if (seaLens) {
-    const [top, bottom] = nearBand(1, near.height);
-    const h = Math.min(bottom, Math.ceil(wlPx)) - top;
-    if (h > 0) rc.drawImage(near, 0, top, near.width, h, 0, top * RS, near.width * RS, h * RS);
-  } else {
-    const [b0, b1] = nearBand(RS, nearR.height);
-    if (b1 > b0) rc.drawImage(nearR, 0, b0, nearR.width, b1 - b0, 0, b0, nearR.width, b1 - b0);
-  }
+  // Only pixels above the waterline that can land inside the viewport contribute.
+  // Mirror the already lit layer, including the moving actors, at the original half resolution.
+  const [top, bottomNear] = nearBand(1, near.height);
+  const first = Math.max(top, Math.floor(2 * wlPx - cv.height) - 2);
+  const height = Math.min(bottomNear, Math.ceil(wlPx)) - first;
+  if (height > 0) rc.drawImage(near, 0, first, near.width, height, 0, first * RS, near.width * RS, height * RS);
   rc.globalAlpha = 1;
   // water
   view(c);
@@ -254,7 +240,7 @@ function renderSea(P) {
     kr = k * RS,
     rh = refl.height - hzR;
   wc.setTransform(1, 0, 0, 1, 0, 0);
-  wc.clearRect(0, hzR, wcv.width, rh);
+  wc.clearRect(0, 0, wcv.width, wcv.height);
   for (let y = hzR; y < refl.height; y += sh) {
     const d = (y - hzR) / kr;
     const off = Math.sin(T * 1.7 + d * 0.23) * (0.4 + d * 0.025) * kr * MO(1, 0.35);
@@ -277,24 +263,19 @@ function renderSea(P) {
   c.fill();
   const shc = rgba(mixc(P.wt, [255, 255, 255], 0.55), 0.35);
   if (STY.tex) {
-    const pos = s => {
-      const f = 0.3 + s.d * 0.9;
-      return [((((s.x * 1.7 - camX * f) % (VW + 60)) + VW + 60) % (VW + 60)) - 30, HZ + 6 + s.d * (VH0 - HZ + 30)];
-    };
+    const highlights = new Path2D();
     c.fillStyle = rgba(mixc(P.wb, [20, 20, 60], 0.3), 0.25);
     c.beginPath();
     for (const s of W.sheen) {
-      const [x, y] = pos(s);
+      const f = 0.3 + s.d * 0.9;
+      const x = ((((s.x * 1.7 - camX * f) % (VW + 60)) + VW + 60) % (VW + 60)) - 30;
+      const y = HZ + 6 + s.d * (VH0 - HZ + 30);
       c.rect(x + 20, y + 2, 3 + s.l * 0.6, 0.7);
+      highlights.rect(x, y, 2 + s.l * 0.3, 0.6);
     }
     c.fill();
     c.fillStyle = rgba(mixc(P.wt, [255, 255, 255], 0.4), 0.3);
-    c.beginPath();
-    for (const s of W.sheen) {
-      const [x, y] = pos(s);
-      c.rect(x, y, 2 + s.l * 0.3, 0.6);
-    }
-    c.fill();
+    c.fill(highlights);
   }
   c.fillStyle = shc;
   c.beginPath();
@@ -367,12 +348,9 @@ function renderSea(P) {
   }
   drawGatherUI(c);
   drawWeather(c);
-  if (edgeFog()) {
-    drawRingFog(c);
-    view(c);
-    if (!seaLens) drawSaying(c);
-  }
-  if (seaLens) drawSaying(c);
+  if (edgeFog()) drawRingFog(c);
+  view(c);
+  drawSaying(c);
 }
 function drawFore(c, P, a) {
   drawFore0(c, P, a);

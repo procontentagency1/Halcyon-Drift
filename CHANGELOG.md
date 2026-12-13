@@ -11,7 +11,12 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
-**One Kettle · one camera (work branch).** Explore eases in from the wheel and Helm pulls back
+**Fixed · harbor sailing (work branch).** Crossing Lantern Harbor could stutter when the town
+repainted several blocks at once. Both voyages now spread lighting changes across frames,
+reuse daylight buildings and draw the islands once for the scene and water. The original
+boat also shares its lit harbor with the reflection.
+
+**One Kettle · one camera.** Explore eases in from the wheel and Helm pulls back
 over the same harbor, sky, light and ripples. Pinch, use the zoom buttons or scroll while
 sailing. The controls stay in place as the lever becomes Deck or Room. Reduce Motion skips
 the camera glide and shortens guided walks from the wheel.

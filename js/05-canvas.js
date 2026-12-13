@@ -43,14 +43,13 @@ const refl = document.createElement('canvas'),
 // reflections are soft and rippled, so they render at half resolution (about 4x fewer pixels)
 const RS = 0.5,
   wcv = document.createElement('canvas'),
-  wc = wcv.getContext('2d'),
-  nearR = document.createElement('canvas'),
-  nr = nearR.getContext('2d');
+  wc = wcv.getContext('2d');
 let dpr = 1,
   VW = 640,
   VH = 360,
   oy = 0,
   k = 1,
+  nativeK = 1,
   camX = 0,
   zoom = 1,
   zoomT = 0,
@@ -62,8 +61,10 @@ function resize() {
     h = innerHeight;
   dpr = Math.min(devicePixelRatio || 1, 2);
   if (w * h * dpr * dpr > 2.8e6) dpr = Math.sqrt(2.8e6 / (w * h));
+  // Record the unthrottled resolution before rounding the adaptive canvas dimensions.
+  const nativeHeight = Math.round(h * dpr);
   dpr *= QS;
-  for (const c of [cv, near, refl]) {
+  for (const c of [cv, near]) {
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
   }
@@ -73,17 +74,18 @@ function resize() {
   oy = (VH - VH0) * 0.5;
   if (STY.pix) {
     dpr = (VH * STY.pix) / h;
-    for (const c of [cv, near, refl]) {
+    for (const c of [cv, near]) {
       c.width = Math.round(w * dpr);
       c.height = Math.round(h * dpr);
     }
     cv.style.imageRendering = 'pixelated';
   }
-  for (const c of [refl, wcv, nearR]) {
+  for (const c of [refl, wcv]) {
     c.width = Math.ceil(cv.width * RS);
     c.height = Math.ceil(cv.height * RS);
   }
   k = cv.height / VH;
+  nativeK = STY.pix ? k : nativeHeight / VH;
 }
 function cabinZoom() {
   return Math.min(1.85, (VW - 96) / 242);
@@ -108,22 +110,29 @@ const toPxY = y => (seaLens ? seaLens.y + y * seaLens.scale : (oy + fy + (y - fy
    lighthouse) is painted once into an offscreen canvas and stamped every frame. Colors follow the
    time of day in small steps (PV), and only a few stale sprites are refreshed per frame, so there is
    never a hitch. Everything that moves is still drawn live on top. */
+// Only the parallax layers between the back mesas and the birds also appear in the water.
+let mirrorScenery = false;
 const SPC = new Map();
 let spBudget = 0,
   PV = 0,
   LIQ = 0;
 const PSC = new Map();
-function cached(c, id, ver, x0, y0, w, h, paint, store = SPC, cap = 160) {
-  const m = c.getTransform(),
-    // Keep scenery at sailing resolution while the lens moves. The boat has its own high-resolution art.
-    q = Math.hypot(m.a, m.b) * (seaLens ? k / seaLens.scale : 1);
+function cached(c, id, ver, x0, y0, w, h, paint, store = SPC, cap = 160, refresh = true) {
+  const m = c.getTransform();
+  // A change of output resolution must not rebuild the whole town. Keep the sea sprites
+  // at their original density and let drawImage resample them for the lens and mirror.
+  const sea = (scene === 'sea' || seaLens) && (c === nc || c === rc || c === ctx);
+  const density = sea ? nativeK / (seaLens?.scale ?? k) : 1;
+  const q = (Math.hypot(m.a, m.b) * density) / (c === rc ? RS : 1);
   if (!q) return;
   const key = id + '@' + q.toFixed(4);
   let e = store.get(key);
-  if (!e || (e.ver !== ver && spBudget > 0)) {
+  if (!e || (refresh && e.ver !== ver && spBudget > 0)) {
     if (!e) {
       if (spBudget <= -8) {
         paint(c);
+        // On a cold start there is no sprite to copy yet.
+        if (mirrorScenery && c === ctx) paint(rc);
         return;
       }
       e = { cv: document.createElement('canvas'), ver: null };
@@ -158,5 +167,7 @@ function cached(c, id, ver, x0, y0, w, h, paint, store = SPC, cap = 160) {
     dx += (Math.round(X) - X) / m.a;
     dy += (Math.round(Y) - Y) / m.d;
   } // land on whole pixels: a 1:1 copy, no blur
-  c.drawImage(e.cv, 0, 0, e.pw, e.ph, dx, dy, e.pw / q, e.ph / q);
+  c.drawImage(e.cv, dx, dy, e.pw / q, e.ph / q);
+  // Stamp the very same animation pose without a second traversal or a second cache.
+  if (mirrorScenery && c === ctx) rc.drawImage(e.cv, dx, dy, e.pw / q, e.ph / q);
 }
