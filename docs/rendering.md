@@ -120,3 +120,11 @@ release. Distinguish Chromium simulation from handset evidence. Keep the preview
 `visual:` save, settings and audio keys when publishing under `main/visual/`.
 Check cache versions for scripts and the lab loader. Verify the live build and
 ensure the root game is unchanged.
+
+For A0 use [the comparison protocol](design/visual-qa.md). Record the cost of
+the actual in-game representation separately from offline export time. Count
+RGBA bytes for decoded variants and caches even when the download is small.
+Compare the normal voyage with `MODES=main node tests/tools/harbor-profile.js`
+and repeat with `ADAPTIVE=1`. Target 60 fps on mid-range phones and stable
+30 fps on lower-end phones. These are goals. A single run is a baseline only.
+Use matched alternating runs before drawing conclusions.

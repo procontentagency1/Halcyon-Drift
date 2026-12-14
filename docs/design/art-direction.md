@@ -32,7 +32,8 @@ phase silhouette and let passing clouds cross in front of the moon.
 
 ## P2.3 reference guide
 
-The owner supplied several studies. Use the following order when they differ.
+The owner reconfirmed the 1600×900 leafy harbor on 14 December 2026.
+This is the primary goal for the whole game. Use the following order when studies differ.
 
 1. **Leafy harbor at noon** is the primary architecture, light, composition and
    character reference. Identify it by the large branch across the upper left,
@@ -65,3 +66,22 @@ around windows. Preserve distant cloud drift, birds and occasional night meteors
 Use selected illustrations only where they help at play size. Keep the workshop
 bench and tools even though the reference shows a map and books. A glazed roof
 does not move the greenhouse or change what the galley does.
+
+Use colored lines that soften on lit edges and deepen at joints. Let the bed,
+curtain and lamp read as separate shapes before adding grain. Keep structural
+lines aligned and foliage asymmetric. Test the [architecture sheet](architecture-kit.md)
+against the [phone crop](visual-qa.md) before spreading any treatment to shore.
+
+## Reading the primary study
+
+At 1600×900 the hull spans roughly x 335–1168, with its waterline near y 688.
+Use these as composition checks in the E lab trial only. The central ladder
+divides four bays. Trace the continuous teal floor band across the boat. Let
+the sky, cumulus and hillside recede behind sharper timber and pale masonry.
+Keep the foreground branch tied to the harbor so it does not travel with the
+boat. Break the reflected amber lamps into narrow ripples.
+
+The first [window study](architecture-kit.md) takes its cue from the broad
+rectangular opening under the left gable, with a tied ivory curtain at left,
+a warm hanging lamp over a pink bed to the right and flowers below the sill.
+Preserve a glimpse of the room behind the glass even in daylight.

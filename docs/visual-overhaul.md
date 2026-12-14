@@ -113,7 +113,7 @@ unchanged. Desktop Chromium coverage does not replace the Android crossing check
 
 ## P2.3 Coastal architecture
 
-**Planned on 14 December 2026. Start at A.** Keep the working P2.2D boat,
+**Planned on 14 December 2026. Start at A0.** Keep the working P2.2D boat,
 voyage logic and Canvas 2D renderer. The aim is to make the Kettle and Lantern
 Harbor feel built by the same community. Follow the [reference guide](design/art-direction.md#p23-reference-guide).
 Use [the live lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&build=P22D1)
@@ -122,6 +122,8 @@ Original in the lab switches renderers and cannot substitute for that baseline.
 
 | Step | Deliverable | Pass condition |
 | --- | --- | --- |
+| A0 · Window study | Compare [three treatments](design/asset-pipeline.md) of one cabin window against P2.2D. | Complete the [scorecard](design/visual-qa.md) at matched scale. Document remaining device checks. No production tool change yet. |
+| A1 · Reference sheet | Populate the [architecture kit](design/architecture-kit.md) from the selected study. | Show the working scale, light direction, player, door, eave and interchangeable inserts. |
 | A · Materials | Capture the restored boat and normal voyage. Trial shared plaster, timber, roof, glass and lamp colors on the cabin in the lab. | At identical zoom the eave, recess and window frame read separately on a phone. Record the chosen colors and light direction. |
 | B · Wren's cabin | Prototype the [layered window](design/asset-library.md#p23-window-template) on the upper left. Show a bed, curtain and warm lamp behind glass. | Compare the whole scene and a matched crop at noon, dusk and night. Show the owner the playable result before scaling up. Confirm entry, sleep, exit, door paint and roof variants. |
 | C · Other rooms | Apply the accepted pieces to the galley, greenhouse, workshop and extensions. | Distinguish functions without labels. Verify six beds, swapped rooms, repairs, clutter, alternate colors, cutaways and reload. |

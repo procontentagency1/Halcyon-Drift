@@ -522,3 +522,9 @@ or secrets: the repository is public.
 ### Painted art workflow
 
 Use [art direction](docs/design/art-direction.md), [asset library](docs/design/asset-library.md) and [rendering](docs/rendering.md) before visual edits. Compare matched captures with node tests/tools/visual.js LABEL. Keep local WebP files in art/ alongside index.html and retain the fallback. lab/harbor.html uses production painters with no game boot. Run tests 26, 34, 38 and 39 for kit changes. Check new coastline anchors with 40 and tests/tools/coasts.js. The screenshots in tests/out stay local.
+
+For P2.3 use the [asset workflow](docs/design/asset-pipeline.md) and
+[review checklist](docs/design/visual-qa.md). Capture before editing.
+Keep experimental tools outside the site. Record source revisions and licenses.
+Reuse the window insert and existing cache. Show matched gameplay at B and
+wait for Ardy’s review before C. Keep preview publication at F.

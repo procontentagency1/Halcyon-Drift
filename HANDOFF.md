@@ -101,8 +101,10 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**Start [P2.3A](docs/visual-overhaul.md#p23-coastal-architecture) on `visual-overhaul`.**
-P2.2D is playable. P2.3 is planned only. This section supersedes the next steps
+**Start [P2.3A0](docs/visual-overhaul.md#p23-coastal-architecture) on `visual-overhaul`.**
+P2.2D is playable. Preparation is complete. No window candidate has been selected.
+Read the [offline workflow](docs/design/asset-pipeline.md), [kit](docs/design/architecture-kit.md)
+and [review checklist](docs/design/visual-qa.md). This section supersedes the next steps
 in the dated checkpoints below. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)
 before opening the lab. The built-in image is older. Compare against `5c38146`
 on this branch. The deployed copy lives under `main/visual/` at `c5b8436` with
@@ -112,8 +114,9 @@ isolated storage. Work in the branch root, keeping production 0.7.4 intact.
 
 > Bismillah. Continue Halcyon Drift on visual-overhaul. Reply in Indonesian.
 > Read AGENTS.md, this handoff and the P2.3 plan. Use the attached leafy harbor
-> reference and the reference guide. Start with matched P2.2D captures and P2.3A,
-> then test Grandpa Wren's cabin in P2.3B. Show the actual phone comparison before
+> reference (1600×900, upper-left branch and red star flag). Start with the A0
+> rectangular bedroom window comparison against P2.2D. Then A1, A and B.
+> Show Wren's cabin at phone size and identify emulated captures before
 > extending the design. Keep saves, interactions and mobile performance intact.
 > Update the handoff, test, commit and push each completed checkpoint. Leave
 > preview deployment to F. Keep P3, UI and Festivals separate.
@@ -308,4 +311,13 @@ Published the isolated preview under /visual/ in 70405d7. The complete suite pas
 and sailing in rain on GitHub Pages. The 844 × 390 close view exposed clipping
 above the main near-layer crop. Include the full top in the optional lab view.
 Production remains 0.7.4. Physical Android testing, including the three-minute
-crossing and memory profile, remains open. The subsequent P2.3 decision below revises the order.
+crossing and memory profile, remains open. The subsequent P2.3 decision above revises the order.
+
+### P2.3 preparation · 14 December 2026
+
+The P2.2D renderer is unchanged at dd45abb relative to 5c38146. Captured nine
+voyage and six clean lab views locally, DPR 1. The built-in reference is older.
+Reattach the leafy harbor in a new chat. Vex exported its upstream hand-drawn
+sample outside the project. This does not assess a game asset. Recreate evidence
+with the [verification guide](docs/rendering.md#p23-verification) as needed.
+Keep Android timing, memory, cold start and crossing checks open.

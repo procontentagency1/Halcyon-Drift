@@ -587,3 +587,8 @@ as the primary visual direction. Insert [P2.3](../visual-overhaul.md#p23-coastal
 between the deployed P2.2D preview and P3. Prove the materials and Wren's window
 first. Preserve room functions, lunar phases and the existing renderer. A closer
 camera is a lab experiment. Production framing remains unchanged pending comparison.
+
+14 December 2026 · Prepare a bounded [window comparison](asset-pipeline.md)
+and [architecture sheet](architecture-kit.md) before shared material changes.
+Keep Canvas 2D and existing interactions. Vex remains an offline candidate.
+Choose by evidence at play size and review Wren’s cabin with Ardy before reuse.

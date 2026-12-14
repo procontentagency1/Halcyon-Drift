@@ -26,7 +26,7 @@ gangway and choose **Board the Kettle**.
 
 ## Run it
 
-No build step and no runtime dependencies. Canvas combines procedural scenes and local WebP artwork in `art/`. Web Audio generates sound. Add `?paint=0` to compare procedural scenery. See the [visual plan](docs/visual-overhaul.md).
+No build step and no runtime dependencies. Canvas combines procedural scenes and local WebP artwork in `art/`. Web Audio generates sound. Add `?paint=0` to compare procedural scenery. See the [visual plan](docs/visual-overhaul.md) and [optional art workflow](docs/design/asset-pipeline.md). Playing requires no art tools.
 
 - **Quickest:** double-click `index.html`. It runs straight from disk.
 - **Local server** (optional): `npm run serve`, then open http://localhost:8080.

@@ -126,7 +126,8 @@ inside the existing hull cache. Preserve the underwater cutaways and ladder.
 
 Start in `js/11e-kettle.js` at `coastalRoom`, `coastalFrame`, `cabinWindow`
 and `brassDoor`. Keep the bay, ladder clearance, threshold at +25 and cutaway
-transition aligned. Use a saved canvas state and clip the interior to the arch.
+transition aligned. Use a saved canvas state and clip to the selected aperture.
+The P2.2D arch is the control. Use the [wider rectangular study](architecture-kit.md) for A0.
 Paint back to front in the existing static boat cache.
 
 1. Recess shadow and rear wall.
