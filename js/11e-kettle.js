@@ -1725,15 +1725,106 @@ function createKettle() {
     rect(-37, -19, 42, 6, trim, 1, 0.8);
     windowBox(g, -16, -16, 47, night);
   }
+  // Reuse the six real beds, in the same order as the interior. Mount each
+  // miniature behind the glass so the sill never obscures a door or a ladder.
+  function greenhouseWindow() {
+    rect(-38, -57, 48, 46, '#51342552', 6);
+    rect(-40, -60, 48, 45, trim, 5, 1.1);
+    rect(-38, -58, 44, 41, gradient(-58, -17, night ? '#345062' : '#355b58', night ? '#fcd585' : '#c0d9b1'), 4, 1);
+    for (const y of [-39, -19]) {
+      rect(-38, y, 44, 3, timber, 0.7, 0.7);
+      stroke(S.leg.rest.coil ? '#97e1e9' : '#f4c58a', 1, -37, y + 0.5, 5, y + 0.5);
+    }
+    beds.forEach(({ x, y }, i) => {
+      g.save();
+      g.translate(-16 + (x + 9) * 0.78, y < -30 ? -42 : -22);
+      g.scale(0.78, 0.78);
+      path([-7, 0, 7, 0, 5, 4, -5, 4], '#bd683d', 0.75);
+      drawPlot(g, S.gd.pots[i], 0, 0);
+      g.restore();
+    });
+    for (const x of [-23, -9]) {
+      rect(x - 1, -58, 2, 40, trim, 0.5, 0.5);
+      stroke('#e8e4ae', 0.45, x - 0.6, -57, x - 0.6, -20);
+    }
+    for (const x of [-36, -22, -8]) {
+      path([x, -29, x + 10, -53, x + 12, -53, x + 3, -29], '#fffcde32');
+      stroke('#f8f7d8aa', 0.7, x, -41, x + 6, -55);
+    }
+    path([-41, -57, -36, -64, 4, -64, 9, -57], gradient(-64, -57, '#517b70', '#b8d6ba'), 0.9);
+    for (let i = 0; i <= 3; i++) stroke(trim, 1, -36 + 13.3 * i, -64, -41 + 16.6 * i, -57);
+    rect(-41, -58, 50, 2, trim, 0.5, 0.7);
+    rect(-41, -17, 50, 3, timber, 1, 0.75);
+    stroke('#ffe0a6', 0.8, -40, -16, 8, -16);
+  }
+  function workshopWindow(s) {
+    rect(-38, -56, 48, 45, '#50362666', 6);
+    rect(-40, -59, 48, 44, timber, 6, 1);
+    rect(-38, -57, 44, 40, gradient(-57, -17, '#244c46', trim, '#57876a'), 5, 1);
+    stroke('#f3c784', 0.7, -35, -18, 3, -18);
+    g.save();
+    g.translate(-16, -37);
+    oval(1, 2, 17, 17, '#25363785');
+    for (let i = 0; i < 12; i++) {
+      rect(-2.6, -17, 5.2, 5, gold, 0.7, 0.7);
+      g.rotate(PI / 6);
+    }
+    oval(0, 0, 14, 14, gradient(-14, 14, '#fff2b6', '#d99842', '#b16330'), 1);
+    oval(0, 0, 11, 11, night ? '#f4af57' : '#284f4d', 0.9);
+    for (let i = 0; i < 4; i++) {
+      stroke('#704828', 2.6, 0, -11, 0, 11);
+      stroke('#eab359', 1.5, 0, -11, 0, 11);
+      g.rotate(PI / 4);
+    }
+    oval(0, 0, 6, 6, gold, 0.8);
+    oval(0, 0, 4.5, 4.5, night ? '#fff4a2' : '#ffeabd', 0.6);
+    g.restore();
+    details(s, false);
+  }
+  function extensionWindow(type) {
+    if (type === 0) {
+      // A sheltered fishing porch with a low rail and a rod.
+      rect(-39, -61, 45, 46, gradient(-61, -15, '#335053', '#869d8a', '#d3b67d'), 3, 1);
+      for (let x = -36; x < 6; x += 8) rect(x, -30, 2, 16, timber, 1, 0.5);
+      rect(-40, -31, 48, 3, accent, 1, 0.9);
+      stroke('#57372a', 1.7, -35, -17, -8, -55);
+      stroke('#f3deab', 0.6, -8, -55, -5, -35);
+      oval(-5, -36, 1.5, 2, red, 0.5);
+      plant(-12, -14);
+    } else if (type === 3) {
+      path([-36, -17, -36, -45, -17, -59, 3, -45, 3, -17], '#c8905d', 1);
+      stroke('#673b2a', 5, -39, -44, -17, -60, 6, -44);
+      stroke(red, 3, -39, -44, -17, -60, 6, -44);
+      rect(-29, -43, 24, 27, '#57382c', 10, 0.85);
+      oval(-17, -19, 14, 4, red, 0.8);
+      oval(-17, -21, 10, 2.5, white);
+      emblem(3, -17, -50);
+    } else {
+      pane(-36, -54, 40, 32, 7);
+      for (const x of [-37, 0]) rect(x, -56, 5, 36, '#8c6876', 1, 0.65);
+      windowBox(g, -16, -16, 46, night);
+    }
+  }
+  function roomSign(type) {
+    for (const x of [25, 36]) stroke('#744331', 0.85, x, -72, x, -65);
+    rect(21, -65, 21, 12, '#4b372e55', 2);
+    rect(20, -67, 21, 12, gradient(-67, -55, '#fff1cc', '#e9bf82'), 2, 0.85);
+    emblem(type, 30.5, -61);
+  }
   function coastalRoom(s) {
     const cabin = s.type === 4,
-      locked = !cabin && !S.leg.rest.upper;
+      galley = s.type === 1,
+      locked = galley && !S.leg.rest.upper;
     coastalInk = '#583b29';
-    coastalFrame(cabin);
+    coastalFrame(!galley);
     if (cabin) cabinWindow(s);
-    else galleyWindow(locked);
+    else if (galley) galleyWindow(locked);
+    else if (s.type === 2) greenhouseWindow();
+    else if (s.type === 6) workshopWindow(s);
+    else extensionWindow(s.type);
+    if (!cabin && !galley && s.type !== 0) roomSign(s.type);
     brassDoor(25, cabin && window.harborStudy?.seaGlass);
-    if (!cabin) {
+    if (galley) {
       if (locked) details(s, false);
       else {
         kitchenCopper();
@@ -1796,7 +1887,7 @@ function createKettle() {
     }
   }
   function paintedWall(s) {
-    if ((s.type === 1 || s.type === 4) && window.harborStudy?.canopy !== 'p2') return coastalRoom(s);
+    if (window.harborStudy?.canopy !== 'p2') return coastalRoom(s);
     const locked = s.type === 1 && !S.leg.rest.upper;
     // Fit by width, preserving round portholes. Frame the remaining space
     // with structural timber. Never stretch the painting to floor height.
@@ -1831,7 +1922,84 @@ function createKettle() {
       if (!locked) glow(-10, -45, 31, '#ffba4644');
     }
   }
+  // Both hull upgrades add 96 units. Fixed margins and a 24-unit pitch keep
+  // every fitting round, including when only one end has been extended.
+  function coastalHull() {
+    const stripe = model.color ? red : '#b8523c',
+      rim = model.color ? trim : '#33756e';
+    const ports = (right - left - 144) / 24 + 1;
+    g.save();
+    g.beginPath();
+    g.moveTo(left, -27);
+    g.lineTo(right - 48, -27);
+    g.quadraticCurveTo(right - 20, -28, right, -36);
+    g.bezierCurveTo(right - 7, -16, right - 23, 6, right - 44, 7);
+    g.lineTo(left + 22, 7);
+    g.quadraticCurveTo(left + 2, 7, left, -27);
+    g.closePath();
+    paint(gradient(-28, 7, '#895137', '#d59c62', '#ffebbe', '#f0ce98', '#96643e'), 1.5, '#593c32');
+    g.clip();
+    drawHarborMaterial(
+      g,
+      'planks',
+      { x: left, y: -24, w: right - left, h: 30 },
+      { seed: 390, wear: 0.32, tint: '#f7dfb5', palette: palette(750) }
+    );
+    rect(left, -27, right - left, 10, gradient(-27, -17, '#62331cb3', '#66321c00'));
+    rect(left, -3, right - left, 10, gradient(-3, 7, '#38777700', '#195663aa'));
+    for (const [y, w, col] of [
+      [-16, 7, '#713a2c'],
+      [-16, 5.8, stripe],
+      [-18.4, 0.8, '#ffae7d'],
+      [4, 4, rim]
+    ]) {
+      g.beginPath();
+      g.moveTo(left, y);
+      g.lineTo(right - 53, y);
+      g.quadraticCurveTo(right - 21, y, right, y - 12);
+      paint(null, w, col);
+    }
+    wornTimber(left, -20, right - left, 7, false, 85);
+    for (const x of [left + 11, right - 34]) {
+      path([x - 7, -24, x + 8, -24, x + 3, 8, x - 4, 8], '#63412429');
+    }
+    if (night) rect(left, -36, right - left, 45, '#202a5366');
+    for (let i = 0; i < ports; i++) {
+      const x = left + 72 + 24 * i;
+      oval(x + 0.8, -15, 5.9, 5.9, '#67351875');
+      oval(x, -16, 5.6, 5.6, gradient(-22, -10, '#fff2ba', '#d79542', '#ffc774'), 0.85);
+      oval(x, -16, 4, 4, gradient(-20, -12, night ? '#e88135' : '#1d4042', night ? '#fff6ad' : '#508a84'), 0.7);
+      oval(x - 1.5, -17.5, 1, 0.85, '#fff6c6ca');
+      if (night) glow(x, -16, 10, '#ffb45788');
+    }
+    g.restore();
+    for (const [y, w, col] of [
+      [-27, 6, '#58392d'],
+      [-27, 4.3, '#b07844'],
+      [-28, 1.5, '#ffe2a0']
+    ]) {
+      g.beginPath();
+      g.moveTo(left, y);
+      g.lineTo(right - 48, y);
+      g.quadraticCurveTo(right - 20, y - 1, right, y - 9);
+      paint(null, w, col);
+    }
+    for (const x of [left + 40, right - 40]) {
+      g.save();
+      g.translate(x, -16);
+      oval(1, 1, 9, 9, '#53352677');
+      oval(0, 0, 8.5, 8.5, gradient(-8, 8, '#fff2c8', '#d3b585'), 0.9);
+      for (let i = 0; i < 4; i++) {
+        path([-2, -8, 2, -8, 1.2, -3, -1.2, -3], stripe, 0.35);
+        g.rotate(PI / 2);
+      }
+      oval(0, 0, 3.8, 3.8, '#794535', 0.9);
+      stroke('#654636', 1, -4, -8, 0, -12, 4, -8);
+      g.restore();
+    }
+  }
   function paintedHull() {
+    if (window.harborStudy?.canopy !== 'p2') return coastalHull();
     // Retain both ends at native size. Each additional bay gets three
     // complete portholes, with joins between windows.
     const bays = Math.round((right - left - 336) / 96);

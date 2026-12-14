@@ -102,7 +102,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 ## What comes next
 
 Continue [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
-A and B are complete. C covers the first two facades so far. Compare against 4042224.
+A through C are implemented. Next is D, the voyage and release checks. Compare against 4042224.
 The P2 lab and its built-in reference predate this decision. Load the coastal reference locally.
 Keep P3 and festival work separate.
 
@@ -277,3 +277,14 @@ the harbor closer to the coastal study. Tests 00, 34, 38 and 41–43 passed (96 
 Continue with the greenhouse and workshop, then the remaining above-water types and
 hull trim. Check the expanded layout and roof variants before D. The current lab
 comparison switches room art only. Phone hardware review and deployment remain open.
+
+### P2.2C · lower rooms and hull · 14 December 2026
+
+The seven above-water types now share the same coastal frame. Build still owns
+placement, repair and access. The lab garden selector changes fixture data only.
+Inspect the 9, 13 and 17-port hulls and six planting positions with test 43.
+The room swap comparison allows sub-unit mean channel variation on translated
+gradients. Fixed-position changes are checked pixel for pixel. Tests 00, 28,
+32–35, 38 and 41–43 passed (181 checks). Inspected three matched viewport sizes,
+repair, nighttime and expanded views. Before publishing /visual/, complete D
+including the full suite, voyage checks and verification of the deployed build.

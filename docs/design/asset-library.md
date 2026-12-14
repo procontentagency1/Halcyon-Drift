@@ -106,3 +106,18 @@ P2.2C uses `coastalRoom` for types 4 and 1. The cabin arch and the galley sash s
 is the default. Only the lab can select sea-green paint. Keep the accent stripe
 behind the door. The cabin uses the existing flower box. The clock is decorative.
 The new gable belongs to the standard cabin roof. Keep alternate roof choices.
+
+### Lower deck and hull
+
+For the illustrated above-water rooms, keep the door, bracket, color trim and bevels
+in `coastalRoom`. Select the insert by room type. The greenhouse uses `drawPlot`
+on each existing bed at reduced scale, behind three panes. The workshop uses a
+brass gear and a hammer sign. The fishing porch, pet berth and bedroom share the
+same frame with a rail, shelter or curtained window. Keep the clutter and repair
+layers tied to actual progress. Lab crops are fixture data only.
+
+`coastalHull` follows the current left and right deck bounds. Both end margins
+are 72 units to the first and last port centers. The pitch is 24 units, so a
+96-unit extension adds four ports. The two rings sit 40 units from each end.
+The P2 comparison still uses the three-port painted inserts. Keep both paths
+inside the existing hull cache. Preserve the underwater cutaways and ladder.

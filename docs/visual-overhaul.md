@@ -58,7 +58,7 @@ Next review the boat at phone scale before the P3 harbor facades. Leave the game
 
 ## P2.2 Coastal Kettle
 
-**A and B complete, C in progress on visual-overhaul · 14 December 2026.** P2 at `4042224` already swaps whole painted facades.
+**A through C implemented on visual-overhaul · 14 December 2026.** P2 at `4042224` already swaps whole painted facades.
 The next test is whether a contributor can change one part without repainting its neighbors.
 Player customization menus, new room rules and save fields are outside this pass.
 
@@ -78,17 +78,27 @@ P4–P11 in the table above. Leave HUD redesign and fine decoration until then.
 
 ### Inspect the pilot locally
 
-Open `index.html?lab=1` on this branch. In Layers choose Upper rooms → Previous P2, then
+Open `index.html?lab=1` on this branch. In Layers choose Boat style → Previous P2, then
 Coral stripes at the same zoom. Switch to Sage stripes to isolate the canopy.
 Choose Under repair to inspect the boards. Night toggles the lamps. The closer view
 and floor guides are optional. Turn them off to compare at P2 scale. Original switches
-the entire renderer, so use Previous P2 to compare only the two upper facades. Play uses coral.
+the entire renderer, so use Previous P2 to compare the boat artwork. Play uses coral.
 These choices are local to the lab and never enter a voyage save.
 
 ### Inspect the upper pair
 
-Use Layers → Upper rooms → Coral stripes. Toggle Sea-green cabin door at a fixed
+Use Layers → Boat style → Coral stripes. Toggle Sea-green cabin door at a fixed
 zoom. The cabin's porthole, handle, threshold, flowers and the neighboring kitchen
 must stay in place. The door defaults to warm timber in Play. Previous P2 restores
-both old panels and their roof treatments. Compare sky and water against the
+the P2 panels, roof treatments and hull. Compare sky and water against the
 P2.2B build at 956c9b6 because room controls do not change the environment.
+
+### Inspect the lower deck and hull
+
+In Layers → Greenhouse switch between Spring harvest, Empty and Wilted. The lab
+starts with example crops. Play shows the actual six beds, including the wilted
+starter garden. Check the lamp and the leaf or hammer sign at normal zoom.
+Choose Under repair for the repair boards and patches. Expanded shows both
+extensions, the longer hull and three submerged rooms. In Play, try a valid
+same-level swap in Build, reload and check the plant and crafting actions.
+Use the same time, camera and orientation for comparisons with 9c81080.

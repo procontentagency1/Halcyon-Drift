@@ -85,3 +85,18 @@ per run. Both medians were 16.7 ms throughout. P95 ranged from 33.3 to 33.4 ms i
 and was 33.4 ms in C. Above 33.5 ms, B had two intervals and C had one of 180.
 No idle hull rebuilds. This small sample cannot establish a speedup. Android,
 adaptive quality and real voyages remain separate checks for D.
+
+### Lower rooms and hull · 14 December 2026
+
+The frame, glass, crops, gear, signs and hull use the existing cache. No extra images
+or offscreen surfaces. All 25 budget checks passed. Whole boat 1,058, climbing 1,223,
+room 1,161, rainy harbor 1,191 and sea 1,256 calls per frame.
+
+Compared 9c81080 with this build in the Chromium lab at 844 × 390, DPR 2 and fixed
+QS 1, alternating three pairs with eight warmup frames and 60 measured intervals.
+The first set was noisy. Baseline medians ranged from 33.2 to 50.0 ms, new medians
+from 16.7 to 66.6 ms. Intervals over 33.5 ms were 51/180 and 47/180 respectively.
+A second set under the same conditions gave baseline medians of 16.7, 33.2 and
+16.7 ms and new medians of 16.7 ms each. All six repeat p95 values were 33.4 ms.
+Slow intervals were 5/180 and 2/180. Neither set showed idle rebuilds. This variance
+does not support a speedup claim or an Android FPS estimate. Profile on hardware in D.
