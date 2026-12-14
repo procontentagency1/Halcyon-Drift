@@ -105,3 +105,5 @@ Open [Harbor Workshop](lab/harbor.html) to preview seven facades with the game p
 ### Daylight Visual Lab
 
 [See Lantern Harbor at noon](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&scenery). On the visual branch use index.html?lab=1. The lab starts with a restored boat and does not write a voyage. Compare the previous preview and new scenery, or open the reference study. Use Layers to inspect the parallax and measure actual frame intervals on your device.
+
+In the [Kettle study](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1), open Layers to compare three repair and expansion states. Select [Night](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&night=1) for lanterns and shooting stars. Tap Clean, then tap anywhere to bring back the controls.

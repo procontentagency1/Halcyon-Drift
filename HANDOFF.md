@@ -240,3 +240,7 @@ The visual branch adds ?lab=1. It uses a fresh in-memory scene with the game ren
 ### P1 · 14 December 2026
 
 Use ?lab=1&scenery for the distance alone. The clear daytime sailing renderer fades back to the previous coast 430–730 units from Lantern Harbor and towards dusk. The four independently moving groups cover the first six depth roles. Tests 00, 34 and 38 through 41 passed (100 checks) plus 25 performance checks. See docs/rendering.md for the stress regression. Inspect Android frame time, portrait and the transition band before broadening the rollout. P2 is the illustrated Kettle. The harbor facades and water still use the earlier art.
+
+### P2 · 14 December 2026
+
+The illustrated exterior now follows room purpose, includes an unrepaired galley and uses fixed hull ends with repeatable port inserts. The lab offers three states through Layers plus a Night switch. At rest the sky drifts independently of sailing. Both lab and game run bird and shooting-star motion. Use tests/42-kettle-art.test.js for aspect ratios, room swaps and idle cache reuse. Check the preview on a real handset before release. Static paintings should remain muted and broad. Preserve crop ratios and fill the rest with code-drawn structure. P3 is still open.

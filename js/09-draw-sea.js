@@ -193,7 +193,6 @@ function renderSea(P) {
   drawSky(c, P);
   view(c);
   if (daylight < 1) {
-    drawShooting(c, P);
     drawClouds(c, P, false);
     drawMoon(c, P);
     drawMesas(c, P, true);
@@ -225,6 +224,7 @@ function renderSea(P) {
     mirrorScenery = false;
   }
   if (zoomT < 0.5 && S.ev?.id === 'rainbow') drawSurprise(c);
+  drawShooting(c, P);
   drawBirds(c, P);
   const wlPx = toPxY(WL);
   rc.setTransform(1, 0, 0, -1, 0, 2 * wlPx * RS);
@@ -491,10 +491,9 @@ function glowSprite() {
   x.fillRect(0, 0, 32, 32);
   return (GLOW = g);
 }
-function updateFX(dt) {
-  const P = palette(S.time),
-    sea = scene !== 'dive',
-    rnd = Math.random;
+// Shared by the voyage and the read-only composition lab.
+function updateSkyLife(dt, P, sea) {
+  const rnd = Math.random;
   // birds (day & dusk)
   FX.bt -= dt;
   if (FX.bt <= 0 && sea && P.li < 0.55 && FX.birds.length < MO(3, 1)) {
@@ -510,7 +509,7 @@ function updateFX(dt) {
       });
     FX.birds.push({
       x: dir > 0 ? -40 : VW + 40,
-      y: 46 + rnd() * 96,
+      y: 43 + rnd() * 56,
       dir,
       sp: 22 + rnd() * 16,
       s: 0.8 + rnd() * 0.5,
@@ -525,13 +524,13 @@ function updateFX(dt) {
   // shooting stars (night)
   FX.st -= dt;
   if (FX.st <= 0 && sea && P.li > 0.55) {
-    FX.st = 6 + rnd() * 14;
+    FX.st = MO(6, 18) + rnd() * 14;
     const dir = rnd() < 0.5 ? 1 : -1;
     FX.shoot.push({
       x: VW * (0.2 + rnd() * 0.6),
       y: 14 + rnd() * 70,
       vx: dir * (170 + rnd() * 90),
-      vy: 55 + rnd() * 35,
+      vy: 65 + rnd() * 35,
       t: 0
     });
   }
@@ -541,6 +540,12 @@ function updateFX(dt) {
     q.y += q.vy * dt;
   }
   FX.shoot = FX.shoot.filter(q => q.t < 0.9);
+}
+function updateFX(dt) {
+  const P = palette(S.time),
+    sea = scene !== 'dive',
+    rnd = Math.random;
+  updateSkyLife(dt, P, sea);
   // fish jumping
   FX.jt -= dt;
   const atSurface = scene === 'sea' || scene === 'aboard';
@@ -660,7 +665,7 @@ function drawShooting(c, P) {
 function drawBirds(c, P) {
   if (!FX.birds.length) return;
   c.strokeStyle = rgba(mixc(P.md, P.st, 0.35), 0.85);
-  c.lineWidth = 1.2;
+  c.lineWidth = 2;
   c.lineCap = 'round';
   c.lineJoin = 'round';
   for (const b of FX.birds)
@@ -669,12 +674,19 @@ function drawBirds(c, P) {
         y = b.y + m.dy * b.s,
         glide = Math.sin(T * 0.8 + m.ph) > -0.2 ? 1 : 0.25,
         f = (Math.sin(T * 9 + m.ph) * 2.6 * glide + 1) * b.s,
-        w = 4.4 * b.s;
+        w = 5.4 * b.s;
       c.beginPath();
       c.moveTo(x - w, y - f);
       c.quadraticCurveTo(x - w * 0.45, y - f * 0.2 - 0.6, x, y);
       c.quadraticCurveTo(x + w * 0.45, y - f * 0.2 - 0.6, x + w, y - f);
       c.stroke();
+      if (P.li < 0.45) {
+        c.save();
+        c.strokeStyle = '#fff5dc';
+        c.lineWidth = 1.15 * b.s;
+        c.stroke();
+        c.restore();
+      }
     }
 }
 function drawJumps(c, P) {

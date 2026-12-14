@@ -1244,7 +1244,10 @@ function drawHarborDistance(c, weight, P) {
   const lift = Math.max(0, oy, m.d < 0 ? m.f / -m.d - 2 * HZ : m.f / m.d);
   const lab = window.harborStudy;
   function layer(img, rate, w, height, alpha = 1) {
-    const dx = (VW - w) * (img === sky && oy > 0 ? 0.72 : 0.5) - travel * rate,
+    // Slow wind in world units. The reflection uses the same phase. The
+    // amplitude stays inside the sky bleed at rest, even on a narrow screen.
+    const wind = img === sky ? Math.sin(T * 0.045) * MO(23, 1.5) : 0;
+    const dx = (VW - w) * (img === sky && oy > 0 ? 0.72 : 0.5) - travel * rate + wind,
       y = HZ + 1 - height;
     const first = Math.floor((left - dx) / w),
       end = Math.ceil((right - dx) / w);
@@ -1266,7 +1269,7 @@ function drawHarborDistance(c, weight, P) {
     const cloud = cloudArt(P);
     if (cloud) {
       c.globalAlpha = weight * 0.76;
-      c.drawImage(cloud, VW * 0.19 - 151 - travel * 0.105 + Math.sin(T * 0.033) * MO(9, 0), HZ - 101, 282, 105);
+      c.drawImage(cloud, VW * 0.19 - 151 - travel * 0.105 + Math.sin(T * 0.062) * MO(39, 1), HZ - 101, 282, 105);
     }
   }
   if (lab?.ridges !== false) layer(ridges, 0.16, width * 1.17, 112, 0.74);

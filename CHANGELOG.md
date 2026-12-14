@@ -10,6 +10,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Restore the Kettle with painted rooms, a curved hull and a vine-covered roof. Each room keeps its facade when moved. Try the damaged galley, expanded hold and night crossing in the Visual Lab.
+- Wind moves the clouds while the boat is still. Gulls and shooting stars now visit the lab too.
 - Sail past a new painted sky, mountain ridges and hillside village in clear daylight at Lantern Harbor. Toggle Scenery to inspect the distance in the Visual Lab.
 
 - Open the daylight Visual Lab with ?lab=1 to inspect the restored Kettle and compare the composition with a concept or local reference.

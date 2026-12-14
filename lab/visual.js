@@ -25,7 +25,8 @@
   lab.id = 'lab';
   lab.innerHTML = `<img id="study" hidden alt="Daylight concept illustration"><div id="frameGuide" hidden></div>
   <output hidden></output>
-  <section hidden><b>Lantern Harbor · 12:30</b>
+  <section hidden><b>Lantern Harbor</b>
+  <label>Kettle <select id="boatStage"><option value="restored">Restored</option><option value="repair">Under repair</option><option value="expanded">Expanded</option></select></label>
   <label>Camera travel <input type="range" min="-360" max="360" value="0" id="travel"></label>
   <button id="center">Recenter</button>
   <label><input type="checkbox" id="guides"> 16:9 composition guides</label>
@@ -35,7 +36,7 @@
   <label><input type="checkbox" id="stats"> Performance</label>
   <label>Reference · concept study or local file<input id="localArt" type="file" accept="image/*"></label>
   <small>Clean view · tap anywhere to return</small></section>
-  <nav><button data-view="latest" aria-pressed="true">Latest</button><button id="scenery">Scenery</button><button data-view="original" title="Previous preview">Original</button><button data-view="reference">Reference</button><button id="inspect">Layers</button><button id="clean">Clean</button><a href="./">Play ↗</a></nav>`;
+  <nav><button data-view="latest" aria-pressed="true">Latest</button><button id="scenery">Scenery</button><button id="nightView">Night</button><button data-view="original" title="Previous preview">Original</button><button data-view="reference">Reference</button><button id="inspect">Layers</button><button id="clean">Clean</button><a href="./">Play ↗</a></nav>`;
   document.body.append(lab);
   const panel = lab.querySelector('section'),
     meter = lab.querySelector('output'),
@@ -65,7 +66,7 @@
     for (const b of lab.querySelectorAll('[data-view]'))
       b.setAttribute('aria-pressed', String(b.dataset.view === view));
     state.original = view === 'original';
-    $('#farLayers').hidden = view !== 'latest';
+    $('#farLayers').hidden = view !== 'latest' || S.time !== 750;
     concept.hidden = view !== 'reference';
     if (!concept.hidden && !concept.src) concept.src = 'lab/noon.webp';
     meter.hidden = !concept.hidden || !$('#stats').checked;
@@ -107,6 +108,39 @@
   Object.assign(S.leg, { tarp: 1, clutter: [], met: 1, planted: 1, watered: 1 });
   Object.assign(S.leg.rest, { upper: 1, engine: 1, hull: 1, mast: 1 });
   S.pip.fed = S.day;
+  function changeLight(night) {
+    S.time = night ? 1320 : 750;
+    $('#nightView').textContent = night ? 'Noon' : 'Night';
+    FX.birds.length = FX.shoot.length = 0;
+    FX.st = night ? 1.4 : 5;
+    FX.bt = 0.15;
+    $('#farLayers').hidden = night || state.original;
+  }
+  changeLight(new URLSearchParams(location.search).has('night'));
+  $('#nightView').onclick = () => {
+    if (!concept.hidden) choose('latest');
+    changeLight(S.time === 750);
+  };
+  $('#boatStage').onchange = e => {
+    const expanded = e.target.value === 'expanded',
+      repaired = e.target.value !== 'repair';
+    S.kettle = newKettle();
+    Object.assign(S.leg.rest, {
+      upper: +repaired,
+      engine: +repaired,
+      hull: +repaired,
+      mast: +repaired,
+      pump: +expanded,
+      secondBay: +expanded,
+      thirdBay: +expanded,
+      firstEnd: +expanded,
+      otherEnd: +expanded
+    });
+    if (expanded) Object.assign(S.kettle, { bow: 1, stern: 1, rooms: [4, 1, 2, 6, 0, 5, 8, 7, 10] });
+    kettle.sync();
+    scenery(false);
+    choose('latest');
+  };
   resize();
   genWorld();
   genPickups();
@@ -118,7 +152,9 @@
         x = S.boatX - camX;
       c.save();
       c.translate(x, WL);
-      c.scale(1.14, 1.14);
+      const factor = S.kettle.bow || innerWidth < innerHeight ? 1 : 1.14;
+      state.framing = factor;
+      c.scale(factor, factor);
       c.translate(-x, -WL);
       boat(...args);
       c.restore();
@@ -153,6 +189,7 @@
     lastTime = now;
     if (concept.hidden) {
       T += dt;
+      updateSkyLife(dt, palette(S.time), true);
       S.boatX = DOCKS[0].x + Number($('#travel').value);
       camX = S.boatX - VW * (innerWidth >= innerHeight ? 0.435 : 0.5);
       fx = S.boatX - camX - 28;

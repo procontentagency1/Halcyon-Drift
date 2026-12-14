@@ -168,6 +168,7 @@ tests/                browser tests (Playwright); run with `npm test`
   39-harbor-workshop  building previews and template export
   40-coasts           six route anchors, zoom, parallax and return trip
   41-daylight         daylight layers, camera reversal, scene comparison and save isolation
+  42-kettle-art       room crops, repairs, hull growth, cache reuse and sky motion
   tools/visual.js     matched harbor captures at three times and three viewport sizes
   tools/coasts.js     captures at the six home arc stops
   tools/midway.js     two orientations, desktop and small-phone preview captures

@@ -56,3 +56,18 @@ These are original generated illustrations guided by the owner's daylight exampl
 | lab/noon.webp | 1672 × 941 | 335,802 | P0 composition study only |
 
 The existing cumulus sheet supplies low moving clouds at 0.105. Paint large clouds into the sky and small buildings into the wooded hills to preserve their relative placement. The valley stays behind the ladder. Keep interactive signs and doors in the near layer. Do not add the composition study to the runtime art set.
+
+## Kettle exterior · P2
+
+The four original generated sheets use the daylight concept as art direction. They contain static paintings only. The timber above and below each wall, light, accents, smoke, damage, animated walker, fish and all playable cutaways remain separate. Do not put a full ship illustration on the camera.
+
+| File | Delivery pixels | Bytes | Master width | Panels |
+| --- | --- | ---: | ---: | --- |
+| kettle-rooms.webp | 840 × 840 | 147,566 | 1254 | Cabin, galley, greenhouse, workshop |
+| kettle-ends.webp | 780 × 780 | 131,736 | 1254 | Porch, pet corner, bedroom, boarded galley |
+| kettle-deck.webp | 1200 × 600 | 113,962 | 1774 | Hull ends and insert, gable, ladder, flag |
+| kettle-hold.webp | 1008 × 336 | 78,552 | 2171 | Aquarium, storage, sea bedroom |
+
+Store the crop as sheet index, x, y, width and height in master pixels in js/11e-kettle.js. Index the crop by room type. Draw to a fixed width and calculate height from that crop. A circular window must stay circular. Leave timber to fill the vertical gap at the top of each 90-unit floor. A longer hull repeats three complete ports between fixed ends. Leave the 18-unit ladder gap open. Keep the live lamp and matching room-door targets aligned when adding a new type.
+
+Use broad shapes, restrained color and a small set of strong silhouettes at phone size. The warm wash and shade are drawn into the boat cache. Canvas filters, where supported, soften the sprite colors only on rebuild. Avoid adding little props to every gap. Check a color change, alternate roof, repair, room swap and the nine-room hull with test 42 and the existing Kettle suites.

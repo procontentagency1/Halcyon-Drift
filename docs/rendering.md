@@ -36,3 +36,9 @@ Next, profile on the target Android GPU. Capture a warm crossing with the same s
 The game art now totals 859,052 bytes. The three additional sheets account for 353,938 bytes and 9,732,096 decoded RGBA bytes at full resolution, excluding browser and GPU overhead. Draw directly from the decoded images without additional tint surfaces. In the full daylight region skip the previous moon, cloud bank, mesa, island and skyline passes. In the transition region draw the old route underneath. Keep the old path for missing sheets and ?paint=0.
 
 One fixed-quality pair of 90 frames in Chromium at 4× CPU throttling, 844 × 390 at DPR 2, gave median / p95 intervals of 116.7 / 150 ms on the previous route and 133.3 / 166.7 ms on P1. Median render work was 41.2 and 40.1 ms. The interval regression needs more measurements. These are stress samples, not phone FPS. All 25 canvas budget checks passed. The lab meter measures the current view and omits gameplay updates. Use the real voyage on a phone before release.
+
+## P2 exterior and movement · 14 December 2026
+
+The four sheets add 471,816 bytes, totaling 1,330,868 bytes for game WebPs. Decoding those four images as RGBA would add 9,490,752 bytes before browser overhead. Reuse the existing Kettle cache and rebuild once when the sheets are ready. Do not filter the main canvas. A failed download or ?paint=0 keeps the original hull and room painters. The cloud wind uses the same time for both surfaces. Birds and occasional shooting stars share the same update function in the lab and game.
+
+The 25 call-budget checks passed, including 1,058 calls for the whole boat, 1,425 climbing, 1,164 inside a room, 1,017 in a rainy harbor with pets and a hold, and 1,256 in the equivalent open sea scene. Check the initial decode and first rebuild on Android. Draw-call counts do not establish a phone frame rate or resolve P1's stress result.

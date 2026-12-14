@@ -12,7 +12,7 @@ async function serveGame(page, historical = false) {
     const file = new URL(route.request().url()).pathname.slice(1);
     if (file === 'lab/visual.js' || file === 'lab/noon.webp')
       return route.fulfill({ path: path.resolve(__dirname, '..', file) });
-    if (/^art\/(cumulus|terraces|flowers|canopy|headlands|azure|ridges|lantern)\.webp$/.test(file))
+    if (/^art\/(cumulus|terraces|flowers|canopy|headlands|azure|ridges|lantern|kettle-(rooms|ends|deck|hold))\.webp$/.test(file))
       return route.fulfill({ path: path.resolve(__dirname, '..', file), contentType: 'image/webp' });
     if (!/^(index\.html|js\/[\w-]+\.js)$/.test(file)) return route.fulfill({ status: 204 });
     let body = fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');

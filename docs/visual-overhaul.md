@@ -46,3 +46,11 @@ At 16:9 center the hull around 43.5% across, 32–35% wide, 40–44% tall with t
 Open [the daylight lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1) or append &scenery to open with the near plane hidden. Toggle Original for the previous painted renderer in the same framing. Latest uses the new planes. Reference displays the generated study or a locally selected image. It pauses rendering. Layers controls the camera, skyline, guides and frame meter. Clean hides the tools until a tap. Play opens the regular preview.
 
 The same panorama is active at sea by Lantern Harbor in clear daylight. The contrast between painted hills and the current procedural facades is expected until P2 and P3. Shore mode, other stops and weather art are outside this pass.
+
+### Inspect P2 · 14 December 2026
+
+Open [Latest](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1) and compare Original. Use Layers → Kettle for Restored, Under repair and Expanded. Use Night for the moon, lanterns and a passing meteor. The direct night link adds &night=1. The controls only change the lab fixture. Play uses ordinary voyage rules in the preview save slots.
+
+P2 covers the exterior and its assembly. Existing interiors, characters, helm, repairs and paths keep their game logic. Check doors while entering and leaving, ladder travel, lamp positions, plate seams and natural proportions at normal zoom. The game and lab use the same sky animation routine. It advances small flocks, wingbeats and short downward meteor trails independently of sailing. Wind drifts the broad painted sky and the low cloud bank at different rates while the land stays anchored. Reduce Motion limits drift and spaces out sky events. A daytime sky still contains a painted-in cloud mass, not a volumetric simulation.
+
+Next review the boat at phone scale before the P3 harbor facades. Leave the gameplay HUD and decorative polish for later.
