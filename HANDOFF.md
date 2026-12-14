@@ -247,3 +247,11 @@ Use ?lab=1&scenery for the distance alone. The clear daytime sailing renderer fa
 ### P2 · 14 December 2026
 
 The illustrated exterior now follows room purpose, includes an unrepaired galley and uses fixed hull ends with repeatable port inserts. The lab offers three states through Layers plus a Night switch. At rest the sky drifts independently of sailing. Both lab and game run bird and shooting-star motion. Use tests/42-kettle-art.test.js for aspect ratios, room swaps and idle cache reuse. Check the preview on a real handset before release. Static paintings should remain muted and broad. Preserve crop ratios and fill the rest with code-drawn structure. P3 is still open.
+
+### P2.2A · 14 December 2026
+
+Captured P2 at the three V0 sizes in the lab and voyage. Layers now offers a closer
+landscape study (44% width at 1280×720, capped for headroom) and guides for the bay,
+door transition and nominal character height. Portrait and expanded framing stay fixed.
+The painted galley door sits to the right of the actual entrance. Align the pilot to
+the existing local center +25. Tests 41 and 43 passed.

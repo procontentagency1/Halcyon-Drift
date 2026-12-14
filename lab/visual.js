@@ -27,6 +27,8 @@
   <output hidden></output>
   <section hidden><b>Lantern Harbor</b>
   <label>Kettle <select id="boatStage"><option value="restored">Restored</option><option value="repair">Under repair</option><option value="expanded">Expanded</option></select></label>
+  <label><input type="checkbox" id="closeBoat"> Closer view · landscape</label>
+  <label><input type="checkbox" id="bayGuide"> Floors, doors &amp; character height</label>
   <label>Camera travel <input type="range" min="-360" max="360" value="0" id="travel"></label>
   <button id="center">Recenter</button>
   <label><input type="checkbox" id="guides"> 16:9 composition guides</label>
@@ -146,13 +148,41 @@
   genPickups();
   const boat = drawBoat,
     harbor = drawHarbor;
+  // Draw in the same local transform as the hull, including bob and lab magnification.
+  const sea = kettle.sea;
+  kettle.sea = (c, P) => {
+    sea(c, P);
+    if (!$('#bayGuide').checked) return;
+    const { slots, feet } = kettle.view();
+    c.save();
+    c.lineWidth = 1;
+    for (const { x, y, f, type } of slots) {
+      if (f < 0 || type == null) continue;
+      c.strokeStyle = '#58ffda';
+      c.strokeRect(x - 48, y - 84, 96, 84);
+      c.strokeStyle = '#fff78b';
+      c.strokeRect(x + 13, y - 48, 24, 47);
+    }
+    c.strokeStyle = '#ffffff';
+    c.strokeRect(feet.x - 9, feet.y - 54, 18, 54);
+    c.restore();
+  };
   drawBoat = (...args) => {
     if ($('#vessel').checked) {
       const c = args[0],
         x = S.boatX - camX;
       c.save();
       c.translate(x, WL);
-      const factor = S.kettle.bow || innerWidth < innerHeight ? 1 : 1.14;
+      const fixed = S.kettle.bow || innerWidth < innerHeight;
+      let factor = fixed ? 1 : 1.14;
+      if (!fixed && $('#closeBoat').checked) {
+        const { left, right, z } = kettle.view();
+        // Leave headroom for the chimney on short phones.
+        factor = Math.max(
+          factor,
+          Math.min((innerWidth * 0.44) / ((right - left) * z), (innerHeight * 0.65) / (240 * z))
+        );
+      }
       state.framing = factor;
       c.scale(factor, factor);
       c.translate(-x, -WL);
