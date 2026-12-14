@@ -53,7 +53,7 @@ function drawMoon(c, P) {
   cached(c, 'moon', PV * 8 + ph, x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4, c => moonDisc(c, P, x, y, r, ph, lit));
   c.restore();
 }
-function moonDisc(c, P, x, y, r, ph, lit) {
+function moonDisc(c, P, x, y, r, ph, lit, transparent = false) {
   const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
   g.addColorStop(0, rgba(mixc(P.mo, [255, 255, 255], 0.4)));
   g.addColorStop(0.7, rgba(P.mo));
@@ -94,7 +94,8 @@ function moonDisc(c, P, x, y, r, ph, lit) {
   }
   if (lit < 1) {
     const dx = (ph < 4 ? -1 : 1) * 2 * r * lit;
-    c.fillStyle = rgba(mixc(P.sm, P.st, 0.3), 0.86);
+    if (transparent) c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = transparent ? '#fff' : rgba(mixc(P.sm, P.st, 0.3), 0.86);
     circ(c, x + dx, y, r * 1.02);
     c.fill();
   }
@@ -1232,6 +1233,23 @@ function harborDaylight(P) {
   const weight = clamp((730 - distance) / 300, 0, 1) * clamp((0.32 - P.li) / 0.32, 0, 1);
   return weight && daylightSheets.every(img => img.complete && img.naturalWidth) ? weight : 0;
 }
+// The shaded limb shows the painted sky through it. Reuse a small disc across
+// the sky and its mirror, with the same seven phases as the night moon.
+let noonDisc;
+function harborMoon(c, weight, P) {
+  const ph = phase();
+  if (!noonDisc || noonDisc.ph !== ph || noonDisc.light !== PV) {
+    const canvas = noonDisc?.canvas || document.createElement('canvas');
+    if (!noonDisc) canvas.width = canvas.height = 304;
+    const brush = canvas.getContext('2d');
+    brush.setTransform(2, 0, 0, 2, 0, 0);
+    brush.clearRect(0, 0, 152, 152);
+    moonDisc(brush, P, 76, 76, 74, ph, LIT[ph], true);
+    noonDisc = { canvas, ph, light: PV };
+  }
+  c.globalAlpha = weight * 0.4;
+  c.drawImage(noonDisc.canvas, VW * 0.26 - camX * 0.012 - 76, 20, 152, 152);
+}
 // Extend the outer edges only if a wide camera or pan exposes them. Flipping
 // at the same source column keeps the silhouette continuous in both directions.
 function drawHarborDistance(c, weight, P) {
@@ -1264,7 +1282,17 @@ function drawHarborDistance(c, weight, P) {
     }
   }
   c.save();
-  if (lab?.sky !== false) layer(sky, 0.065, Math.max(width * 1.08, (HZ + lift) * 2.75), HZ + lift + 2);
+  if (lab?.sky !== false) {
+    layer(sky, 0.065, Math.max(width * 1.08, (HZ + lift) * 2.75), HZ + lift + 2);
+    // Cool the high blues into coastal cyan and soften the horizon behind the hills.
+    const haze = c.createLinearGradient(0, -lift, 0, HZ);
+    haze.addColorStop(0, '#36bba993');
+    haze.addColorStop(0.68, '#83cfbe4a');
+    haze.addColorStop(1, '#ffdfaa26');
+    c.fillStyle = haze;
+    c.fillRect(left, -lift - 1, right - left, HZ + lift + 2);
+    harborMoon(c, weight, P);
+  }
   if (lab?.clouds !== false) {
     const cloud = cloudArt(P);
     if (cloud) {

@@ -240,9 +240,10 @@ function renderSea(P) {
   view(c);
   const bottom = VH - oy + 40 / zoom;
   const wg = c.createLinearGradient(0, HZ, 0, VH0 + 20);
-  wg.addColorStop(0, rgba(mixc(P.wt, P.sb, 0.35)));
-  wg.addColorStop(0.25, rgba(P.wt));
-  wg.addColorStop(1, rgba(P.wb));
+  const shallows = daylight ? mixc(P.wt, [40, 162, 151], daylight * 0.78) : P.wt;
+  wg.addColorStop(0, rgba(mixc(shallows, P.sb, 0.35)));
+  wg.addColorStop(0.25, rgba(shallows));
+  wg.addColorStop(1, rgba(daylight ? mixc(P.wb, [12, 128, 138], daylight * 0.86) : P.wb));
   c.fillStyle = wg;
   c.fillRect(fx - VW / zoom, HZ, (VW * 2) / zoom + 400, bottom - HZ + 400);
   // reflection strips with ripple
