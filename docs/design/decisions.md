@@ -577,3 +577,7 @@ The lever stays available when sailing. Compare morning and night phone captures
 ## Painted visuals · 14 December 2026
 
 14 December 2026 · Prioritize painted visuals before Festivals. Keep Canvas 2D, use selected local illustrations with procedural fallbacks and preserve saves. See [art direction](art-direction.md).
+
+14 December 2026 · Ardy agreed to a calmer coastal Kettle with aligned architecture and
+organic decoration. Use the side study as art guidance. Plan [P2.2](../visual-overhaul.md#p22-coastal-kettle)
+before harbor facades, with a galley pilot for independently replaceable parts.

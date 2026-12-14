@@ -417,7 +417,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 ## Build plan
 
 **Live · 0.7.4 One Kettle.** See [the opening and upgrades](design/building.md#074-one-kettle-spec).
-**Next · [Painterly update](visual-overhaul.md)** before **0.7.5.** Festivals and year-one writing. This table owns version order.
+**Next · [P2.2 modular Kettle](visual-overhaul.md#p22-coastal-kettle)** in the [painterly update](visual-overhaul.md) before **0.7.5.** Festivals and year-one writing. This table owns version order.
 Earlier proposals and dated decision entries retain the numbering used when written.
 
 | Version | Theme | Status |

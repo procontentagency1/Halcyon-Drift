@@ -22,13 +22,14 @@ Check Breakwater, Gullrest, Lantern Harbor, Beacon One, Coral Mesas Lagoon and M
 
 ## Daylight milestone · 14 December 2026
 
-The V series proved technical systems. It did not establish visual acceptance. Judge each P milestone at 12:30 in Lantern Harbor with controls hidden, both alone and in context. Use the owner's original as the target. The lab concept is a generated study, never a gameplay backdrop.
+The V series proved technical systems. It did not establish visual acceptance. Judge each P milestone at 12:30 in Lantern Harbor with controls hidden, both alone and in context. Use the owner's latest coastal harbor for atmosphere and the isolated Kettle study for proportions. See [art direction](design/art-direction.md). The lab concept is a generated study, never a gameplay backdrop.
 
 | Phase | Acceptance |
 | --- | --- |
 | P0 | Open ?lab=1 without loading a voyage. Compare clean, matched frames and inspect layers. |
 | P1 | Sky, distant clouds, ridges, forest and hillside town read as a painted panorama while panning. |
 | P2 | Rebuild the Kettle as interchangeable illustrated modules. Check repair states and ladders. |
+| P2.2 | [Coastal Kettle](#p22-coastal-kettle) · Prove part swaps and proportions on the galley before converting the boat. |
 | P3 | Replace harbor facades with distinct functional shops and civic buildings. |
 | P4 | Establish quay, tree masses and vegetation. |
 | P5 | Tune water, wave scale and broken reflections. |
@@ -39,7 +40,7 @@ The V series proved technical systems. It did not establish visual acceptance. J
 | P10 | Add small decorations and ambient animation. |
 | P11 | Revisit the HUD after the scene works on its own. |
 
-At 16:9 center the hull around 43.5% across, 32–35% wide, 40–44% tall with the mast, waterline at 70%, actors 7–9% high. In the lab apply a framing adjustment only to the existing Kettle. Keep gameplay projection and touch targets intact. Allow extra horizontal reach on ultrawide phones and keep the Kettle centered in portrait. Light comes from the upper left. Set warm ivory edges against blue shadows and keep the darkest lines in the foreground. Retain source resolution up to 2× the intended phone display size where practical. Measure memory and frame time before expanding beyond the harbor.
+For the P0–P2 comparison baseline at 16:9 center the hull around 43.5% across, 32–35% wide, 40–44% tall with the mast, waterline at 70%, actors 7–9% high. In the lab apply a framing adjustment only to the existing Kettle. Keep gameplay projection and touch targets intact. Allow extra horizontal reach on ultrawide phones and keep the Kettle centered in portrait. Light comes from the upper left. Set warm ivory edges against blue shadows and keep the darkest lines in the foreground. Retain source resolution up to 2× the intended phone display size where practical. Measure memory and frame time before expanding beyond the harbor.
 
 ### Inspect P1
 
@@ -54,3 +55,23 @@ Open [Latest](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1) a
 P2 covers the exterior and its assembly. Existing interiors, characters, helm, repairs and paths keep their game logic. Check doors while entering and leaving, ladder travel, lamp positions, plate seams and natural proportions at normal zoom. The game and lab use the same sky animation routine. It advances small flocks, wingbeats and short downward meteor trails independently of sailing. Wind drifts the broad painted sky and the low cloud bank at different rates while the land stays anchored. Reduce Motion limits drift and spaces out sky events. A daytime sky still contains a painted-in cloud mass, not a volumetric simulation.
 
 Next review the boat at phone scale before the P3 harbor facades. Leave the gameplay HUD and decorative polish for later.
+
+## P2.2 Coastal Kettle
+
+**Planned · 14 December 2026.** P2 at `4042224` already swaps whole painted facades.
+The next test is whether a contributor can change one part without repainting its neighbors.
+Player customization menus, new room rules and save fields are outside this pass.
+
+| Order | Work | Evidence before moving on |
+| --- | --- | --- |
+| A · Proportions | Capture P2 in the lab and a normal voyage at the V0 sizes. At noon overlay floor, door, ladder and character guides. Compare the current framing with a closer lab view inspired by the coastal study (boat about 44% of a 16:9 frame's width). | Compare at equal zoom first. Check portrait and landscape with controls visible too. Correct cramped wall art inside the existing frame. Keep gameplay camera and touch geometry unchanged. |
+| B · Galley | Build one [modular facade](design/asset-library.md#modular-facade-template) for the galley. It already has two repair states and a distinctive canopy. | Show the boarded galley, the repaired version and the same repaired version with just the canopy changed. Check that the player can enter only when repaired. Compare against P2 before drawing more rooms. |
+| C · Reuse | Reuse the frame and door on a second room. Then adapt the other above-water types, roof variants and hull trim. Keep the existing submerged art unless a seam needs correction. | Change one door variant in one recipe. Move a swappable room through Build. Check its identity, lamp and entrance after reload. Inspect the restored, damaged and nine-room boats for gaps, clipped roofs or oval ports. |
+| D · Play and measure | Check boarding, walking, climbing, entering, leaving, fishing and sailing by tap and keyboard. Verify night lighting, reflections, drifting clouds, birds, occasional meteors and Reduce Motion. | Record matched captures and [measurements](rendering.md#p22-comparison). Run the full suite before publishing the playable preview. Verify /visual/ after deployment. Record any pending phone checks separately. |
+
+Commit and push each verified checkpoint to `visual-overhaul`. Keep the P2 drawing path
+available during the pilot. If the pilot loses clarity or slows down play, revise the
+galley before converting more rooms. Review the result at phone size before P3.
+Start P3 with Marisol's and the Beacon Guild. Reuse suitable materials and components
+while keeping shore interactions and the six existing route anchors intact. Continue
+P4–P11 in the table above. Leave HUD redesign and fine decoration until then.

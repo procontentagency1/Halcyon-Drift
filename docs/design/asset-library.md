@@ -71,3 +71,25 @@ The four original generated sheets use the daylight concept as art direction. Th
 Store the crop as sheet index, x, y, width and height in master pixels in js/11e-kettle.js. Index the crop by room type. Draw to a fixed width and calculate height from that crop. A circular window must stay circular. Leave timber to fill the vertical gap at the top of each 90-unit floor. A longer hull repeats three complete ports between fixed ends. Leave the 18-unit ladder gap open. Keep the live lamp and matching room-door targets aligned when adding a new type.
 
 Use broad shapes, restrained color and a small set of strong silhouettes at phone size. The warm wash and shade are drawn into the boat cache. Canvas filters, where supported, soften the sprite colors only on rebuild. Avoid adding little props to every gap. Check a color change, alternate roof, repair, room swap and the nine-room hull with test 42 and the existing Kettle suites.
+
+## Modular facade template
+
+**Proposed for P2.2.** In `js/11e-kettle.js`, `paintedWall(s)` currently stamps one
+crop per room type. A door painted into that crop cannot be swapped independently.
+Start with a clean wall beneath removable elements to avoid double doors or shadows.
+Keep small fixed details together when they always change together.
+
+| Template field | Example for the galley |
+| --- | --- |
+| Identity | Resolve by `s.type === 1`. Keep the existing slot ID and position. |
+| Geometry | Use the 96-unit bay, 84-unit height and 90-unit floor pitch. Reserve the 18-unit ladder gap. Anchor the threshold to the existing entry point. |
+| Back to front | Wall and shade, window and door, trim, awning with its shadow, repair overlay. Leave the existing lamp and moving effects separate. |
+| Variants | Read `S.leg.rest.upper` for repair. Hide restored props while boarded. Read existing paint and accent choices. |
+| Assets | Record sheet, source bounds, pivot, destination width and layer for each replaceable piece. Preserve aspect ratio. Use code for simple timber and local transparent art for painted accents. |
+| Failure | Until every required part is available, draw a complete P2 facade if available, otherwise use the procedural painter. Respect `?paint=0`. |
+
+For a new canopy, register its crop or painter and change only the galley canopy
+reference. Keep the same mounting points. Compare before and after at fixed light and
+zoom. Only the canopy and its shadow should change. For another building, reuse the
+parts that fit and supply its own anchors and service identity. Adding gameplay for
+a new room still requires separate design and logic.

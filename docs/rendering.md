@@ -42,3 +42,21 @@ One fixed-quality pair of 90 frames in Chromium at 4× CPU throttling, 844 × 39
 The four sheets add 471,816 bytes, totaling 1,330,868 bytes for game WebPs. Decoding those four images as RGBA would add 9,490,752 bytes before browser overhead. Reuse the existing Kettle cache and rebuild once when the sheets are ready. Do not filter the main canvas. A failed download or ?paint=0 keeps the original hull and room painters. The cloud wind uses the same time for both surfaces. Birds and occasional shooting stars share the same update function in the lab and game.
 
 The 25 call-budget checks passed, including 1,058 calls for the whole boat, 1,425 climbing, 1,164 inside a room, 1,017 in a rainy harbor with pets and a hold, and 1,256 in the equivalent open sea scene. Check the initial decode and first rebuild on Android. Draw-call counts do not establish a phone frame rate or resolve P1's stress result.
+
+## P2.2 comparison
+
+Use P2 commit `4042224` as the baseline. Compose static parts in the existing boat
+cache. Invalidate on relevant appearance, layout, repair or asset readiness changes.
+Check that idle frames reuse it and a changed part appears on the next rebuild.
+Keep live effects outside static layers. Avoid a separate full canvas per part.
+
+At the galley pilot and again on the expanded boat, follow the alternating runs above.
+Log revision, device, viewport, DPR, quality mode, median, p95, slow frames, transferred
+bytes, decoded bytes and cache dimensions. Investigate repeatable regressions above 5%
+before scaling up. Compare cold load, first rebuild, a rainy crossing and three returns.
+Keep the initial art budget below 2 MiB. Test missing sheets and disk launch.
+
+Extend test 42 for independent part changes, fallback and idle reuse. Run
+`node tests/run.js 28- 32- 33- 34- 35- 38- 41- 42-`, `npm run test:perf` and the
+matched captures. Use `npm test` for the completed milestone. Report Android results
+only when measured on hardware.

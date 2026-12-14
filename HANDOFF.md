@@ -101,7 +101,10 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-Follow [the visual checkpoints](docs/visual-overhaul.md) first. Keep festival work separate.
+Start [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
+Planning only as of 14 December 2026. Capture 4042224 first, then prototype the galley.
+The P2 lab and its built-in reference predate this decision. Load the coastal reference locally.
+Keep P3 and festival work separate.
 
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.
