@@ -185,16 +185,19 @@ function renderSea(P) {
   // Paint the lit harbor and boat together before projecting the reflection.
   glows = [];
   panes = [];
+  const daylight = harborDaylight(P);
   paintNear(nc, near, 1, P);
   // main: sky
   const c = ctx;
   c.setTransform(1, 0, 0, 1, 0, 0);
   drawSky(c, P);
   view(c);
-  drawShooting(c, P);
-  drawClouds(c, P, false);
-  drawMoon(c, P);
-  drawMesas(c, P, true);
+  if (daylight < 1) {
+    drawShooting(c, P);
+    drawClouds(c, P, false);
+    drawMoon(c, P);
+    drawMesas(c, P, true);
+  }
   // reflection canvas
   const hzPx = clamp(Math.floor(toPxY(HZ)), 0, cv.height),
     hzR = Math.floor(hzPx * RS);
@@ -203,15 +206,21 @@ function renderSea(P) {
   view(rc, RS);
   rc.translate(0, 2 * HZ);
   rc.scale(1, -1);
-  drawMoon(rc, P);
+  if (daylight < 1) drawMoon(rc, P);
   mirrorScenery = hzR < refl.height;
   try {
-    drawClouds(c, P, true);
-    if (mirrorScenery && cloudArt(P)) paintedSkyline(rc, P, true);
-    drawMesas(c, P, false);
-    drawCoasts(c, P);
-    drawFeatures(c, P);
-    drawIslands(c, P);
+    if (daylight < 1) {
+      drawClouds(c, P, true);
+      if (mirrorScenery && cloudArt(P)) paintedSkyline(rc, P, true);
+      drawMesas(c, P, false);
+      drawCoasts(c, P);
+      drawFeatures(c, P);
+    }
+    drawIslands(c, P, daylight);
+    if (daylight) {
+      drawHarborDistance(c, daylight, P);
+      if (mirrorScenery) drawHarborDistance(rc, daylight, P);
+    }
   } finally {
     mirrorScenery = false;
   }

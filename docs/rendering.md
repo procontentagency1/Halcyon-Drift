@@ -30,3 +30,9 @@ The five-sheet build passed all 25 checks in npm run test:perf. Harbor used 1,14
 A separate alternating test compared a precomposed 1460 × 288 cloud bank with the same route code drawing the four sprites directly. Fixed medians were 116.8, 116.7, 133.3 ms with the extra cache and 116.7, 116.7, 133.3 ms without it. The p95 was worse in all three pairs (183.4 vs 150, 166.7 vs 133.4, 166.7 vs 150.1 ms). Keep the direct stamps and save 1.60 MiB. Single adaptive samples varied too much to base the decision on them. A separate trial copying the whole reflection also failed to improve the stress run. Both trials are excluded.
 
 Next, profile on the target Android GPU. Capture a warm crossing with the same start, weather and camera, then a second one with ?paint=0. Check the timeline for image uploads, canvas flushes and compositor work. Compare with 36ab3c7 before changing the quality controller.
+
+## P1 daylight · 14 December 2026
+
+The game art now totals 859,052 bytes. The three additional sheets account for 353,938 bytes and 9,732,096 decoded RGBA bytes at full resolution, excluding browser and GPU overhead. Draw directly from the decoded images without additional tint surfaces. In the full daylight region skip the previous moon, cloud bank, mesa, island and skyline passes. In the transition region draw the old route underneath. Keep the old path for missing sheets and ?paint=0.
+
+One fixed-quality pair of 90 frames in Chromium at 4× CPU throttling, 844 × 390 at DPR 2, gave median / p95 intervals of 116.7 / 150 ms on the previous route and 133.3 / 166.7 ms on P1. Median render work was 41.2 and 40.1 ms. The interval regression needs more measurements. These are stress samples, not phone FPS. All 25 canvas budget checks passed. The lab meter measures the current view and omits gameplay updates. Use the real voyage on a phone before release.

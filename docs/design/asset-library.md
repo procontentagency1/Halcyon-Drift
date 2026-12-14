@@ -43,3 +43,16 @@ Keep art names in sync with the allowlist in tests/helpers.js. Use the page-rela
 Add a row to ROUTE_LAYERS in js/06-world.js with a SEA_STOPS id, offset in world units, speed relative to the camera, sheet row, width and height. For example, Beacon One uses `['beacon', -65, 0.52, 0, -580, 118]`. Negative width flips the stamp. Use row -1 for the harbor terraces and 0 through 2 for the arch, mesa or crystal. The normalized COAST_ROWS in js/07-draw-world.js use the 1254 px master as a reference. Keep transparent gutters between crops.
 
 The boat stays at 40% of the screen at sea. Place the ridge relative to that point and multiply distance by its speed. Moving the camera a hundred units moves the clouds nine units and the beacon ridge 52 units. Draw only visible stamps and use the same positions in the reflection. Keep playable docks, signs, NPCs and beacons in their own layers. Run node tests/run.js 40-coasts and node tests/tools/coasts.js to check both directions and inspect all six destinations.
+
+## Lantern Harbor daylight
+
+These are original generated illustrations guided by the owner's daylight example, encoded as WebP. The scenery is rendered from independent planes. The concept is only fetched on demand in the lab.
+
+| File | Pixels | Bytes | Use |
+| --- | --- | ---: | --- |
+| art/azure.webp | 1728 × 576 | 110,950 | Opaque sky with the large right cloud, camera factor 0.065 |
+| art/ridges.webp | 1152 × 384 | 41,174 | Hazy blue slopes at 0.16 |
+| art/lantern.webp | 1728 × 576 | 201,814 | Wooded slopes and houses at 0.32 |
+| lab/noon.webp | 1672 × 941 | 335,802 | P0 composition study only |
+
+The existing cumulus sheet supplies low moving clouds at 0.105. Paint large clouds into the sky and small buildings into the wooded hills to preserve their relative placement. The valley stays behind the ladder. Keep interactive signs and doors in the near layer. Do not add the composition study to the runtime art set.

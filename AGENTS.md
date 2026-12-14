@@ -167,6 +167,7 @@ tests/                browser tests (Playwright); run with `npm test`
   38-painted          art loading, tints, cache reuse and procedural fallback
   39-harbor-workshop  building previews and template export
   40-coasts           six route anchors, zoom, parallax and return trip
+  41-daylight         daylight layers, camera reversal, scene comparison and save isolation
   tools/visual.js     matched harbor captures at three times and three viewport sizes
   tools/coasts.js     captures at the six home arc stops
   tools/midway.js     two orientations, desktop and small-phone preview captures

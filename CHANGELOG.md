@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Sail past a new painted sky, mountain ridges and hillside village in clear daylight at Lantern Harbor. Toggle Scenery to inspect the distance in the Visual Lab.
 
 - Open the daylight Visual Lab with ?lab=1 to inspect the restored Kettle and compare the composition with a concept or local reference.
 
