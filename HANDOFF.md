@@ -220,3 +220,7 @@ always feels good); four kinds of animals with separate roles (pets stay, the ca
 - To roll the live game back: revert the bad commit on `main` (`git revert`, then push), and tell the
   owner.
 - Versions before 0.5.1 exist only in the retired Claude artifact's history.
+
+### Painted preview · 14 December 2026
+
+Pages serves the opt-in preview at /Halcyon-Drift/visual/ from visual-overhaul commit 19aa009. The root remains 0.7.4. Refresh visual/index.html, visual/js and visual/art from that branch together. Preserve the visual: prefix in 01-utils and 04-state and update the script cache key in the preview HTML. Verify isolation and reload before publishing.

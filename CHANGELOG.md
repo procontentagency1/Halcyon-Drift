@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Try the painted scenery at [Visual Preview](visual/). The first visit copies your local voyages once. Progress and settings in the preview stay separate.
+
 ## 0.7.4 One Kettle (December 2026)
 
 One Kettle now opens on the main game link. Old trial links also open your regular

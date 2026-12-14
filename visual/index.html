@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17163f">
+<title>Visual Preview · Halcyon Drift Alpha</title>
+<meta name="claude:search" content="A cozy houseboat life-sim game: restore an inherited houseboat, sail pastel seas, fish, grow a rooftop and raft garden, and befriend harbor folk. Painted 2D scenes with day and night, reflections and soft music. Similar to farming and life-sim games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cozy game, the whole page is the game
+   IDEA a shipped mobile/PC game screen with soft glass HUD over a painted pastel world
+   PICTURE the live canvas world: houseboat, alien sea, moon, cutaway cabin, underwater fishing
+   COLOUR fixed twilight indigo UI, cloud pink action button, lamp gold highlights
+   TYPE Fredoka for UI and titles + Nunito for body text
+   LAYOUT full-screen canvas; HUD in the four corners inside safe areas; panels as centred sheets */
+:root{--ts:1;color-scheme:dark;--ui:rgba(22,20,66,.62);--hud:rgba(24,22,70,.74);--line:rgba(255,255,255,.16);--pink:#f5c6e7;--gold:#ffd76a;--teal:#4fd3e3;--ink:#f4f0ff;--mute:#c9c3ea;--sheet:#24215f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#17163f;overflow:hidden}
+body{font:15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#game{position:fixed;inset:0;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#grain,#vign{position:absolute;inset:0;pointer-events:none}
+#grain{background-size:200px;opacity:.028}
+#vign{background:radial-gradient(ellipse at 50% 45%,rgba(40,20,60,0) 55%,rgba(40,20,60,.24) 100%)}
+#hud{position:absolute;inset:0;pointer-events:none}
+.chip{background:var(--hud);border:1px solid var(--line);border-radius:12px;padding:4px 10px;font:600 14px Fredoka,sans-serif;white-space:nowrap}
+.chip.sm{font-size:13px;font-weight:500;color:var(--mute)}
+button{font:600 15px Fredoka,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes gpulse{40%{transform:scale(1.22)}}
+#bBag.gpulse{animation:gpulse .45s ease-out}
+.flyitem{position:fixed;z-index:30;pointer-events:none;font:600 13px Fredoka,sans-serif;color:#fff;text-shadow:0 0 3px rgba(40,30,90,.8),0 1px 2px rgba(40,30,90,.8);transform:translate(-50%,-50%);white-space:nowrap}
+@keyframes pulse{to{transform:scale(1.07)}}
+/* 0.6.2 HUD, made quieter in 0.6.3.1: the porthole clock top left, a small Menu chip top right, and between
+   them the meter strip at the very top with one line under it (the goal, or the newest message). The sailing
+   lever sits at the bottom left, Bag (0.6.3.2) and the actions around the Dock life ring at the bottom right (mirrored
+   for the left hand). Colours follow 60-30-10: night glass, brass and cream, and one pink accent.
+   Sizes live in custom properties so the sideways phone only changes numbers; --hs is Settings, Button size. */
+#hud{--m:16px;--T:calc(56px * var(--hs,1));--dock:calc(84px * var(--hs,1));--sub:calc(50px * var(--hs,1));--lh:calc(60px * var(--hs,1));--lw:calc(136px * var(--hs,1));--mw:calc(84px * var(--hs,1));--top:max(var(--m),env(safe-area-inset-top));--bot:max(var(--m),env(safe-area-inset-bottom));--lft:max(var(--m),env(safe-area-inset-left));--rgt:max(var(--m),env(safe-area-inset-right));--brass:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);--glass:rgba(24,22,70,.62);--cream:#f6e6be;--accent:#f29ac0}
+@media (min-width:900px) and (min-height:431px){#hud{--lw:calc(160px * var(--hs,1))}}
+@media (max-height:430px){#hud{--m:12px;--T:calc(52px * var(--hs,1));--dock:calc(76px * var(--hs,1));--sub:calc(46px * var(--hs,1));--lh:calc(52px * var(--hs,1));--lw:calc(150px * var(--hs,1))}}
+.gl{background:var(--glass);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.twin{position:absolute;top:var(--top);width:var(--T);height:var(--T);border-radius:50%;border:0;padding:0;background:none;display:grid;place-items:center;pointer-events:auto;filter:drop-shadow(0 2px 3px rgba(20,10,40,.45))}
+.twin .rim{position:absolute;inset:0;width:100%;height:100%}
+.twin:active{transform:scale(.96)}
+#clock{left:var(--lft)}
+#clock .sky{fill:#6a58c0}
+.ptxt{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
+.ptxt b{font:700 calc(15px * var(--hs,1))/1.05 Fredoka,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(40,20,80,.5);margin-top:1px}
+.ptxt i{font:700 calc(9px * var(--hs,1))/1 Fredoka,sans-serif;font-style:normal;color:#fff2c8}
+.cap{position:absolute;top:calc(var(--top) + var(--T) + 3px);width:calc(var(--T) + 16px);margin-left:-8px;text-align:center;font:600 11px Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(30,20,70,.9);pointer-events:none;white-space:nowrap}
+.capl{left:var(--lft)}
+/* Menu: a small glass chip with the helm's wheel and the word; its hit area reaches 44 px */
+.menuchip{position:absolute;top:var(--top);right:var(--rgt);width:var(--mw);height:calc(34px * var(--hs,1));display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:calc(17px * var(--hs,1));pointer-events:auto;font:600 calc(14px * var(--hs,1)) Fredoka,sans-serif;color:#fff}
+.menuchip::before,.ringbar::before{content:"";position:absolute;inset:-6px -2px}
+.menuchip svg{flex:none;width:calc(16px * var(--hs,1));height:calc(16px * var(--hs,1))}
+.menuchip:active{background:rgba(242,154,192,.38)}
+/* the top line: meters first and never moving, then the goal (or the newest message in its place) */
+.topc{position:absolute;top:var(--top);left:calc(var(--lft) + var(--T) + 10px);right:calc(var(--rgt) + var(--mw) + 10px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.ribbon{pointer-events:auto;width:100%;max-width:400px;min-height:32px;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 12px;border:0;border-radius:6px;background:var(--cream);color:#4a3020;box-shadow:0 2px 0 #c49a64;font:800 13px/1.25 Nunito,sans-serif;text-align:center}
+.ribbon svg{flex:none}
+.rt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:7px}
+.ribbon i{font-style:normal;font-weight:600;font-size:12px;color:#8a5a36;white-space:nowrap}
+@media (max-width:600px){.ribbon{font-size:12px;padding:4px 10px;min-height:40px}}
+@media (max-width:600px){#track{display:none}}
+.meters{width:100%;max-width:290px;height:24px;flex:none;border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.mt{display:flex;align-items:center;gap:5px;height:100%;padding:0 8px}
+.mt+.mt{border-left:1px solid rgba(255,255,255,.15)}
+.mt svg{flex:none}
+.mt i{flex:1;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.mt i b{display:block;height:100%;width:100%;border-radius:3px;transition:width .3s}
+.mt.low{background:rgba(244,143,168,.22)}.mt.low svg path:first-child{fill:#f48fa8}
+/* a low meter names itself inside the strip (the bar gives way to the word), so nothing under it moves */
+.mt.low i{display:none}.mt.low::after{content:attr(data-low);flex:1;font:700 11px/1 Fredoka,sans-serif;color:#ffc4d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt:first-child{border-radius:12px 0 0 12px}.mt:last-child{border-radius:0 12px 12px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The ring bar (0.6.3; one line since 0.6.3.1): where the Kettle is and the stops either way. It shows in full
+   for a few seconds when she starts sailing or reaches a new stop, then shrinks to a chip with the stop's name. */
+.ringbar{position:absolute;top:var(--ring-top,90px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 2 * var(--m)));height:28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;pointer-events:auto;color:#f2d9a5;background:rgba(28,26,66,.86);border:1px solid #c7a46c99;border-radius:14px;box-shadow:0 2px 6px #19183940;white-space:nowrap;transition:width .35s,opacity .35s}
+.ringbar[hidden]{display:none}
+.ringbar>span{display:flex;align-items:baseline;gap:4px;min-width:0;overflow:hidden}
+.ringbar>span>*{overflow:hidden;text-overflow:ellipsis}
+.ringbar b{font:700 calc(11px * var(--ts)) Nunito,sans-serif}
+.ringbar small{flex:none;font:700 calc(10px * var(--ts)) Nunito,sans-serif;color:#e8c98e}
+.ringbar>span:nth-child(2){flex:none;max-width:44%}
+.ringbar>span:nth-child(2) b{font:600 calc(12px * var(--ts)) Fredoka,sans-serif;color:#fff}
+.ringbar>span:nth-child(2) b::before{content:"● ";color:#f7bed0}
+.ringbar>span:last-child::after{content:"›";flex:none;font-weight:700}
+.ringbar.mini{width:auto;max-width:calc(100% - 2 * var(--m));opacity:.9;justify-content:center}
+.ringbar.mini>span:not(:nth-child(2)){display:none}
+.ringbar.mini>span:nth-child(2){max-width:none}
+.ringbar.mini>span:nth-child(2)::before,.ringbar.mini>span:nth-child(2)::after{content:"‹";font:700 11px Nunito,sans-serif;color:#e8c98e}
+.ringbar.mini>span:nth-child(2)::after{content:"›"}
+body.calm .ringbar{transition:none}
+#hud:has(.ringbar:not([hidden])) #zone{top:max(24%,var(--ring-bottom,166px))}
+.ring-legend{padding-inline-start:1.6em;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:3px 24px}
+.lcol{position:absolute;left:var(--lft);top:calc(var(--top) + var(--T) + 24px);display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
+/* the bottom row: lever, Cabin and Dock share one centre line; Bag (above Cabin) and Cast share the line above */
+.lever{position:absolute;left:var(--lft);bottom:calc(var(--bot) + var(--dock) / 2 - var(--lh) / 2);width:var(--lw);height:var(--lh);border-radius:calc(var(--lh) / 2);pointer-events:auto;touch-action:none;cursor:grab}
+.lever .groove{position:absolute;left:calc(var(--lh) / 2);right:calc(var(--lh) / 2);top:calc(50% - 1px);height:2px;border-radius:1px;background:rgba(255,255,255,.22)}
+.lever .mid{position:absolute;left:calc(50% - 1px);top:calc(50% - 7px);width:2px;height:14px;border-radius:1px;background:rgba(255,255,255,.35)}
+.lever .chev{position:absolute;top:calc(50% - 7px);fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lever .chev.l{left:12px}.lever .chev.r{right:12px}
+.lever .wake{position:absolute;top:calc(50% - 3px);height:6px;border-radius:3px;width:0;left:50%;background:linear-gradient(90deg,rgba(226,192,126,.1),#e2c07e)}
+.lever .wake.rev{background:linear-gradient(270deg,rgba(226,192,126,.1),#e2c07e)}
+.knob{position:absolute;left:calc(50% - (var(--lh) - 10px) / 2);top:5px;width:calc(var(--lh) - 10px);height:calc(var(--lh) - 10px);border-radius:50%;background:var(--brass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 3px 6px rgba(20,10,40,.5);display:grid;place-items:center;pointer-events:none}
+.knob svg{width:50%;height:50%}
+.lever.dive .chev.l,.lever.dive .chev.r{transform:rotate(90deg)}
+/* Bag (0.6.3.2) sits with the other actions: above Cabin, level with Cast, coins on its outer side */
+.baggrp{position:absolute;right:calc(var(--rgt) + var(--dock) + 50px - var(--sub) / 2);bottom:calc(var(--bot) + var(--dock) + 32px - var(--sub) / 2);display:flex;flex-direction:row-reverse;align-items:center;gap:8px;pointer-events:none}
+.round{pointer-events:auto;width:var(--sub);height:var(--sub);border-radius:50%;display:grid;place-items:center;padding:0}
+.round:active{background:rgba(242,154,192,.38)}
+.coins{display:flex;align-items:center;gap:4px;font:700 13px Fredoka,sans-serif;color:#f1d79a;text-shadow:0 1px 2px rgba(30,20,70,.9)}
+.coins::before{content:"";width:11px;height:11px;border-radius:50%;background:#e2c07e;box-shadow:inset 0 0 0 1.2px #a07a3a}
+.pill{pointer-events:auto;min-width:76px;height:40px;padding:0 16px;border-radius:20px;display:grid;place-items:center;font:600 14px Fredoka,sans-serif;color:#fff;white-space:nowrap}
+.pill:active,.pill.on{background:rgba(242,154,192,.38)}
+.siderow{position:absolute;right:calc(var(--rgt) + var(--dock) + 12px);bottom:calc(var(--bot) + var(--dock) / 2 - 20px);display:flex;gap:8px;pointer-events:none}
+.act2{position:absolute;right:calc(var(--rgt) + var(--dock) / 2 - 38px);bottom:calc(var(--bot) + var(--dock) + 12px)}
+.act2[hidden]{display:none}
+.act{position:absolute;right:var(--rgt);bottom:var(--bot);pointer-events:auto;width:var(--dock);height:var(--dock);border-radius:50%;background:repeating-conic-gradient(var(--accent) 0 45deg,var(--cream) 45deg 90deg);border:2px solid var(--cream);box-shadow:0 0 0 1.5px #b8708f,0 4px 0 #c98fbd;display:grid;place-items:center;padding:0}
+.act span{width:64%;height:64%;border-radius:50%;background:#fbf1dc;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #e2c9a0;font:600 17px/1.05 Fredoka,sans-serif;color:#2a1f55;text-align:center;padding:0 2px;overflow:hidden}
+.shore-panel-art{display:block;width:100%;height:clamp(52px,12vh,110px);object-fit:cover;object-position:center;border-radius:10px;margin-bottom:9px}
+#hud.ashore .act span{width:76%;height:76%;font-size:clamp(12px,calc(var(--dock) * .18),16px);line-height:1.08;overflow:visible}
+.act.on{transform:translateY(3px);box-shadow:0 0 0 1.5px #b8708f,0 1px 0 #c98fbd}
+.act.hot span{background:#ffe7a0}
+.act.hot{animation:pulse .45s infinite alternate}
+.act:disabled{opacity:.5}
+/* short screens: the side pills sit on Dock's bottom line, clear of the net at the deck's end */
+@media (max-height:330px){.siderow{bottom:var(--bot)}}
+/* Settings, Hand: Left mirrors the bottom row (lever right, Bag and the actions left) */
+#hud.lefty .lever{left:auto;right:var(--rgt)}
+#hud.lefty .baggrp{right:auto;left:calc(var(--lft) + var(--dock) + 50px - var(--sub) / 2);flex-direction:row}
+#hud.lefty .siderow{right:auto;left:calc(var(--lft) + var(--dock) + 12px)}
+#hud.lefty .act2{right:auto;left:calc(var(--lft) + var(--dock) / 2 - 38px)}
+#hud.lefty .act{right:auto;left:var(--lft)}
+/* Settings, Minimal screen: after a quiet moment only the clock, the meters and the big action stay */
+#hud .menuchip,#hud .ribbon,#hud .ringbar,#hud .siderow,#hud .act2,#hud .cap,#hud .lever,#hud .baggrp{transition:opacity .6s}
+#hud.idle :is(.menuchip,.ribbon,.ringbar,.siderow,.act2,.cap){opacity:0;pointer-events:none}
+#hud.idle .siderow .pill{pointer-events:none}
+#hud.idle :is(.lever,.baggrp){opacity:.3}
+body.calm #hud :is(.menuchip,.ribbon,.siderow,.act2,.cap,.lever,.baggrp){transition:none}
+@media (max-height:430px){.act span{font-size:calc(15px * var(--hs,1))}.ribbon{min-height:30px;max-width:380px}.meters{max-width:270px}#track{display:none}}
+/* Toasts (0.6.3.1): one cream slip in the goal's place, under the meters, on every screen. Only the newest
+   shows; a long one is cut short (one line sideways, two upright) and a tap opens Recent messages in full. */
+#toast{position:absolute;top:calc(var(--top) + 32px);left:calc(var(--lft) + var(--T) + 10px);right:calc(var(--rgt) + var(--mw) + 10px);display:flex;justify-content:center;pointer-events:none}
+#toast div{display:none;max-width:400px;width:100%;min-height:32px;align-items:center;gap:6px;padding:5px 14px;background:var(--cream);color:#4a3020;font:600 13px/1.3 Fredoka,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(30,20,60,.3);clip-path:polygon(0 6%,5% 0,12% 5%,20% 1%,28% 5%,36% 0,44% 4%,52% 0,60% 5%,68% 1%,76% 5%,84% 0,92% 4%,100% 1%,100% 94%,94% 100%,86% 95%,78% 99%,70% 95%,62% 100%,54% 96%,46% 100%,38% 95%,30% 99%,22% 95%,14% 100%,6% 95%,0 99%);animation:tin .3s ease-out;pointer-events:auto;cursor:pointer}
+#toast div:last-child{display:flex}
+#toast div span{flex:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+#toast div.more::after{content:"›";flex:none;color:#a0785a;font-weight:700}
+@media (max-width:600px){#toast div{min-height:40px;max-height:40px;padding:3px 12px;font-size:12.5px;line-height:1.25}#toast div span{-webkit-line-clamp:2}}
+#hud.msg .ribbon{visibility:hidden}
+body.calm #toast div{animation:none}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+#zone{position:absolute;left:0;right:0;top:24%;text-align:center;opacity:0;transition:opacity .9s;pointer-events:none}
+#zone.show{opacity:1}
+#zone b{display:block;font:700 clamp(30px,6vw,54px)/1.05 Fredoka,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(40,30,100,.45)}
+#zone span{font:500 16px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(40,30,100,.5)}
+#banner{position:absolute;left:50%;top:16%;transform:translate(-50%,-14px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;display:flex;align-items:center;gap:10px;background:#f6e6be;color:#5a3a2a;border-radius:6px;padding:8px 26px 8px 14px;box-shadow:0 4px 0 #c49a64,0 10px 30px rgba(0,0,0,.25)}
+#banner.show{opacity:1;transform:translate(-50%,0)}
+#banner img{width:72px;height:44px;object-fit:contain}
+#banner b{display:block;font:700 20px Fredoka,sans-serif}
+#banner span{font:600 14px Fredoka,sans-serif;color:#8a5a3a}
+#panel{position:absolute;inset:0;background:rgba(10,8,35,.5);display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));pointer-events:auto;z-index:5}
+#panel[hidden]{display:none}
+.sheet{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--sheet);border:1px solid #4a46a0;border-radius:18px;padding:0 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45);-webkit-user-select:text;user-select:text;touch-action:pan-y}
+.sheet header{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--sheet);padding:14px 0 8px;z-index:1}
+.sheet h2{font:700 24px/1.1 Fredoka,sans-serif;margin:0}
+.sheet h3{font:600 17px Fredoka,sans-serif;margin:14px 0 4px;color:var(--gold)}
+.mail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sheet p{margin:6px 0;color:var(--mute)}
+.save-code{display:block;width:100%;min-height:90px;margin:4px 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--hud);color:var(--ink);font:16px/1.4 monospace;resize:vertical}
+.save-code:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.x{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:0;font-size:20px}
+/* 0.6.2 panels: night glass (the default: shops, galley, Bag, helm, Settings) with a thin brass rope edge,
+   and logbook paper (records: the Log, letters, the chart, the day's summary, scenes). On phones a panel
+   is a bottom sheet with a grab handle; a swipe down closes it. */
+.sheet{--sheet:#26225f;border-color:rgba(226,192,126,.42);animation:rise .22s ease-out}
+.grab{display:none}
+.sheet.paper{--sheet:#f6e6be;--ink:#3e2818;--mute:#6a4428;--line:rgba(90,51,32,.22);color:var(--ink);border-color:#c49a64;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 40px rgba(170,120,60,.16)}
+.paper h3{color:#8a4320}
+.paper .btn.alt{background:rgba(90,51,32,.1);color:var(--ink)}
+.paper .btn{box-shadow:0 2px 0 rgba(120,60,90,.35)}
+.paper .x{background:rgba(90,51,32,.1);color:var(--ink)}
+.paper .row,.paper .goal{border-bottom-color:rgba(90,51,32,.14)}
+.paper .goal i{color:var(--ink)}
+.paper .hearts{color:#d24e83}
+.paper .wren{background:#efd9a6;box-shadow:inset 0 0 0 1px rgba(90,51,32,.18)}
+.paper .sumg div{background:rgba(90,51,32,.07)}
+.paper .set{border-color:var(--line)}
+.paper .kbd,.paper kbd{border-color:var(--line)}
+.paper .scene{background:#fbf1dc;box-shadow:inset 0 0 0 1px rgba(90,51,32,.16)}
+.paper .cell{background:rgba(90,51,32,.07)}
+.paper .perk.on{color:#2f7a2a}
+.paper .xpbar{background:rgba(90,51,32,.14)}
+.paper .npc .say{background:#fbf1dc;box-shadow:inset 0 0 0 1px rgba(90,51,32,.16)}
+.paper .tabs button{background:rgba(90,51,32,.08);border-color:var(--line);color:var(--ink)}
+.paper .tabs button[aria-pressed=true]{background:#f29ac0;border-color:#f29ac0;color:#2a1f55}
+.logbar{position:sticky;bottom:-16px;margin:12px -18px -16px;padding:6px 8px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--sheet);border-top:1px solid var(--line);z-index:1}
+.logbar button{min-height:54px;border:0;border-radius:12px;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px Fredoka,sans-serif}
+.logbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.logbar button[aria-pressed=true]{color:var(--ink);background:rgba(242,154,192,.28)}
+.logbar button[aria-pressed=true] svg{stroke:#b8487c}
+.pinned{display:flex;align-items:center;gap:10px;background:#fbf1dc;border-radius:10px;padding:10px 14px;margin:4px 0 6px;box-shadow:0 2px 0 #c49a64;font:800 15px/1.3 Nunito,sans-serif}
+.pinned svg{flex:none}
+.today{color:var(--ink)!important}
+.goal .rw{flex:none;margin-left:auto;font-style:normal;font-size:12px;padding:1px 8px;border-radius:9px;background:rgba(90,51,32,.1);color:var(--mute);white-space:nowrap}
+.btn.wide{display:block;width:100%;margin-top:10px}
+.btn.buy{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
+.chart-services details{border-bottom:1px solid #9b77843e;padding:6px 0}.chart-services summary{min-height:44px;align-content:center;cursor:pointer}
+.cost-hint{display:block;margin-top:3px}
+.lack{color:#f9b6c8}.paper .lack{color:#a3365f}
+/* Settings, Text size (--ts 1, 1.15, 1.3): panels zoom as a whole and shrink their box to keep fitting;
+   the HUD's words grow on their own, the buttons keep their size */
+.sheet{zoom:var(--ts)} /* percentages are not zoomed, so the sheet still fits the screen */
+.ribbon{font-size:calc(14px * var(--ts))}
+.cap,.lowword,.coins{font-size:calc(12px * var(--ts))}
+.pill{font-size:calc(14px * var(--ts))}
+#toast div{font-size:calc(13px * var(--ts))}
+.seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg span{flex:1 0 100%;font:600 14px Fredoka,sans-serif}
+.seg button{flex:1;min-height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.seg button[aria-pressed=true]{background:#f29ac0;border-color:#f29ac0;color:#2a1f55}
+.voy{grid-template-columns:44px minmax(0,1fr) auto}
+@media (max-width:600px){.voy .acts{grid-column:2/-1;justify-content:flex-start}}
+.voy .vn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass,rgba(24,22,70,.62));border:1px solid rgba(226,192,126,.6);font:700 18px Fredoka,sans-serif;color:#e2c07e;justify-self:center}
+.voy.here .vn{background:linear-gradient(135deg,#f1d79a,#c49a52 55%,#e2c07e);color:#3e2818}
+.playing{font:600 13px Fredoka,sans-serif;color:#f29ac0;padding:0 6px;align-self:center}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+body.calm .sheet{animation:none}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media (max-width:600px),(max-height:430px){
+  #panel{place-items:end center;padding:max(10px,env(safe-area-inset-top)) 0 0}
+  .sheet{border-radius:20px 20px 0 0;border-bottom:0;max-height:calc(100% - 24px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .sheet header{flex-wrap:wrap;padding-top:20px;touch-action:none}
+  .grab{display:block;position:absolute;top:7px;left:calc(50% - 22px);width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+  .paper .grab{background:rgba(90,51,32,.3)}
+  @keyframes rise{from{transform:translateY(60px);opacity:.4}}
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--pink);color:#2a1f55;border-color:var(--pink)}
+.experiment label{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
+#experiment-crop,#experiment-binder{min-height:44px;max-width:100%;margin:4px 8px 4px 4px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:#302b6c;color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.row img{width:52px;height:44px;object-fit:contain}
+.nm{font:600 15px Fredoka,sans-serif}
+.sub{font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:40px;padding:0 12px;border-radius:10px;background:var(--pink);color:#2a1f55;border:0;white-space:nowrap}
+.btn.alt{background:rgba(255,255,255,.12);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.tile{min-height:84px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 15px Fredoka,sans-serif}
+.tile svg{width:28px;height:28px;fill:none;stroke:#e2c07e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile:active{background:rgba(242,154,192,.25)}
+.sws{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msgs{list-style:none;margin:4px 0;padding:0}.msgs li{padding:8px 0;border-bottom:1px dashed rgba(120,90,60,.3);font:600 14px/1.4 Nunito,sans-serif}.msgs small{display:block;font:700 11px Fredoka,sans-serif;opacity:.7}
+.sw{min-height:52px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;text-align:left;font:600 14px Fredoka,sans-serif}
+.sw i{flex:none;width:40px;height:24px;border-radius:12px;background:rgba(255,255,255,.22);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#f6e6be;transition:transform .2s}
+.sw[aria-checked=true] i{background:#f29ac0}
+.sw[aria-checked=true] i::after{transform:translateX(16px)}
+.sw b{flex:none;padding:3px 10px;border-radius:9px;background:var(--brassg,#e2c07e);color:#4a3020;font-weight:600}
+body.calm .sw i,body.calm .sw i::after{transition:none}
+.big{min-height:48px;font-size:17px;padding:0 20px}
+.hearts{color:#ff8fb8;font-size:20px;letter-spacing:2px}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.goal i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:14px;color:#2a1f55}
+.goal.done i{background:var(--teal);border-color:var(--teal)}
+.goal.done span{color:var(--mute);text-decoration:line-through}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.cell{background:rgba(255,255,255,.06);border-radius:10px;padding:6px;text-align:center;font-size:13px}
+.cell img{width:80px;height:46px;object-fit:contain}
+.cell b{display:block;font:600 13px Fredoka,sans-serif}
+.note{font-size:13px;color:var(--mute)}
+.wren{background:#f6e6be;color:#4a3020;border-radius:8px;padding:10px 14px;margin:8px 0;font-style:italic}
+kbd{font:600 13px Fredoka,sans-serif;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.guide{pointer-events:auto;position:relative;width:min(290px,44vw);background:rgba(22,20,66,.86);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:7px 32px 9px 12px;font:600 14px/1.35 Nunito,sans-serif}
+.guide.new{animation:tin .35s ease-out}
+.guide b{display:block;font:600 12px Fredoka,sans-serif;color:var(--gold);margin-bottom:2px}
+.guide p{margin:0}
+.guide .gok{margin-top:8px;min-height:36px;font-size:14px}
+.guide .gx{position:absolute;top:0;right:0;width:34px;height:34px;background:none;border:0;color:var(--mute);font-size:14px;padding:0}
+@media (max-height:430px){.guide{font-size:13px;width:min(260px,40vw);padding:5px 30px 7px 10px}}
+/* phone held upright: the boat sits high on screen, so the tip card moves down to the empty water and never covers the roof pots */
+@media (orientation:portrait) and (max-width:600px){.guide{position:fixed;left:12px;right:12px;bottom:214px;width:auto}}
+#hint{position:absolute;left:50%;bottom:calc(var(--bot) + var(--dock) + 72px);transform:translateX(-50%);display:none}
+@media (orientation:portrait) and (max-width:700px){#hint{display:block}}
+#hint.gone{display:none!important}
+@media (prefers-reduced-motion:reduce){.act.hot{animation:none}}
+body.calm .act.hot{animation:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font:700 40px Fredoka,sans-serif;color:var(--pink);background:#17163f;z-index:9}
+.vol{display:flex;align-items:center;gap:12px;margin:8px 0;font-weight:700}
+.vol span{width:96px;flex:none}
+.vol input{flex:1;min-width:0;height:32px;accent-color:#f5a6c8}
+
+.scene{background:#f6e6be;color:#4a3020;border-radius:10px;padding:14px 16px;min-height:90px;margin:6px 0 12px}.scene b{display:block;font-family:Fredoka,sans-serif;font-size:17px;color:#7a3a20;margin-bottom:4px}.scene p{margin:0;font-size:16px;line-height:1.45}
+.set{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.set.done{border-color:rgba(124,200,115,.7);background:rgba(124,200,115,.08)}
+.need{display:flex;align-items:center;gap:8px;margin:6px 0}.need img{width:28px;height:28px}.need span:nth-child(2){flex:1}.need .q{flex:none}
+.npc{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.npch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.npch b{font-family:Fredoka,sans-serif;font-size:17px}
+.hearts.sm{font-size:13px;letter-spacing:1px}
+.npch .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.npc .say{background:#f6e6be;color:#4a3020;border-radius:8px;padding:6px 12px;margin:8px 0 4px;font-size:14px}
+.npc.mini{padding:6px 10px}.npc.mini .npch .btn{padding:6px 12px;min-height:36px}
+.focus{animation:focus 1.6s ease-out 2;border-radius:10px}
+body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
+@media (prefers-reduced-motion:reduce){.focus{animation:none;box-shadow:0 0 0 2px var(--gold)}}
+@keyframes focus{0%{box-shadow:0 0 0 3px var(--gold);background:rgba(255,210,120,.18)}100%{box-shadow:0 0 0 0 transparent;background:transparent}}
+.perk{margin:4px 0;font-size:13px;opacity:.6}.perk.on{opacity:1;color:#9fe39a}
+.xpbar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:6px 0;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#7cc873,#ffd76a)}
+.chart{background:#efe2c4;border-radius:10px;padding:4px;border:2px solid #7a5a40}.chart svg{width:100%;height:auto;display:block}
+.chart .zl{font:700 22px Fredoka,sans-serif;fill:#4a3020;opacity:.75}.chart .ll{font:700 17px Fredoka,sans-serif;fill:#3b3458}.chart .sl{font:600 13px Nunito,sans-serif;fill:#2a6a7a}.chart .star{font:700 30px sans-serif;fill:#e8a23a;stroke:#3b3458;stroke-width:1.5}
+.beacons{display:flex;gap:6px;flex-wrap:wrap}.bc{display:flex;flex-direction:column;align-items:center;width:62px;font-size:11px;opacity:.6}.bc i{font-style:normal;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}.bc.lit{opacity:1}.bc.lit i{background:#ffd76a;color:#4a3020;border-color:#ffd76a;box-shadow:0 0 12px #ffd76a}
+.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.sumg div{background:rgba(255,255,255,.07);border-radius:10px;padding:8px;text-align:center}.sumg b{display:block;font-size:20px;font-family:Fredoka,sans-serif}.sumg span{font-size:12px;opacity:.75}
+@media (max-width:560px){.sumg{grid-template-columns:repeat(2,1fr)}}
+.plots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 10px}.plots.pots{grid-template-columns:repeat(4,minmax(0,84px))}
+.plot{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 1px 4px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:10px;line-height:1.1;cursor:pointer;min-width:0;min-height:44px}
+.plot img{width:100%;max-width:44px;aspect-ratio:1;image-rendering:auto}.plot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plot.ripe{border-color:#ffd76a;background:rgba(255,215,106,.16)}.plot.dry{border-color:#8fc8ff}.plot.cov{opacity:.82;background:rgba(0,0,0,.14)}
+.plot:active{transform:scale(.96)}
+.seedbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.seedbar button{font:inherit;font-size:13px;padding:7px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:inherit;cursor:pointer;min-height:36px}
+.seedbar button[aria-pressed=true]{background:#ffd76a;color:#3a2c40;border-color:#ffd76a}
+.plot-progress{color:var(--mute)}
+.plot .plot-progress{white-space:normal;overflow:visible}
+.garden-actions{justify-content:flex-start}.garden-actions:empty{display:none}
+.garden-extras{margin-top:10px}.garden-extras summary{cursor:pointer;padding:6px 0}
+.pet-name{display:block;min-height:44px;width:min(100%,20em);margin:4px 0 12px;padding:8px;font:inherit;color:#fff;background:#383064;border:1px solid #a394cb;border-radius:8px}
+@media (max-width:520px){.plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+#hud .siderow [hidden]{display:none}
+/* A single helm and deck grid. The steering slot becomes the list of reachable things. */
+.lens-tools{display:none}
+#hud.voyaging{--cell:clamp(44px,calc(46px * var(--hs,1)),54px);--gap:7px;--row:calc(var(--cell) + var(--gap));--wing:min(29vw,126px);--lh:var(--cell);--lw:var(--wing);--sub:var(--cell)}
+#hud.voyaging #hint{display:none}
+#hud.voyaging .siderow{display:contents}
+#hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever,.baggrp){position:absolute;bottom:var(--bot);height:var(--cell);width:var(--wing);min-width:0;left:auto;right:var(--rgt)}
+#hud.voyaging :is(.act,.act2,.pill,.lens-tools,.lever){background:var(--glass);border:1px solid rgba(255,255,255,.24);border-radius:30px;box-shadow:0 2px 5px #1c143327;color:#fff;padding:0 6px;font:600 calc(14px * var(--ts))/1.05 Fredoka,sans-serif}
+/* The life ring stays under the same thumb when Dock changes shortcut. */
+#track:empty{display:none}
+#hud.voyaging{--ring:clamp(66px,19vw,76px);--lift:calc(var(--ring) - var(--cell))}
+#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2{
+ width:var(--ring);height:var(--ring);border-radius:50%;padding:0;
+ background:radial-gradient(circle,#f8f5ff 49%,#c7bbd3 50% 52%,transparent 53%),repeating-conic-gradient(from -22.5deg,var(--accent) 0 45deg,var(--cream) 45deg 90deg);
+ color:#2a1f55;border:2px solid var(--cream);box-shadow:0 3px 0 #bc789b,0 4px 7px #21183d44;
+ font-size:min(15px,calc(14px * var(--ts)))}
+#hud.voyaging:not(.deck-dock) .act2,#hud.voyaging.deck-dock .act{width:var(--ring);bottom:calc(var(--bot) + var(--ring) + var(--gap))}
+#hud.voyaging .act span{background:none;box-shadow:none;width:100%;height:100%;font:inherit;color:inherit;border-radius:0;padding:0}
+#hud.voyaging:not(.deck-dock) .act span{max-width:72%;overflow-wrap:normal;font-size:clamp(12px,calc(.18 * var(--ring)),15px)}
+#hud.voyaging:not(.deck-dock) .act2{white-space:normal}
+#hud.voyaging .act:active,#hud.voyaging .pill:active{background:#df969c}
+#hud.voyaging :is(.lever,.lens-tools,#bRoom){left:var(--lft);right:auto}
+#hud.voyaging.lefty :is(.act,.act2,.baggrp){left:var(--lft);right:auto}
+#hud.voyaging.lefty :is(.lever,.lens-tools,#bRoom){right:var(--rgt);left:auto}
+#hud.voyaging .lens-tools{display:flex;pointer-events:auto;padding:0;align-items:center;width:92px;background:none;border:0;box-shadow:none}
+#hud.voyaging .lens-tools:before{content:"";position:absolute;inset:calc(50% - 14px) 3px;border:1px solid #ffffff55;border-radius:18px;background:var(--glass);pointer-events:none}
+.lens-tools button{position:relative;width:50%;height:100%;font:400 18px Fredoka,sans-serif;color:white;background:none;border:none;touch-action:manipulation}
+.lens-tools button:active{background:#ffffff30}
+.lens-tools button+button{background:linear-gradient(#ffffff55,#ffffff55) left center/1px 14px no-repeat}
+#hud.voyaging :is(.lens-tools,.act2){bottom:calc(var(--bot) + var(--row))}
+
+#hud.voyaging.deck-dock .act2{bottom:var(--bot)}
+#hud.voyaging .baggrp{bottom:calc(var(--bot) + var(--lift) + 2 * var(--row));width:auto;gap:0}
+#hud.voyaging #bBag{background:var(--glass);border:1px solid #ffffff52;width:auto;min-width:var(--cell);border-radius:28px;display:flex;gap:7px;padding:0 11px}
+#hud.voyaging .coins{font:600 14px Fredoka,sans-serif;color:white;font-variant-numeric:tabular-nums}
+#hud.voyaging .coins:before{background:#ffda86;box-shadow:inset 0 0 0 2px #d88d46,0 0 0 1px #ffe5a8}
+#hud.voyaging #bBag:active{background:#574269}
+#hud.voyaging :is(#bCabin,#bDeco){left:50%;right:auto;transform:translateX(-50%)}
+#hud.voyaging #bDeco{bottom:calc(var(--bot) + var(--row))}
+#hud.voyaging.idle :is(.lens-tools,.pill){opacity:0;pointer-events:none}
+#hud.voyaging .guide{bottom:calc(var(--bot) + 3 * var(--row) + var(--lift) + 6px)}
+@media(orientation:landscape) and (min-width:600px){
+ #hud.voyaging{--wing:min(18vw,126px)}
+ #hud.voyaging .guide{bottom:auto;max-width:21vw}
+ #hud.voyaging :is(#bCabin,#bDeco){left:auto;right:calc(var(--rgt) + var(--wing) + var(--gap));transform:none}
+ #hud.voyaging.lefty :is(#bCabin,#bDeco){right:auto;left:calc(var(--lft) + var(--wing) + var(--gap))}
+}
+.boat-plan{text-align:center}
+.boat-plan canvas{max-height:30vh;max-width:100%;border-radius:16px}
+.boat-plan button{min-height:44px}
+.boat-plan .tabs{justify-content:center;gap:4px}
+.boat-plan .tabs button{padding:0 8px}
+.boat-plan .btn{margin:2px 0}
+.boat-plan [data-apply]:enabled,.boat-plan [data-order]:enabled,.boat-plan [data-grow]:enabled,.boat-plan [data-paint]:enabled{background:#96e8dc;color:#212047}
+.boat-plan .tabs button[aria-pressed=true],.boat-plan .btn[aria-pressed=true]{background:#b6dcff;color:#201e4f}
+@media(min-width:620px){
+.boat-plan{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:start}
+.boat-plan>div:first-child{position:sticky;top:0}
+.boat-plan canvas{max-height:54vh}
+}
+/* Shared enamel, brass and paper treatments leave action geometry to the layouts above. */
+#hud{--enamel:linear-gradient(180deg,#315674f7,#103751f7 68%,#0b2d45fa);--brass:#ffdc9e;--accent:#fa7464;--cream:#fff0d2}
+#hud .gl,#hud .ringbar,#hud.voyaging :is(.pill,.lever,#bBag),#hud.voyaging:not(.deck-dock) .act2,#hud.voyaging.deck-dock .act,#hud.voyaging .lens-tools:before{
+ background:var(--enamel);border-color:var(--brass);box-shadow:inset 0 0 0 1px #fbd39288,0 0 0 1px #283748,0 3px 0 #714638,0 5px 6px #1928444d;
+ -webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 1px #0c253c}
+#hud.voyaging .lens-tools{background:none;box-shadow:none}
+#hud .meters{border-color:#234254;box-shadow:inset 0 1px #ffffff36,0 2px 3px #16233770}
+#hud .mt i{height:8px;border-radius:6px;background:#82655d}
+#hud .mt i b{box-shadow:inset 0 2px 2px #ffffff6b,inset 0 -2px 2px #45291238}
+#hud .cap{background:linear-gradient(#fff1cf,#ffc880);border-radius:4px;color:#50342c;text-shadow:none;box-shadow:0 1px 0 1px #754330}
+#hud .ribbon,#hud #toast div{clip-path:none;background:linear-gradient(#fff4d9,#ffdfb0);border-radius:24px;box-shadow:inset 0 0 0 1px #a2603f,0 2px 0 #d8854e,0 3px 4px #31213766}
+#hud .ringbar>span:nth-child(2) b:before{color:var(--brass)}
+#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2,.act{
+ background:radial-gradient(circle,#ffe4b8 40%,#ffc785 49%,#b56842 51%,transparent 53%),repeating-conic-gradient(from -22.5deg,#fa7262 0 45deg,#fff0d6 45deg 90deg);
+ border-color:#ffe1ac;color:#452e30;box-shadow:0 0 0 1px #593837,0 3px 0 #a75d47,0 5px 6px #11233a70}
+#hud button:active{filter:brightness(1.18)}
+.sheet:not(.paper){--sheet:#123952;border-color:#e7bb7f}
+.sheet.paper{--sheet:#ffedc9}
+@media (max-height:430px) and (min-width:601px){
+ #hud .topc{top:calc(var(--top) - 6px);gap:5px}
+ #hud #toast{top:calc(var(--top) + 23px)}
+ #hud .ringbar{height:25px}
+ #hud .ringbar:before{inset:-9px -2px -10px}
+}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="cv"></canvas>
+  <div id="hud">
+    <button class="twin" id="clock" aria-label="Clock, opens the map">
+      <svg class="rim" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79a"/><stop offset=".55" stop-color="#c49a52"/><stop offset="1" stop-color="#e2c07e"/></linearGradient></defs><circle cx="36" cy="36" r="36" fill="url(#brass)"/><circle class="sky" cx="36" cy="36" r="30" stroke="rgba(60,40,20,.55)" stroke-width="1.5"/></svg>
+      <span class="ptxt"><svg id="clockIc" width="18" height="9" viewBox="0 0 18 9" aria-hidden="true"></svg><b id="clockT">6:00</b><i id="clockAP">AM</i></span>
+    </button>
+    <div class="cap capl" id="clockD">Spring 1</div>
+    <button class="menuchip gl" id="bMenu" aria-label="Menu: logbook, map and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#e2c07e" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5M5.3 5.3l3.5 3.5M15.2 15.2l3.5 3.5M18.7 5.3l-3.5 3.5M8.8 15.2l-3.5 3.5"/></g><circle cx="12" cy="12" r="1.4" fill="#e2c07e"/></svg>Menu</button>
+    <div class="topc">
+      <div class="meters gl" id="meters" role="img" aria-label="Energy, fuel and hull">
+        <span class="mt" id="mtSta" data-low="Energy low"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 .5L3 8h3.5l-1 5.5L11 6H7.5z" fill="#9fe08f"/></svg><i><b id="mSta" style="background:#7cc873"></b></i></span>
+        <span class="mt" id="mtFuel" data-low="Fuel low"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2.4 3.4 4.5 5.6 4.5 7.8a4.5 4.5 0 0 1-9 0C2.5 6.6 4.6 4.4 7 1z" fill="#f6a58a"/></svg><i><b id="mFuel" style="background:#f08a6c"></b></i></span>
+        <span class="mt" id="mtHull" data-low="Hull worn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h4v4H5z" fill="#efe8d4"/><path d="M.5 7h13l-2.2 5H2.7z" fill="#efe8d4"/><path d="M1.3 9h11.4" stroke="#c0563f" stroke-width="1.3"/></svg><i><b id="mHull" style="background:#efe8d4"></b></i></span>
+      </div>
+      <div class="vh" id="lowW" aria-live="polite" hidden></div>
+      <button class="ribbon" id="obj" aria-label="Current goal, open the map"><svg width="12" height="16" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#f29ac0" stroke="#b8708f" stroke-width="1.2"/><path d="M8 11v8" stroke="#8a6a50" stroke-width="1.6"/></svg><span class="rt"><span id="objT"></span><i id="objD"></i></span></button>
+    </div>
+    <button type="button" id="ringBar" class="ringbar" aria-label="Open Wren's chart" hidden>
+      <span><b id="ringLeft"></b><small id="ringLeftTime"></small></span>
+      <span><b id="ringCenter"></b></span>
+      <span><b id="ringRight"></b><small id="ringRightTime"></small></span>
+    </button>
+    <div class="lcol">
+    <div class="chip sm" id="track"></div>
+    <div class="guide" id="guide" hidden><b></b><p></p><button class="gok btn" hidden>Got it</button><button class="gx" aria-label="Hide tips">✕</button></div>
+    </div>
+    <div class="lever gl" id="lever" role="slider" tabindex="0" aria-label="Sail left or right" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+      <i class="groove"></i><i class="mid"></i>
+      <svg class="chev l" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M8 1L2 7l6 6"/></svg>
+      <svg class="chev r" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1l6 6-6 6"/></svg>
+      <i class="wake" id="wake"></i>
+      <span class="knob" id="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#5a3d1c" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></g><circle cx="12" cy="12" r="2" fill="#5a3d1c"/></svg></span>
+    </div>
+    <div class="baggrp" id="baggrp">
+      <button class="gl round" id="bBag" aria-label="Bag"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M3 6h12l-1 10H4z"/><path d="M6 6a3 3 0 0 1 6 0"/></svg></button>
+      <span class="coins" id="coins">150</span>
+    </div>
+    <div class="lens-tools gl"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+    <div class="siderow">
+      <button class="pill gl" id="bRoom" hidden>Room</button>
+      <button class="pill gl" id="bDeco">Decorate</button>
+      <button class="pill gl" id="bCabin">Cabin</button>
+    </div>
+    <button class="pill gl act2" id="bAct2" hidden></button>
+    <button class="act" id="bAct"><span id="bActL">Cast</span></button>
+    <div class="chip sm" id="hint">Turn your phone sideways for the best view</div>
+    <div id="toast" aria-live="polite"></div>
+    <div id="zone"><b></b><span></span></div>
+    <div id="banner"><img alt=""><div><b></b><span></span></div></div>
+  </div>
+  <div id="panel" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pT"><header><i class="grab" aria-hidden="true"></i><h2 id="pT"></h2><button class="x" id="pX" aria-label="Close">✕</button></header><div id="pB"></div></div></div>
+  <div id="loading">Halcyon Drift</div>
+</div>
+<!-- The game: plain scripts that share one scope, loaded in this order. See AGENTS.md. -->
+<script src="js/01-utils.js?v=19aa009"></script>
+<script src="js/02-data.js?v=19aa009"></script>
+<script src="js/03-legacy-data.js?v=19aa009"></script>
+<script src="js/03b-life-data.js?v=19aa009"></script>
+<script src="js/03c-surprises-data.js?v=19aa009"></script>
+<script src="js/03d-ring-data.js?v=19aa009"></script>
+<script src="js/03e-year-one.js?v=19aa009"></script>
+<script src="js/03f-shore-data.js?v=19aa009"></script>
+<script src="js/04-state.js?v=19aa009"></script>
+<script src="js/05-canvas.js?v=19aa009"></script>
+<script src="js/06-world.js?v=19aa009"></script>
+<script src="js/06b-ring-sea.js?v=19aa009"></script>
+<script src="js/07-draw-world.js?v=19aa009"></script>
+<script src="js/07b-draw-ring.js?v=19aa009"></script>
+<script src="js/07c-harbor-materials.js?v=19aa009"></script>
+<script src="js/07d-harbor-buildings.js?v=19aa009"></script>
+<script src="js/08-draw-boat.js?v=19aa009"></script>
+<script src="js/08b-people.js?v=19aa009"></script>
+<script src="js/09-draw-sea.js?v=19aa009"></script>
+<script src="js/10-dive.js?v=19aa009"></script>
+<script src="js/11-cabin.js?v=19aa009"></script>
+<script src="js/11b-boardwalk.js?v=19aa009"></script>
+<script src="js/11c-draw-shore.js?v=19aa009"></script>
+<script src="js/11d-islet.js?v=19aa009"></script>
+<script src="js/11e-kettle.js?v=19aa009"></script>
+<script src="js/12-legacy.js?v=19aa009"></script>
+<script src="js/12b-life.js?v=19aa009"></script>
+<script src="js/12c-surprises.js?v=19aa009"></script>
+<script src="js/12d-pets.js?v=19aa009"></script>
+<script src="js/12e-harbor-life.js?v=19aa009"></script>
+<script src="js/12f-gather.js?v=19aa009"></script>
+<script src="js/13-loop.js?v=19aa009"></script>
+<script src="js/14-hud.js?v=19aa009"></script>
+<script src="js/15-panels.js?v=19aa009"></script>
+<script src="js/15b-shore-services.js?v=19aa009"></script>
+<script src="js/16-friends-days.js?v=19aa009"></script>
+<script src="js/17-guide.js?v=19aa009"></script>
+<script src="js/18-sound.js?v=19aa009"></script>
+<script src="js/19-input.js?v=19aa009"></script>
+<script src="js/20-boot.js?v=19aa009"></script>
+</body>
+</html>
