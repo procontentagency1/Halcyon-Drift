@@ -1549,6 +1549,32 @@ function createKettle() {
     }
     g.restore();
   }
+  const coastalFinish = {
+    plaster: '#e8d5aa',
+    oak: '#895d3d',
+    shade: '#503b2d',
+    tile: '#b85e48',
+    beam: '#347775',
+    glass: '#465251',
+    lamp: '#ffd582'
+  };
+  // Upper-left sunlight. Leave the side posts and painted floor band exposed.
+  function plasterBay() {
+    const m = coastalFinish;
+    rect(-42, -83, 84, 73, gradient(-83, -10, '#b09b7f', m.plaster, '#f3dfb6'));
+    for (const x of [-35, -19, -3, 13, 29]) {
+      stroke('#805f4536', 0.65, x, -72, x, -10);
+      stroke('#fff4d652', 0.6, x + 1, -71, x + 1, -10);
+    }
+    path([-42, -74, 42, -74, 42, -66, -38, -69, -39, -10, -42, -10], m.shade + '66');
+    rect(-46, -83, 92, 10, gradient(-83, -73, model.color ? trim : m.beam, '#25484a'), 0.6, 0.9);
+    stroke('#91bca1', 0.9, -45, -82, 44, -82);
+    stroke(m.shade, 1.6, -45, -73, 45, -73);
+    stroke(m.oak, 1, -44, -72, 44, -72);
+    wornTimber(-45, -82, 90, 8, false, 16);
+    // Plaster ends at the existing sill plate.
+    stroke('#f8e4ae', 1, -41, -11, 40, -11);
+  }
   function coastalFrame(cabin) {
     rect(-47, -85, 94, 84, timber, 1, 1.3);
     drawHarborMaterial(
@@ -1817,6 +1843,7 @@ function createKettle() {
       locked = galley && !S.leg.rest.upper;
     coastalInk = '#583b29';
     coastalFrame(!galley);
+    if (cabin && window.harborStudy) plasterBay();
     if (cabin) cabinWindow(s);
     else if (galley) galleyWindow(locked);
     else if (s.type === 2) greenhouseWindow();
@@ -1859,7 +1886,7 @@ function createKettle() {
     path([-47, -84, 0, -109, 47, -84], gradient(-109, -84, '#b87549', '#f9d7a1', '#e8b979'), 0.9);
     stroke('#62372688', 4, -46, -83, 0, -106, 46, -83);
     stroke('#4b372a', 7, -51, -84, 0, -111, 51, -84);
-    stroke(model.color ? red : '#af4d36', 5, -51, -85, 0, -112, 51, -85);
+    stroke(model.color ? red : window.harborStudy ? coastalFinish.tile : '#af4d36', 5, -51, -85, 0, -112, 51, -85);
     stroke('#ffbe79', 1, -51, -87, 0, -114, 51, -87);
     for (const dir of [-1, 1])
       for (let j = 7; j < 50; j += 8) {

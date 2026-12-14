@@ -47,3 +47,10 @@ and the night wash separately. Upper-left light, cool #465251 book bay,
 #bd895e back wall falling to #8e593f at night. Use the six reference
 swatches for the shell. Native A needs zero external art bytes. The
 [scorecard](visual-qa.md) records the choice. Await B gameplay review.
+
+### A · material trial
+
+Compare labBefore750 and labA750 (also 1320), Latest Clean, 844×390 DPR 2.
+The continuous #347775 beam now separates the #b85e48 roof from #e8d5aa
+plaster. A narrow #895d3d lip and translucent #503b2d wedge fall down and
+right. Retain player paint. Use #465251 glass and #ffd582 for the pendant.

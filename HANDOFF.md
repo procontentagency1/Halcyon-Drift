@@ -101,7 +101,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**P2.3A1 complete. Native Canvas A, geometry in architecture-kit.md. Next trial the shell in the lab.**
+**P2.3A complete. Lab shell and local sheet checked. Next integrate A in Wren’s cabin at B.**
 Read the [offline workflow](docs/design/asset-pipeline.md), [kit](docs/design/architecture-kit.md)
 and [review checklist](docs/design/visual-qa.md). This section supersedes the next steps
 in the dated checkpoints below. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)
