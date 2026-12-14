@@ -22,7 +22,7 @@ Check Breakwater, Gullrest, Lantern Harbor, Beacon One, Coral Mesas Lagoon and M
 
 ## Daylight milestone · 14 December 2026
 
-The V series proved technical systems. It did not establish visual acceptance. Judge each P milestone at 12:30 in Lantern Harbor with controls hidden, both alone and in context. Use the owner's latest coastal harbor for atmosphere and the isolated Kettle study for proportions. See [art direction](design/art-direction.md). The lab concept is a generated study, never a gameplay backdrop.
+The V series proved technical systems. It did not establish visual acceptance. Judge each P milestone at 12:30 in Lantern Harbor with controls hidden, both alone and in context. Use the [P2.3 reference hierarchy](design/art-direction.md#p23-reference-guide) for new work. See [art direction](design/art-direction.md). The lab concept is a generated study, never a gameplay backdrop.
 
 | Phase | Acceptance |
 | --- | --- |
@@ -30,6 +30,7 @@ The V series proved technical systems. It did not establish visual acceptance. J
 | P1 | Sky, distant clouds, ridges, forest and hillside town read as a painted panorama while panning. |
 | P2 | Rebuild the Kettle as interchangeable illustrated modules. Check repair states and ladders. |
 | P2.2 | [Coastal Kettle](#p22-coastal-kettle) · Prove part swaps and proportions on the galley before converting the boat. |
+| P2.3 | [Unify boat and harbor architecture](#p23-coastal-architecture). Start with one cabin. |
 | P3 | Replace harbor facades with distinct functional shops and civic buildings. |
 | P4 | Establish quay, tree masses and vegetation. |
 | P5 | Tune water, wave scale and broken reflections. |
@@ -54,7 +55,7 @@ Open [Latest](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1) a
 
 P2 covers the exterior and its assembly. Existing interiors, characters, helm, repairs and paths keep their game logic. Check doors while entering and leaving, ladder travel, lamp positions, plate seams and natural proportions at normal zoom. The game and lab use the same sky animation routine. It advances small flocks, wingbeats and short downward meteor trails independently of sailing. Wind drifts the broad painted sky and the low cloud bank at different rates while the land stays anchored. Reduce Motion limits drift and spaces out sky events. A daytime sky still contains a painted-in cloud mass, not a volumetric simulation.
 
-Next review the boat at phone scale before the P3 harbor facades. Leave the gameplay HUD and decorative polish for later.
+Review the boat at phone scale during P2.3 before the P3 harbor facades. Leave the gameplay HUD and decorative polish for later.
 
 ## P2.2 Coastal Kettle
 
@@ -72,7 +73,7 @@ Player customization menus, new room rules and save fields are outside this pass
 Commit and push each verified checkpoint to `visual-overhaul`. Keep the P2 drawing path
 available during the pilot. If the pilot loses clarity or slows down play, revise the
 galley before converting more rooms. Review the result at phone size before P3.
-Start P3 with Marisol's and the Beacon Guild. Reuse suitable materials and components
+After P2.3, start P3 with Marisol's and the Beacon Guild. Reuse suitable materials and components
 while keeping shore interactions and the six existing route anchors intact. Continue
 P4–P11 in the table above. Leave HUD redesign and fine decoration until then.
 
@@ -109,3 +110,26 @@ Use the same time, camera and orientation for comparisons with 9c81080.
 or [inspect the lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&build=P22D1).
 The preview keeps separate voyage, settings and audio keys. The main game remains
 unchanged. Desktop Chromium coverage does not replace the Android crossing check.
+
+## P2.3 Coastal architecture
+
+**Planned on 14 December 2026. Start at A.** Keep the working P2.2D boat,
+voyage logic and Canvas 2D renderer. The aim is to make the Kettle and Lantern
+Harbor feel built by the same community. Follow the [reference guide](design/art-direction.md#p23-reference-guide).
+Use [the live lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&build=P22D1)
+for context. Capture the baseline from branch commit `5c38146` before editing.
+Original in the lab switches renderers and cannot substitute for that baseline.
+
+| Step | Deliverable | Pass condition |
+| --- | --- | --- |
+| A · Materials | Capture the restored boat and normal voyage. Trial shared plaster, timber, roof, glass and lamp colors on the cabin in the lab. | At identical zoom the eave, recess and window frame read separately on a phone. Record the chosen colors and light direction. |
+| B · Wren's cabin | Prototype the [layered window](design/asset-library.md#p23-window-template) on the upper left. Show a bed, curtain and warm lamp behind glass. | Compare the whole scene and a matched crop at noon, dusk and night. Show the owner the playable result before scaling up. Confirm entry, sleep, exit, door paint and roof variants. |
+| C · Other rooms | Apply the accepted pieces to the galley, greenhouse, workshop and extensions. | Distinguish functions without labels. Verify six beds, swapped rooms, repairs, clutter, alternate colors, cutaways and reload. |
+| D · Exterior | Add depth to hull trim, rails, roof edges and chimney. Group trailing plants around supports. | Standard and extended hulls keep round ports. No blocked ladder, helm, doors or fishing stance. Preserve smoke, wind and Reduce Motion. |
+| E · Composition | Compare default framing, the 44% study and a lab-only trial near 52% hull width at 16:9. Harmonize daylight and reflections. | Keep the full mast, waterline, route cues and touch controls readable. Check both phone orientations and expanded layouts. Retain gameplay framing if the trial crowds the screen. |
+| F · Verification | Follow [the measurement plan](rendering.md#p23-verification). Record results and outstanding device checks. | After the full suite passes, publish only the isolated preview. Verify live lab, normal play, reload and independent saves. Leave production unchanged. |
+
+Save evidence outside Git. Update HANDOFF.md and push each tested checkpoint on
+`visual-overhaul`. If A or B looks flat, revise that sample before multiplying
+the work. P3 starts with Marisol's and Beacon Guild, checking both sea and shore.
+P4–P11 retain their order. Character proportions belong to P7 and HUD work to P11.

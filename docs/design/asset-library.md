@@ -121,3 +121,23 @@ are 72 units to the first and last port centers. The pitch is 24 units, so a
 96-unit extension adds four ports. The two rings sit 40 units from each end.
 The P2 comparison still uses the three-port painted inserts. Keep both paths
 inside the existing hull cache. Preserve the underwater cutaways and ladder.
+
+## P2.3 window template
+
+Start in `js/11e-kettle.js` at `coastalRoom`, `coastalFrame`, `cabinWindow`
+and `brassDoor`. Keep the bay, ladder clearance, threshold at +25 and cutaway
+transition aligned. Use a saved canvas state and clip the interior to the arch.
+Paint back to front in the existing static boat cache.
+
+1. Recess shadow and rear wall.
+2. Room-specific silhouette, such as Wren's bed, a shelf or a workbench.
+3. Curtain and lamp, respecting existing light, repair and room state.
+4. Translucent glass with one restrained reflection, then mullions and sill.
+5. Flowers and hardware with short cast shadows outside the opening.
+
+Restore the clip before painting adjacent components. Keep moving parts separate.
+Swap only the insert when testing reuse. Compare stationary pixels outside its
+bounds, then test another position and allow for raster rounding. Preserve the
+procedural fallback and old comparison mode. Reuse materials on shore with the
+existing building anchors in `js/07c-harbor-materials.js` and
+`js/07d-harbor-buildings.js`. No new save fields or customization menu.

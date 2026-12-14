@@ -100,3 +100,23 @@ A second set under the same conditions gave baseline medians of 16.7, 33.2 and
 16.7 ms and new medians of 16.7 ms each. All six repeat p95 values were 33.4 ms.
 Slow intervals were 5/180 and 2/180. Neither set showed idle rebuilds. This variance
 does not support a speedup claim or an Android FPS estimate. Profile on hardware in D.
+
+## P2.3 verification
+
+Capture 1280×720, 844×390 and 390×844 at 12:30, 18:36 and 22:00.
+Use the real voyage for dusk. Match weather, zoom, device scale, boat, location
+and quality. Compare clean lab framing separately from HUD-on play. Use
+`node tests/tools/visual.js before` and repeat with `after`. Keep screenshots local.
+
+For A–B run `node tests/run.js 00- 34- 41- 42- 43-` and add checks for the new
+insert. Include 28, 32, 33, 35 and 38 when changing layout, growth or fallback.
+Run `npm run test:perf` after visual changes and `npm test` on the final build.
+Verify no idle rebuilds, no per-window full-screen surface, a single lit reflection
+pass, fallback with `?paint=0`, reduced motion and uninterrupted sailing.
+
+Use the alternating runs and budgets at the top of this file. Record cold start,
+decoded memory, three returns and a three-minute Android crossing before production
+release. Distinguish Chromium simulation from handset evidence. Keep the preview's
+`visual:` save, settings and audio keys when publishing under `main/visual/`.
+Check cache versions for scripts and the lab loader. Verify the live build and
+ensure the root game is unchanged.

@@ -581,3 +581,9 @@ The lever stays available when sailing. Compare morning and night phone captures
 14 December 2026 · Ardy agreed to a calmer coastal Kettle with aligned architecture and
 organic decoration. Use the side study as art guidance. Plan [P2.2](../visual-overhaul.md#p22-coastal-kettle)
 before harbor facades, with a galley pilot for independently replaceable parts.
+
+14 December 2026 · Ardy selected the [leafy harbor study](art-direction.md#p23-reference-guide)
+as the primary visual direction. Insert [P2.3](../visual-overhaul.md#p23-coastal-architecture)
+between the deployed P2.2D preview and P3. Prove the materials and Wren's window
+first. Preserve room functions, lunar phases and the existing renderer. A closer
+camera is a lab experiment. Production framing remains unchanged pending comparison.
