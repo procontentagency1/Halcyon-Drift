@@ -101,8 +101,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**Start [P2.3A0](docs/visual-overhaul.md#p23-coastal-architecture) on `visual-overhaul`.**
-P2.2D is playable. Preparation is complete. No window candidate has been selected.
+**P2.3A0 complete on visual-overhaul. Use native Canvas A for A1. See the visual QA scorecard.**
 Read the [offline workflow](docs/design/asset-pipeline.md), [kit](docs/design/architecture-kit.md)
 and [review checklist](docs/design/visual-qa.md). This section supersedes the next steps
 in the dated checkpoints below. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)

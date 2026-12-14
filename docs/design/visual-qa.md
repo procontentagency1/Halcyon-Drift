@@ -44,3 +44,31 @@ pending until measured. No Android claim from browser emulation.
 4. At B show actual gameplay and the lab separately. Check sleep, return,
    ladder, cutaway, repair, decorative swaps and reload. Keep the HUD intact.
    Record Ardy's decision before extending to other rooms.
+
+### A0 · 14 December 2026 · bb05ec4 (same game as 5c38146)
+
+Local Chromium, restored voyage, clear 12:30, AQ off, default zoom, DPR 2.
+Compare control-844-750 and control-390-750 to v2{A,B,C}{844,390}.
+The first flower box masked the quilt. Raise all openings six units and narrow
+the box from 47 to 31. The bed survives both orientations.
+
+| Evidence | A | B | C |
+|---|---|---|---|
+| Palette | 4 warm pink, angular | 3 grey fabric | 4 warm, slight edge light |
+| Depth | 4 distinct recess | 4 shaded folds | 4 graded rear wall |
+| Phone | 4 clear quilt | 3 subdued lamp | 4 grain disappears |
+| Swap | 5 two parameters | 4 four exports | 5 two parameters |
+| Cost | 4 shared cache | 3 extra decode | 4 shared cache |
+| Revision | 5 direct | 3 rebuild | 4 seeded pass to check |
+| Weighted /100 | 84 | 67 | 83 |
+
+Browser-only judgment. Two passes ABC then CBA, 15 idle intervals per view.
+First medians 16.7 ms throughout. Second landscape 33.2/16.7/33.3 ms,
+portrait 16.7/16.7/16.8. No idle rebuilds. Too short to rank speed.
+A and C add no decoded surfaces. B adds 79,488 RGBA bytes per 184×108
+PNG (21,524 bytes lit bed), 317,952 decoded for all four. Vex at the
+pipeline revision (MIT, uilianks and crsolver), original polygons and ellipses,
+315 degree ink and shade, depth .22, 4 pixels per unit, about 2.1 seconds
+for four exports. All three rendered bed/shelf × off/on in the local fixture.
+Choose A for readability and direct edits. No repeating material visible to
+justify Loom. Physical Android and longer profiling remain open.
