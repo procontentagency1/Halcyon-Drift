@@ -47,11 +47,14 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 | Main action (Cast, Dock, Feed Pip, Sleep…) | pink life ring | `Space`, `F` or `Enter` |
 | Second action in reach | small button above it | `G` |
 | Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |
-| Go inside / go out | Cabin / Go out, or tap the workshop door to leave | `E` |
+| Explore the boat / return to sailing | Explore / Helm | `E` from the helm or beside the wheel on deck |
+| Walk aboard | tap a destination or object | `A` `D` or ← → |
+| Change floors or enter a room | tap a ladder or door | ↑ ↓ or `W` `S` for floors, `E` for doors |
+| Zoom | pinch or tap + / − | mouse wheel or `+` `−` aboard |
 | Wren's chart | the porthole clock, the goal ribbon, or the ring bar (tap its chip first to open it) | `M` |
-| Bag | the bag button above Cabin, next to the actions | `B` |
+| Bag | tap the bag and coin display | `B` |
 | Logbook, Settings, Recent messages | the Menu chip (top right); tap a message to read it in full | `L`, `Esc` |
-| Decorate (in the cabin) | Decorate button | `Q` |
+| Decorate a supported room | Room → Decorate | `Q` |
 | Close a panel | ✕ or swipe it down | `Esc` |
 | Tend things, chat with friends | tap them | click them |
 

@@ -17,19 +17,19 @@ Rules that keep it engaging but never heavy:
 - A goal within 1 to 3 days: there is always a next repair, purchase or friend scene close by.
 - One tap per action, with a thumb on a phone, and with Reduce motion on.
 
-Day one: Grandpa's letter and key (skippable), arriving at Lantern Harbor at dusk with the Kettle half
-under a tarp, Marisol's welcome ("You're Wren's grandchild? You have his eyes."), clearing the cabin
-with Grandpa's scraper for the first materials, then finding the bed and sleeping (which saves).
+At dusk, read Wren's letter, meet Marisol and lift the tarp. The bed and workbench
+work immediately. See [the first ten minutes](building.md#the-first-ten-minutes).
 
 **Decided:** medium damage. The Kettle putters around the home waters from day one; parts stay locked
 until repaired. Saves from before 0.4 count the Kettle as restored.
 
 | Part | At the start | Restored | Target |
 |---|---|---|---|
-| Cabin | Dirty and cluttered | Sleep, cooking and decorating | Day 1 |
-| Roof pots | Grandpa's dead garden | Planting begins | Day 2 |
-| Garden raft | Half covered in barnacles and driftwood | Plots cleared over time | Days 2 to 10 |
-| Upper floor | Boarded up | Galley and a second room | Spring |
+| Cabin | Dusty, usable bed | Tidy and decorate | Day 1 |
+| Greenhouse | Clouded glass, dry beds | Six beds for Marisol's seeds | Day 1–2 |
+| Workshop | Cluttered, usable bench | Salvage materials | Early Spring |
+| Galley | Boarded up | Cooking | Spring |
+| Garden raft | In Tobi's care | Free repair and a moored field | Day 12 onward |
 | Engine | Coughing, home waters only | Patched, farther seas open | Days 5 to 7 |
 | Hull | Leaky, capped at 70 | Hull 100 | Mid Spring |
 | Mast and lamps | Dark | The Kettle glows at night; ties into Beacon One | End of Spring |
@@ -77,7 +77,7 @@ Pip, gulls on the harbor lamp and the mast, the harbor cat on the crates.
 ### 0.5.2 Surprises
 
 - **Weather**, rolled each night: clear, cloudy, rain, morning fog. Rain (about 1 day in 5) waters the
-  roof pots and the raft and makes fish bite more eagerly. Morning fog brings rarer fish and lifts
+  greenhouse beds and the moored raft and makes fish bite more eagerly. Morning fog brings rarer fish and lifts
   by 10 AM. The new day grows yesterday’s watered crops before applying today’s rain.
   **Decided** 8 Dec 2026: **no storms for now.** Storms come with the far zones that need them
   (Spireback Atolls), as a gentle "rough sea" with richer catches, never damage you cannot avoid.
@@ -146,7 +146,7 @@ and shared spaces as the harbor grows into a floating village.
   - Story pets, free and one of a kind, each with a special trait: the harbor cat (feed it for a few
     days and it moves aboard; small morning gifts; sleeps on the bed), one of Rusty's puppies (offered by
     Tobi after his six-heart scene; rides on the deck, barks at floating finds and fishing hotspots), a sea
-    turtle rescued from a net in a daily event from day 9 onward (lazes in the roof garden, keeps roof moss off, finds shells).
+    turtle rescued from a net in a daily event from day 9 onward (lazes in the greenhouse, keeps moss off, finds shells).
   - Mira's adoption house at Lantern Harbor: "adopt", not "buy", with a small donation in coins. Pick kind
     and colour: cats (orange, tabby, black, calico), dogs (small, fluffy, spotted), turtles (green,
     brown); later rabbits, a parrot, harbor chickens. Residents change each moon cycle. Small general
@@ -160,25 +160,17 @@ and shared spaces as the harbor grows into a floating village.
     grows (third floor, 0.11.1). Extra pets stay with Mira and come back any time. Pip does not count.
   - Pets are separate from the ranch animals (0.10), which stay original sea creatures.
 
-**Early income and garden.** Garden sales are the dependable first income loop. Marisol gives ten
-Bubble radish seeds, the cleared roof offers four pots, and the raft starts with six open plots.
-A baseline ten-radish harvest sells for 320 coins after four watering days. Another ten seeds cost
-150 coins, leaving 170 coins from the sale. Fishing and harbor requests can earn money the same day.
-Show seed cost, watering days and crop sale price at the shop, and link from the Garden to the
-produce sale. Each bed has a tab, available actions appear ahead of the plots, covered raft
-sections can expand, and fertilizer goes in a collapsed section. New games opt in to fertilizer.
-
-After the first produce sale, Tobi offers a roof sprinkler for 320 coins before friendship discounts
-and two driftwood. It is an overnight job and waters four roof pots at dawn, with no raft effect.
-Price, savings after early expenses, and a 20 coins recovery path are first-build playtest cases.
-Larger irrigation, farming skills, processing and seasonal crops are planned for 0.9 (Homestead).
-Ranching is planned for 0.10.
+**Early income and garden.** Marisol gives ten Bubble radish seeds. Six fit in the
+greenhouse at once. Water by hand on dry days. A radish needs four watered days.
+The [upgrade catalogue](building.md#tobis-catalogue-and-growth) covers prices and requirements.
+Tobi can install greenhouse wicks over two nights after a produce sale, twelve greenhouse
+harvests and Beacon One. The raft still needs separate care.
 
 ### Pets after 0.6: the home side (decided 8 December 2026)
 
 With the Wayfin calf in the story, pets get a role of their own instead of being outshone: **the calf is
 adventure and goes; pets are home and stay.** Each pet keeps the trait it has today (the cat's morning
-gifts, the puppy barking at floating finds and hotspots, the turtle keeping roof moss off and finding
+gifts, the puppy barking at floating finds and hotspots, the turtle keeping moss off and finding
 shells, the parrot repeating words) and gains more, step by step:
 
 | What | Version |
@@ -227,7 +219,7 @@ the moon instead of named days.
 - **The New Moon Fishing Contest**: on each new moon, the heaviest fish caught before noon wins a trophy
   for the cabin.
 - **The Spring Flower Festival on day 14**: the harbor decorated, a boat beauty contest judged on the
-  roof pots and decorations, a petal-catching mini-game, exclusive furniture, and the rare seed stall
+  greenhouse beds and decorations, a petal-catching mini-game, exclusive furniture, and the rare seed stall
   (pearlberry). **Decided** 8 Dec 2026: this merges the older "Bloom Market on day 8" into one spring
   festival.
 - **A calendar** in the Log: festivals, markets, contests and friends' birthdays.

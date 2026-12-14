@@ -63,7 +63,7 @@ A prompt to build the next version:
 - **Plans first, then one release per version.** Big ideas get a short plan with options, pros and
   risks, and a recommendation. Once agreed, each version gets a spec, then is built in parts that are
   internal checkpoints (tests green before the next part), and released once for the owner to play on
-  a phone. The owner plays midway only in 0.7.4 (One Kettle), 0.7.6 (the first quiet town on the ring), 0.8 (cave
+  a phone. Remaining midway playtests cover 0.7.6 (the first quiet town on the ring), 0.8 (cave
   prototype) and 0.9 (walkable homestead). Small fixes go into the next version unless they block play (decided 8 December
   2026; `docs/DESIGN.md`, One version, one release).
 - The owner plays on a phone and reports bugs with screenshots. Bugs found that way get a regression
@@ -120,64 +120,10 @@ The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
   impressions are still to come. Round one looked odd, with a far too big Puffhen. Round two follows the raft as settled on 12 December (`docs/design/homestead.md`,
   The raft): the deck as in the lab, animals to scale, houses for one then two animals, the goat, sea
   snail and rabbit, one waterline place and one wide underwater pen per section. The design of all
-  three layers is settled. The raft itself is 0.9 and 0.10, not 0.7.4.
+  three layers is settled. Those layers are planned for 0.9 and 0.10.
 
-Owner decisions on 12 December are in One Kettle and the Decision log. The owner's four worn
-rooms, usable bed, greenhouse first, delayed raft, tap controls and gradual customization stand.
-Use the approved spec for the new economy and migration. Older release notes below describe the
-live game.
-
-**0.7.3 Hands-on gathering (released 11 December 2026; full suite 658 checks, 0 failed).** Spec: `docs/design/homestead.md`
-(Hands-on gathering spec). The Build plan and every doc reference were renumbered on 11 December 2026:
-and again the same day for the roof garden (0.7.4): festivals and year-one writing are now **0.7.5**, Beacon Two **0.7.6**, the Journal **0.7.7** (the old
-decision-log entries keep the numbers they were written with). Built so far, on branch
-`claude/halcyon-drift-0-7-3-7x3cfq`:
-
-1. **Played actions at sea** (`js/12f-gather.js`): the hook pull (hold, let go in the green, gold for a
-   clean pull; Relaxed = all green; tap mode for taps on the picture) and the sickle sweep (tap at the
-   top of the sway). The gather button is now the big button near a source; Cast is the small one.
-   The Bag flight (`bagFly`) and the day-summary line (`S.td.gath`).
-2. **Coral stone** (`coralstone` in `ITEMS`, two crafts, requests of 3 to 5 once `S.islet.seen`,
-   `S.islet` saved and validated by `validIslet`).
-3. **Gullrest Islet** (`js/11d-islet.js`): a variant of the shore scene (`S.shore.berth === 'islet'`),
-   sixth stop on the ring bar and chart (`SEA_STOPS`, `x: 100`), Wade ashore through `actions()`, three
-   snags, four boulders, daily glints, a tide pool, its own song and sea landmark.
-
-**After release, for the owner's phone playtest:** the energy cost (1 per pull or chip), the hook
-arc timing, and the islet's look from the sea in portrait. Not built from the spec / to polish: a tide-pool crab line check with the owner (`docs/WRITING.md`), more islet art (string of
-gulls on the sand are static; no night glow), the islet's far view is a simple silhouette.
-
-**0.7.2.3 (11 December 2026).** One harbor for both views: the sea view draws the promenade's buildings
-from `HARBOR_PACK` (`sea` positions, `drawSeaHarborRow` in `js/11c-draw-shore.js`, tiles repainted every
-20 game minutes); the slipway, twins' houseboat, Guild house, Night Stall, musholla and chapel were
-rebuilt with their own painters in `js/07d-harbor-buildings.js`; Marisol's aquarium is back; ashore a
-fixed Kettle button boards the boat. **The owner should still check the musholla and chapel art**
-(faith rule). Remaining art: hill houses are dim at night in portrait, terrace houses look flat, string
-lights and lamp posts are not in yet. The owner also asked (not yet planned): the Kettle's outside deck
-explorable and decoratable again, Marisol's aquarium as a decoration for the Kettle, and building
-underwater (options A, B, C discussed in chat; no decision).
-
-**0.7.2.2 (10 December 2026).** The owner judged the 0.7.2.1 promenade far from the mock-up and the
-reference (small boxes, big wall labels, flat colour, an empty upright view). The rebuild now happens
-in the game itself, one area at a time, with phone screenshots to the owner after each round.
-Round one is Marisol's store (`paintStorefront` in `js/07d-harbor-buildings.js`, `kit: 'storefront'`
-in `HARBOR_PACK`), the terrace and hill streets (`HARBOR_TERRACE`, `HARBOR_HILLTOWN`,
-`HARBOR_HILLTOP`, `drawShoreTerrace`), amber night windows, lantern glow and the new framing
-(`shoreZoom`, `shoreScreenY`). Pictures: `node tests/tools/shore.js <name> 2 <place> <hour>`.
-**Next round:** bring Tobi's slipway, the twins' houseboat, the Guild house, the Night Stall, the
-musholla and the chapel, and the Requests, Penny's post and square signs up to the same level (small
-hanging signs instead of wall labels); add string lights and lamp posts; fill the upright view's hill
-more densely. The owner asked not to draw the moored Kettle on the promenade; Board the Kettle is
-always one button away instead.
-
-The 0.7.2.1 promenade has a single walkable level, an east festival square, and shop and
-service entry points in the shared Harbor layout. Docking still opens Lantern Harbor’s quick
-service panel on the Kettle. Old shore saves migrate to the nearest landmark, with the old
-upper walk restoring at the square. The promenade averaged 175 canvas calls per frame at
-Marisol's in the morning, 784 at the gangway at noon, 634 at the Night Stall at rainy dusk,
-and 324 at the square at night (budget 2,400 per scene). The full browser suite passed 640 checks
-across 27 files. The economy simulator passed for all nine year-one runs. Touch and keyboard were
-checked at all 12 promenade destinations in Chromium. Physical-phone play remains an owner check.
+The greenhouse is the first garden. Tobi offers the moored field from day 12.
+The travelling farm and ranch remain future work.
 
 The festival checkpoint (now 0.7.5) is `7142904` on `work/0.7.3-festivals`. Adapt its venue data, Night Stall
 access, scene staging and test fixtures to the new promenade before continuing the feature work.
@@ -187,131 +133,16 @@ and Sharing Moon, and `stall` for Moon Market by the Night Stall. Keep the suppe
 actions distinct on overlapping evenings. Check host positions, touch and keyboard prompts, and
 the 0.7.2 shore save migration when porting the checkpoint's tests.
 
-The whole direction to 1.0 (story, systems, chapters) is **Vision to 1.0** in `docs/DESIGN.md`; the
-version table is its Build plan. In short:
+Use the [Build plan](docs/DESIGN.md#build-plan) for release order. The
+[pre-cleanup handoff](https://github.com/procontentagency1/Halcyon-Drift/blob/v0.7.4/HANDOFF.md#what-comes-next) preserves previous release
+notes, phone measurements and early economy assumptions. Current simulations cover 36 scenarios.
 
-The 1.0 design now links Penny's letters, Today, the tracked ★ and the chart. Personal upgrade goals
-use eligible Bag and onboard stock counts. See Missions and motivation, Tracking an upgrade, and
-Storage aboard. These are design updates for the planned systems below.
+**Playtest priorities.** Check harbor frame pacing, navigation in fog, short screens,
+left-handed controls, the greenhouse opening and the two-night wick upgrade.
 
-**The shape of the world was settled with the owner on 10 December 2026** (Decision log): the Kettle is
-home and there is no centre; the essentials are spread over the home waters; the sea is **one ring**
-sailed left and right by hand; four **quiet towns** (Hush Atoll, Coralcourt on the right; Fernwick,
-Saltmarrow on the left) can be visited from day one and **wake** when their beacon is lit, like
-Stardew's Community Center; fog only around the three secrets (the Tidefolk village, Spireback, the
-Moonwell); festivals, requests and fuel spread over the world. Read `docs/design/world.md` (The shape
-of the world, Quiet towns) and `docs/design/sea.md` (The chart: one ring of sea) before any version
-that touches places, sailing or people.
-
-The 1.0 daily-play scenarios in `docs/design/harbor.md` cover sailing to Fernwick and a day spent
-aboard. They carry proposed checks for repetitive steering, docking, fuel and chores into the
-existing route and homestead playtests. Use them to discuss the daily rhythm with the owner.
-
-Since 12 December 2026 the raft's deck is settled (`docs/design/homestead.md`, The raft): three
-equal places per section as in the lab, animal houses without yards for one then two animals
-(Puffhen, goat, sea snail, rabbit); the waterline is one place per section (salt pan, trap line or
-floating bed); the underwater layer is one wide pen per section (oyster garden, seaweed farm,
-fish pen, otter pool, or a seagrass meadow with a manatee); Arrange
-Garden is on hold. Artisan goods (same day): the raft gives, the Kettle's rooms make (`docs/design/homestead.md`,
-Artisan goods). Crops and animals are cared for by hand
-in the world, and the panels (Tend, habitat) are helpers.
-See the [homestead playtest comparisons](docs/design/homestead.md#compare-the-new-routine-in-playtests).
-Tune roaming density and the exact ladder layout in the version specs. The visual upgrade ladder,
-housing capacity and Deep Caves progression still apply.
-
-| Version | Chapter and theme | Main contents |
-|---|---|---|
-| 0.6.1 (released) | Art pass | The body kit and seven distinct people, Ondo's boat and the pets redrawn, Beacon One dim, the clearer names (Spring to Winter, coins, sea glass, sprinkler, supplies); Mira's house waits for 0.7.2 |
-| 0.6.2 (released) | Interface | The interface look (porthole clock, life-ring button, paper and night glass panels, paper toasts), save slots and a settings menu, "Buy what's missing" |
-| 0.6.3 (released) | The ring sea foundation | Today's world becomes the home waters (the ring's bottom arc) with five stops, the ring bar, the building fog at both ends |
-| 0.6.3.1 (released) | A quieter screen (fix) | Meters on top, one line for goal or message, Menu chip, the ring bar brief then a chip, Settings → Screen layout |
-| 0.6.3.2 (released) | Easier running costs (fix) | Fuel lasts longer and costs less, free fuel in week one, slower hull wear, a free tow, buy and sell in quantities, earned · spent, Bag above Cabin |
-| 0.6.3.3 (released) | Crawl home (fix) | An empty tank crawls at speed 30; the free tow stays a choice |
-| 0.7.1 (released) | Year one, part 1 | Crops for every season, cooking with crops, more cooking and crafting recipes, the item web test, material sources and the boat hook, Pell's tackle shop, the economy simulator |
-| 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
-| 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
-| 0.7.3 (released) | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| 0.7.4 (released) | One Kettle, the foundation | The Kettle as one world to walk, fixed places with free rooms, growth templates, colours, the hold, three camera distances, the new character ([direction](docs/design/building.md#one-kettle-decided-12-december-2026)); played midway |
-| **0.7.5 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
-| 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
-| 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
-| 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
-| 0.9 | 3: Homestead and Fernwick | The walkable raft lashed to the Kettle in the One Kettle system (three equal deck places per section; Puffhens, goats, sea snails and rabbits), cared for by hand, tides and anchorages, coral trees, processing, chests, the Kettle Style screen, Penny's catalogue, the Guild house |
-| 0.10 | 3: the Ranch | Animal houses for one then two animals, the underwater pens (oysters, seaweed, fish, otter, manatee), the hold's dive room and the underwater pens, cave floors 11–20 (Iron) |
-| 0.11.1 | 4, part 1 | The Kettle's third floor, free decorating, chosen rooms (harbor interiors dropped 10 December 2026) |
-| 0.11.2 to 0.14 | 4 to 7 | Coralcourt, Saltmarrow (midpoint), Kelp Cathedral, Spireback Atolls |
-| 0.15 | Polish | A full year balanced, visuals, tutorials, credits, accessibility, every content target met |
-| 1.0 | Finale | The Moonwell and the ending |
-
-The 0.7.1 spec is in `docs/design/homestead.md`. The release includes the extra Autumn crop,
-temporary Pearlberry access through Ondo, and the inventory item-web check. The 0.6.3 physical-phone
-feedback on sailing is still open. Run `npm run sim:economy` for the nine seeded 84-day
-scenarios. The current run reached first harvest and the engine on day 6, the sprinkler on days
-7–12, and Beacon One on days 8–16. These are modeled outcomes. The Stage 0.7.1 phone playtest
-should check seasonal seed warnings, galley input choices, and the first trip to buy a rod from Pell.
-In seed 31, the modeled end-of-year purse was 7,195 coins for farming, 12,137 for fishing, and
-9,747 for mixed play. The Playwright suite passed 593 checks across 25 files after merging the fixes
-through 0.6.3.3, with all scenes within
-the canvas budgets. Shop and galley captures were checked at 390×844, 360×640, 844×390 and 1280×720.
-The owner’s 0.6.3 phone screenshot showed that a disabled Slipway job displayed its total cost
-without the coin and material shortfalls. The 0.7.1 follow-up adds these hints to shop, Slipway,
-Pell and Ondo panels. The release includes the HUD and running-cost fixes through 0.6.3.3.
-The owner approved the public 0.7.1 release. GitHub Pages deployed commit `4670e8b`. A public
-browser check confirmed the menu version, Screen layout and engine purchase hints. Physical phone
-feedback on the new economy is still open.
-
-**Notes for the next session** (what shipped is in `CHANGELOG.md`, the numbers in the code):
-
-- **Saved fields by version:** 0.5.2 weather `S.wx`, the daily surprise `S.ev`, Penny's letters
-  `S.mail`; 0.6.0 pets `S.pets` (companions, the cat's and turtle's story), the twins `S.twins`,
-  `S.pip.follow`. Each is checked and filled in by `load()` and by save import (`readSaveCode()`).
-- **Save transfer and voyages (0.6.2):** helm → Settings → Export save / Import save with an `HD1:`
-  code, acting on the voyage being played; three voyages per browser (`KEY` = `voyKey(VOY)`);
-  `?debug=1` shows the playtest tools in Settings. Device settings (`SETS`) are not in a save.
-- **HUD (0.6.2, quieter in 0.6.3.1):** porthole clock and ribbon open the map, the Menu chip opens the
-  helm sheet (Logbook, Map, Settings, Recent messages), the sailing lever sets `I.l`/`I.r` from 0 to 1.
-  0.6.3.1: meters always on top, one line for the goal or the newest message, the ring bar brief then a
-  chip, Settings → Screen layout (`AGENTS.md`, Core ideas, HUD; spec in `docs/design/interface.md`). Before/after pictures: `node tests/tools/shots.js
-  <name> 2` and `tests/tools/panels.js`.
-- **Pets (0.6.0):** two places aboard, a third from Tobi's Pet Corner; Mira's adoptions, the harbor
-  cat, Rusty's puppy and the rescued turtle share them. Pip has his own place and follows on request.
-- **Economy to tune by playing on a phone:** Bubble radish seed 15 coins, sells for 32 coins, four watering
-  days; Tobi's roof sprinkler 320 coins and two driftwood after the first sale; adoption 250 coins after the
-  galley repair. Check that these goals fit around hull repairs and fuel.
-- **Watch in playtests:** whether the bed, ladder and workshop door are easy to find on a phone; the
-  garden's next-action hints; tap-to-confirm Sleep and Dock; pets in the cabin look faint next to the
-  people in the PC screenshot (`pets-cabin-pc.png`), so check them on a phone.
-- **0.6.3 phone playtest:** since 0.6.3.1 the ring bar is one line under the goal, centred, and
-  shrinks to a chip after a few seconds. On a physical phone, check navigation, both fog turns and the
-  arrival sounds, and that the bar and the chip are clear of the roof pots sideways.
-- **0.6.3.1 phone playtest:** ask the owner whether the screen now feels calm enough; whether the
-  Menu chip, the one-line messages and Recent messages are easy to find; how Large buttons, the left
-  hand and Minimal screen feel. Free dragging of buttons waits for this answer.
-- **0.6.3 route measurement:** fixed 60 Hz browser simulation, steering from rest with a restored
-  base engine, full fuel and hull, and no lit current. Between neighboring stops, west to east:
-  8.3 s and 4.9 fuel, 16.3 s and 9.8 fuel, 18.4 s and 11.1 fuel, 22.6 s and 13.7 fuel. Travel
-  in reverse gave the same figures. With Beacon One lit, Harbor to Beacon One took 11.8 s and 1.4 fuel.
-- **0.6.3 canvas measurements:** harbor 1,693 calls/frame, sea 1,405, Mesas 1,405, Flats 1,395,
-  west edge with weather fog 1,063, east edge at night 1,610, and Ondo with three pets 1,280.
-  All were within the existing scene budgets. Numbers are browser measurements.
-- **0.6.3.2 (10 December 2026):** fuel `FUEL_DIST` 200 and `FUEL_PRICE` 0.8, `FREE_FUEL_DAYS` 7,
-  hull `HULL_DIST` 1,560, and since 0.6.3.3 `CRAWL_SPEED` 30 on an empty tank (`js/02-data.js`); the 0.6.3 route figures above shrink to about 3.7, 7.4,
-  8.3 and 10.3 fuel. Full suite 560 passed, 0 failed across 24 files after the last code change.
-  Ask the owner after a phone playtest whether fuel and coins now feel right; the shipping crate, the
-  crop ladder, fish prices and the upgrade curve are modeled in the 0.7.1 economy simulator.
-- **0.6.3.1 checks (10 December 2026):** full suite 529 passed, 0 failed across 23 files after the last
-  code change; canvas calls unchanged (sea 1,407, rain at harbor 1,811; the HUD is HTML). Phone views
-  checked in Chromium emulation at 390×844, 844×390, 360×640 and PC, not on a real phone.
-- **0.6.3 checks:** full Playwright release suite, 498 passed and 0 failed across 22 files.
-  Format and diff checks passed. The phone views were checked in Chromium emulation. The GitHub
-  Pages deployment of release commit `8f01de8` succeeded, and browser verification found alpha 0.6.3
-  in Settings with no startup errors.
 - **Before 0.7.5** (lines and heart scenes): write a character sheet (`docs/WRITING.md`) for each of the
   seven people already in the game (Marisol, Tobi, Pell, Mira, Kiki, Bas, Ondo), consistent with the
   story's conflicts in Vision to 1.0, and show the owner a sample.
-- **0.6.0 was one large release at the owner's request**, including some of the owner's own garden
-  and income ideas (Decision log, 8 December 2026). Nothing in it has been played on a real phone yet,
-  so expect feedback on it before 0.7.
 
 **Exploration plan.** The ring sea is built in two steps (`docs/design/sea.md`, The chart: one ring
 of sea). **0.6.3** established the home waters with its five stops, the ring bar and the
@@ -331,9 +162,8 @@ and letters work in every season. Play each version yourself before calling it f
 ## Open questions for the owner
 
 The story ("Love lets go"), 1.0 as the ending, Grandpa Wren's fate and Director Vale were decided on 8
-December 2026 (Decision log in `docs/design/decisions.md`). Offline install (PWA) comes later, at the owner's
-wish. Save slots and a settings menu go in 0.6.2, and cave floors 11–20 with Iron in 0.10
-(both decided 8 December 2026).
+December 2026 (Decision log in `docs/design/decisions.md`). Offline installation is deferred.
+Settings and three voyage slots shipped in 0.6.2. Cave floors 11–20 are planned for 0.10.
 
 - **Phone playtest of the shipped art, interface and ring sea** (owner, 10 December 2026): Questions
   2 to 4 of its spec used the recommended defaults (Decision log, 10 December 2026); ask the owner

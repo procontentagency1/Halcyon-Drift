@@ -197,7 +197,8 @@ this into the game; the numbers below are the lab's and may be tuned there.
 
 ### 0.7.4 One Kettle spec
 
-**Approved for implementation by Ardy · 12 December 2026.** Numbers are tuning inputs.
+**Released 14 December 2026.** This is the approved design. Use the game tables for final prices and
+timings. The build gates below record development history.
 One system, the walkable growing home. Six supporting changes cover the opening, garden, raft
 handover, controls ashore, decoration recipes and save transfer. No new arc, town or festival.
 
@@ -344,8 +345,8 @@ sow on day two, sell harvests, allow one job at a time and assume three rocks on
 on 42. At 18 required harvests the two-bed fisher missed the upgrade all year. Twelve keeps
 the gardening requirement achievable. Six beds leave room to grow into the field.
 
-The old sprinkler timing check fails by design. Keep its baseline regression and add separate
-proposed pacing checks for earned wicks in the new model after approval. Preserve harvest,
+The simulator checks historical sprinkler timing separately from earned greenhouse wicks.
+Run `npm run sim:economy` for all 36 scenarios. Preserve harvest,
 engine, Beacon, solvency and winter checks. The model assumes daily fishing and gathering.
 Test travel and competing purchases, especially the pump. Farmer cash at Spring end falls to
 395–514 before hull and lights. Keep seasons, compost, grades, regrowth, moss protection and
@@ -372,10 +373,10 @@ Check material value, item web (three uses) and resale. No new inventory IDs.
 
 #### Save contract
 
-- Branch on the raw save **before** merging defaults. Keep the old cabin and voyage keys untouched
-  behind the switch during development. Copy to isolated preview keys once, including autosaves and
-  imports. At release back up each original before its first write, validate the converted copy and
-  commit atomically per voyage. On quota or validation failure leave the source intact and offer export.
+- All public URLs load regular voyage slots. The former preview prefixes are isolated.
+  Detect legacy saves before merging defaults. Back up the original per slot before writing
+  the converted save. On failure preserve the source. Settings offers Export original save
+  when a backup exists. Tests 36 and 37 cover recovery and old links.
 - Add `S.kettle` with schema 1, end templates, dry bays, purpose by frame, unlocked fittings,
   palette, accents, roof, chimney, preferred bed, display species, vent, raft stage (hidden, offered,
   braced, moored) and last safe room/floor/x. Save stable IDs, never route, draft or transient pose.
@@ -396,6 +397,8 @@ Check material value, item web (three uses) and resale. No new inventory IDs.
 
 #### Build order and gates
 
+**Historical checklist.** Parts A–E shipped together in 0.7.4.
+
 | Part | Deliverable | Required checks in addition to new UI coverage |
 |---|---|---|
 | A | Isolated flag, frame graph, cache and camera | 00, 05, 06, 17, 22. Route every frame and invert taps at zoom extremes, compare day/night combinations and flag-off baseline. |
@@ -404,14 +407,9 @@ Check material value, item web (three uses) and resale. No new inventory IDs.
 | D | Both ends, full Build, remaining bays, recipes, Tobi handover | 02–04, 10, 14–16, 24. Test both orders, cancelled previews, blocked swaps, two dawns, reload during scene, no early field, missed invitation and legacy field. Run economy with actual costs and optional jobs. |
 | E | Switch default only after parity, polish sound, guide and performance | Full suite, format and diff checks, simulator, old and new HD1 round trips, release docs and owner release decision. |
 
-Keep the legacy suite on the old path until cutover. Run migrated tests on the new path as each
-feature lands. Never remove, skip or weaken coverage. At each checkpoint
-run focused tests then the full suite. Compare before/after at 390×844, 844×390 and PC, plus
-360×640 overlap checks. Run test:perf after visuals with unchanged ceilings (harbor 2,400,
-sea 2,200, Mesas/Flats 2,500, Room 3,800, dive 1,200). Add maximum hull in rain at night,
-moving, zoom and reflections. Profile frame intervals and cache spikes on a mid-range phone
-against 60 fps. Browser call counts cannot certify that target. Update HANDOFF and push the
-work branch after each part. Stop for Ardy at spec and midway. No main push without permission.
+Tests retain the old cabin and preview paths as historical fixtures. The release passed 866
+checks. Frame pacing on a physical mid-range phone still needs measurement. See
+[testing and budgets](../../AGENTS.md#testing) for current verification rules.
 
 ## Ship building
 

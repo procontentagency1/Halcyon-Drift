@@ -250,7 +250,7 @@ and too many at once. The rules, with **addictive, intuitive and never overwhelm
    to three optional ☆ suggestions. Each goal shows its next action, progress, location when relevant,
    and reward or visible result. Tap Journal to open Today, or tap ★ to open the tracked goal's
    details. Use **Show on chart** from the details when the next step has a known location
-   ([navigation](design/sea.md#the-chart-a-network-of-routes-decided-8-december-2026)). Test `J` as the direct keyboard
+   ([navigation](design/sea.md#the-chart-one-ring-of-sea-decided-10-december-2026)). Test `J` as the direct keyboard
    shortcut for Journal on PC when specifying the controls.
 3. **New kinds of goals arrive one at a time**, each with its version, never several in the first days:
    the ★ and the daily request first, the logbook pages in 0.7.6, harbor orders and Collections later.
@@ -423,6 +423,10 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 
 ## Build plan
 
+**Live · 0.7.4 One Kettle.** See [the opening and upgrades](design/building.md#074-one-kettle-spec).
+**Next · 0.7.5.** Festivals and year-one writing. This table owns version order.
+Earlier proposals and dated decision entries retain the numbering used when written.
+
 | Version | Theme | Status |
 |---|---|---|
 | 0.1–0.3 | Fishing, harbor, cabin, friends, Beacon One | Done |
@@ -439,7 +443,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 | 0.7.2 | Year one complete, part 2: the harbor boardwalk (walking Lantern Harbor, stage A); Mira's sanctuary moves to the Coral Mesas lagoon, and her house is redrawn there in the old harbor's look (moved from 0.6.1); pets follow you on the boardwalk; the harbor starts to visibly liven up as you help; the night cook's stall; open or closed on the map; rumours at the night cook's stall | [Done (0.7.2, December 2026)](design/harbor.md#072-lantern-harbor-boardwalk-spec) |
 | 0.7.2.1 | A harbor worth walking: the promenade rebuilt on one level with the building kit, textured materials, open shopfronts and panels with a face (`docs/design/harbor.md`, 0.7.2.1 spec) | Done (0.7.2.1 to 0.7.2.3, December 2026): Marisol's shopfront and the terrace town, then one harbor in both views |
 | 0.7.3 | Hands-on gathering: played hook, sickle and scraper actions, coral stone and Gullrest Islet (`docs/design/homestead.md`, Hands-on gathering spec) (approved by the owner, 11 December 2026; the rows below were renumbered the same day) | Done (0.7.3, December 2026) |
-| 0.7.4 | One Kettle, the foundation (changed 12 December 2026; the owner plays it midway): the Kettle rebuilt as one world to walk, with fixed places and free rooms, growth templates, curated colours, the hold as an underwater floor, the Build, Explore and Room cameras with free zoom, and the motion lab's character, ladders and doors, tap to walk and use; the inherited Kettle with four rooms and the greenhouse as the first garden (the roof pots dropped), Grandpa's raft handed over by Tobi in year one, and the Kettle's upgrade system (`docs/design/building.md`, One Kettle); built in parts behind a switch, the old cabin kept until the new one is ready. The roof garden spec is paused (`docs/design/homestead.md`) | [Released 14 December 2026](design/building.md#074-one-kettle-spec) |
+| 0.7.4 | One Kettle, the foundation: the Kettle rebuilt as one world to walk, with fixed places and free rooms, growth templates, curated colours, the hold as an underwater floor, the Build, Explore and Room cameras with free zoom, and the motion lab's character, ladders and doors, tap to walk and use; the inherited Kettle with four rooms and the greenhouse as the first garden (the roof pots dropped), Grandpa's raft handed over by Tobi in year one, and the Kettle's upgrade system (`docs/design/building.md`, One Kettle). All public links use regular voyages | [Released 14 December 2026](design/building.md#074-one-kettle-spec) |
 | 0.7.5 | Year one complete, part 3: festivals (two a season, spread over the home waters), calendar, birthdays, the Sharing Moon, Lantern Harbor's lines and heart scenes to the year-one target (`docs/WRITING.md`); a pet parade at a festival, pets' birthdays; the lamp for night fishing; portraits in dialogue; lanterns at year's end | Planned |
 | 0.7.6 | Chapter 1, Beacon Two (the owner also plays it midway: the first quiet town): the right arc of the ring to quiet Hush Atoll and its waking on Beacon Night, with Throttle Up; **Wren's logbook pages as the beacon supplies** (moved from 0.7.7, so Beacon Two is lit the way every later beacon is); the Wayfin calf and the first Beacon Night; the tidal cave with a whole shape; wrecks and rock pools; Wren's secret notes on the arc and his journal in fixed places; the sonar at Hush Atoll; beacon goals as short checklists; something on the horizon, no empty stretches, small stories at sea; climbable beacon towers that fill in the chart | Planned |
 | 0.7.7 | Chapter 1 continued: the Journal with four tabs (Today, Goals, Collections, Legends); the Moon Observatory at Moonglass Flats opens (the library and museum: Collections donations, Wren's writings) with its keeper; skill branches (with Turbo, the Sailing skill's unlock), the shipping crate, Memories; the Legends page and three legends, morning surprises, the Seen page, stamps in the day summary; the crow's nest (moved from 0.7.6), the view at anchor and the Kettle album | Planned |
@@ -458,11 +462,10 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 
 **One version, one release (decided 8 December 2026).** Each row is one release: built, tested, pushed and
 played by the owner on a phone. Its parts are internal checkpoints for the AI (tests green before the
-next part), not separate releases. The owner plays a version midway only in three places where a
-wrong feel is costly to fix late: the One Kettle foundation (0.7.4, added 12 December 2026), the first quiet town on the ring (0.7.6), the cave prototype (0.8)
+next part), not separate releases. One Kettle had a midway playtest. Three more are planned
+for the first quiet town on the ring (0.7.6), the cave prototype (0.8)
 and the walkable homestead (0.9). The Kettle's third floor and chosen rooms are their own release (0.11.1); harbor interiors were dropped on 10 December 2026. Small fixes go into the next version unless they block play; a fix that blocks play
-is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). **19 versions from 0.6.1 to 1.0** (0.6.3 added and 0.11 split on 10
-December 2026), so about 22 playtests in all.
+is its own fix release with a fourth number (0.6.1 → 0.6.1.1; `AGENTS.md`, Version numbers). Use the table above to count remaining releases.
 
 **How a version is built (decided 8 December 2026).** The plan above is deliberately detailed only for
 the next versions; later ones are outlines, because playtests change them. Before building a version:

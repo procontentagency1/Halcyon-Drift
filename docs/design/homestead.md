@@ -22,12 +22,12 @@ players different reasons to grow a crop, such as a meal, a village request, or 
 
 ### Land: the homestead aboard (decided 8 December 2026; the raft reshaped 12 December 2026)
 
-Farm and ranch travel with the Kettle. Grandpa Wren left his garden raft in Tobi's care; Tobi hands
-it over in year one, around week 2 or 3, half sunk at the slipway, and the player repairs it into a
-field moored at the harbor (decided 12 December 2026; until then the first garden is the Kettle's
-greenhouse, `building.md`, One Kettle). In chapter 3 Tobi lashes the raft to the Kettle ("now
-everything Wren had sails with you"). **The Kettle is home, the raft is the farm and ranch** (Decision log, 12 December
-2026): no farm animals live aboard the Kettle; her small greenhouse grows only special crops.
+**Live in 0.7.4.** The first garden has six greenhouse beds. From day 12 Tobi offers a free
+repair at the Slipway. The moored raft starts with six open and eighteen covered plots.
+[One Kettle](building.md#the-field-and-the-money) covers the handover and economy.
+
+**Planned for 0.9–0.10.** Tobi lashes the raft to the Kettle. The raft carries fields and
+ranch animals. Special greenhouse crops belong to this later design.
 
 #### The raft (decided 12 December 2026)
 
@@ -164,27 +164,16 @@ leave time for something the player chose that day.
 
 ### The garden panel (approved 9 December 2026; changed 11 December 2026)
 
-**Changed by the owner on 11 December 2026:** crops are cared for by hand in the world, on the roof from
-0.7.4 and on the raft from 0.9. The panel below becomes a helper (overview, Water all, seed choice);
-**Arrange Garden** keeps its role. See the Roof garden spec.
+In 0.7.4, tend the greenhouse first and the moored raft after Tobi's handover.
+For 0.9, tend fixed beds directly in the world. The panel below is a helper.
+Arrange Garden remains on hold pending player feedback.
 
-**Changed again on 12 December 2026:** the raft's field has fixed, ready-made beds inside its place
-(The raft, above), so Arrange Garden is not planned for now; it returns only if the owner misses
-arranging plots after playing. Tend stays as the helper's overview.
-
-From 0.9, approach a garden in the side view and choose **Open Garden**. Its top-down plan is the
-main place to grow crops. The early garden uses the same interaction pattern when the new panel
-replaces the current one.
 
 - **Tend** opens first. Show the built plots, the selected seed and its count together on a phone.
   A seed stays selected across plots. Tap **Plant** on an empty plot, **Water** when a planted plot is
   dry, and **Harvest** when ripe. Show crop progress and readiness even when the soil is dry. Dark
   soil plus a status cue marks a watered plot. Watering counts once per day toward overnight growth.
   Crop stages and the effects of watering or harvesting are visible on the raft after closing.
-- **Arrange Garden** shows the same physical plan. Use one built raft module at a time as needed,
-  with planting spaces belonging to those modules. Place plots and equipment in eligible spaces,
-  preview sprinkler coverage, and confirm layout edits. Opening this mode preserves the crops,
-  watering and selection state until the player applies an edit. Show new modules as they are built.
 - Keep bulk care and upgraded tools available where they save time. For a wider watering-can
   action, show which dry plots it will reach before applying it. The watering-can tiers,
   sprinkler progression and the economy keep their planned roles.
@@ -259,7 +248,7 @@ trees, and underwater crops keep their scheduled versions. This release adds no 
 #### Seasonal garden
 
 Seed and sale values are coins. Growth and regrowth count watered nights, and the sale value is
-for one normal harvest unit. Rain and the existing roof sprinkler count as watering. Corn and
+for one normal harvest unit. Rain counts as watering. Greenhouse wicks replaced the original sprinkler in 0.7.4. Corn and
 wheat continue across the Summer–Autumn boundary while they are in their valid seasons.
 
 | Season | Crop | Seed | First harvest | Regrow | Sell |
@@ -471,7 +460,7 @@ and one small islet to walk and gather on.** Nothing is removed. Sea moss, guano
 stay as they are.
 
 **Version number:** 0.7.3 (owner, 11 December 2026). Festivals and the rest of the year-one writing
-moved back (now 0.7.5, after the roof garden). The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
+moved back (now 0.7.5, after One Kettle). The saved festival checkpoint (`work/0.7.3-festivals`) is not affected either way.
 
 #### The materials, one tool and one place each
 
@@ -579,155 +568,10 @@ garden beds (0.9).
 4. **Release check**: full suite, performance, economy simulator, before and after phone screenshots,
    and the owner's go.
 
-### Roof garden spec (0.7.4, approved by the owner on 11 December 2026; paused 12 December 2026)
+### Archived garden proposal
 
-**Paused (Decision log, 12 December 2026):** 0.7.4 became the One Kettle foundation. This spec stays as
-a source of ideas (care by hand, tiers from sun to shade, water flowing down, this week's wish, giant
-crops); the One Kettle and 0.9 specs decide which parts return, on the Kettle's roof and greenhouse or
-on the raft's fields.
-
-The owner found the first garden, Grandpa's four roof pots, far too simple and no fun: today a tap on
-a pot opens the Garden panel, and planting, watering and harvesting are buttons in a list
-(`openGarden`, `plotTap` in `js/12-legacy.js`). The player never stands in the garden. The owner and
-the AI agreed what makes a farm fun (11 December 2026, Decision log): the garden **grows** from small
-to big, **choices** matter, the harvest is **used** for many things, the layout is **yours**, the
-daily routine is **short** and then automated, and there are **surprises**. The feel of each action
-is the seasoning, not the meal.
-
-**Use the side view's strength, not fight it (owner, 11 December 2026).** A row of pots seen from the
-side has no room for Stardew's grid, so the roof garden does not copy it. Side-view games that farm
-well (Spiritfarer's boat, Rusty's Retirement) grow **upward and outward** and reward automation. Ours
-is a **vertical garden on a houseboat**: three tiers from sunny to shady, and rainwater that **flows
-down** through gutters and drip lines. The Kettle turns into a green garden boat that the player can
-see from the sea.
-
-**One garden system for the whole Kettle (owner, 11 December 2026).** Crops are cared for by hand in
-the world; the Garden panel becomes a helper (overview, Water all, seed choice, Arrange). Grandpa's
-raft at the harbor keeps its panel until 0.9. The raft's and the ranch's view (all from the side, or
-the raft's field from above) is decided in the 0.9 spec, after the owner has played this version.
-
-**Version number:** 0.7.4. Festivals and year-one writing are 0.7.5, Beacon Two 0.7.6 and the Journal
-0.7.7 (renumbered 11 December 2026).
-
-#### Three tiers, from sun to shade
-
-| Tier | Where (boat-local) | Light | Slots | Holds |
-|---|---|---|---|---|
-| **Roof** | On the roof, y about −138 | Sun | 6: Grandpa's four pots and two free slots | Pots, boxes, beds |
-| **Rail** | Along the upper floor's outer ledge, y about −88 | Half shade | 3 | Boxes, beds |
-| **Eaves** | Hooks under the upper floor's overhang, above the main deck | Shade | 4 | Hanging baskets |
-
-The exact positions are set in the first checkpoint with phone screenshots. With every slot filled
-the Kettle holds about 18 plants (4 pots, 2 roof boxes, 3 rail boxes, 4 baskets); the simulator
-decides whether to trim this.
-
-**Light.** Each crop gets a `light` field: `sun`, `shade` or `any`. A crop in its liked tier gets a
-quality bonus (silver +10%, gold +3%) and sways happily; anywhere else it grows normally. No crop is
-ever punished for its place. Proposed: **sun** for Sunmelon, Starflower, Glass tomato, Ember pepper,
-Sea corn, Lantern gourd, Moon pumpkin and Coral cauliflower; **shade** for Kelp lettuce, Mist tulip,
-Ink eggplant, Autumn shallot, Red beet and Sea pea; **any** for the rest. Hanging baskets take small
-crops only (not Sunmelon, Lantern gourd, Moon pumpkin, Coral cauliflower or Sea corn).
-
-#### Water flows down
-
-```
- [rain barrel] ─ roof drip line ─ downspout ─ rail drip line ─ downspout ─ eaves misters
-```
-
-- **The rain barrel** sits at the roof's stern end. Rain fills it; each dawn it waters every plant on
-  a connected drip line and uses one charge. It holds **4 dawns**. Rain fills it again (rain is about
-  one day in five in the weather table).
-- **A drip line** belongs to one tier and waters every plant on it, but only if water reaches it: the
-  roof line from the barrel, each lower line from the line above. Building them in order is the small
-  puzzle, and the reward is visible: water runs down the Kettle at dawn.
-- **Tobi's roof sprinkler job** (320 coins and 2 driftwood, after the first harvest sale) becomes
-  **Grandpa's rain barrel and roof line**. Saves that bought it get both.
-- An empty barrel only means watering by hand again. Nothing wilts for good.
-- **Automation in steps:** water by hand → the roof line → the rail line → the eaves misters →
-  (later) a crab helper. The routine starts short and keeps getting shorter as the garden grows.
-
-#### Doing it by hand (the same pattern as 0.7.3)
-
-The garden view frames all three tiers. Walk left and right; go up and down between tiers with the
-lever, the arrow keys or a tap on a tier. The big action button offers what the nearest plant needs
-(through `actions()`), the small one the next. A tap on a plant does the same. Energy costs stay as
-they are (clear 2, water 1, plant and harvest free).
-
-| Action | What the player sees and does |
-|---|---|
-| Clear | The scraper chips moss or a dead plant; flakes fly (Copper scraper bonus as today) |
-| Plant | The seed is pressed in; the soil puffs. The seed chip in the HUD shows the seed, its count and its liked light |
-| Water | Tap: the can tilts, water splashes, the soil darkens. **Hold and walk**: every dry plant passed is watered |
-| Harvest | The plant is pulled and pops free; the crop flies to the Bag with "+N"; a star sparkles on quality |
-
-Every morning each plant is visibly bigger. A dry plant droops slightly (it never dies of thirst); a
-ripe one glints.
-
-#### Growing the garden
-
-| Piece | Tier | Holds | Recipe (workbench) | Learned |
-|---|---|---|---|---|
-| Grandpa's pot | Roof | 1 | The four you start with | Day one |
-| Driftwood box | Roof, rail | 2 | 6 driftwood, 2 kelp | After the pots are cleared |
-| Coral bed | Roof, rail | 2; keeps water, so a watered day also counts the next day | 6 coral stone, 2 driftwood | After the first visit to Gullrest Islet |
-| Hanging basket | Eaves | 1 (small crops) | 3 kelp, 1 driftwood | After the first harvest |
-| Drip line | One tier | Waters the tier | 1 scrap, 3 driftwood, 2 coral stone | After the barrel and roof line |
-
-**Arrange** in the Garden panel moves pieces between slots of their tiers (crops move with them).
-Every piece shows from the sea: the Kettle gets greener tier by tier.
-
-#### Choices, uses and surprises
-
-- **This week's wish.** Each moon-week one in-season crop is wanted at the harbor: Marisol pays half
-  again for it, and it appears as a daily request more often. Shown in the Garden panel and the shop,
-  chosen from the week (`weekOf`), never a crop the player cannot buy.
-- **Quality that responds to care.** Today a harvest rolls silver at 10% and gold at 2%. Add the light
-  bonus above, and +5% silver for a plant watered on every growing day; values to tune.
-- **Giant crops.** Two fully grown Coral cauliflower, Sunmelon or Moon pumpkin side by side in one box
-  or bed have a 5% chance each morning to merge into a giant crop: three pulls, 4 to 6 of the crop.
-- **A gull visit.** At most once a day a gull lands by a ripe plant. Tap it or walk up and it flaps
-  off, leaving a guano (fertilizer). Left alone it leaves at dusk. It never takes a crop.
-
-#### Interface, save and verification
-
-- **Getting there:** tap the garden at sea, or **Garden** at the galley ladder in the cabin. The fixed
-  Kettle button takes the player back down. Its own camera, like the cabin, with sky, sea, gulls and
-  the mast behind, the time-of-day palette, film grain and Reduce motion. Pieces are cached sprites
-  (their version follows `gv()` and the water state); splashes, drips and sways are drawn live.
-- **Saved fields:** `S.gd.tiers = { roof: [6], rail: [3], eaves: [4] }`, each slot `null` or
-  `{ k: 'pot' | 'box' | 'coral' | 'basket', cells }` (a pot keeps its cell from `S.gd.pots`), and
-  `S.gd.water = { barrel: 0..4, roof: 0|1, rail: 0|1, eaves: 0|1 }`. Old saves put the pots in roof
-  slots 0 to 3; a save with the roof sprinkler gets the barrel (full) and the roof line.
-  `gardenDay()` covers every cell and runs the water chain at dawn. `readSaveCode()` validates both.
-  Add cases to `tests/02-save-migration.test.js` and `tests/10-save-transfer.test.js`.
-- **Garden panel:** opens from the HUD in the garden and from the Log. Tabs: **Kettle** (the three
-  tiers as an overview, the barrel, Water all, seed choice, this week's wish), **Raft** (at the harbor,
-  as today) and **Arrange**.
-- **Tutorial:** one-time tips for the first visit, hold-to-water, light, the barrel, the first drip
-  line. The objective's garden lines point to the garden view.
-- **Phone and PC:** generous hit radii on every tier in portrait and landscape; the big button never
-  takes the Kettle button's job.
-- **Economy:** add the tiers, pieces and barrel to `npm run sim:economy`; keep the milestone days
-  (first harvest, engine, sprinkler, Beacon One) within two days of 0.7.3 and trim slots if income
-  runs ahead.
-- **Content targets:** crafting 17 → 21 (box, coral bed, basket, drip line).
-- **Music and sound:** wind in the rigging and gulls, splash, puff, pull, pop, and dripping water at
-  dawn; the garden mood in `SONGS`.
-- **Tests:** a new `tests/28-roof-garden.test.js`: reaching and leaving the garden by tap and keyboard,
-  moving between tiers, each action by hand and through `actions()`, hold-and-walk watering, energy,
-  the light bonus, each piece and its rules, the water chain (barrel charges, rain refill, a broken
-  chain), Arrange, the wish's price, the giant crop, the gull, phone sizes, Reduce motion, reload and
-  save transfer. A performance case for the garden view (budget 2,400).
-
-#### Build checkpoints
-
-1. **The garden view and the hands**: camera, the three tiers, walking and moving between tiers, the
-   four pots cared for by hand, the seed chip, the panel as a helper. Phone screenshots to the owner.
-2. **Growing and water**: slots and pieces, Arrange, light, the barrel and drip lines, saved fields
-   and migration, the simulator.
-3. **Choices and surprises**: the wish, quality, giant crops, the gull, tips and sounds.
-4. **Release check**: full suite, performance, simulator, before and after phone screenshots, the
-   owner's go.
+The [roof garden draft](../archive/roof-garden.md) preserves the earlier layout and irrigation ideas.
+Use the [released greenhouse](building.md#074-one-kettle-spec) for current gameplay.
 
 ### Artisan goods: the raft gives, the Kettle makes (decided 12 December 2026)
 
@@ -884,8 +728,8 @@ be changed at Beacon One with Old Pell for about 1,500 coins.
 
 ### Making farming and ranching feel like Stardew (decided 8 December 2026)
 
-Today the garden is played through a panel (4 roof pots, 24 raft spots, 5 Spring crops, watering,
-rain, withering, the sprinkler); there is no quality, compost, giant crop or pest yet, and no ranch.
+The 0.7.4 baseline includes the greenhouse, the moored field, crop grades and compost.
+The comparisons below describe longer-term farming and ranching goals.
 What makes Stardew's farm fun, and how ours gets it:
 
 **Farming**
@@ -948,10 +792,10 @@ player prefers the rhythm or wants another day needs a playtest.
 
 | Our day | What happens | Stardew equivalent |
 |---|---|---|
-| Spring 1 | Arrive, clear the cabin, sleep | Spring 1 |
-| Spring 2 | Roof pots and the first raft plots, 10 radish seeds | Spring 1, 15 parsnips |
+| Spring 1 | Lift the tarp, explore and sleep in Wren's bed | Spring 1 |
+| Spring 2 | Plant up to six beds from Marisol's ten seeds | Spring 1, 15 parsnips |
 | Spring 5–7 | First harvest; engine patched | Spring 5 |
-| Spring 6–10 | Clearing the raft; Save for the first roof sprinkler | Spring 8–13 |
+| Spring 12 onward | Repair the field with Tobi | Spring 8–13 |
 | Spring 10–15 | Beacon One usually lit | |
 | Spring 14 | Flower Festival, pearlberry seeds | Egg Festival |
 | Spring 14–18 | Shell Coop; Farming 4, preserves jar (for a new game once 0.10 is out) | Late Spring |

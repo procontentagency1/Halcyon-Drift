@@ -103,11 +103,11 @@ js/                   the game, split by topic; loaded in file-name order
   08b-people.js       0.6.1 body kit: the seven people's bodies, clothes, hair, props, idle actions
   09-draw-sea.js      fish art, composing the sea scene, ambient life
   10-dive.js          the fishing mini-game
-  11-cabin.js         inside the cabin: walking, taps, decorating, comfort
+  11-cabin.js         legacy cabin: walking, taps, decorating, comfort
   11b-boardwalk.js    promenade movement, interactions and shore save migration
   11d-islet.js        0.7.3 Gullrest Islet: a variant of the shore scene, snags, boulders, glints, tide pool
   11c-draw-shore.js   cached promenade and lagoon art, illustrated service panels
-  11e-kettle.js       opt-in One Kettle frame layout, motion, sprite caches, camera and input
+  11e-kettle.js       released One Kettle frame layout, motion, sprite caches, camera and input
   12f-gather.js       0.7.3 played gathering: hook pull, sickle sweep, Bag flight, day line
   12-legacy.js        0.4 systems: restoration, upkeep, garden, raft, taps on the boat
   12b-life.js         0.5 life: friends' routines and chatter, Pip the lantern crab, gulls, the harbor cat
@@ -141,7 +141,7 @@ tests/                browser tests (Playwright); run with `npm test`
   12-daily-surprises  the original daily events, controls, rewards and reload
   13-penny-and-rusty  mail, the small-phone tap targets and the Slipway
   14-pets             Pip's commands, adoption order, boarding, capacity and reload
-  15-farm-economy     crop income from a low balance, roof sprinkler, phone garden layout
+  15-farm-economy     legacy crop income, historical sprinkler, phone garden layout
   16-harbor-life      Ondo, the twins, heart scenes, puppy, turtle and Pet Corner
   17-art              silhouettes differ, children shorter, elders, bubbles above heads
   18-interface        the HUD: clock and Menu chip, meters on top, sailing lever, helm, low meters, messages
@@ -154,13 +154,16 @@ tests/                browser tests (Playwright); run with `npm test`
   25-boardwalk        shore entry and exit, touch walking, reload, stall and furniture
   26-harbor-materials  eight seeded materials, wear, day/night palette and clipping
   27-gathering        0.7.3 hook pull, sickle sweep, coral stone, Gullrest Islet
-  28-one-kettle       preview isolation, frame graph, controls, camera and cache
+  28-one-kettle       historical preview isolation, frame graph, controls, camera and cache
   29-inheritance      first night, six beds, room actions and two-night irrigation
   30-kettle-transfer  old HD1, three voyages, crops, comfort and paid watering jobs
   31-kettle-deck      funded trial, paint, hold, fishing, deck objects and save isolation
   32-kettle-links     mirrored HUD, pets, galley, docking, landings and tow
   33-one-camera       helm/deck projection, zoom, touch gestures, fixed control slots and Reduce Motion
   34-harbor-render    single-pass harbor, live mirrors and staggered tile refresh in both voyages
+  35-kettle-growth    room swaps, upgrades, raft launch and economy
+  36-release-recovery original export, failed writes, migration and room audio
+  37-public-voyage    public URLs, regular slots, version and Build
   tools/midway.js     two orientations, desktop and small-phone preview captures
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
@@ -259,8 +262,8 @@ The code uses some very short names for things used on almost every line:
   `hs`, `hand`, `ring`, `minimal`, plus `sideHint`) are not in `S`.
 - **HUD (0.6.3.1).** Top: the clock, the meter strip, one line for the goal or the newest `toast()`
   (all toasts of the session are in `MSGS`, shown by `openMessages()`), the Menu chip, and the ring bar
-  (`ringHud()`: full for a few seconds via `ringExpand()`, then the `.mini` chip). Bottom: lever and Bag,
-  Cabin, Cast and Dock (`#hud.lefty` mirrors them). Every HUD size scales with `--hs` (Button size);
+  (`ringHud()`: full for a few seconds via `ringExpand()`, then the `.mini` chip). Bottom: sailing lever, Bag with coins,
+  Explore or Helm, Cast and Dock (`#hud.lefty` mirrors them). Every HUD size scales with `--hs` (Button size);
   `#hud.idle` is Minimal screen at rest (`lastInput`, `HUD_REST`).
 - **State.** Everything saved is in one object `S`. `newState()` lists every field and its default.
   `save()` writes `S` as JSON to `localStorage[KEY]` (the active voyage; Voyage 1 is
@@ -290,9 +293,10 @@ The code uses some very short names for things used on almost every line:
   floor at y −88 to −28, the upper floor at −131 to −88, the roof at −138, the mast at x 110.
   `HD.toScreen(x, y)` and `HD.toLocal(px, py)` convert boat-local units to screen pixels and back.
 - **Scenes.** `scene` is `'sea'`, `'dive'`, `'shore'`, `'cabin'` or `'aboard'`.
-  With `?kettle=1`, Explore opens the new walkable boat. Voyages copy once into `one-kettle:` keys.
-  The unflagged path keeps the original saves and cabin. `renderCabin()` gives the interior its own
-  camera and cached room art while keeping the boat-local coordinates for furniture and clutter.
+  Explore enters `aboard`. The old `cabin` scene remains for historical fixtures.
+  `KETTLE_RELEASED` is true. All public URLs use standard voyage keys. Preserve the original
+  four-pot save under the slot's `:before-kettle` key before writing a conversion.
+  Never seed public slots from `midway:` or `one-kettle:` trial data.
   In One Kettle, sea and aboard are input contexts sharing renderSea() and kettle.project().
   The helm and deck retain one camera across handovers. Keep reflections and taps on its transform.
 - **Panels.** `panel(title, html, onClose, kind)` opens the modal and pauses the game. `kind` is
@@ -371,7 +375,7 @@ node tests/run.js -v     # also print every passing check (the default prints on
 npm run format           # format js/ with Prettier
 ```
 
-**When to run what** (the full suite costs about 5 minutes, so run it where it counts):
+**When to run what** (duration depends on the machine):
 
 | Moment | Run |
 |---|---|
@@ -391,19 +395,10 @@ only to see which checks ran.
   `H.until(page, fn, arg, max)` (for example `H.until(p, H.PANEL)`), not a long fixed `H.wait`.
 - `H.restoredKettle(page)` skips the 0.4 opening for tests about other systems (it also feeds Pip, so
   his breakfast does not add a second action button).
-- The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
-- The 0.7.2.2 release suite passed **642 checks across 27 files** with no failures.
-- The 0.7.3 release suite passed **658 checks across 28 files** with no failures.
-- The 0.7.4 release passed 856 checks in files 00–36 and 10 more in 37-public-voyage. Historical tests use the local game.test route in tests/helpers.js. Tests 29 and 37 open the unmodified public build, and 36 loads historical saves into it.
-- The 0.7.2.3 release suite passed **642 checks across 27 files** with no failures.
-- Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
-  1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge
-  at night 1,643. All scenarios were within their existing budgets.
-- The 0.6.3.3 suite passed **561 checks across 24 files** with no failures (0.6.3.2: 560).
-- Performance at 0.6.3 (10 December 2026), canvas calls per frame: harbor 1,693, sea 1,405,
-  Mesas 1,405, Flats 1,395, cabin 58 and dive 902. Weather fog at the west edge used 1,063,
-  nighttime at the east edge 1,610, and Ondo with three pets 1,280. The HUD is HTML.
-  Numbers vary between runs. Budgets: harbor 2,400, sea 2,200, Mesas and Flats 2,500,
+- Tests 29 and 37 play the public build. Test 36 converts historical saves with the release code.
+  Check the historical fixture selection in `tests/run.js` and `tests/helpers.js` before comparing results.
+  New tests default to the public build. Keep legacy assertions for compatibility.
+- Canvas call ceilings per frame are harbor 2,400, sea 2,200, Mesas and Flats 2,500,
   cabin 3,800, dive 1,200 (`tests/05-performance.test.js`).
 
 **In a Claude Code cloud session** (claude.ai/code), the container already has Chromium and Playwright:
@@ -455,9 +450,8 @@ Each of these cost a round trip with the owner. Details per bug are in `CHANGELO
 - **Phones first.** Most bugs were found on a small phone: a button covering a world object, a tap target
   too small, a reach distance too short. Check every new tappable thing in `06-small-phone` sizes, in
   landscape and portrait, and with the HUD buttons that can appear at the same time.
-- **One tap, one meaning.** Specific targets win over opening a general panel. At sea the order is
-  debris, mailbox, Pip, the harbor cat and friends, Rusty and the shed, roof pots, event marker, then
-  the generic boat or raft tap. Test new targets where they overlap. Context action buttons go
+- **One tap, one meaning.** Specific targets win over opening a general panel.
+  Test overlaps with deck objects, doors, friends, events and the moored raft. Context actions go
   through `actions()`; optional events also have a keyboard-accessible button in the Log.
 - **A second action button can appear** (for example a hungry Pip adds "Feed Pip"). Tests that count
   buttons must set up state for it (`H.restoredKettle` feeds Pip).
