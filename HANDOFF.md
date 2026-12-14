@@ -263,3 +263,8 @@ and sage. Tests 00, 28, 32–35, 38 and 41–43 passed (179 checks). Compared th
 and voyage at all three V0 sizes. Test 43 also checks the cached hull pixel by pixel
 and visits the locked and repaired galley. No website deployment at this checkpoint.
 Next, review the pilot on a phone and reuse the frame and door on a second room.
+
+### Galley finish · 14 December 2026
+
+Compared the P2.2B galley with identical framing. Seeded scuffs, inset brass, copper
+pans and cast shadows are static boat-cache details. Tests 42 and 43 passed (18 checks).
