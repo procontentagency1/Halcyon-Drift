@@ -1,6 +1,6 @@
 # Coastal architecture sheet
 
-**Working template for A1.** Fill in the accepted sample after A0. The
+**Native Canvas pilot for B.** Fill in the accepted sample after A0. The
 [leafy harbor](art-direction.md#p23-reference-guide) controls the art.
 The [window template](asset-library.md#p23-window-template) controls integration.
 
@@ -35,11 +35,15 @@ plant growth. Use one upper-left light direction. Follow the palette in the
 reference guide. Preserve workshop tools, garden beds and recognizable shore
 silhouettes. A common frame can hold a different interior.
 
-## A1 evidence to complete
+## A1 · sheet.png · 14 December 2026
 
-Produce one local sheet with a real-size window, enlarged construction view,
-door beside the player, eave section and light/shadow swatches. Mark the clip,
-mounting point and replaceable insert. Add a second insert and a night variant.
-Record chosen method, dimensions, stroke widths, palette changes, light direction,
-asset bytes and the evidence label here. Keep reference images and screenshots
-outside Git. Validate the full cabin in B before treating the sheet as final.
+Local 1100×740 study, generated with the A0 painter, actual traveler and
+door. At 0.74 px/unit the glass spans 34 CSS pixels. Construction at 4.5×
+shows the eave and dashed clip. Mount at (−39,−54), 46×27, sill y −27.
+Keep 1.4 unit mullions at insert x 15 and 23 with 0.5 lit edges.
+The pendant center (34.5,10) clears the pillow. Use a 31 unit planter
+centered at −22. Swap a shelf for the quilt inside the clip. Test lamp off
+and the night wash separately. Upper-left light, cool #465251 book bay,
+#bd895e back wall falling to #8e593f at night. Use the six reference
+swatches for the shell. Native A needs zero external art bytes. The
+[scorecard](visual-qa.md) records the choice. Await B gameplay review.
