@@ -127,7 +127,7 @@ inside the existing hull cache. Preserve the underwater cutaways and ladder.
 Start in `js/11e-kettle.js` at `coastalRoom`, `coastalFrame`, `cabinWindow`
 and `brassDoor`. Keep the bay, ladder clearance, threshold at +25 and cutaway
 transition aligned. Use a saved canvas state and clip to the selected aperture.
-The P2.2D arch is the control. Use the [wider rectangular study](architecture-kit.md) for A0.
+The P2.2D arch is the control. Use the [wider rectangular study](architecture-kit.md) for R0.5.
 Paint back to front in the existing static boat cache.
 
 1. Recess shadow and rear wall.
@@ -142,3 +142,14 @@ bounds, then test another position and allow for raster rounding. Preserve the
 procedural fallback and old comparison mode. Reuse materials on shore with the
 existing building anchors in `js/07c-harbor-materials.js` and
 `js/07d-harbor-buildings.js`. No new save fields or customization menu.
+
+## R0 audit and reuse
+
+Inventory 7616058 and local trials separately. Record each asset’s path,
+rights, bytes, decoded dimensions, cache copies, baked light, editable content,
+fallback and keep/split/replace decision. Start with Kettle sheets, town
+facades, clouds and trees. Treat local whole-room plates as comparison evidence.
+
+A composite cache should regenerate from editable state. Keep separate inputs
+for curtains, lamps, furniture, glazing and plants. See [materials](material-library.md)
+and [lighting](lighting-system.md).

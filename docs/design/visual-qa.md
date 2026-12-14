@@ -14,7 +14,30 @@ first. At 844×390 the current bedroom window occupies roughly 34 CSS pixels
 across in the voyage. Preserve a clear light curtain, a broad bed shape and a
 single warm lamp. Simplify reflections or trim if they hide the interior.
 
-## A0 scorecard
+## P2.3R review
+
+Use the 1674×940 harbor. Check a normal phone crop before enlargement,
+then the whole scene. Look for a legible bed, clear threshold, visible floor,
+consistent shadow direction and a circular gable light.
+
+| Criterion | Weight |
+| --- | ---: |
+| Match to the cel-shaded harbor | 20 |
+| Architecture and proportion | 15 |
+| Material definition and selective texture | 15 |
+| Light and depth | 15 |
+| Consistency across components | 10 |
+| Independent edits and state changes | 10 |
+| Phone readability | 5 |
+| Runtime and memory | 10 |
+
+Use the 0–5 scale below with one observation per mark. The proposed 85/100
+is an internal target. Leave unknowns open. Block progression on broken
+interactions, baked editable content, unreadable silhouettes, cache churn or
+a confirmed regression. Show R5 to Ardy, then present the closed and open
+cabin, swaps and device caveats at R9. Record approval before other rooms.
+
+## Historical A0 scorecard
 
 Give 0 for missing, 3 for usable with visible compromises and 5 for a clear
 pass. Record one observation per rating. Leave unmeasured cells blank and
@@ -41,7 +64,7 @@ pending until measured. No Android claim from browser emulation.
    recapture and check the neighbor, whole boat and prior lighting states.
 3. Keep one before/after pair and decision per finding outside Git. A marked
    screenshot is sufficient. Defer building an annotation editor.
-4. At B show actual gameplay and the lab separately. Check sleep, return,
+4. At R9 show actual gameplay and the lab separately. Check sleep, return,
    ladder, cutaway, repair, decorative swaps and reload. Keep the HUD intact.
    Record Ardy's decision before extending to other rooms.
 
@@ -70,5 +93,5 @@ PNG (21,524 bytes lit bed), 317,952 decoded for all four. Vex at the
 pipeline revision (MIT, uilianks and crsolver), original polygons and ellipses,
 315 degree ink and shade, depth .22, 4 pixels per unit, about 2.1 seconds
 for four exports. All three rendered bed/shelf × off/on in the local fixture.
-Choose A for readability and direct edits. No repeating material visible to
+A0 favored A for readability and direct edits. No repeating material visible to
 justify Loom. Physical Android and longer profiling remain open.

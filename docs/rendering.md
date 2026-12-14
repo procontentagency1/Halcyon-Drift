@@ -108,7 +108,7 @@ Use the real voyage for dusk. Match weather, zoom, device scale, boat, location
 and quality. Compare clean lab framing separately from HUD-on play. Use
 `node tests/tools/visual.js before` and repeat with `after`. Keep screenshots local.
 
-For A–B run `node tests/run.js 00- 34- 41- 42- 43-` and add checks for the new
+For R5–R9 run `node tests/run.js 00- 34- 41- 42- 43-` and add checks for the new
 insert. Include 28, 32, 33, 35 and 38 when changing layout, growth or fallback.
 Run `npm run test:perf` after visual changes and `npm test` on the final build.
 Verify no idle rebuilds, no per-window full-screen surface, a single lit reflection
@@ -121,10 +121,20 @@ release. Distinguish Chromium simulation from handset evidence. Keep the preview
 Check cache versions for scripts and the lab loader. Verify the live build and
 ensure the root game is unchanged.
 
-For A0 use [the comparison protocol](design/visual-qa.md). Record the cost of
+For R0.5 use [the comparison protocol](design/visual-qa.md). Record the cost of
 the actual in-game representation separately from offline export time. Count
 RGBA bytes for decoded variants and caches even when the download is small.
 Compare the normal voyage with `MODES=main node tests/tools/harbor-profile.js`
 and repeat with `ADAPTIVE=1`. Target 60 fps on mid-range phones and stable
 30 fps on lower-end phones. These are goals. A single run is a baseline only.
 Use matched alternating runs before drawing conclusions.
+
+### R-series cache checks
+
+Use 7616058 for the committed control. Capture experimental B separately.
+Measure first paint, warm composition and idle frames independently. Cache
+static geometry, material detail and furnishings. Invalidate the affected
+surface on edits. Keep live smoke, wind, clouds, birds, meteors and water
+independent. Apply [lighting](design/lighting-system.md) before reflection.
+Account for resident tiles and DPR. Separate Android measurements from
+browser timing and RGBA estimates.

@@ -1,18 +1,23 @@
 # Coastal architecture sheet
 
-**Native Canvas pilot for B.** Fill in the accepted sample after A0. The
-[leafy harbor](art-direction.md#p23-reference-guide) controls the art.
-The [window template](asset-library.md#p23-window-template) controls integration.
+**R1 target.** Use the [cel-shaded harbor](art-direction.md#p23-reference-guide).
+The following approximate edge measurements are in reference pixels. Compare
+ratios before deciding world units. Keep a consistent definition of each edge.
 
-## Opening study
+| Feature | Approximate bounds | Width / height |
+| --- | --- | --- |
+| Wren’s cabin from ridge to floor, excluding chimney and vines | x 448–735, y 220–456 | 1.22 |
+| Wall below teal eave | x 448–735, y 318–456 | 2.08 |
+| Bedroom glass inside timber | x 485–640, y 331–420 | 1.74 |
+| Door including jamb | x 655–713, y 327–451 | 0.47 |
 
-In the 1600×900 primary study the bedroom glazing is approximately x 462–610,
-y 316–403. Try a wide, flat-headed opening around 1.7:1. Start near 46×27 local
-units on the same centerline. Compare the tied left curtain, shaded panes and
-warm right-hand bed in the available space. Keep mullions off the lamp. Test
-all three methods with that same aperture. If needed, adjust them together.
-An arch can remain in the control. Preserve the circular gable window as a
-distinct detail. Do not widen the door hitbox or reduce walking clearance.
+Try a 46×26.5 opening first. Align the lintels, leave plaster between the
+sill and door and keep a circular four-pane gable light. Place tied linen
+at left, shadowed shelves behind the left panes and a warm pendant over a
+pink quilt at right. Keep mullions clear of the bulb. Compare the existing
+96×84 bay with a free-proportion lab elevation. Measure the full silhouette
+and headroom before fitting the bay. Never stretch the player or round fittings.
+Document any required grid, camera or interaction changes before integration.
 
 ## Existing geometry and anchors
 
@@ -35,7 +40,7 @@ plant growth. Use one upper-left light direction. Follow the palette in the
 reference guide. Preserve workshop tools, garden beds and recognizable shore
 silhouettes. A common frame can hold a different interior.
 
-## A1 · sheet.png · 14 December 2026
+## Historical A1 · sheet.png · 14 December 2026
 
 Local 1100×740 study, generated with the A0 painter, actual traveler and
 door. At 0.74 px/unit the glass spans 34 CSS pixels. Construction at 4.5×
@@ -46,9 +51,9 @@ centered at −22. Swap a shelf for the quilt inside the clip. Test lamp off
 and the night wash separately. Upper-left light, cool #465251 book bay,
 #bd895e back wall falling to #8e593f at night. Use the six reference
 swatches for the shell. Native A needs zero external art bytes. The
-[scorecard](visual-qa.md) records the choice. Await B gameplay review.
+[scorecard](visual-qa.md) records the choice. Re-evaluate under R0.5.
 
-### A · material trial
+### Historical A · material trial
 
 Compare labBefore750 and labA750 (also 1320), Latest Clean, 844×390 DPR 2.
 The continuous #347775 beam now separates the #b85e48 roof from #e8d5aa

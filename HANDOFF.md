@@ -101,24 +101,32 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**P2.3A complete. Lab shell and local sheet checked. Next integrate A in Wren’s cabin at B.**
-Read the [offline workflow](docs/design/asset-pipeline.md), [kit](docs/design/architecture-kit.md)
-and [review checklist](docs/design/visual-qa.md). This section supersedes the next steps
-in the dated checkpoints below. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)
-before opening the lab. The built-in image is older. Compare against `5c38146`
-on this branch. The deployed copy lives under `main/visual/` at `c5b8436` with
-isolated storage. Work in the branch root, keeping production 0.7.4 intact.
+**14 December 2026 · P2.3R0 documentation updated on visual-overhaul.**
+Ardy selected the 1674×940 cel-shaded harbor. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)
+and [roadmap](docs/visual-overhaul.md#p23-coastal-architecture). These supersede
+the dated work below. The built-in lab concept is older.
+
+A0 (17bba29), A1 (30c6f17) and A (7616058) are historical comparisons.
+A0 compared one small window. Its Canvas result does not settle production.
+The uncommitted B experiments included procedural facades and whole painted
+bedroom and facade plates. Ardy flagged proportions, flat interiors, inconsistent
+lighting and limited customization. Preserve these trials separately as evidence.
+Do not publish them or assume they exist in a fresh checkout. The latest
+committed game baseline is 7616058. Production remains 0.7.4 on main.
+
+**Next when engineering resumes.** Finish the R0 asset audit against a clean
+baseline, then run [R0.5](docs/design/visual-feasibility.md) for Wren alone.
+The request for more space inside remains open. Test actual walkable space,
+camera fit and fixture reach together. No room size or movement change is approved.
+Android memory, cold start, three returns and crossing remain unverified.
 
 **New conversation starter**
 
-> Bismillah. Continue Halcyon Drift on visual-overhaul. Reply in Indonesian.
-> Read AGENTS.md, this handoff and the P2.3 plan. Use the attached leafy harbor
-> reference (1600×900, upper-left branch and red star flag). Start with the A0
-> rectangular bedroom window comparison against P2.2D. Then A1, A and B.
-> Show Wren's cabin at phone size and identify emulated captures before
-> extending the design. Keep saves, interactions and mobile performance intact.
-> Update the handoff, test, commit and push each completed checkpoint. Leave
-> preview deployment to F. Keep P3, UI and Festivals separate.
+> Bismillah. Continue Halcyon Drift on visual-overhaul in Indonesian. Read
+> AGENTS.md, HANDOFF.md and P2.3R. Use the latest cel-shaded harbor with
+> outlined leaves and stepped clouds. Keep the older painterly image for warmth.
+> Check local B experiments before edits. Complete R0 and start R0.5 only
+> when asked. Keep other rooms, HUD, main and deployment untouched.
 
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.

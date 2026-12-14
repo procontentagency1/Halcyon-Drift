@@ -169,6 +169,7 @@ tests/                browser tests (Playwright); run with `npm test`
   40-coasts           six route anchors, zoom, parallax and return trip
   41-daylight         daylight layers, camera reversal, scene comparison and save isolation
   42-kettle-art       room crops, repairs, hull growth, cache reuse and sky motion
+  43-coastal          room swaps, repairs, door finish and port alignment
   tools/visual.js     matched harbor captures at three times and three viewport sizes
   tools/coasts.js     captures at the six home arc stops
   tools/midway.js     two orientations, desktop and small-phone preview captures
@@ -526,5 +527,8 @@ Use [art direction](docs/design/art-direction.md), [asset library](docs/design/a
 For P2.3 use the [asset workflow](docs/design/asset-pipeline.md) and
 [review checklist](docs/design/visual-qa.md). Capture before editing.
 Keep experimental tools outside the site. Record source revisions and licenses.
-Reuse the window insert and existing cache. Show matched gameplay at B and
-wait for Ardy’s review before C. Keep preview publication at F.
+Follow the [P2.3R roadmap](docs/visual-overhaul.md#p23-coastal-architecture).
+Use the 1674×940 cel-shaded harbor as primary. Start with a code-only Wren
+sample. Keep furniture, glazing, lamps and moving parts independently editable
+even when cached together. No baked interactive rooms. Review the window at
+R5 and stop at R9 for Ardy’s acceptance before C. Keep publication at F.

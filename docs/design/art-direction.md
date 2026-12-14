@@ -9,12 +9,12 @@ Keep decoration at the edges of logbook panels. Preserve text contrast, 44 px ac
 ## Coastal Kettle
 
 Align floor beams, door thresholds, posts and eaves across bays. Keep the ladder clear.
-Let the clock gable, chimney, uneven flower clusters and faded paint break the symmetry.
+Let the round gable window, chimney, uneven flower clusters and faded paint break the symmetry.
 Use matte ivory boards, sage and deep teal trim, weathered coral and restrained brass.
 Paint broad areas of light and shadow first. At phone size the player should see the room
 purpose before noticing wood grain. Keep the deck around the helm open.
 
-Read the cabin by the arched window, the galley by its striped awning, the greenhouse by
+Read the cabin by the tied curtain and round gable light, the galley by its striped awning, the greenhouse by
 glazing and plants, and the workshop by tools. Follow the actual room type after a swap.
 The four-room example illustrates a restored boat. Preserve the playable starter layout,
 roof options, extensions and submerged rooms. Use the same visual hierarchy for shore
@@ -32,21 +32,25 @@ phase silhouette and let passing clouds cross in front of the moon.
 
 ## P2.3 reference guide
 
-The owner reconfirmed the 1600×900 leafy harbor on 14 December 2026.
-This is the primary goal for the whole game. Use the following order when studies differ.
+Ardy selected the **1674×940 cel-shaded noon harbor** on 14 December 2026.
+This is the primary visual reference across the game. Both harbor studies have
+a leafy branch and a red star flag. Distinguish the new one by its outlined
+yellow-green leaves, stepped white and blue cloud shapes, crisp timber contours
+and broken horizontal reflections. Marisol’s is left and Beacon Guild right.
+The source is in the owner’s chat. Reattach it for direct comparisons in a new
+session. The older built-in lab concept cannot stand in for it.
 
-1. **Leafy harbor at noon** is the primary architecture, light, composition and
-   character reference. Identify it by the large branch across the upper left,
-   red star flag, a cream two-storey boat with a single visible life ring, the
-   red gable on the left and a glazed roof above striped canvas on the right.
-   Marisol's is at left and the stone Guild tower at right. The image is in the
-   owner's chat. Reattach it in a fresh conversation and load it through Layers
-   → Reference. The repository contains the written guide only.
-2. **Earlier harbor with the large pale moon** guides Lumora's atmosphere and
-   phase detail. Preserve the moon cycle even when the new study omits it.
-3. **First sunset and HUD study** guides dusk warmth and later interface work.
-4. **P2.2D** governs playable geometry, modularity and behavior. Use the isolated
-   boat concept as a construction study. Screenshots document the baseline.
+1. Follow the new image for composition, proportions, readable silhouettes,
+   line weight, shadow shapes and level of detail. Use coastal anime illustration
+   with soft cel shading. Separate lit, midtone and shaded planes. Reserve fine
+   texture for joints, worn edges and a few focal details.
+2. Use the earlier **1600×900 painterly harbor** only to temper saturation and
+   retain warmth. Keep the new image’s value separation even in softer colors.
+3. Retain Lumora’s visible moon, phase cycle and moving sky. Earlier moon and
+   sunset studies guide secondary atmosphere. Keep HUD work at P11.
+4. Existing gameplay governs room identity, navigation and player reach.
+   Study geometric changes separately. Keep the workshop tools, functioning
+   garden and galley even where the illustration suggests different contents.
 
 Use the same coastal building materials ashore and afloat. Start with these
 approximate swatches, chosen by eye. Tune them in context at phone size.
@@ -74,7 +78,7 @@ against the [phone crop](visual-qa.md) before spreading any treatment to shore.
 
 ## Reading the primary study
 
-At 1600×900 the hull spans roughly x 335–1168, with its waterline near y 688.
+At 1674×940 the hull spans roughly x 350–1225, with its waterline near y 720.
 Use these as composition checks in the E lab trial only. The central ladder
 divides four bays. Trace the continuous teal floor band across the boat. Let
 the sky, cumulus and hillside recede behind sharper timber and pale masonry.

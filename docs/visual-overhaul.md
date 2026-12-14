@@ -1,6 +1,6 @@
 # Painterly update · branch specification · 14 December 2026
 
-Work from 36ab3c7 on a separate branch. Keep 0.7.4 playable and the festival checkpoint 7142904 intact. No migration, new game rules or release in this pass.
+The branch began at 36ab3c7. Current work follows [P2.3R](#p23-coastal-architecture) on `visual-overhaul`. Keep 0.7.4 playable and the festival checkpoint 7142904 intact. No migration, new game rules or release in this pass.
 
 | Checkpoint | Playable evidence |
 | --- | --- |
@@ -113,25 +113,34 @@ unchanged. Desktop Chromium coverage does not replace the Android crossing check
 
 ## P2.3 Coastal architecture
 
-**Planned on 14 December 2026. Start at A0.** Keep the working P2.2D boat,
-voyage logic and Canvas 2D renderer. The aim is to make the Kettle and Lantern
-Harbor feel built by the same community. Follow the [reference guide](design/art-direction.md#p23-reference-guide).
-Use [the live lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&build=P22D1)
-for context. Capture the baseline from branch commit `5c38146` before editing.
-Original in the lab switches renderers and cannot substitute for that baseline.
+**P2.3R · revised 14 December 2026.** The [new harbor](design/art-direction.md#p23-reference-guide)
+replaces the painterly production target. R0–R9 supersede A0–B. Use Wren’s
+bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
+controls, saves, room functions and environment intact.
+
+| Step | Deliverable | Evidence required to proceed |
+| --- | --- | --- |
+| R0 | Recovery and audit | Documentation revised. Still inventory raster dependencies and capture 7616058 from a clean checkout. Preserve local trials separately. |
+| R0.5 | [Feasibility study](design/visual-feasibility.md) | Compare four methods on the same bay. Record unresolved issues and select per component. |
+| R1 | [Proportions](design/architecture-kit.md) | Overlay measured proportions, player and ladder at both phone orientations. Separate visual bounds from collision and tap anchors. |
+| R2 | Drawing primitives | Demonstrate tapered contours, bevels, folds and stable seeded variation at two zoom levels. |
+| R3 | [Materials](design/material-library.md) | Apply the same timber to frame, sill and door, then change its finish independently. |
+| R4 | [Lighting](design/lighting-system.md) | Compare noon, dusk and night, lamp on and off. Check contact shadows, glass and reflection. |
+| R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Resolve readability issues before building the facade. |
+| R6 | Cabin exterior | Validate gable, glazed door, chimney, plants, repair and paint variants with the player at the threshold. |
+| R7 | [Playable interior](design/interior-kit.md) | Demonstrate walking, decorating, sleep, exit and reload. Compare the same furnishings through the glass. |
+| R8 | Integration | Run [verification](rendering.md#p23-verification), check cache invalidation, fallback, weather, motion and sailing. Separate emulation and hardware evidence. |
+| R9 | [Visual acceptance](design/visual-qa.md) | Present matched lab and voyage evidence, costs and remaining compromises. Stop for Ardy’s explicit approval before C. |
+
+### Deferred work after acceptance
 
 | Step | Deliverable | Pass condition |
 | --- | --- | --- |
-| A0 · Window study | Compare [three treatments](design/asset-pipeline.md) of one cabin window against P2.2D. | Complete the [scorecard](design/visual-qa.md) at matched scale. Document remaining device checks. No production tool change yet. |
-| A1 · Reference sheet | Populate the [architecture kit](design/architecture-kit.md) from the selected study. | Show the working scale, light direction, player, door, eave and interchangeable inserts. |
-| A · Materials | Capture the restored boat and normal voyage. Trial shared plaster, timber, roof, glass and lamp colors on the cabin in the lab. | At identical zoom the eave, recess and window frame read separately on a phone. Record the chosen colors and light direction. |
-| B · Wren's cabin | Prototype the [layered window](design/asset-library.md#p23-window-template) on the upper left. Show a bed, curtain and warm lamp behind glass. | Compare the whole scene and a matched crop at noon, dusk and night. Show the owner the playable result before scaling up. Confirm entry, sleep, exit, door paint and roof variants. |
 | C · Other rooms | Apply the accepted pieces to the galley, greenhouse, workshop and extensions. | Distinguish functions without labels. Verify six beds, swapped rooms, repairs, clutter, alternate colors, cutaways and reload. |
 | D · Exterior | Add depth to hull trim, rails, roof edges and chimney. Group trailing plants around supports. | Standard and extended hulls keep round ports. No blocked ladder, helm, doors or fishing stance. Preserve smoke, wind and Reduce Motion. |
 | E · Composition | Compare default framing, the 44% study and a lab-only trial near 52% hull width at 16:9. Harmonize daylight and reflections. | Keep the full mast, waterline, route cues and touch controls readable. Check both phone orientations and expanded layouts. Retain gameplay framing if the trial crowds the screen. |
 | F · Verification | Follow [the measurement plan](rendering.md#p23-verification). Record results and outstanding device checks. | After the full suite passes, publish only the isolated preview. Verify live lab, normal play, reload and independent saves. Leave production unchanged. |
 
 Save evidence outside Git. Update HANDOFF.md and push each tested checkpoint on
-`visual-overhaul`. If A or B looks flat, revise that sample before multiplying
-the work. P3 starts with Marisol's and Beacon Guild, checking both sea and shore.
+`visual-overhaul`. Revise the pilot until accepted. P3 starts with Marisol's and Beacon Guild, checking both sea and shore.
 P4–P11 retain their order. Character proportions belong to P7 and HUD work to P11.
