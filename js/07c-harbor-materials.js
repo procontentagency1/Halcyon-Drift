@@ -40,6 +40,14 @@ function drawHarborMaterial(c, id, box, options) {
     paintHarborPlanks(c, { w: h, h: w, wear, random, shade, stroke, P });
   } else HARBOR_MATERIALS[id].paint(c, { w, h, wear, random, shade, stroke, P });
 
+  if (w > 8 && h > 6 && !vertical) {
+    const wash = c.createLinearGradient(0, 0, w, h);
+    wash.addColorStop(0, shade(0.95, 0.26));
+    wash.addColorStop(0.58, shade(0.35, 0.07));
+    wash.addColorStop(1, shade(-0.8, 0.28));
+    c.fillStyle = wash;
+    c.fillRect(0, 0, w, h);
+  }
   c.fillStyle = shade(-0.34, 0.17 + wear * 0.09);
   for (let i = 0; i < Math.ceil((w * h) / 68); i++) {
     const sx = random() * w;
@@ -247,7 +255,7 @@ function paintHarborCanvas(c, { w, h, wear, random, shade, stroke }) {
 function paintHarborGlass(c, { w, h, wear, random, shade, stroke, P }) {
   const glass = c.createLinearGradient(0, 0, 0, h);
   glass.addColorStop(0, shade(-0.24));
-  glass.addColorStop(0.58, shade(0.2));
+  glass.addColorStop(0.58, P.li < 0.2 ? '#ffe4a2' : shade(0.2));
   glass.addColorStop(1, shade(-0.1));
   c.fillStyle = glass;
   c.fillRect(0, 0, w, h);

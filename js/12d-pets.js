@@ -396,7 +396,10 @@ function drawPetBody(c, x, y, id) {
   };
   const eye = (ex, ey) => {
     c.fillStyle = '#2e2246';
-    circ(c, ex, ey, 0.7);
+    circ(c, ex, ey, 0.86);
+    c.fill();
+    c.fillStyle = '#fff4c8';
+    circ(c, ex - 0.25, ey - 0.26, 0.29);
     c.fill();
   };
   if (type.kind === 'cat') {

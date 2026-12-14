@@ -4,7 +4,7 @@ const kettle = ONE_KETTLE ? createKettle() : null;
 function createKettle() {
   const canvas = cv;
   const colors = [
-    ['Sunset', '#c66049', '#397273', '#fff0cd', '#edac58'],
+    ['Sunset', '#ca493f', '#157376', '#ffedc7', '#ffc367'],
     ['Bay', '#327677', '#454967', '#ffebc3', '#ed9061'],
     ['Plum', '#865576', '#495474', '#ffe2bd', '#f3b957']
   ];
@@ -589,7 +589,7 @@ function createKettle() {
       // hair
       c.save();
       c.translate(-trail * 0.5, 0);
-      c.fillStyle = hair;
+      c.fillStyle = hairWash(c, hy, 4.7, hair, hairL);
       c.beginPath();
       c.moveTo(-4.4, hy + 2.6);
       c.quadraticCurveTo(-5.8, hy - 2.4, -2.4, hy - 4.8);
@@ -640,10 +640,10 @@ function createKettle() {
         c.stroke();
       } else {
         c.fillStyle = '#2e2640';
-        ell(c, 2.7, hy + 0.3, 0.72, 1.05);
+        ell(c, 2.7, hy + 0.3, 0.82, 1.14);
         c.fill();
         c.fillStyle = '#fff';
-        circ(c, 2.95, hy - 0.1, 0.3);
+        circ(c, 2.95, hy - 0.1, 0.39);
         c.fill();
       }
       c.strokeStyle = hair;
@@ -940,7 +940,7 @@ function createKettle() {
       y,
       w,
       h,
-      night ? gradient(y, y + h, '#ffad50', '#fff0a2') : gradient(y, y + h, '#59949e', '#b8ded1'),
+      night ? gradient(y, y + h, '#ffae44', '#fffac9') : gradient(y, y + h, '#59949e', '#b8ded1'),
       round,
       0.9
     );
@@ -1110,8 +1110,21 @@ function createKettle() {
     }
     // Keep the old silhouettes, adding a clerestory above the windows.
     g.save();
-    rect(-47, -84, 94, 84, inner ? '#b87552' : wall, 2, 1.6);
+    rect(
+      -47,
+      -84,
+      94,
+      84,
+      inner ? '#b87552' : gradient(-84, 0, '#ab715f', wall, wall, night ? '#9a6864' : '#efd1a0'),
+      2,
+      1.6
+    );
     rect(-46, -83, 92, 5, trim, 1, 1);
+    if (!inner) {
+      harborEaveShade(g, -46, -78, 92, 15, 0.44);
+      for (let line = -63; line < -3; line += 8) stroke('#853c2d22', 0.6, -45, line, 45, line);
+      stroke('#fff2b8', 1, -45, -78, 45, -78);
+    }
     for (const x of [-46, 41]) rect(x, -80, 5, 22, timber, 1, 1);
     if (inner) {
       stroke(timber, 2, -41, -79, -25, -59, 25, -59, 41, -79);
@@ -1129,11 +1142,17 @@ function createKettle() {
       if (roomKey) wallpaper(g, S.walls[roomKey], -32, -47, 64, 45);
       pane(-13, -44, 26, 20);
     }
-    furniture(t, a, inner);
+    furniture(t, a, inner, s);
     g.restore();
   }
-  function furniture(t, a, inner) {
-    if (!inner) rect(-35, -51, 70, 51, wall, 2, 1.2);
+  function furniture(t, a, inner, slot) {
+    if (!inner) {
+      const siding =
+        slot.f === 0 && t !== 2
+          ? gradient(-51, 0, '#1d3c50', trim, trim, '#286073')
+          : gradient(-51, 0, '#aa705d', wall, wall, night ? '#d18e63' : '#efcc96');
+      rect(-35, -51, 70, 51, siding, 2, 1.2);
+    }
     for (let i = 1; i < 7; i++) stroke('#75423b36', 0.7, -34, -i * 7, 34, -i * 7);
     for (let i = 0; i < 12; i++) {
       const x = -29 + ((i * 37) % 52),
@@ -1242,7 +1261,8 @@ function createKettle() {
     } else {
       pane(-27, -35, 29, 21, t === 4 ? 9 : 3);
       if (t === 1) {
-        for (let i = 0; i < 6; i++) rect(-31 + i * 6, -44, 6, 15, i % 2 ? white : a, 2, 0.7);
+        if (slot.f !== 1 || slot.id === 0)
+          for (let i = 0; i < 6; i++) rect(-31 + i * 6, -44, 6, 15, i % 2 ? white : a, 2, 0.7);
         rect(-30, -14, 35, 4, red, 1, 1);
       } else {
         rect(-29, -13, 32, 5, trim, 1, 1);
@@ -1470,6 +1490,19 @@ function createKettle() {
     g.translate(s.x, s.y);
     facade(s, false);
     details(s, false);
+    if (s.f >= 0 && [1, 4, 5, 6].includes(s.type) && (s.type !== 1 || S.leg.rest.upper)) {
+      if (s.f === 1 && s.id !== 0 && s.type === 1) {
+        // Curved sailcloth over the upper cabin. Keep the room badge clear.
+        for (let i = 0; i < 9; i++) {
+          const x = -45 + i * 10;
+          const shade =
+            i % 2 ? gradient(-82, -62, '#f6c998', '#fff6d6', '#ecc198') : gradient(-82, -62, red, '#fa8271', red);
+          path([x + 2, -82, x + 11, -82, x + 10, -65, x + 8, -62, x + 3, -62, x, -65], shade, 0.65);
+        }
+        rect(-46, -84, 92, 4, red, 1, 1);
+      }
+      windowBox(g, -17, -6, 52, night);
+    }
     if (!exteriorOnly && s.type != null) {
       const c = g,
         tile = surface(bay, height + 2, 4);
@@ -1599,12 +1632,13 @@ function createKettle() {
     g.lineTo(left + 16, 9);
     g.quadraticCurveTo(left, 4, left, -10);
     g.closePath();
-    paint(wall, 2);
+    paint(gradient(-32, 9, '#c6774c', wall, wall, '#eacba2'), 2);
     g.save();
     g.clip();
     rect(left, -19, right - left, 5, red);
     rect(left, -19, right - left, 1, accent);
-    rect(left, -6, right - left, 16, '#87564755');
+    rect(left, -6, right - left, 16, gradient(-6, 9, trim, '#254961'));
+    rect(left, -7, right - left, 1.4, red);
     for (let x = left + 14; x < right - 32; x += 19) {
       stroke('#94584362', 0.65, x, -22, x + 9, -22);
       stroke('#94584362', 0.65, x + 6, -9, x + 14, -9);
@@ -1697,7 +1731,7 @@ function createKettle() {
     plant(right - 45, -30, 0);
     if (night) {
       g.globalCompositeOperation = 'source-atop';
-      rect(left - 6, -270, right - left + 12, 400, '#30256329');
+      rect(left - 6, -270, right - left + 12, 400, '#30256316');
       g.globalCompositeOperation = 'source-over';
     }
     for (const x of [left + 6, right - 22]) {
@@ -2109,7 +2143,12 @@ function createKettle() {
       time += dt;
     }
   }
+  let plantedFacade = false;
   function project(P) {
+    if (!plantedFacade && flowerArt({ li: model.night ? 1 : 0 })) {
+      plantedFacade = true;
+      dirty = true;
+    }
     if (!slots) sync();
     calm = CALM;
     if (W !== innerWidth || H !== innerHeight) resize();

@@ -351,6 +351,14 @@ function kitCloth(c, q, F, shY, hem, w, hw, c1, c1S, c2, c2S) {
 }
 
 /* ===== body kit: heads and hair ===== */
+// Shared rim lighting for residents and the Kettle walker.
+function hairWash(c, y, r, base, light) {
+  const wash = c.createLinearGradient(-r, y - r, r, y + r * 0.5);
+  wash.addColorStop(0, light);
+  wash.addColorStop(0.57, base);
+  wash.addColorStop(1, mixcS(hexc(base), [40, 22, 50], 0.28));
+  return wash;
+}
 function kitHead(c, q, hy, hr, skin, skinS, hair, blink, child, elder) {
   const L = c.strokeStyle,
     hairL = q.hairL || mixcS(hexc(hair), [255, 255, 255], 0.3),
@@ -407,7 +415,7 @@ function kitHead(c, q, hy, hr, skin, skinS, hair, blink, child, elder) {
   c.fill();
   c.restore();
   // hair on top of the head
-  c.fillStyle = hair;
+  c.fillStyle = hairWash(c, hy, hr, hair, hairL);
   switch (q.hairStyle) {
     case 'elderwhite':
       // a white fringe around a bald crown
@@ -466,10 +474,10 @@ function kitHead(c, q, hy, hr, skin, skinS, hair, blink, child, elder) {
     c.stroke();
   } else {
     c.fillStyle = '#2e2640';
-    ell(c, 2.7, ey, child ? 0.8 : 0.72, child ? 1.1 : 1.05);
+    ell(c, 2.7, ey, child ? 0.94 : 0.82, child ? 1.26 : 1.14);
     c.fill();
     c.fillStyle = '#fff';
-    circ(c, 2.95, ey - 0.4, 0.3);
+    circ(c, 2.95, ey - 0.4, 0.39);
     c.fill();
   }
   c.strokeStyle = q.brow || hair;

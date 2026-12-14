@@ -51,7 +51,7 @@ const HARBOR_PACK = {
       roof: 'shed',
       wall: 'planks',
       family: 'walnut',
-      tint: '#d0a07c',
+      tint: '#d78450',
       cap: '#9c6d6a',
       front: 'tools',
       sign: 'Tobi’s slipway',
@@ -64,6 +64,10 @@ const HARBOR_PACK = {
     {
       id: 'marisol',
       kit: 'storefront',
+      planters: [
+        [-46, 40, 32],
+        [46, 40, 32]
+      ],
       x: 96,
       sea: -232,
       width: 142,
@@ -80,8 +84,8 @@ const HARBOR_PACK = {
       roof: 'hip',
       wall: 'plaster',
       family: 'mint',
-      tint: '#afc9b3',
-      cap: '#bc797e',
+      tint: '#ffe0aa',
+      cap: '#be5144',
       front: 'market',
       sign: 'Marisol’s',
       seed: 349,
@@ -93,6 +97,7 @@ const HARBOR_PACK = {
     {
       id: 'twins',
       kit: 'cottage',
+      planters: [[-21, 3, 27]],
       sea: 88,
       x: 692,
       width: 86,
@@ -101,7 +106,7 @@ const HARBOR_PACK = {
       roof: 'flat',
       wall: 'planks',
       family: 'lilac',
-      tint: '#b6aaca',
+      tint: '#f0c5a4',
       cap: '#727491',
       front: 'houseboat',
       sign: 'The twins',
@@ -115,6 +120,10 @@ const HARBOR_PACK = {
       id: 'guild',
       rise: 54,
       kit: 'guild',
+      planters: [
+        [-32, 3, 32],
+        [31, 3, 24]
+      ],
       sea: 230,
       x: 793,
       width: 88,
@@ -123,7 +132,7 @@ const HARBOR_PACK = {
       roof: 'tower',
       wall: 'brick',
       family: 'rose',
-      tint: '#b38b89',
+      tint: '#debf9d',
       cap: '#795c79',
       front: 'boarded',
       sign: 'Beacon Guild',

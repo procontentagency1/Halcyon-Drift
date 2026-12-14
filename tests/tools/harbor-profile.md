@@ -73,3 +73,7 @@ Test 34 guards cache reuse, visible tiles, reflection and lighting in both voyag
 Test 05 retains its original call budgets. Compare full-detail captures at 09:00 and
 21:00 at 390 × 844, 844 × 390 and 1280 × 720. The reflection can differ slightly
 as the lit full-size scene is now sampled once for the water.
+
+## First painted checkpoint · 14 December 2026
+
+Chromium 156, emulated 844×390 at DPR 2, 4× CPU throttle, three alternating 90-frame main-route crossings. Fixed quality baseline 36ab3c7 medians 83.4, 83.4, 99.9 ms versus painted 100, 100, 116.7 ms. Median p95 rose from 116.7 to 133.4 ms. The single adaptive runs both reached QS 0.7. Median interval was 66.7 versus 99.9 ms. Call budgets passed but these frame times need improvement. No physical device measured.

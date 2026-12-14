@@ -11,11 +11,11 @@ const NIGHT = { st: '#0c0e33', sm: '#1b2058', sb: '#3a4287', cl: '#574e96', cs: 
 const PK = [
   { h: 0, ...NIGHT }, { h: 4.6, ...NIGHT },
   { h: 5.9, st: '#3a3f9e', sm: '#8d7fd0', sb: '#f4b3b5', cl: '#ffcfd6', cs: '#c99bd6', ch: '#fff0f0', mo: '#f4f0ff', ms: '#c4b8e8', f1: '#a092d4', f2: '#8c7fc6', mi: '#5a6f99', md: '#3f5482', gr: '#93b88a', wt: '#a2b4e6', wb: '#4c62a8', am: '#ffb4b4', aa: .12, li: .45 },
-  { h: 7.5, st: '#3f45c2', sm: '#7473e0', sb: '#c3b6f2', cl: '#fbd0ea', cs: '#cba7ea', ch: '#fff4fb', mo: '#c4eef7', ms: '#8fd2e6', f1: '#9aa0ea', f2: '#8790e0', mi: '#4a8f78', md: '#2f6f70', gr: '#82cc7a', wt: '#6fd8e6', wb: '#2a8cc0', am: '#ffffff', aa: 0, li: 0 },
-  { h: 12, st: '#383cbc', sm: '#6766dd', sb: '#a49df1', cl: '#f7c6e7', cs: '#c6a2ea', ch: '#fff3fb', mo: '#b8ecf6', ms: '#86d0e3', f1: '#8f96e6', f2: '#7b86dc', mi: '#3f8a6e', md: '#2b6a6b', gr: '#7cc873', wt: '#55d4e5', wb: '#1b80b6', am: '#ffffff', aa: 0, li: 0 },
-  { h: 16.5, st: '#3a3ab6', sm: '#7468da', sb: '#c3a2ea', cl: '#fcc6dc', cs: '#c99bd8', ch: '#fff0f2', mo: '#cdeef6', ms: '#9ad0e3', f1: '#9a92e0', f2: '#8681d6', mi: '#4a8770', md: '#326870', gr: '#8cc673', wt: '#6ccfe2', wb: '#2479b2', am: '#ffd9b0', aa: .05, li: 0 },
-  { h: 18.6, st: '#36299a', sm: '#9a58bb', sb: '#ffab8e', cl: '#ffc1a4', cs: '#d27fb3', ch: '#ffe7cf', mo: '#ffe9dd', ms: '#f0b7c8', f1: '#9b6cc4', f2: '#8559b5', mi: '#594f88', md: '#3d3a6e', gr: '#9a7fb4', wt: '#ec9fbd', wb: '#5a4aa6', am: '#ff9a7a', aa: .14, li: .55 },
-  { h: 20.2, st: '#1a1a55', sm: '#4a3a8c', sb: '#8a5aa8', cl: '#8a68b0', cs: '#57478e', ch: '#b08cc4', mo: '#f1f0ff', ms: '#b7bfe6', f1: '#4a3f8c', f2: '#3c3580', mi: '#2c3a62', md: '#1f2a50', gr: '#3f5a72', wt: '#5a5aa8', wb: '#1c2560', am: '#3a2f80', aa: .35, li: .9 },
+  { h: 7.5, st: '#197dbb', sm: '#7bcbe7', sb: '#fde7c6', cl: '#fbd0ea', cs: '#cba7ea', ch: '#fff4fb', mo: '#c4eef7', ms: '#8fd2e6', f1: '#9aa0ea', f2: '#8790e0', mi: '#4a8f78', md: '#2f6f70', gr: '#82cc7a', wt: '#6fd8e6', wb: '#2a8cc0', am: '#ffffff', aa: 0, li: 0 },
+  { h: 12, st: '#137aca', sm: '#54b6ee', sb: '#cceafb', cl: '#fff0dd', cs: '#b2bfe0', ch: '#fff9e8', mo: '#b8ecf6', ms: '#86d0e3', f1: '#8f96e6', f2: '#7b86dc', mi: '#3f8a6e', md: '#2b6a6b', gr: '#7cc873', wt: '#509ec1', wb: '#105880', am: '#ffffff', aa: 0, li: 0 },
+  { h: 16.5, st: '#217ab4', sm: '#65bbe3', sb: '#fbe1c9', cl: '#fcc6dc', cs: '#c99bd8', ch: '#fff0f2', mo: '#cdeef6', ms: '#9ad0e3', f1: '#9a92e0', f2: '#8681d6', mi: '#4a8770', md: '#326870', gr: '#8cc673', wt: '#6ccfe2', wb: '#2479b2', am: '#ffd9b0', aa: .05, li: 0 },
+  { h: 18.6, st: '#205b94', sm: '#579dc7', sb: '#ffc49f', cl: '#ffc1a4', cs: '#d27fb3', ch: '#ffe7cf', mo: '#ffe9dd', ms: '#f0b7c8', f1: '#9b6cc4', f2: '#8559b5', mi: '#594f88', md: '#3d3a6e', gr: '#9a7fb4', wt: '#ec9fbd', wb: '#214470', am: '#ff9a7a', aa: .14, li: .55 },
+  { h: 20.2, st: '#1a1a55', sm: '#49639b', sb: '#8a5aa8', cl: '#8a68b0', cs: '#57478e', ch: '#b08cc4', mo: '#f1f0ff', ms: '#b7bfe6', f1: '#4a3f8c', f2: '#3c3580', mi: '#2c3a62', md: '#1f2a50', gr: '#3f5a72', wt: '#5a5aa8', wb: '#1c2560', am: '#3a2f80', aa: .35, li: .9 },
   { h: 21.5, ...NIGHT }, { h: 27, ...NIGHT }];
 const PCOL = ['st', 'sm', 'sb', 'cl', 'cs', 'ch', 'mo', 'ms', 'f1', 'f2', 'mi', 'md', 'gr', 'wt', 'wb', 'am'];
 for (const k of PK) for (const p of PCOL) k[p] = hx(k[p]);

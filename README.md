@@ -26,8 +26,7 @@ gangway and choose **Board the Kettle**.
 
 ## Run it
 
-No build step and no runtime dependencies. Art is drawn in code on a canvas, and music and sound are
-generated with Web Audio, so there are no image or audio files.
+No build step and no runtime dependencies. Canvas combines procedural scenes and local WebP artwork in `art/`. Web Audio generates sound. Add `?paint=0` to compare procedural scenery. See the [visual plan](docs/visual-overhaul.md).
 
 - **Quickest:** double-click `index.html`. It runs straight from disk.
 - **Local server** (optional): `npm run serve`, then open http://localhost:8080.
@@ -98,3 +97,7 @@ CLAUDE.md      for Claude Code: points to AGENTS.md and loads it with HANDOFF.md
 Cozy and never stressful. Friendship only, no romance. Grandpa Wren is the player's grandfather.
 Creatures, characters and art are original. Phone and PC are equal. Keep the soft pastel look, and keep
 it fast with caching rather than by making it plainer. Details in `AGENTS.md`.
+
+## Art tools
+
+Open [Harbor Workshop](lab/harbor.html) to preview seven facades with the game painters and export a draft building record. See [asset placement](docs/design/asset-library.md) for the coordinate system and reuse examples.

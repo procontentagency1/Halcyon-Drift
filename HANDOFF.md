@@ -222,3 +222,7 @@ always feels good); four kinds of animals with separate roles (pets stay, the ca
 - To roll the live game back: revert the bad commit on `main` (`git revert`, then push), and tell the
   owner.
 - Versions before 0.5.1 exist only in the retired Claude artifact's history.
+
+### Painted branch checkpoint · 14 December 2026
+
+The visual-overhaul branch holds the first playable painted pass and lab/harbor.html. V0 through V7 have working examples. V8 remains open for performance, the route and device acceptance. The targeted suites covered 436 distinct checks including the workshop. Median of three phone-stress medians rose from 83.4 to 100 ms at fixed quality. Investigate before publishing. Leave main and the festival checkpoint unchanged.

@@ -369,7 +369,14 @@ function promenadeBuilding(c, building, P, y) {
     closed: building.states.includes('closed') && (building.id === 'guild' || !nightStallOpen()),
     restored: building.states.includes('restored') && Object.values(S.leg.rest).some(Boolean)
   };
-  const version = [PV, LIQ, Number(dusk), Number(state.closed), Number(state.restored)].join(':');
+  const version = [
+    PV,
+    LIQ,
+    Number(!!flowerArt({ li: P.li > 0.5 ? 1 : 0 })),
+    Number(dusk),
+    Number(state.closed),
+    Number(state.restored)
+  ].join(':');
   const extra = 30; // room for hanging signs, skiffs and taps beside a façade
   const lean = building.lean || 0;
   const tall = building.height + (building.rise || 20) + 24;
@@ -488,6 +495,7 @@ function drawShoreSea(c, P) {
   drawSky(c, P);
   view(c);
   drawMoon(c, P);
+  paintedSkyline(c, P);
   const water = c.createLinearGradient(0, HZ, 0, 360 + oy);
   water.addColorStop(0, rgba(P.sb));
   water.addColorStop(0.35, P.li > 0.25 ? '#4c6387' : '#80bfba');
@@ -645,7 +653,13 @@ function seaHarborStreets() {
 }
 const SEA_TILE = 180;
 function drawSeaHarborRow(c, P, left, right) {
-  const state = [LIQ, Number(nightStallOpen()), Number(Object.values(S.leg.rest).some(Boolean))].join(':');
+  const state = [
+    LIQ,
+    Number(!!treeArt(P)),
+    Number(!!flowerArt({ li: P.li > 0.5 ? 1 : 0 })),
+    Number(nightStallOpen()),
+    Number(Object.values(S.leg.rest).some(Boolean))
+  ].join(':');
   // A light change affects every tile. Keep last frame's art while replacing one warm
   // tile per frame. A newly exposed tile must still paint immediately, even on a fast tow.
   const budget = spBudget;
@@ -699,9 +713,27 @@ function paintSeaHarborRow(c, P, left, right) {
   c.closePath();
   c.fill();
   drawShoreStreet(c, P, from, to, streets.hill, ty - 34, 0.6, 'sea-hill-');
-  c.fillStyle = rgba(mixc(P.mi, P.sb, 0.6), 0.2 + P.li * 0.05);
+  const haze = c.createLinearGradient(0, ty - 90, 0, ty);
+  haze.addColorStop(0, rgba(P.sb, 0));
+  haze.addColorStop(0.72, rgba(mixc(P.mi, P.sb, 0.6), 0.33));
+  haze.addColorStop(1, rgba(P.mi, 0.25));
+  c.fillStyle = haze;
   c.fillRect(from - 30, ty - 90, to - from + 60, 90);
   drawShoreStreet(c, P, from, to, streets.terrace, ty, SHORE_TERRACE_SCALE, 'sea-terrace-');
+  const grove = treeArt(P);
+  if (grove)
+    for (const [x, h] of [
+      [-342, 83],
+      [-209, 63],
+      [-112, 74],
+      [38, 82],
+      [143, 59],
+      [254, 75],
+      [333, 65],
+      [414, 81]
+    ]) {
+      if (x + h / 2 > from && x - h / 2 < to) c.drawImage(grove, x - h / 2, ty + 7 - h, h, h);
+    }
   drawTerraceWall(c, P, from, to);
   for (const building of HARBOR_PACK.back)
     if (building.sea + building.width > from && building.sea - building.width < to)

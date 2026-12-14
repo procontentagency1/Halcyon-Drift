@@ -1152,7 +1152,11 @@ function drawFurn(c, id, x, y, P) {
   };
   if (seasonalColors[id]) {
     const type = FURN[id].type;
-    c.fillStyle = seasonalColors[id];
+    const finish = c.createLinearGradient(-6, -12, 5, 1);
+    finish.addColorStop(0, '#ffdf98');
+    finish.addColorStop(0.4, seasonalColors[id]);
+    finish.addColorStop(1, mixcS(hexc(seasonalColors[id]), [57, 37, 54], 0.42));
+    c.fillStyle = finish;
     if (type === 'rug') rr(c, -22, -3, 44, 4, 2);
     else if (type === 'wall') rr(c, -7, -9, 14, 13, 2);
     else if (type === 'plant') rr(c, -6, -10, 12, 9, 3);

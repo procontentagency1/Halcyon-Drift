@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>Harbor workshop · Halcyon Drift</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1080px;padding:clamp(16px,4vw,52px);font:16px/1.55 system-ui,sans-serif;color:#183b47;background:#fcf5e4}
+small{font-size:11px;font-weight:750;letter-spacing:.17em;color:#9e4d39}
+h1{font:600 clamp(32px,5vw,50px)/1.1 Georgia,serif;margin:10px 0 24px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+canvas{width:100%;display:block;border-radius:14px;border:2px solid #16465b}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:14px}
+select,input:not([type=checkbox]),button{font:inherit;min-height:44px;display:block;border:1px solid #af9c7c;color:inherit;background:#fffaf1;width:100%;padding:6px;border-radius:9px}
+input{accent-color:#15716a}
+button{cursor:pointer;background:#135365;color:white;border:none;font-weight:700}
+button:hover{background:#186877}
+pre{padding:16px;color:#e9ead9;background:#113448;border-radius:12px;overflow:auto;font-size:14px}
+@media(max-width:720px){main{display:block}aside{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}label{margin:0}}
+</style>
+</head>
+<body>
+<small>HALCYON DRIFT &nbsp; / &nbsp; ART LIBRARY</small>
+<h1>Harbor workshop</h1>
+<main>
+<section>
+<canvas id="cv" width="1100" height="780" aria-label="Live building preview"></canvas>
+<p>Preview the game’s building kits. Each draft keeps the original structure and changes only the paint and props. No voyage is opened.</p>
+</section>
+<aside>
+<label>Building<select id="kit"></select></label>
+<label>Lighting<select id="time"><option value="750">Midday</option><option value="1116">Golden hour</option><option value="1320">Night</option></select></label>
+<label>Wall tint<input id="tint" type="color"></label>
+<label>Weathering<input id="wear" type="range" min="0" max="1" step=".01"></label>
+<label><input id="pots" type="checkbox"> Flower boxes</label>
+<label><input id="closed" type="checkbox"> Closed or boarded</label>
+<button id="export">Save template ↓</button>
+</aside>
+</main>
+<small>BUILDING DATA</small>
+<p>Give the draft its own ID, sign and positions before adding it to HARBOR_PACK. Some kits have fixed materials or opening hours.</p>
+<pre id="record"></pre>
+<script>const FURN={};</script>
+<script src="js/01-utils.js"></script>
+<script src="js/03f-shore-data.js"></script>
+<script src="js/05-canvas.js"></script>
+<script src="js/07-draw-world.js"></script>
+<script src="js/07c-harbor-materials.js"></script>
+<script src="js/07d-harbor-buildings.js"></script>
+<script src="js/11c-draw-shore.js"></script>
+<script src="lab/harbor.js"></script>
+</body>
+</html>

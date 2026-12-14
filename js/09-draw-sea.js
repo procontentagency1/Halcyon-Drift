@@ -164,7 +164,7 @@ function paintNear(x, cvs, s, P) {
   drawBoat(x, P);
   drawGulls(x);
   if (zoomT < 0.5 && S.leg.tarp) drawPenny(x);
-  const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 1);
+  const tintA = P.aa * (zoomT > 0.5 ? 0.35 : 0.62);
   if (tintA > 0.01) {
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.globalCompositeOperation = 'source-atop';
@@ -207,7 +207,23 @@ function renderSea(P) {
   mirrorScenery = hzR < refl.height;
   try {
     drawClouds(c, P, true);
+    if (mirrorScenery && cloudArt(P)) paintedSkyline(rc, P, true);
     drawMesas(c, P, false);
+    const hillX = HARBOR_X - camX - 425;
+    if (hillX < VW && hillX + 1040 > 0) {
+      const hills = hillArt(P);
+      if (hills) {
+        c.save();
+        c.globalAlpha = 0.78;
+        c.drawImage(hills, hillX, 45, 1040, 152);
+        if (mirrorScenery) {
+          rc.globalAlpha = 0.78;
+          rc.drawImage(hills, hillX, 45, 1040, 152);
+          rc.globalAlpha = 1;
+        }
+        c.restore();
+      }
+    }
     drawFeatures(c, P);
     drawIslands(c, P);
   } finally {
@@ -243,17 +259,18 @@ function renderSea(P) {
   wc.clearRect(0, 0, wcv.width, wcv.height);
   for (let y = hzR; y < refl.height; y += sh) {
     const d = (y - hzR) / kr;
-    const off = Math.sin(T * 1.7 + d * 0.23) * (0.4 + d * 0.025) * kr * MO(1, 0.35);
+    const off =
+      Math.sin(T * 1.7 + d * 0.23) * (1 + 0.45 * Math.sin(d * 2.37 + T)) * (0.43 + d * 0.016) * kr * MO(1, 0.35);
     wc.drawImage(refl, 0, y, refl.width, sh, off, y, refl.width, sh);
   }
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalAlpha = 0.5;
+  c.globalAlpha = 0.46;
   if (rh > 0) c.drawImage(wcv, 0, hzR, wcv.width, rh, 0, hzR / RS, wcv.width / RS, rh / RS);
   c.globalAlpha = 1;
   // sheen & moon path
   view(c);
   const mx = VW * 0.26 - camX * 0.012;
-  c.fillStyle = rgba(mixc(P.mo, [255, 255, 255], 0.5), 0.22 + P.li * 0.3);
+  c.fillStyle = rgba(mixc(P.mo, [255, 255, 255], 0.5), 0.42 + P.li * 0.15);
   c.beginPath();
   for (let i = 0; i < 16; i++) {
     const y = HZ + 3 + i * 4.2,
@@ -284,6 +301,15 @@ function renderSea(P) {
     const f = 0.3 + s.d * 0.9;
     let x = ((((s.x - camX * f + T * MO(6, 2.4) * s.sp) % (VW + 60)) + VW + 60) % (VW + 60)) - 30;
     c.rect(x, y, s.l * (0.5 + s.d), 0.9 + s.d * 0.6);
+  }
+  c.fill();
+  // Broken sun path below the quay, batched into one fill.
+  c.fillStyle = rgba([255, 236, 167], 0.64 - P.li * 0.29);
+  c.beginPath();
+  for (let i = 0; i < 35; i++) {
+    const t = T * MO(2, 0.18) + i * 4.86;
+    const width = 2 + (1 + Math.sin(t)) * (2 + i * 0.1);
+    c.rect(mx + Math.cos(i * 23.7) * (0.38 * i + 4) - width / 2, WL + 9 + i * 3.3 + Math.sin(t) * 0.75, width, 0.75);
   }
   c.fill();
   drawJumps(c, P);
@@ -370,7 +396,7 @@ function drawFore0(c, P, a) {
       c.fillStyle = '#4f9d5a';
       ell(c, x, y + 1, 13 * s, 3.4 * s);
       c.fill();
-      c.fillStyle = '#6cc070';
+      c.fillStyle = '#94bf55';
       ell(c, x, y, 12 * s, 3 * s);
       c.fill();
       c.fillStyle = rgba(P.wt);
@@ -389,7 +415,7 @@ function drawFore0(c, P, a) {
         c.fill();
       }
     } else {
-      const h = (34 + f.q * 40) * f.s,
+      const h = (20 + f.q * 26) * f.s,
         sway = Math.sin(T * 1.2 + f.seed) * MO(3, 1.2);
       c.strokeStyle = '#4f9d6a';
       c.lineWidth = 2;

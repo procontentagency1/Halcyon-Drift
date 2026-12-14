@@ -511,3 +511,7 @@ or secrets: the repository is public.
 5. Open the Pages URL and check that the game starts without errors (a page with the right version in
    the menu, no errors in the console).
 6. Tell the owner, in Indonesian, what changed and what to try on the phone.
+
+### Painted art workflow
+
+Use [art direction](docs/design/art-direction.md), [asset library](docs/design/asset-library.md) and [rendering](docs/rendering.md) before visual edits. Compare matched captures with node tests/tools/visual.js LABEL. Keep local WebP files in art/ alongside index.html and retain the fallback. lab/harbor.html uses production painters with no game boot. Run tests 26, 34 and 38 for kit changes. The screenshots in tests/out stay local.

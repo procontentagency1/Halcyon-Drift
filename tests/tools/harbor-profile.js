@@ -29,6 +29,7 @@ const n = Number(process.env.FRAMES || 90);
           url.searchParams.set('midway', 1);
         }
         if (!process.env.ADAPTIVE) url.searchParams.set('aq', 0);
+        if (url.origin === new URL(H.GAME).origin) await H.serveGame(page);
         await page.goto(url.href);
         await page.waitForFunction(() => window.HD && !document.querySelector('#loading'));
         await H.restoredKettle(page);

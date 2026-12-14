@@ -23,7 +23,7 @@ body{font:15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);-webkit-user-se
 #game{position:fixed;inset:0;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #grain,#vign{position:absolute;inset:0;pointer-events:none}
-#grain{background-size:200px;mix-blend-mode:overlay;opacity:.13}
+#grain{background-size:200px;mix-blend-mode:overlay;opacity:.045}
 #vign{background:radial-gradient(ellipse at 50% 45%,rgba(40,20,60,0) 55%,rgba(40,20,60,.24) 100%)}
 #hud{position:absolute;inset:0;pointer-events:none}
 .chip{background:var(--hud);border:1px solid var(--line);border-radius:12px;padding:4px 10px;font:600 14px Fredoka,sans-serif;white-space:nowrap}
@@ -388,6 +388,30 @@ body.calm .focus{animation:none;box-shadow:0 0 0 2px var(--gold)}
 .boat-plan{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:start}
 .boat-plan>div:first-child{position:sticky;top:0}
 .boat-plan canvas{max-height:54vh}
+}
+/* Shared enamel, brass and paper treatments leave action geometry to the layouts above. */
+#hud{--enamel:linear-gradient(180deg,#315674f7,#103751f7 68%,#0b2d45fa);--brass:#ffdc9e;--accent:#fa7464;--cream:#fff0d2}
+#hud .gl,#hud .ringbar,#hud.voyaging :is(.pill,.lever,#bBag),#hud.voyaging:not(.deck-dock) .act2,#hud.voyaging.deck-dock .act,#hud.voyaging .lens-tools:before{
+ background:var(--enamel);border-color:var(--brass);box-shadow:inset 0 0 0 1px #fbd39288,0 0 0 1px #283748,0 3px 0 #714638,0 5px 6px #1928444d;
+ -webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 1px #0c253c}
+#hud.voyaging .lens-tools{background:none;box-shadow:none}
+#hud .meters{border-color:#234254;box-shadow:inset 0 1px #ffffff36,0 2px 3px #16233770}
+#hud .mt i{height:8px;border-radius:6px;background:#82655d}
+#hud .mt i b{box-shadow:inset 0 2px 2px #ffffff6b,inset 0 -2px 2px #45291238}
+#hud .cap{background:linear-gradient(#fff1cf,#ffc880);border-radius:4px;color:#50342c;text-shadow:none;box-shadow:0 1px 0 1px #754330}
+#hud .ribbon,#hud #toast div{clip-path:none;background:linear-gradient(#fff4d9,#ffdfb0);border-radius:24px;box-shadow:inset 0 0 0 1px #a2603f,0 2px 0 #d8854e,0 3px 4px #31213766}
+#hud .ringbar>span:nth-child(2) b:before{color:var(--brass)}
+#hud.voyaging:not(.deck-dock) .act,#hud.voyaging.deck-dock .act2,.act{
+ background:radial-gradient(circle,#ffe4b8 40%,#ffc785 49%,#b56842 51%,transparent 53%),repeating-conic-gradient(from -22.5deg,#fa7262 0 45deg,#fff0d6 45deg 90deg);
+ border-color:#ffe1ac;color:#452e30;box-shadow:0 0 0 1px #593837,0 3px 0 #a75d47,0 5px 6px #11233a70}
+#hud button:active{filter:brightness(1.18)}
+.sheet:not(.paper){--sheet:#123952;border-color:#e7bb7f}
+.sheet.paper{--sheet:#ffedc9}
+@media (max-height:430px) and (min-width:601px){
+ #hud .topc{top:calc(var(--top) - 6px);gap:5px}
+ #hud #toast{top:calc(var(--top) + 23px)}
+ #hud .ringbar{height:25px}
+ #hud .ringbar:before{inset:-9px -2px -10px}
 }
 </style>
 </head>

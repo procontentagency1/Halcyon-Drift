@@ -321,30 +321,37 @@ function renderDive(P) {
     g.addColorStop(1, rgba(P.sb));
     c.fillStyle = g;
     c.fillRect(0, 0, VW, surf);
+    const clouds = cloudArt(P);
+    if (clouds) {
+      c.save();
+      c.globalAlpha = 0.8;
+      c.drawImage(clouds, VW * 0.55, surf - 44, 125, 49);
+      c.restore();
+    }
   }
   // water gradient
-  const top = mixc(mixc(P.wt, [60, 170, 180], 0.5), [20, 30, 70], night * 0.4);
+  const top = mixc(mixc(P.wt, [55, 199, 196], 0.5), [20, 30, 70], night * 0.4);
   const g = c.createLinearGradient(0, Y(0), 0, Y(170));
   g.addColorStop(0, rgba(top));
-  g.addColorStop(0.18, rgba(mixc([38, 140, 156], [16, 40, 80], night * 0.6)));
-  g.addColorStop(0.55, rgba(mixc([16, 78, 110], [10, 24, 60], night * 0.6)));
+  g.addColorStop(0.18, rgba(mixc([23, 134, 154], [16, 40, 80], night * 0.6)));
+  g.addColorStop(0.55, rgba(mixc([29, 70, 115], [10, 24, 60], night * 0.6)));
   g.addColorStop(1, 'rgb(7,20,46)');
   c.fillStyle = g;
   c.fillRect(0, Math.max(0, Y(0)), VW, VH);
   // light rays
   if (night < 0.8) {
     c.globalCompositeOperation = 'lighter';
+    const rg = c.createLinearGradient(0, Y(0), 0, Y(70));
+    rg.addColorStop(0, rgba([255, 245, 198], 0.13 * (1 - night)));
+    rg.addColorStop(0.42, rgba([161, 247, 238], 0.06 * (1 - night)));
+    rg.addColorStop(1, 'rgba(200,255,250,0)');
+    c.fillStyle = rg;
     for (let i = 0; i < 6; i++) {
-      const x = (i / 6) * VW + Math.sin(T * 0.3 + i) * 30,
-        a = 0.05 * (1 - night);
-      const rg = c.createLinearGradient(0, Y(0), 0, Y(70));
-      rg.addColorStop(0, `rgba(200,255,250,${a})`);
-      rg.addColorStop(1, 'rgba(200,255,250,0)');
-      c.fillStyle = rg;
+      const x = (i / 6) * VW + Math.sin(T * MO(0.3, 0.07) + i) * 30;
       c.beginPath();
       c.moveTo(x, Y(0));
-      c.lineTo(x + 34, Y(0));
-      c.lineTo(x + 120, Y(70));
+      c.lineTo(x + (i % 2 ? 13 : 34), Y(0));
+      c.lineTo(x + (i % 2 ? 72 : 120), Y(70));
       c.lineTo(x + 40, Y(70));
       c.closePath();
       c.fill();

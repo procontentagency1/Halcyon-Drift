@@ -37,6 +37,8 @@ function drawSky(c, P) {
   }
 }
 function drawMoon(c, P) {
+  c.save();
+  c.globalAlpha *= 0.18 + 0.82 * Math.min(1, P.li * 1.6);
   const r = 74,
     x = VW * 0.26 - camX * 0.012,
     y = 96,
@@ -49,6 +51,7 @@ function drawMoon(c, P) {
   circ(c, x, y, r * 1.9);
   c.fill();
   cached(c, 'moon', PV * 8 + ph, x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4, c => moonDisc(c, P, x, y, r, ph, lit));
+  c.restore();
 }
 function moonDisc(c, P, x, y, r, ph, lit) {
   const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
@@ -178,7 +181,75 @@ function cloudT(c, x, y, s, P, sd) {
   }
   c.globalAlpha = 1;
 }
+// One surface per illustration. Tint only when the light crosses a band.
+function paintedLayer(name, feather = false) {
+  if (!STY.tex || new URLSearchParams(location.search).get('paint') === '0') return () => null;
+  const img = new Image(),
+    tile = document.createElement('canvas');
+  img.decoding = 'async';
+  img.src = 'art/' + name + '.webp';
+  let previous = -1;
+  return P => {
+    if (!img.complete || !img.naturalWidth) return null;
+    const light = Math.round(P.li * 12);
+    if (previous === light) return tile;
+    previous = light;
+    if (!tile.width || tile.width !== img.naturalWidth) {
+      tile.width = img.naturalWidth;
+      tile.height = img.naturalHeight;
+    }
+    const c = tile.getContext('2d'),
+      w = tile.width,
+      h = tile.height;
+    c.globalCompositeOperation = 'copy';
+    c.drawImage(img, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = rgba(mixc([245, 142, 126], [26, 36, 91], Math.max(0, light - 5) / 7), light * 0.064);
+    c.fillRect(0, 0, w, h);
+    if (feather) {
+      const g = c.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, 'transparent');
+      g.addColorStop(0.12, 'white');
+      g.addColorStop(0.88, 'white');
+      g.addColorStop(1, 'transparent');
+      c.globalCompositeOperation = 'destination-in';
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+    }
+    c.globalCompositeOperation = 'source-over';
+    return tile;
+  };
+}
+const flowerArt = paintedLayer('flowers'),
+  treeArt = paintedLayer('canopy');
+function windowBox(c, x, y, width, lit) {
+  const box = flowerArt({ li: lit ? 1 : 0 });
+  if (box) c.drawImage(box, x - width / 2, y - width * 0.25, width, width * 0.32);
+}
+const cloudArt = paintedLayer('cumulus'),
+  hillArt = paintedLayer('terraces', true);
+function paintedSkyline(c, P, mirror = false) {
+  const sheet = cloudArt(P);
+  if (!sheet) return false;
+  const m = c.getTransform(),
+    left = -m.e / m.a,
+    right = left + c.canvas.width / m.a;
+  const lift = Math.max(0, mirror ? m.f / -m.d - 2 * HZ : m.f / m.d) * 0.57;
+  const drift = camX * 0.09 - T * MO(1.4, 0.18);
+  const start = ((drift % 860) + 860) % 860;
+  for (let x = Math.floor((left + start - 893) / 860) * 860 - start; x < right + 80; x += 860) {
+    if (x + 893 < left) continue;
+    c.drawImage(sheet, x - 80, 66 - lift, 346, 132 + lift);
+    c.drawImage(sheet, x + 180, 123, 230, 80);
+    c.drawImage(sheet, x + 330, 11 - lift, 476, 192 + lift);
+    c.drawImage(sheet, x + 666, 106, 227, 96);
+  }
+  return true;
+}
+
 function drawClouds(c, P, bank) {
+  if (bank && paintedSkyline(c, P)) return;
+  if (!bank && cloudArt(P)) return;
   const CW = 2800;
   for (let qi = 0; qi < W.clouds.length; qi++) {
     const q = W.clouds[qi];
@@ -297,11 +368,25 @@ function paintIslandPalm(c, tx, y, th, lean, cw, dark, grass) {
   c.moveTo(tx, y - 2);
   c.quadraticCurveTo(tx + lean * 0.2, y - th * 0.6, tx + lean, y - th);
   c.stroke();
+  // Individual curved fronds remain inside the existing cached sway frame.
+  const crownX = tx + lean,
+    crownY = y - th;
+  c.fillStyle = rgba(mixc(grass, dark, 0.44));
+  c.beginPath();
+  for (const side of [-1, 1]) {
+    for (let j = 0; j < 3; j++) {
+      const reach = side * cw * (0.64 + j * 0.2);
+      c.moveTo(crownX, crownY);
+      c.quadraticCurveTo(crownX + reach * 0.6, crownY - 9 + j * 3, crownX + reach, crownY - 1 + j * 3);
+      c.quadraticCurveTo(crownX + reach * 0.55, crownY - 4 + j * 3, crownX, crownY + 2);
+    }
+  }
+  c.fill();
   c.fillStyle = rgba(mixc(grass, dark, 0.45));
-  ell(c, tx + lean, y - th + 1.5, cw, 3);
+  ell(c, tx + lean, y - th + 1.5, cw * 0.72, 2.3);
   c.fill();
   c.fillStyle = rgba(grass);
-  ell(c, tx + lean, y - th - 0.5, cw * 0.92, 2.6);
+  ell(c, tx + lean, y - th - 0.5, cw * 0.77, 2.2);
   c.fill();
   ell(c, tx + lean, y - th - 4, cw * 0.62, 2.2);
   c.fill();

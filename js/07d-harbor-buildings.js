@@ -66,6 +66,12 @@ function harborWindow(c, building, P, x, y, w, h, arch = false) {
   c.stroke();
   c.clip();
   harborSurface(c, 'glass', x, y, w, h, building, P);
+  const sun = c.createLinearGradient(x, y, x + w, y + h);
+  sun.addColorStop(0, '#fff7bdc9');
+  sun.addColorStop(0.65, '#ffe49937');
+  sun.addColorStop(1, '#f89e5077');
+  c.fillStyle = sun;
+  c.fillRect(x, y, w, h);
   c.fillStyle = frame;
   c.fillRect(x + w * 0.5 - 0.7, y, 1.4, h);
   c.fillRect(x, y + h * 0.51, w, 1.3);
@@ -232,7 +238,11 @@ function paintHarborBuilding(c, building, P, y, state) {
     musholla: paintMusholla,
     chapel: paintChapel
   }[building.kit];
-  if (kit) return kit(c, building, P, y, state);
+  if (kit) {
+    kit(c, building, P, y, state);
+    for (const [dx, up, width] of building.planters || []) windowBox(c, building.x + dx, y - up, width, P.li > 0.5);
+    return;
+  }
   const { width: w, height: h } = building;
   const x = building.x - w / 2;
   harborBlock(c, x - 1, y - h, w + 2, h, HARBOR_PACK.ground);
@@ -838,6 +848,11 @@ const HARBOR_HILLTOWN = harborStreet(4421, false);
 const HARBOR_HILLTOP = harborStreet(9157, false);
 
 function paintTerraceTree(c, t, P, y) {
+  const foliage = treeArt(P);
+  if (foliage) {
+    c.drawImage(foliage, t.x - 22, y - 45, 44, 46);
+    return;
+  }
   const random = rng(t.seed);
   harborBlock(c, t.x - 1.6, y - 20, 3.2, 20, harborTone(P, '#7f6470'), 0.8);
   for (let i = 0; i < 9; i++) {
@@ -1218,14 +1233,14 @@ function paintGuild(c, b, P, y, state) {
   const tTop = top - 30;
   harborWalls(c, b, P, tx, tTop, tw, y - tTop, 'brick', '#b48d88');
   harborWindow(c, b, P, tx + 7, tTop + 8, 12, 15, true);
-  harborRoofShape(c, { ...b, roofTint: '#6e5f80' }, P, tx, tTop, tw, 18, 'gable', 3);
+  harborRoofShape(c, { ...b, roofTint: '#385874' }, P, tx, tTop, tw, 18, 'gable', 3);
   harborBlock(c, tx + tw / 2 - 1, tTop - 26, 2, 9, harborTone(P, '#5e5670'), 0.4);
   // The house.
   harborWalls(c, b, P, x0 + 18, top, w - 18, b.height, 'brick', b.tint);
   harborSurface(c, 'stone', x0 + 18.6, y - 6, w - 19.2, 6, b, P, '#a99d9f');
   harborBlock(c, x0 + 16, top + 30, w - 14, 3.4, harborTone(P, '#a49497'), 0.6);
   harborEaveShade(c, x0 + 18, top, w - 18, 6, 0.32);
-  harborRoofShape(c, { ...b, roofTint: '#6e5f80' }, P, x0 + 18, top, w - 18, 20, 'hip', 5);
+  harborRoofShape(c, { ...b, roofTint: '#385874' }, P, x0 + 18, top, w - 18, 20, 'hip', 5);
   for (const wx of [x0 + 28, x0 + w - 22]) {
     harborWindow(c, b, P, wx, top + 9, 12, 16, true);
     if (state.closed) {

@@ -11,6 +11,9 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Painted skies and hills, warm glass, sheltered windows and flower boxes in Lantern Harbor. The Kettle gains shaded planks, a colored waterline and upper-room awnings. Watch the changing light on the waves.
+- A nautical HUD with brass edges, a coral life ring and a more compact route on short screens. Updated character and pet eyes.
+
 ## 0.7.4 One Kettle (December 2026)
 
 One Kettle now opens on the main game link. Old trial links also open your regular

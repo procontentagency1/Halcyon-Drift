@@ -791,7 +791,12 @@ function drawDebris(c, shapes = 1, hint = 1, deck = 1) {
   }
 }
 function drawTarp(c) {
-  c.fillStyle = '#6f86a8';
+  const canvasFold = c.createLinearGradient(-97, -160, 14, -80);
+  canvasFold.addColorStop(0, '#a5bdcf');
+  canvasFold.addColorStop(0.3, '#547998');
+  canvasFold.addColorStop(0.56, '#809dad');
+  canvasFold.addColorStop(1, '#405974');
+  c.fillStyle = canvasFold;
   c.beginPath();
   c.moveTo(-114, -62);
   c.quadraticCurveTo(-118, -120, -98, -152);
