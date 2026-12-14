@@ -74,7 +74,7 @@ Use broad shapes, restrained color and a small set of strong silhouettes at phon
 
 ## Modular facade template
 
-**Proposed for P2.2.** In `js/11e-kettle.js`, `paintedWall(s)` currently stamps one
+**P2 baseline.** In `js/11e-kettle.js`, `paintedWall(s)` stamped one
 crop per room type. A door painted into that crop cannot be swapped independently.
 Start with a clean wall beneath removable elements to avoid double doors or shadows.
 Keep small fixed details together when they always change together.
@@ -93,3 +93,10 @@ reference. Keep the same mounting points. Compare before and after at fixed ligh
 zoom. Only the canopy and its shadow should change. For another building, reuse the
 parts that fit and supply its own anchors and service identity. Adding gameplay for
 a new room still requires separate design and logic.
+
+The P2.2B pilot uses the existing plank painter in `coastalFrame`. The galley composes
+`galleyWindow`, `brassDoor(25)`, the existing boards or `galleyCanopy`, and a lamp on
+the same cached surface. Add a cloth palette in `awnings` and a matching option in
+`lab/visual.js` for a color trial. Keep the lamp bracket and window independent.
+No new sheet is needed. Test 43 compares the cached pixels and the playable door.
+Test 42 selects the P2 comparison for the original atlas checks.

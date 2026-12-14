@@ -56,7 +56,18 @@ bytes, decoded bytes and cache dimensions. Investigate repeatable regressions ab
 before scaling up. Compare cold load, first rebuild, a rainy crossing and three returns.
 Keep the initial art budget below 2 MiB. Test missing sheets and disk launch.
 
-Extend test 42 for independent part changes, fallback and idle reuse. Run
-`node tests/run.js 28- 32- 33- 34- 35- 38- 41- 42-`, `npm run test:perf` and the
+Use tests 42 and 43 for independent part changes, fallback and idle reuse. Run
+`node tests/run.js 28- 32- 33- 34- 35- 38- 41- 42- 43-`, `npm run test:perf` and the
 matched captures. Use `npm test` for the completed milestone. Report Android results
 only when measured on hardware.
+
+### Galley pilot · 14 December 2026
+
+All 25 call checks passed. Whole boat 1,056, climbing 1,426, room 1,157, rainy harbor
+with hold and pets 1,021, equivalent sea 1,259. No new art transfer or cache surfaces.
+Chromium lab at 844 × 390, DPR 2, QS 1, noon, normal framing, previous P2 versus
+coral in the same build. Three alternating pairs, eight warmup and 60 measured
+intervals per sample. Each sample had median 16.7 ms and p95 33.4 ms. Above
+33.5 ms, P2 had 1 of 180 and coral 3 of 180. No idle boat rebuilds. These short
+lab samples exclude gameplay and do not establish Android performance. Adaptive
+crossings, cold load and total RAM on hardware remain open for D.

@@ -26,6 +26,7 @@
   lab.innerHTML = `<img id="study" hidden alt="Daylight concept illustration"><div id="frameGuide" hidden></div>
   <output hidden></output>
   <section hidden><b>Lantern Harbor</b>
+  <label>Galley <select id="canopy"><option value="coral">Coral stripes</option><option value="sage">Sage stripes</option><option value="p2">Previous P2</option></select></label>
   <label>Kettle <select id="boatStage"><option value="restored">Restored</option><option value="repair">Under repair</option><option value="expanded">Expanded</option></select></label>
   <label><input type="checkbox" id="closeBoat"> Closer view · landscape</label>
   <label><input type="checkbox" id="bayGuide"> Floors, doors &amp; character height</label>
@@ -45,6 +46,7 @@
     concept = $('#study');
   const state = { original: false };
   window.harborStudy = state;
+  $('#canopy').onchange = e => (state.canopy = e.target.value);
   for (const [key, label] of Object.entries({
     sky: 'Painted sky & cumulus',
     clouds: 'Low clouds',

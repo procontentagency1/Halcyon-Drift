@@ -101,8 +101,8 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-Start [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
-Planning only as of 14 December 2026. Capture 4042224 first, then prototype the galley.
+Continue [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
+A and B are implemented. Review the galley before C. Compare against 4042224.
 The P2 lab and its built-in reference predate this decision. Load the coastal reference locally.
 Keep P3 and festival work separate.
 
@@ -255,3 +255,11 @@ landscape study (44% width at 1280×720, capped for headroom) and guides for the
 door transition and nominal character height. Portrait and expanded framing stay fixed.
 The painted galley door sits to the right of the actual entrance. Align the pilot to
 the existing local center +25. Tests 41 and 43 passed.
+
+### P2.2B · 14 December 2026
+
+The galley is the first modular facade. Layers → Galley compares Previous P2, coral
+and sage. Tests 00, 28, 32–35, 38 and 41–43 passed (179 checks). Compared the lab
+and voyage at all three V0 sizes. Test 43 also checks the cached hull pixel by pixel
+and visits the locked and repaired galley. No website deployment at this checkpoint.
+Next, review the pilot on a phone and reuse the frame and door on a second room.

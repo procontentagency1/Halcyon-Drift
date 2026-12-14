@@ -58,7 +58,7 @@ Next review the boat at phone scale before the P3 harbor facades. Leave the game
 
 ## P2.2 Coastal Kettle
 
-**Planned · 14 December 2026.** P2 at `4042224` already swaps whole painted facades.
+**A and B implemented on visual-overhaul · 14 December 2026.** P2 at `4042224` already swaps whole painted facades.
 The next test is whether a contributor can change one part without repainting its neighbors.
 Player customization menus, new room rules and save fields are outside this pass.
 
@@ -75,3 +75,12 @@ galley before converting more rooms. Review the result at phone size before P3.
 Start P3 with Marisol's and the Beacon Guild. Reuse suitable materials and components
 while keeping shore interactions and the six existing route anchors intact. Continue
 P4–P11 in the table above. Leave HUD redesign and fine decoration until then.
+
+### Inspect the pilot locally
+
+Open `index.html?lab=1` on this branch. In Layers choose Galley → Previous P2, then
+Coral stripes at the same zoom. Switch to Sage stripes to isolate the canopy.
+Choose Under repair to inspect the boards. Night toggles the lamps. The closer view
+and floor guides are optional. Turn them off to compare at P2 scale. Original switches
+the entire renderer, so use Previous P2 to compare only the galley. Play uses coral.
+These choices are local to the lab and never enter a voyage save.

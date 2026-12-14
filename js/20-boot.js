@@ -154,7 +154,7 @@ window.HD = {
 const boot = () => {
   if (visualStudy) {
     const script = document.createElement('script');
-    script.src = 'lab/visual.js?v=p22a';
+    script.src = 'lab/visual.js?v=p22b';
     document.body.append(script);
     return;
   }

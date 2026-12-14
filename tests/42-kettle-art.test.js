@@ -4,6 +4,7 @@ module.exports = async (t, H) => {
   p.setDefaultTimeout(10000);
   await p.waitForFunction(() => window.harborStudy && kettle.view().illustrated);
   const sample = await p.evaluate(() => {
+    harborStudy.canopy = "p2";
     const orig = CanvasRenderingContext2D.prototype.drawImage;
     const images = [];
     CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {

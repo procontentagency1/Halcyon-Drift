@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- The galley now has a timber door, copper pans and a striped canopy. Compare coral, sage and the previous facade in Visual Lab → Layers → Galley.
 - Inspect floor and entrance alignment with the optional closer landscape view in Visual Lab → Layers.
 - Restore the Kettle with painted rooms, a curved hull and a vine-covered roof. Each room keeps its facade when moved. Try the damaged galley, expanded hold and night crossing in the Visual Lab.
 - Wind moves the clouds while the boat is still. Gulls and shooting stars now visit the lab too.

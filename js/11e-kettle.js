@@ -1526,7 +1526,105 @@ function createKettle() {
     g.drawImage(img, x * unit, y * unit, w * unit, h * unit, dx, dy, dw, dh);
     g.restore();
   }
+  // Parts share the room's floor origin. Keep the doorway at the cutaway's
+  // actual bounds so switching to the interior never slides the threshold.
+  function coastalFrame() {
+    rect(-47, -85, 94, 84, timber, 1, 1.3);
+    drawHarborMaterial(
+      g,
+      'planks',
+      { x: -44, y: -82, w: 88, h: 77 },
+      { seed: 731, wear: 0.17, tint: '#ffe1ab', palette: palette(750) }
+    );
+    rect(-44, -82, 88, 16, gradient(-82, -66, '#59372c70', '#8b503100'));
+    for (const x of [-47, 42]) {
+      rect(x, -84, 5, 81, gradient(-84, -4, '#70402f', '#bf8456', '#82452e'), 1, 0.9);
+      stroke('#ffdca3', 0.7, x + 1, -78, x + 1, -7);
+    }
+    rect(-47, -9, 94, 6, trim, 1, 0.9);
+    rect(-47, -9, 94, 1.4, accent);
+    rect(-46, -74, 92, 3, '#734830', 0.7, 0.6);
+    for (const x of [-14, 0, 14]) rect(x - 6, -81, 12, 5, model.color ? red : '#bd6046', 2, 0.75);
+  }
+  function brassDoor(x) {
+    rect(x - 14, -51, 29, 49, '#563e32', 3, 1);
+    rect(x - 12, -48, 24, 47, gradient(-48, -1, '#805439', '#b77c4b', '#855133'), 2, 0.85);
+    for (const dx of [-6, 0, 6]) {
+      stroke('#663a2f88', 0.65, x + dx, -47, x + dx, -4);
+      stroke('#ffce8377', 0.5, x + dx + 0.8, -46, x + dx + 0.8, -5);
+    }
+    oval(x, -36, 9, 9, gold, 1);
+    oval(x, -36, 7, 7, gradient(-43, -29, '#274445', night ? '#ffcc70' : '#92bcaf'), 0.9);
+    stroke('#634737', 1.3, x - 7, -36, x + 7, -36);
+    stroke('#634737', 1.3, x, -43, x, -29);
+    stroke('#fff6cb', 0.8, x - 5, -38, x - 2, -41);
+    for (const y of [-23, -8]) rect(x + 8, y, 5, 2, gold, 0.5, 0.6);
+    oval(x - 8, -19, 2, 2, gold, 0.9);
+    oval(x - 8.5, -19.6, 0.7, 0.7, white);
+  }
+  function galleyWindow(locked) {
+    rect(-39, -55, 46, 40, timber, 2, 1);
+    rect(-37, -53, 42, 34, gradient(-53, -19, '#253c41', night && !locked ? '#ffd584' : '#89a99f'), 1, 1);
+    for (const x of [-24, -8]) rect(x, -51, 2, 32, '#865839', 0.5, 0.6);
+    stroke('#fff2c67a', 1.6, -35, -30, -29, -40);
+    if (!locked) {
+      // Two copper saucepans sit behind the sill.
+      for (const [x, y] of [
+        [-29, -27],
+        [-12, -30]
+      ]) {
+        rect(x - 2, y - 3, 4, 3, timber, 1, 0.6);
+        rect(x - 8, y + 2, 16, 2, timber, 1, 0.65);
+        rect(x - 6, y, 12, -18 - y, gradient(y, -18, '#f1b477', '#97503d'), 2, 0.8);
+        rect(x - 7, y, 14, 2, accent, 1, 0.7);
+        stroke('#ffe3a7', 1, x - 4, y + 3, x - 4, -21);
+      }
+    }
+    rect(-41, -20, 49, 4, '#bd6343', 1, 0.9);
+    stroke(white, 0.65, -39, -19, 6, -19);
+  }
+  const awnings = {
+    coral: ['#ac4435', '#eb8363', '#c84e39'],
+    sage: ['#305753', '#79a996', '#427970']
+  };
+  function galleyCanopy(colors) {
+    rect(-39, -59, 50, 22, '#452d345c', 3);
+    for (let i = 0; i < 7; i++) {
+      const x = -41 + i * 7;
+      const cloth = i % 2 ? ['#dbac7c', '#fff2cd', '#efd3a0'] : colors;
+      g.beginPath();
+      g.moveTo(x + 2, -61);
+      g.lineTo(x + 9, -61);
+      g.lineTo(x + 7, -46);
+      g.bezierCurveTo(x + 7, -40, x, -40, x, -46);
+      g.closePath();
+      paint(gradient(-61, -42, ...cloth), 0.5, '#714430');
+      stroke('#fff5c969', 0.8, x + 0.4, -48, x + 6.6, -48);
+    }
+    rect(-40, -63, 51, 3, timber, 1, 0.8);
+    stroke('#ffdc91', 0.75, -39, -62, 9, -62);
+  }
+  function coastalGalley(s) {
+    const locked = !S.leg.rest.upper;
+    coastalFrame();
+    galleyWindow(locked);
+    brassDoor(25);
+    if (locked) details(s, false);
+    else galleyCanopy(awnings[window.harborStudy?.canopy] || awnings.coral);
+    // The brass bracket stays on the wall when the canopy comes down.
+    stroke('#774836', 1.2, 15, -59, 15, -65, 17, -67, 19, -65, 19, -62);
+    path([11, -58, 15, -61, 19, -58, 17, -51, 13, -51], gradient(-60, -51, gold, white, '#eca24e'), 0.85);
+    stroke('#ab7040', 0.65, 14, -58, 14, -51);
+    rect(11, -59, 8, 1.6, gold, 0.5, 0.75);
+    oval(15, -50.5, 2, 1.2, gold, 0.7);
+    if (night) {
+      rect(-47, -84, 94, 81, '#17295b55');
+      glow(15, -54, 20, '#ffba45aa');
+      if (!locked) glow(-12, -36, 25, '#ffba4555');
+    }
+  }
   function paintedWall(s) {
+    if (s.type === 1 && window.harborStudy?.canopy !== 'p2') return coastalGalley(s);
     const locked = s.type === 1 && !S.leg.rest.upper;
     // Fit by width, preserving round portholes. Frame the remaining space
     // with structural timber. Never stretch the painting to floor height.
@@ -1633,8 +1731,18 @@ function createKettle() {
       stamp(deckArt.roof, -54, -85, 108, 52);
       g.restore();
     } else if (top && painted && s.type === 1 && !model.roof) {
-      rect(-37, -59, 74, 6, red, 1, 1);
-      stroke('#ffb968', 1, -36, -58, 36, -58);
+      if (window.harborStudy?.canopy !== 'p2') {
+        path([-37, -55, 0, -65, 37, -55], '#ebc187', 1);
+        for (const [col, w] of [
+          [outline, 6],
+          [model.color ? red : '#be533d', 4],
+          ['#ffbe78', 0.8]
+        ])
+          stroke(col, w, -38, -56, 0, -66, 38, -56);
+      } else {
+        rect(-37, -59, 74, 6, red, 1, 1);
+        stroke('#ffb968', 1, -36, -58, 36, -58);
+      }
     } else if (top) {
       const h = s.id === 0 ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
       path([-37, -53, -28, -57, 0, -56 - h, 28, -57, 37, -53], s.type === 2 ? '#94c7b4' : wall, 1.5);
@@ -2222,6 +2330,7 @@ function createKettle() {
     }
     const current =
       JSON.stringify([
+        window.harborStudy?.canopy,
         S.placed,
         S.walls,
         S.deb,
