@@ -4,7 +4,19 @@
 const path = require('path');
 const fs = require('fs');
 
-const GAME = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const GAME = 'https://game.test/index.html';
+// Serve local files in an isolated browser origin. Historical tests can still create
+// four-pot saves and funded trial voyages without a public downgrade switch.
+async function serveGame(page, historical = false) {
+  await page.route('https://game.test/**', route => {
+    const file = new URL(route.request().url()).pathname.slice(1);
+    if (!/^(index\.html|js\/[\w-]+\.js)$/.test(file)) return route.fulfill({ status: 204 });
+    let body = fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
+    if (historical && file === 'js/03-legacy-data.js')
+      body = body.replace('const KETTLE_RELEASED = true;', 'const KETTLE_RELEASED = false;');
+    return route.fulfill({ body, contentType: file.endsWith('js') ? 'application/javascript' : 'text/html' });
+  });
+}
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -13,12 +25,13 @@ const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile:
 
 // Open the game in a new context. `query` adds URL flags, e.g. '?aq=0' turns off adaptive quality.
 // Every page error and console error is collected in page.errs; run.js fails a test that leaves any.
-async function open(browser, opts = PC, query = '') {
+async function open(browser, opts = PC, query = '', historical = false) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   page.errs = [];
   page.on('pageerror', e => page.errs.push('pageerror: ' + (e.stack || e.message)));
   page.on('console', m => { if (m.type() === 'error') page.errs.push('console: ' + m.text()); });
+  await serveGame(page, historical);
   await page.goto(GAME + query);
   await page.waitForTimeout(1200);
   return page;
@@ -72,4 +85,4 @@ async function helm(page, act) {
   await page.locator(`#pB [data-act=${act}]`).click();
 }
 
-module.exports = { helm, GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait, until, PANEL };
+module.exports = { serveGame, helm, GAME, OUT, PC, PHONE, open, panelOpen, closePanels, restoredKettle, tapLocal, shot, wait, until, PANEL };

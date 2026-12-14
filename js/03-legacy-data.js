@@ -40,7 +40,7 @@ const SEASON_LEN = 21;
 const seasonOf = d => Math.floor((d - 1) / SEASON_LEN) % 4;
 const daysLeft = d => SEASON_LEN - (d - 1) % SEASON_LEN; // counting today
 
-const KETTLE_RELEASED = false;
+const KETTLE_RELEASED = true;
 const ONE_KETTLE = KETTLE_RELEASED || new URLSearchParams(location.search).get('kettle') === '1';
 const RAFT_X = ONE_KETTLE ? 768 : 628, RAFT_W = 190;
 const REST = [

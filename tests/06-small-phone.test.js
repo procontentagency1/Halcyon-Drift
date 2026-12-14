@@ -30,6 +30,7 @@ module.exports = async (t, H) => {
   const ctx = await t.browser.newContext({ viewport: { width: 800, height: 400 } });
   await ctx.addInitScript(WATCH);
   const q = await ctx.newPage(); q.errs = []; q.on('pageerror', e => q.errs.push(e.message));
+  await H.serveGame(q, true);
   await q.goto(H.GAME); await H.wait(q, 1200); await H.closePanels(q);
   await q.evaluate(() => { HD.S.leg.tarp = 1; HD.S.leg.clutter = []; HD.enterCabin(); });
   await H.wait(q, 1500);

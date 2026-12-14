@@ -1,6 +1,6 @@
-// One Kettle opening, walked on a phone. Keep the 0.4 opening tests on the default path.
+// One Kettle opening, walked on a phone. Use the public default.
 module.exports = async (t,H) => {
- const p=await t.open(H.PHONE,'?kettle=1');
+ const p=await t.open(H.PHONE);
  await H.closePanels(p);
  const ev=fn=>p.evaluate(fn);
  t.eq(await ev(()=>[S.kettle.raft,S.gd.pots.length,S.seeds.radish,HD.raftOK]),['hidden',6,10,false],'ten seeds and six beds without a field');

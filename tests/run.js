@@ -28,7 +28,7 @@ const H = require('./helpers');
       name,
       browser,
       // open the game and remember the page, so its errors are checked at the end
-      open: async (opts, query) => { const p = await H.open(browser, opts, query); pages.push(p); return p; },
+      open: async (opts, query) => { const p = await H.open(browser, opts, query, parseInt(file, 10) <= 36 && !file.startsWith('29-')); pages.push(p); return p; },
       ok(cond, msg) { if (cond) { pass++; say('  ✓ ' + msg); } else { fail++; failed.push(`${name}: ${msg}`); console.log(`  ✗ ${name}: ${msg}`); } },
       eq(got, want, msg) { const g = JSON.stringify(got), w = JSON.stringify(want); this.ok(g === w, `${msg}${g === w ? '' : ` (got ${g}, want ${w})`}`); },
       log: (...a) => say('    ' + a.join(' ')),

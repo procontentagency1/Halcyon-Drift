@@ -1,4 +1,4 @@
-// Rehearse the release flag in a disposable context without changing the public default.
+// Convert a historical voyage using the unmodified public build.
 const fs = require('node:fs'),
   path = require('node:path');
 module.exports = async (t, H) => {
@@ -17,8 +17,7 @@ module.exports = async (t, H) => {
     const file = new URL(r.request().url()).pathname.slice(1);
     if (!/^(index\.html|js\/[\w-]+\.js)$/.test(file)) return r.fulfill({ status: 204 });
     const body = fs
-      .readFileSync(path.resolve(__dirname, '..', file), 'utf8')
-      .replace('const KETTLE_RELEASED = false;', 'const KETTLE_RELEASED = true;');
+      .readFileSync(path.resolve(__dirname, '..', file), 'utf8');
     return r.fulfill({ body, contentType: file.endsWith('js') ? 'application/javascript' : 'text/html' });
   });
   await p.addInitScript(raw => {

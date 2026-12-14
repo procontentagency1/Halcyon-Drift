@@ -26,6 +26,7 @@ module.exports = async (t, H) => {
   const ctx = await t.browser.newContext(H.PC);
   await ctx.addInitScript(COUNT);
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
+  await H.serveGame(p, true);
   await p.goto(H.GAME + '?aq=0'); await H.wait(p, 1200);   // aq=0: no adaptive quality, so numbers are comparable
   await H.closePanels(p);
   // a realistic 0.4 boat: tarp off, the cabin clear, a full set of debris
