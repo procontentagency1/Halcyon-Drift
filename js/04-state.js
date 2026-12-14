@@ -6,13 +6,14 @@
 /* ================= state ================= */
 /* Voyages (save slots): Voyage 1 keeps the key every older save used; Voyages 2 and 3 add ':2' and ':3'.
    The active voyage is remembered on the device. KEY always names the active voyage's save. */
+const visualStudy = new URLSearchParams(location.search).get('lab') === '1';
 const midway = !KETTLE_RELEASED && ONE_KETTLE && new URLSearchParams(location.search).get('midway') === '1';
 const previewPrefix = midway ? 'midway:' : ONE_KETTLE && !KETTLE_RELEASED ? 'one-kettle:' : '';
 const VOYAGES = 3,
   VOY_KEY = previewPrefix + 'halcyon-drift-voyage';
 const voyKey = n => previewPrefix + (n > 1 ? `halcyon-drift-alpha-1:${n}` : 'halcyon-drift-alpha-1');
 // Seed a separate copy once. Deleting a preview voyage must not resurrect it on reload.
-if (previewPrefix && !midway) {
+if (previewPrefix && !midway && !visualStudy) {
   try {
     if (!localStorage.getItem(VOY_KEY + ':seeded')) {
       for (const key of [VOY_KEY, ...Array.from({ length: VOYAGES }, (_, i) => voyKey(i + 1))]) {

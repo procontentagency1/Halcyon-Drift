@@ -180,6 +180,7 @@ const KM = {
   S: 'd'
 };
 addEventListener('keydown', e => {
+  if (visualStudy) return;
   if (
     scene === 'sea' &&
     kettle &&

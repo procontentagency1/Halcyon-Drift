@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Open the daylight Visual Lab with ?lab=1 to inspect the restored Kettle and compare the composition with a concept or local reference.
+
 - Sail past green arches, Coral Mesas and Moonglass spires. The same landmarks slide back into view on the return voyage.
 
 - Painted skies and hills, warm glass, sheltered windows and flower boxes in Lantern Harbor. The Kettle gains shaded planks, a colored waterline and upper-room awnings. Watch the changing light on the waves.

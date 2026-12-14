@@ -19,3 +19,24 @@ Choose the smallest art set that improves silhouettes and depth. Remove an asset
 ## Route acceptance
 
 Check Breakwater, Gullrest, Lantern Harbor, Beacon One, Coral Mesas Lagoon and Moonglass Flats. Reuse the green shoreline with different orientations through the Shallows. Leave open sea between groups. Landmarks must return at the same position with no swap when the nearest stop changes. Keep the foreground interaction coordinates unchanged. See [coastline recipe](design/asset-library.md#add-a-coastline).
+
+## Daylight milestone · 14 December 2026
+
+The V series proved technical systems. It did not establish visual acceptance. Judge each P milestone at 12:30 in Lantern Harbor with controls hidden, both alone and in context. Use the owner's original as the target. The lab concept is a generated study, never a gameplay backdrop.
+
+| Phase | Acceptance |
+| --- | --- |
+| P0 | Open ?lab=1 without loading a voyage. Compare clean, matched frames and inspect layers. |
+| P1 | Sky, distant clouds, ridges, forest and hillside town read as a painted panorama while panning. |
+| P2 | Rebuild the Kettle as interchangeable illustrated modules. Check repair states and ladders. |
+| P3 | Replace harbor facades with distinct functional shops and civic buildings. |
+| P4 | Establish quay, tree masses and vegetation. |
+| P5 | Tune water, wave scale and broken reflections. |
+| P6 | Unify directional light and atmosphere. |
+| P7 | Redraw people and animated poses. |
+| P8 | Extend the approved scene language to other stops and beacons. |
+| P9 | Validate weather, seasons and time transitions. |
+| P10 | Add small decorations and ambient animation. |
+| P11 | Revisit the HUD after the scene works on its own. |
+
+At 16:9 center the hull around 43.5% across, 32–35% wide, 40–44% tall with the mast, waterline at 70%, actors 7–9% high. In the lab apply a framing adjustment only to the existing Kettle. Keep gameplay projection and touch targets intact. Allow extra horizontal reach on ultrawide phones and keep the Kettle centered in portrait. Light comes from the upper left. Set warm ivory edges against blue shadows and keep the darkest lines in the foreground. Retain source resolution up to 2× the intended phone display size where practical. Measure memory and frame time before expanding beyond the harbor.

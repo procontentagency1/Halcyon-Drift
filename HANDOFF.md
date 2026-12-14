@@ -232,3 +232,7 @@ The next checkpoint covers the six current SEA_STOPS with one shared headlands a
 ### Verification · 14 December 2026
 
 The route pass is on visual-overhaul at 41e70ab. All 25 canvas budget checks passed on that version. The cloud bank experiment used extra memory without improving fixed medians and was discarded. The follow-up timings are in docs/rendering.md. The branch remains a preview. Keep the Android crossing, cold start, memory, complete regression suite and owner visual review open before a release. The six screenshots in tests/out are local artifacts. Regenerate them with node tests/tools/coasts.js.
+
+### P0 · 14 December 2026
+
+The visual branch adds ?lab=1. It uses a fresh in-memory scene with the game renderer, skips voyage loading and keeps saving disabled. Original is the previous painted pass. Reference is a generated composition study, with a local file option. See docs/visual-overhaul.md for the new P milestones.
