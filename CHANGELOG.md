@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Keep the chimney and flag visible above the normal crop in Visual Lab’s closer landscape view.
 - The six greenhouse beds now show through the glass. Look for brass workshop gears, new room signs and matching timber on the extensions. The striped hull gains four round ports with each extension.
 - Wren’s cabin now shares the galley frame, with an arched window and a clock gable. Try a sea-green door under Layers. A pale daytime moon follows the lunar phase over turquoise water at Lantern Harbor.
 - The galley has hanging copper pans, weathered wood, reflected window light and deeper eaves.

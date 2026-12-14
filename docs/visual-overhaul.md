@@ -102,3 +102,10 @@ Choose Under repair for the repair boards and patches. Expanded shows both
 extensions, the longer hull and three submerged rooms. In Play, try a valid
 same-level swap in Build, reload and check the plant and crafting actions.
 Use the same time, camera and orientation for comparisons with 9c81080.
+
+### P2.2D preview · 14 December 2026
+
+[Play the preview](https://procontentagency1.github.io/Halcyon-Drift/visual/?build=P22D1)
+or [inspect the lab](https://procontentagency1.github.io/Halcyon-Drift/visual/?lab=1&build=P22D1).
+The preview keeps separate voyage, settings and audio keys. The main game remains
+unchanged. Desktop Chromium coverage does not replace the Android crossing check.

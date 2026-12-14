@@ -102,7 +102,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 ## What comes next
 
 Continue [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
-A through C are implemented. Next is D, the voyage and release checks. Compare against 4042224.
+P2.2 is in the visual preview. Check handset performance before a production release. Compare against 4042224.
 The P2 lab and its built-in reference predate this decision. Load the coastal reference locally.
 Keep P3 and festival work separate.
 
@@ -288,3 +288,13 @@ gradients. Fixed-position changes are checked pixel for pixel. Tests 00, 28,
 32–35, 38 and 41–43 passed (181 checks). Inspected three matched viewport sizes,
 repair, nighttime and expanded views. Before publishing /visual/, complete D
 including the full suite, voyage checks and verification of the deployed build.
+
+### P2.2D · 14 December 2026
+
+Published the isolated preview under /visual/ in 70405d7. The complete suite passed
+929 checks. Verified lab controls, no lab writes, distinct voyage storage, reload
+and sailing in rain on GitHub Pages. The 844 × 390 close view exposed clipping
+above the main near-layer crop. Include the full top in the optional lab view.
+Production remains 0.7.4. Physical Android testing, including the three-minute
+crossing and memory profile, remains open. Next artwork is P3, Marisol's and
+the Beacon Guild.

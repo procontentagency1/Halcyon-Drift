@@ -167,6 +167,14 @@
   const boat = drawBoat,
     harbor = drawHarbor;
   // Draw in the same local transform as the hull, including bob and lab magnification.
+  const normalBand = nearBand;
+  // Magnifying around the waterline can lift the stack above the game's
+  // usual near-layer crop. Include that headroom in every lab pass.
+  nearBand = (scale, height) => {
+    const band = normalBand(scale, height);
+    if ($('#closeBoat').checked) band[0] = 0;
+    return band;
+  };
   const sea = kettle.sea;
   kettle.sea = (c, P) => {
     sea(c, P);

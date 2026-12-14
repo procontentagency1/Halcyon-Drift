@@ -14,6 +14,7 @@ module.exports = async (t, H) => {
     ];
   });
   t.eq(framing, [44, true, true], 'closer composition leaves play geometry intact');
+  t.eq(await p.evaluate(() => nearBand(1,cv.height)[0]), 0, 'close view keeps the mast and stack above the regular crop');
   const result = await p.evaluate(() => {
     const proto = CanvasRenderingContext2D.prototype;
     const draw = proto.drawImage;
