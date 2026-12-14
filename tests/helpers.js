@@ -10,7 +10,7 @@ const GAME = 'https://game.test/index.html';
 async function serveGame(page, historical = false) {
   await page.route('https://game.test/**', route => {
     const file = new URL(route.request().url()).pathname.slice(1);
-    if (/^art\/(cumulus|terraces|flowers|canopy)\.webp$/.test(file))
+    if (/^art\/(cumulus|terraces|flowers|canopy|headlands)\.webp$/.test(file))
       return route.fulfill({ path: path.resolve(__dirname, '..', file), contentType: 'image/webp' });
     if (!/^(index\.html|js\/[\w-]+\.js)$/.test(file)) return route.fulfill({ status: 204 });
     let body = fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');

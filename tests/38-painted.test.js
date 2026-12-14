@@ -6,7 +6,7 @@ module.exports = async (t, H) => {
     const data = await p.evaluate(() => {
       S.boatX = 470;
       camX = seaCameraX();
-      const layers = [cloudArt, hillArt, treeArt, flowerArt];
+      const layers = [cloudArt, hillArt, treeArt, flowerArt, headlandArt];
       const noon = palette(750),
         night = palette(1320);
       const canvases = layers.map(layer => layer(noon));
@@ -27,7 +27,7 @@ module.exports = async (t, H) => {
         kit: HARBOR_PACK.buildings.filter(b => b.planters?.length).length
       };
     });
-    t.eq(data.loaded, enabled ? 4 : 0, 'local illustrations or procedural fallback');
+    t.eq(data.loaded, enabled ? 5 : 0, 'local illustrations or procedural fallback');
     t.ok(data.same && data.repeat, 'repeatable daylight and stable cache surfaces');
     t.eq(data.changed, enabled, 'only illustrated cloud sheet receives the night tint');
     t.ok(data.kit >= 2, 'planter anchors are shared across buildings');

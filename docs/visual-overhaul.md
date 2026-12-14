@@ -15,3 +15,7 @@ Work from 36ab3c7 on a separate branch. Keep 0.7.4 playable and the festival che
 | V8 | Run the performance and gameplay suites, compare matched captures and record remaining device checks. |
 
 Choose the smallest art set that improves silhouettes and depth. Remove an asset if it fails the phone comparison. Never make a save depend on an image. Before release play a three-minute crossing on Android, compare cold start and repeated harbor visits, and get owner review. Keep working images and saves outside Git.
+
+## Route acceptance
+
+Check Breakwater, Gullrest, Lantern Harbor, Beacon One, Coral Mesas Lagoon and Moonglass Flats. Reuse the green shoreline with different orientations through the Shallows. Leave open sea between groups. Landmarks must return at the same position with no swap when the nearest stop changes. Keep the foreground interaction coordinates unchanged. See [coastline recipe](design/asset-library.md#add-a-coastline).

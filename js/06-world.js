@@ -5,6 +5,27 @@
    All files share one scope and load in order from index.html; see AGENTS.md. */
 
 /* ================= world gen ================= */
+// The skyline follows camera travel. Coordinates are fixed to a stop so a return
+// trip retraces the same headlands. A negative width faces the opposite way.
+
+const ROUTE_LAYERS = [
+  // stop, offset from stop, parallax, artwork, width, height
+  ['breakwater', -120, 0.47, 0, -420, 80],
+  ['islet', -70, 0.58, 0, 360, 72],
+  ['harbor', 75, 0.72, -1, 920, 155],
+  ['beacon', -65, 0.52, 0, -580, 118],
+  ['lagoon', -760, 0.44, 1, -415, 78],
+  ['lagoon', 80, 0.44, 1, 610, 140],
+  ['observatory', -810, 0.47, 2, -420, 91],
+  ['observatory', 50, 0.47, 2, 596, 153]
+].map(([id, offset, speed, row, width, height]) => ({
+  anchor: SEA_STOPS.find(s => s.id === id).x + offset,
+  speed,
+  row,
+  width,
+  height
+}));
+
 const W = {};
 function genWorld() {
   const r = rng(42);

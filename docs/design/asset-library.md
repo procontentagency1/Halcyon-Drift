@@ -34,5 +34,12 @@ Original generated artwork created for this branch with OpenAI image generation 
 | terraces.webp | 1440 × 480 | 2,764,800 | Lantern Harbor and workshop |
 | canopy.webp | 300 × 274 | 328,800 | Hillside trees, quay groves |
 | flowers.webp | 320 × 107 | 136,960 | Marisol, twins, Guild and Kettle |
+| headlands.webp | 960 × 960 | 3,686,400 | Green arches, coral cliffs and crystal spires |
 
 Keep art names in sync with the allowlist in tests/helpers.js. Use the page-relative art directory. Reuse a single paintedLayer per file. A missing sheet leaves the procedural sky and terrace trees in place and skips optional trim. For a new seasonal prop, cache static paint on its host using an appearance version. Avoid encoding placement or weather into saves.
+
+## Add a coastline
+
+Add a row to ROUTE_LAYERS in js/06-world.js with a SEA_STOPS id, offset in world units, speed relative to the camera, sheet row, width and height. For example, Beacon One uses `['beacon', -65, 0.52, 0, -580, 118]`. Negative width flips the stamp. Use row -1 for the harbor terraces and 0 through 2 for the arch, mesa or crystal. The normalized COAST_ROWS in js/07-draw-world.js use the 1254 px master as a reference. Keep transparent gutters between crops.
+
+The boat stays at 40% of the screen at sea. Place the ridge relative to that point and multiply distance by its speed. Moving the camera a hundred units moves the clouds nine units and the beacon ridge 52 units. Draw only visible stamps and use the same positions in the reflection. Keep playable docks, signs, NPCs and beacons in their own layers. Run node tests/run.js 40-coasts and node tests/tools/coasts.js to check both directions and inspect all six destinations.

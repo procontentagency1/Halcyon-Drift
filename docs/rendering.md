@@ -8,6 +8,17 @@ Preserve one lit near pass, half-size mirror and staggered harbor refresh. Never
 
 ## Painted sheets
 
-The four files total 322,314 bytes. One uncompressed RGBA copy of each totals 4,462,080 bytes. A decoded image and its single tint surface together would use roughly 8.51 MiB before browser, GPU, building and boat caches. This is a size estimate. Use a device profiler for total RAM. Each tint canvas is overwritten when the light changes. Building caches own the finished compositions. The small illustrated props use the existing day/night switch on board.
+The five files total 505,114 bytes. One uncompressed RGBA copy of each totals 8,148,480 bytes. A decoded image and its single tint surface together would use roughly 15.54 MiB before browser, GPU, building and boat caches. This is a size estimate. Use a device profiler for total RAM. Each tint canvas is overwritten when the light changes. Building caches own the finished compositions. The small illustrated props use the existing day/night switch on board.
 
 Run node tests/run.js 38-painted to check cache identity, repeatable tints, shared planters and the procedural path. Run with ?paint=0 for an art comparison while preserving the new geometry and HUD. Compare a checkout of 36ab3c7 for a full baseline.
+
+## Route checkpoint · 14 December 2026
+
+On Chromium in the cloud with 4× CPU throttling, 844 × 390 at DPR 2, 90 frames crossing the harbor on main voyage, compare 36ab3c7 with the five-sheet route pass. Each fixed row reports three alternating runs. The adaptive sample reached QS 0.7 for both.
+
+| Build | Fixed medians (ms) | Fixed p95 (ms) | Adaptive median / p95 (ms), one run |
+| --- | --- | --- | --- |
+| 36ab3c7 | 100, 83.4, 100 | 133.4, 150, 133.3 | 83.3 / 116.7 |
+| Painted route | 150, 149.9, 116.7 | 400, 216.7, 183.3 | 100 / 150 |
+
+All fixed samples exceeded 33.5 ms per frame. These stress results vary widely and exceed the regression threshold. Do not infer phone FPS from this run. Investigate the cost of blending distant scenery and the mirror. Confirm on a real phone before release.

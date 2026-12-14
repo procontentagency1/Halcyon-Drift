@@ -209,21 +209,7 @@ function renderSea(P) {
     drawClouds(c, P, true);
     if (mirrorScenery && cloudArt(P)) paintedSkyline(rc, P, true);
     drawMesas(c, P, false);
-    const hillX = HARBOR_X - camX - 425;
-    if (hillX < VW && hillX + 1040 > 0) {
-      const hills = hillArt(P);
-      if (hills) {
-        c.save();
-        c.globalAlpha = 0.78;
-        c.drawImage(hills, hillX, 45, 1040, 152);
-        if (mirrorScenery) {
-          rc.globalAlpha = 0.78;
-          rc.drawImage(hills, hillX, 45, 1040, 152);
-          rc.globalAlpha = 1;
-        }
-        c.restore();
-      }
-    }
+    drawCoasts(c, P);
     drawFeatures(c, P);
     drawIslands(c, P);
   } finally {

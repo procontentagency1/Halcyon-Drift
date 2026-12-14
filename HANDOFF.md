@@ -226,3 +226,5 @@ always feels good); four kinds of animals with separate roles (pets stay, the ca
 ### Painted branch checkpoint · 14 December 2026
 
 The visual-overhaul branch holds the first playable painted pass and lab/harbor.html. V0 through V7 have working examples. V8 remains open for performance, the route and device acceptance. The targeted suites covered 436 distinct checks including the workshop. Median of three phone-stress medians rose from 83.4 to 100 ms at fixed quality. Investigate before publishing. Leave main and the festival checkpoint unchanged.
+
+The next checkpoint covers the six current SEA_STOPS with one shared headlands atlas. The harbor, ring, workshop and painted tests passed (74 checks) and 40-coasts passed (19 checks). See docs/design/asset-library.md for the placement recipe and docs/rendering.md for measurements. V8 remains open.

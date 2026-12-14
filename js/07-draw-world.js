@@ -228,13 +228,49 @@ function windowBox(c, x, y, width, lit) {
 }
 const cloudArt = paintedLayer('cumulus'),
   hillArt = paintedLayer('terraces', true);
+const headlandArt = paintedLayer('headlands');
+// Normalized source bounds exclude the transparent gutters of the 1254 px master.
+const COAST_ROWS = [
+  [107, 252],
+  [478, 264],
+  [805, 335]
+];
+function drawCoasts(c, P) {
+  const m = c.getTransform(),
+    left = -m.e / m.a,
+    right = left + c.canvas.width / m.a;
+  const focus = VW * 0.4;
+  for (const a of ROUTE_LAYERS) {
+    const x = focus + (a.anchor - camX - focus) * a.speed;
+    const width = Math.abs(a.width);
+    if (x + width * 0.5 <= left || x - width * 0.5 >= right) continue;
+    const sheet = a.row < 0 ? hillArt(P) : headlandArt(P);
+    if (!sheet) continue;
+    function stamp(c) {
+      c.save();
+      c.globalAlpha = a.row < 0 ? 0.8 : 0.83;
+      c.translate(x, HZ + 1);
+      if (a.width < 0) c.scale(-1, 1);
+      if (a.row < 0) c.drawImage(sheet, -width / 2, -a.height, width, a.height);
+      else {
+        const [y, h] = COAST_ROWS[a.row],
+          unit = sheet.height / 1254;
+        c.drawImage(sheet, 0, y * unit, sheet.width, h * unit, -width / 2, -a.height, width, a.height);
+      }
+      c.restore();
+    }
+    stamp(c);
+    if (mirrorScenery) stamp(rc);
+  }
+}
+
 function paintedSkyline(c, P, mirror = false) {
   const sheet = cloudArt(P);
   if (!sheet) return false;
   const m = c.getTransform(),
     left = -m.e / m.a,
     right = left + c.canvas.width / m.a;
-  const lift = Math.max(0, mirror ? m.f / -m.d - 2 * HZ : m.f / m.d) * 0.57;
+  const lift = Math.min(100, Math.max(0, mirror ? m.f / -m.d - 2 * HZ : m.f / m.d) * 0.4);
   const drift = camX * 0.09 - T * MO(1.4, 0.18);
   const start = ((drift % 860) + 860) % 860;
   for (let x = Math.floor((left + start - 893) / 860) * 860 - start; x < right + 80; x += 860) {
