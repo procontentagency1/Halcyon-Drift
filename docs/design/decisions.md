@@ -573,3 +573,7 @@ Build behind a switch on the work branch. Ardy plays after part C. Release remai
 one camera from helm to room. Keep the same sky, water, town, lighting and reflections.
 Ease in and out, allow pinch and zoom buttons at the helm and keep controls in fixed slots.
 The lever stays available when sailing. Compare morning and night phone captures at matching times.
+
+## Painted visuals · 14 December 2026
+
+14 December 2026 · Prioritize painted visuals before Festivals. Keep Canvas 2D, use selected local illustrations with procedural fallbacks and preserve saves. See [art direction](art-direction.md).

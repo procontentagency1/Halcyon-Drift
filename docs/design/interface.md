@@ -271,3 +271,7 @@ sideways) and on PC, using a reusable script added under `tests/tools/` (`AGENTS
 4. **Ama's Daughter with Relaxed fishing:** stays a challenge (recommended default).
 
 Questions 2 to 4 used the recommended defaults while the owner was away; the owner may overturn any.
+
+## Painted visuals · 14 December 2026
+
+Keep navigation and contextual actions visible on short screens. Reuse the brass rims and navy controls in the shared HUD. See [art direction](art-direction.md).

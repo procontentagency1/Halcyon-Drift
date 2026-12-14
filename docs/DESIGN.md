@@ -390,14 +390,7 @@ and fish a stable id; keep saves versioned with migrations.
 
 ## Art direction
 
-Smooth, softly shaded 2D shapes with gentle outlines and a light film grain, not chunky pixels and not
-plastic-smooth. Layers back to front: sky bands, the giant moon, pink cloud banks, hazy far mesas, mid
-islands, the harbor, water that mirrors everything above, the boat, then foreground reeds. No pure black
-(the darkest is deep violet). Clouds pink with lilac shadows. Time of day is a palette change.
-
-Palette: sky deep #3a3bb3, sky haze #8f8aec, cloud pink #f5c6e7, cloud shadow #c9a3ea, moon #b4ebf5,
-lagoon #4fd3e3, deep water #1b81b6, moss #7cc873, hull cream #efe8d4, hull stripe #c0563f, lamp gold
-#ffd76a, darkest violet #1b1840.
+Use [Painted Lumora](design/art-direction.md) for color and composition, the [asset library](design/asset-library.md) for reusable parts and the [rendering guide](rendering.md) for performance. Keep the moon, terraces, lit water and foreground reeds.
 
 **The look of the interface: the Kettle and Wren's logbook (decided 8 December 2026).** Today the UI is
 clean and readable but could belong to any web app; only Wren's cream notes and the chart feel like this
@@ -424,7 +417,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 ## Build plan
 
 **Live · 0.7.4 One Kettle.** See [the opening and upgrades](design/building.md#074-one-kettle-spec).
-**Next · 0.7.5.** Festivals and year-one writing. This table owns version order.
+**Next · [Painterly update](visual-overhaul.md)** before **0.7.5.** Festivals and year-one writing. This table owns version order.
 Earlier proposals and dated decision entries retain the numbering used when written.
 
 | Version | Theme | Status |

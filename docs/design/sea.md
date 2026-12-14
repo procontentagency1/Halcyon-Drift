@@ -617,3 +617,7 @@ first thing the player does every day, so it must feel good from the first cast:
 - **"Relaxed fishing"** in the settings menu (0.6.2) for players who want it fully calm.
 - **The Fishing skill makes it easier,** for example small fish are caught at once at a high level.
 - **Richer catches:** quality stars, size and tackle that changes the game (already planned).
+
+## Painted visuals · 14 December 2026
+
+Use painted cloud banks behind landmarks. Preserve the live mirror, weather, moon phase and reduced motion. See [art direction](art-direction.md).

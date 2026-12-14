@@ -696,3 +696,7 @@ stopping the player:
 replaced; 0.7 the Sharing Moon among the festivals, warm thanks and Memories; 0.8 lost things; 0.9 the
 harbor giving projects with Tobi's job board; 0.10 releasing small fish with deeper fishing; neighbours'
 stories and quiet kindness grow chapter by chapter, and the ending gathers them.
+
+## Painted visuals · 14 December 2026
+
+Keep the distant skyline local to Lantern Harbor. Retain individual silhouettes, outfits and walking poses across lighting changes. See [art direction](art-direction.md).

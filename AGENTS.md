@@ -50,7 +50,7 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
   Double-click `index.html` and it runs, even from disk (no server needed).
   Any static host works (GitHub Pages, Cloudflare Pages, Netlify).
 - **No dependencies at runtime.** Art is drawn in code on a `<canvas>`; music and sound are generated
-  with Web Audio. There are no image or audio files.
+  with Web Audio. Local illustrations augment procedural art.
 - **Plain JavaScript, no modules.** The files share one scope (see "How the files fit together").
   `window.HD` is a debug handle used by the tests.
 - **Text in the game is English.** The owner talks in Indonesian; write chat replies in Indonesian.
@@ -72,7 +72,7 @@ and relights the beacons of the Lantern Routes. It is a personal side project by
 - Phone and PC are equal. Every action works by tap and by keyboard. Tap targets on a phone are small
   in world space (about 0.8 px per world unit in portrait), so use generous hit radii and panels with big
   buttons instead of tiny world taps.
-- Keep the look: soft pastel, outlined shapes, film grain overlay, reflections on the water.
+- Follow docs/design/art-direction.md, reuse docs/design/asset-library.md components and measure per docs/rendering.md.
   Do not trade beauty for speed: make it faster with caching instead (see Performance rules).
 - Respect "Reduce motion" (the menu option; `CALM`, `MO(full, calm)`) for any new animation.
 - `docs/DESIGN.md` and `docs/design/` are the source of truth for design decisions. Ask the owner before

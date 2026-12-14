@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 14 December 2026** (0.7.4 One Kettle released. Next, 0.7.5 festivals).
+**Last updated: 14 December 2026** (0.7.4 One Kettle released. Next, painted visuals before 0.7.5).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -100,6 +100,8 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
+
+Follow [the visual checkpoints](docs/visual-overhaul.md) first. Keep festival work separate.
 
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.

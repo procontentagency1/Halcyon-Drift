@@ -664,3 +664,7 @@ buys anything at a fair price.
 | Saltmarrow | Food, rope, oil | Scrap, engine parts |
 | Hush Atoll | Rare specimens | Star charts, sonar |
 | Tidefolk | Barter only | Song-pearls, recipes |
+
+## Painted visuals · 14 December 2026
+
+Use shared facade details in both views. Reserve square and stall as distinct decoration sites for the festival checkpoint. See [art direction](art-direction.md).

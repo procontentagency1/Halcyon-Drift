@@ -570,3 +570,7 @@ leaving them costs only a little.
 to fix the hull: patch it yourself (2 driftwood, +10, up to 80) or Tobi's slipway (to 100; cheaper at 3
 hearts, free at 6). The scraper upgrades twice. *Later variety:* rust in Autumn and Winter, a
 rare seabird nest with an egg or feather to gift.
+
+## Painted visuals · 14 December 2026
+
+Apply trim and planting inside the existing room bounds. Keep ladder, fixture targets, preview and restoration states aligned. See [art direction](art-direction.md).
