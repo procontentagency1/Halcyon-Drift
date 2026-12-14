@@ -7,6 +7,30 @@ module.exports = async (t, H) => {
     !(await page.isChecked('#vessel')) && !(await page.isChecked('#quay')),
     'direct scenery link hides the near plane'
   );
+  const moon = await page.evaluate(() => {
+    const day = S.day;
+    const c = document.createElement('canvas').getContext('2d');
+    const painted = palette(750);
+    const coverage = day => {
+      S.day = day;
+      harborMoon(c, 1, painted);
+      const canvas = noonDisc.canvas;
+      const rgba = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let count = 0;
+      for (let i = 3; i < rgba.length; i += 4) if (rgba[i] > 128) count++;
+      return count;
+    };
+    try {
+      const full = coverage(2),
+        disc = noonDisc.canvas,
+        thin = coverage(5);
+      return [full > thin * 4, disc === noonDisc.canvas, coverage(2) === full];
+    } finally {
+      S.day = day;
+      harborMoon(c, 1, painted);
+    }
+  });
+  t.eq(moon, [true, true, true], 'daylight moon follows phase and reuses one clean surface');
   const data = await page.evaluate(() => {
     const c = document.createElement('canvas').getContext('2d');
     c.canvas.width = VW;

@@ -19,3 +19,13 @@ glazing and plants, and the workshop by tools. Follow the actual room type after
 The four-room example illustrates a restored boat. Preserve the playable starter layout,
 roof options, extensions and submerged rooms. Use the same visual hierarchy for shore
 services later, with distinct silhouettes for each shop.
+
+### Depth at playing size
+
+Keep the side elevation. Give projecting eaves and sills a thin pale upper edge, a
+darker underside and a short shadow falling down and right. Recess the glass behind
+the frame and keep the reflection softer than the timber. Use warm brown contour
+lines on ivory, faded coral cloth and a restrained teal bounce under the sill. Seed
+wear locally so it stays put through light changes. In clear harbor daylight, soften
+the distant sky toward cyan and shift the shallows toward turquoise. Preserve the
+phase silhouette and let passing clouds cross in front of the moon.

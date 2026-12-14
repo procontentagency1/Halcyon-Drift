@@ -100,3 +100,9 @@ the same cached surface. Add a cloth palette in `awnings` and a matching option 
 `lab/visual.js` for a color trial. Keep the lamp bracket and window independent.
 No new sheet is needed. Test 43 compares the cached pixels and the playable door.
 Test 42 selects the P2 comparison for the original atlas checks.
+
+P2.2C uses `coastalRoom` for types 4 and 1. The cabin arch and the galley sash share
+`coastalFrame`, the doorway at +25, hardware, lighting and floor trim. The oak door
+is the default. Only the lab can select sea-green paint. Keep the accent stripe
+behind the door. The cabin uses the existing flower box. The clock is decorative.
+The new gable belongs to the standard cabin roof. Keep alternate roof choices.

@@ -102,7 +102,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 ## What comes next
 
 Continue [P2.2 Coastal Kettle](docs/visual-overhaul.md#p22-coastal-kettle) on visual-overhaul.
-A and B are implemented. Review the galley before C. Compare against 4042224.
+A and B are complete. C covers the first two facades so far. Compare against 4042224.
 The P2 lab and its built-in reference predate this decision. Load the coastal reference locally.
 Keep P3 and festival work separate.
 
@@ -268,3 +268,12 @@ Next, review the pilot on a phone and reuse the frame and door on a second room.
 
 Compared the P2.2B galley with identical framing. Seeded scuffs, inset brass, copper
 pans and cast shadows are static boat-cache details. Tests 42 and 43 passed (18 checks).
+
+### P2.2C · upper pair · 14 December 2026
+
+The cabin and galley now share the frame, door, lamp and wash. Compare 956c9b6 to
+the upper pair at fixed zoom. A small cached moon and local daylight tint bring
+the harbor closer to the coastal study. Tests 00, 34, 38 and 41–43 passed (96 checks).
+Continue with the greenhouse and workshop, then the remaining above-water types and
+hull trim. Check the expanded layout and roof variants before D. The current lab
+comparison switches room art only. Phone hardware review and deployment remain open.

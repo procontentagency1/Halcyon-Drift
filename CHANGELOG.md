@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Wren’s cabin now shares the galley frame, with an arched window and a clock gable. Try a sea-green door under Layers. A pale daytime moon follows the lunar phase over turquoise water at Lantern Harbor.
 - The galley has hanging copper pans, weathered wood, reflected window light and deeper eaves.
 - The galley now has a timber door, copper pans and a striped canopy. Compare coral, sage and the previous facade in Visual Lab → Layers → Galley.
 - Inspect floor and entrance alignment with the optional closer landscape view in Visual Lab → Layers.

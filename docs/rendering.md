@@ -71,3 +71,17 @@ intervals per sample. Each sample had median 16.7 ms and p95 33.4 ms. Above
 33.5 ms, P2 had 1 of 180 and coral 3 of 180. No idle boat rebuilds. These short
 lab samples exclude gameplay and do not establish Android performance. Adaptive
 crossings, cold load and total RAM on hardware remain open for D.
+
+### Upper rooms and harbor color · 14 December 2026
+
+The daylight moon uses one reusable 304 × 304 RGBA surface, about 361 KiB before
+browser overhead. The sky and mirror share it. No new image downloads. All 25
+performance checks passed. Whole boat 1,060 calls, climbing 1,451, interior 1,010,
+rainy harbor with pets and hold 1,190 and open sea 1,236.
+
+Compared the 956c9b6 ZIP with the new upper pair in Chromium, Visual Lab at 844 × 390,
+DPR 2 and fixed QS 1. Three alternating pairs, eight warmup frames and 60 intervals
+per run. Both medians were 16.7 ms throughout. P95 ranged from 33.3 to 33.4 ms in B
+and was 33.4 ms in C. Above 33.5 ms, B had two intervals and C had one of 180.
+No idle hull rebuilds. This small sample cannot establish a speedup. Android,
+adaptive quality and real voyages remain separate checks for D.

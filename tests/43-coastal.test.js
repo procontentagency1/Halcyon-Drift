@@ -38,6 +38,24 @@ module.exports = async (t, H) => {
       const reused = kettle.view().builds === builds + 1;
       const galley = slots.find(s => s.type === 1);
       const scale = hull.height / 400;
+      const door = document.querySelector('#seaGlass');
+      const cabin = slots.find(s => s.type === 4);
+      door.checked = true;
+      door.dispatchEvent(new Event('change'));
+      const seaGlass = snapshot('sage');
+      let doorPixels = 0,
+        doorOutside = 0;
+      for (let i = 0; i < b.length; i++) {
+        if (b[i] === seaGlass[i]) continue;
+        doorPixels++;
+        const x = (i % hull.width) / scale + left - 8 - cabin.x;
+        const y = Math.floor(i / hull.width) / scale - 270 - cabin.y;
+        if (x < 12 || x > 38 || y < -49 || y > 0) doorOutside++;
+      }
+      door.checked = false;
+      door.dispatchEvent(new Event('change'));
+      const restored = snapshot('sage');
+      const stable = restored.every((v, i) => v === b[i]);
       let changed = 0,
         outside = 0;
       for (let i = 0; i < a.length; i++) {
@@ -53,6 +71,9 @@ module.exports = async (t, H) => {
       const locked = snapshot('sage');
       const other = snapshot('coral');
       return [
+        doorPixels > 100,
+        doorOutside,
+        stable,
         changed > 100,
         outside,
         reused,
@@ -63,7 +84,11 @@ module.exports = async (t, H) => {
       proto.drawImage = draw;
     }
   });
-  t.eq(result, [true, 0, true, true, true], 'only awning changes, idle cache reused, repair hides canopy');
+  t.eq(
+    result,
+    [true, 0, true, true, 0, true, true, true],
+    'independent cabin door and awning, idle cache reused, repair hides canopy'
+  );
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction(() => harborStudy.framing === 1);
   t.eq(await p.evaluate(() => localStorage.length), 0, 'portrait fit with no voyage writes');
