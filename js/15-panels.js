@@ -314,7 +314,9 @@ function openHarbor(tab = 'sell', focus = null) {
     } else if (a === 'buyf') {
       S.coins -= FURN[id].price;
       S.furn[id] = (S.furn[id] || 0) + 1;
-      toast(`${FURN[id].name} is in your Bag. Place it from the cabin.`);
+      toast(
+        `${FURN[id].name} is in your Bag. ${ONE_KETTLE ? 'Choose Decorate in the room.' : 'Place it from the cabin.'}`
+      );
     } else if (a === 'buyw') {
       S.coins -= WALLS[id].price;
       S.ownWalls.push(id);
@@ -410,7 +412,7 @@ function openBag(tab = 'fish') {
       const used = Object.values(S.placed).filter(x => x === id).length;
       h += `<div class="row"><img src="${icon('furn', id)}" alt=""><div><div class="nm">${FURN[id].name}</div><div class="sub">${FURN[id].type} · +${FURN[id].comfort} comfort · ${used}/${n} placed</div></div><span></span></div>`;
     }
-    h += `<p class="note">Place furniture from the cabin: press Cabin, then Decorate.</p>`;
+    h += `<p class="note">${ONE_KETTLE ? 'Choose Explore, enter a furnished room and tap Room, then Decorate.' : 'Place furniture from the cabin: press Cabin, then Decorate.'}</p>`;
   } else {
     if (!S.notes.length) h += `<p>Message bottles float out at sea. Some hold pages from Wren's logbook.</p>`;
     for (const n of S.notes.slice().sort((a, b) => a - b)) h += `<div class="wren">${esc(NOTES[n])}<br>· W.</div>`;
@@ -556,9 +558,9 @@ function helpHTML() {
   <h3>Sailing</h3><p>Push the brass lever (or hold <kbd>A</kbd> <kbd>D</kbd>) to sail: the further you push, the faster the Kettle goes. Floating driftwood, kelp and bottles are picked up as you pass. Sailing uses a little fuel; refill at Marisol's (free each morning in your first week). If the tank runs dry, the Kettle crawls slowly, or Call a tow and Old Pell brings you home.</p>
   <h3>Fishing</h3><p>Press <b>Cast</b> (<kbd>Space</kbd>). Underwater, move the line up or down with the lever, <kbd>W</kbd> <kbd>S</kbd> or by dragging. When a fish shows <b>!</b>, press <b>Hook!</b> quickly, then hold to reel. Let go when the line glows red or it snaps.</p>
   <h3>Grandpa's garden</h3><p>${ONE_KETTLE ? 'Tap the greenhouse beds' : "Tap the roof pots, or Grandpa's raft beside the dock at Lantern Harbor,"} to clear, plant, water and harvest. A crop grows one day for each day it's watered. Buy seeds at Marisol's.</p>
-  <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. Stop and tap them to scrape (2 energy); they give materials. ${ONE_KETTLE ? 'Menu opens Build for paint and repairs.' : 'Tap the Kettle for her repair list.'} Tobi does the big jobs overnight at his slipway.</p>
+  <h3>Upkeep and repairs</h3><p>Barnacles, moss, snagged driftwood and seabird droppings appear on the Kettle overnight. ${ONE_KETTLE ? 'Choose Explore and tap a patch, or find it under Deck.' : 'Stop and tap them to scrape.'} Scraping uses 2 energy and gives materials. ${ONE_KETTLE ? 'Menu opens Build for paint and repairs.' : 'Tap the Kettle for her repair list.'} Tobi does the big jobs overnight at his slipway.</p>
   <h3>Friends</h3><p>Tap Marisol, Tobi or Old Pell to chat, give a gift or trade. A speech bubble over them means they'd like a chat today. Tobi's slipway is where the Kettle gets fixed.</p>
-  <h3>Home</h3><p>${ONE_KETTLE ? 'Tap Explore to walk. Tap a door to go in. Room lists what you can use, including Decorate. Whole boat shows every door. Choose Helm to sail.' : 'Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave.'} Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. ${ONE_KETTLE ? '' : 'Press <b>Decorate</b> to place furniture and change wallpaper.'} Comfort raises your max energy.</p>
+  <h3>Home</h3><p>${ONE_KETTLE ? 'Pinch or use + and − to zoom. Tap Explore to walk. Tap a door to go in. Room lists what you can use, including Decorate. Whole boat shows every door. Choose Helm to sail. Build previews new rooms and paint. Confirm work at Lantern Harbor. Tobi has news of the raft from day 12.' : 'Press <b>Cabin</b> (<kbd>E</kbd>) to go inside and <b>Go out</b> or the workshop door to leave.'} Tap the bed to sleep and save, the stove to cook, and the workshop bench to craft. ${ONE_KETTLE ? '' : 'Press <b>Decorate</b> to place furniture and change wallpaper.'} Comfort raises your max energy.</p>
   <h3>Days</h3><p>A day runs from 6 AM to 2 AM. Sleep before 2 AM or you'll be towed home. Different fish appear by zone, depth, time and moon.</p>`;
 }
 function openDockConfirm(destination) {

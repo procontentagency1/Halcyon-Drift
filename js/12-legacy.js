@@ -163,7 +163,10 @@ function plotTap(g, i) {
   let msg = '';
   if (cl.st === 'dead' || cl.st === 'cov' || cl.moss) {
     if (!tire(2)) return 'Too tired';
-    if (ONE_KETTLE && g === 'pots') S.kettle.vent = true;
+    if (ONE_KETTLE && g === 'pots') {
+      if (!S.kettle.vent) AU.sfx('vent');
+      S.kettle.vent = true;
+    }
     const it = cl.moss || cl.st === 'dead' ? 'moss' : cl.cov === 'drift' ? 'driftwood' : 'shell',
       n = 1 + (S.upg.scraper >= 1 ? 1 : 0);
     S.items[it] = (S.items[it] || 0) + n;
@@ -175,7 +178,7 @@ function plotTap(g, i) {
       }
     } else emptyCell(cl);
     msg = `+${n} ${ITEMS[it].name}`;
-    AU.sfx('pickup');
+    AU.sfx(ONE_KETTLE ? 'brush' : 'pickup');
   } else if (ripe(cl)) {
     msg = harvest(cl);
     AU.sfx('catch');
@@ -185,7 +188,7 @@ function plotTap(g, i) {
     cl.wat = 1;
     S.leg.watered = 1;
     msg = 'Watered';
-    AU.sfx('pickup');
+    AU.sfx(ONE_KETTLE ? 'pour' : 'pickup');
   } else {
     msg = plant(cl);
     if (cl.st === 'crop') AU.sfx('pickup');

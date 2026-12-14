@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+**One Kettle · sound and guidance.** Waves soften inside. The hold has its own music. Listen for the vent, ladder, doors, watering and completed jobs. Help and morning reports point to the new rooms.
+
 **One Kettle · recovery.** Settings can export the original voyage after conversion. Storage failures keep the original intact. Unreadable saves pause autosaving.
 
 **One Kettle · growing the boat.** Choose the bow or stern first at

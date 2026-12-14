@@ -738,10 +738,17 @@ function daySummary(td, day) {
   if (S.req && !S.req.done) h += `<p>${esc(reqText(S.req))}.</p>`;
   const nw = S.news || {},
     gl = [];
+  if (raftDue() && S.day === 12) gl.push('Tobi found Grandpa’s raft. Visit the Slipway when you like.');
+  if (ONE_KETTLE && S.leg.pend) gl.push('Tobi is still at work. One more night.');
   if (nw.fin) gl.push(`Tobi finished overnight: ${REST.find(r => r.id === nw.fin).name.toLowerCase()}. ✦`);
   if (nw.withered)
     gl.push(`The season turned. ${nw.withered} crop${nw.withered > 1 ? 's' : ''} withered and became compost.`);
-  if (S.pip.find) gl.push('Pip is waiting on the roof with something he found. Tap him.');
+  if (S.pip.find)
+    gl.push(
+      ONE_KETTLE
+        ? 'Pip found something. Tap him on deck.'
+        : 'Pip is waiting on the roof with something he found. Tap him.'
+    );
   if (nw.fuelGift)
     gl.push(
       `Marisol topped up the fuel tank, free while you settle in${S.day < FREE_FUEL_DAYS ? ` (${FREE_FUEL_DAYS - S.day} more morning${FREE_FUEL_DAYS - S.day > 1 ? 's' : ''})` : ' (the last time)'}.`

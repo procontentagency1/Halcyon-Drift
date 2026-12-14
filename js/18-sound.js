@@ -426,7 +426,10 @@ const AU = (() => {
       hat: 1
     }
   };
+  SONGS.hold = { ...SONGS.cabin, bpm: 58, key: 55, v: 'kal', hat: 0, cut: 980 };
   function mood() {
+    if (scene === 'aboard' && kettle.below()) return 'hold';
+    if (scene === 'aboard' && kettle.inRoom()) return 'cabin';
     if (scene === 'dive') return 'dive';
     if (scene === 'cabin') return 'cabin';
     if (scene === 'shore' && isletOn()) return 'islet';
@@ -505,10 +508,11 @@ const AU = (() => {
       step++;
     }
     const P = palette(S.time),
-      sea = scene === 'sea';
+      sea = scene === 'sea',
+      indoor = scene === 'cabin' || (scene === 'aboard' && (kettle.inRoom() || kettle.below()));
     fogGain.gain.setTargetAtTime(sea ? 1 - 0.35 * Math.abs(edgeFog()) : 1, t, 0.3);
-    aF.frequency.setTargetAtTime(scene === 'dive' ? 280 : scene === 'cabin' ? 700 : 5000, t, 0.4);
-    mF.frequency.setTargetAtTime(scene === 'cabin' ? 2600 : scene === 'dive' ? 1400 : 6000, t, 0.4);
+    aF.frequency.setTargetAtTime(scene === 'dive' ? 280 : indoor ? 700 : 5000, t, 0.4);
+    mF.frequency.setTargetAtTime(indoor ? 2600 : scene === 'dive' ? 1400 : 6000, t, 0.4);
     crackleG.gain.setTargetAtTime(scene === 'cabin' ? 0.006 : 0, t, 0.5);
     windG.gain.setTargetAtTime(sea ? 0.035 + (1 - P.li) * 0.03 : 0.02, t, 1);
     // water lapping
@@ -680,6 +684,21 @@ const AU = (() => {
         burst(o, t, { type: 'lowpass', f: 500, dec: 0.2, g: 0.2 });
         tone(o, hz(84), t + 0.2, { dec: 1.6, g: 0.06 });
         tone(o, hz(84) * 2.76, t + 0.2, { dec: 0.6, g: 0.015 });
+        break;
+      case 'rungs':
+        for (const d of [0, 0.2]) tone(o, 180, t + d, { dec: 0.09, g: 0.05, f2: 100, ft: 0.06 });
+        break;
+      case 'vent':
+        tone(o, 420, t, { dec: 0.24, g: 0.04, f2: 680, ft: 0.12 });
+        break;
+      case 'brush':
+        burst(o, t, { f: 1800, dec: 0.18, g: 0.04 });
+        break;
+      case 'pour':
+        for (let i = 0; i < 4; i++) tone(o, 470 + i * 80, t + i * 0.06, { dec: 0.09, g: 0.025, f2: 820, ft: 0.05 });
+        break;
+      case 'fitted':
+        for (const [i, m] of [67, 74].entries()) tone(o, hz(m), t + i * 0.25, { dec: 1.2, g: 0.05 });
         break;
       case 'door':
         burst(o, t, { f: 700, q: 6, a: 0.1, dec: 0.35, g: 0.05, f2: 450 });

@@ -257,6 +257,10 @@ function newDay(pass) {
   if (ONE_KETTLE && S.kettle.nights) S.kettle.nights--;
   if (fin) {
     S.leg.rest[fin] = 1;
+    if (kettle) {
+      if (fin === 'pump') AU.sfx('pour');
+      AU.sfx('fitted');
+    }
     if (kettle && (fin === 'pump' || REST.find(j => j.id === fin)?.growth)) {
       growBoat(S.kettle, fin, S.kettle.fit, S.leg.rest);
       S.kettle.fit = null;

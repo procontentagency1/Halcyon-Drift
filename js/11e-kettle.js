@@ -836,10 +836,12 @@ function createKettle() {
         p.v = 0;
         if (!exit && goal.f !== p.f) {
           action = { f: p.f * goal.f < 0 ? 0 : goal.f };
+          AU.sfx('rungs');
           state('climb');
         } else if (exit || (goal.id >= 0 && inside < 0)) {
           face(-1);
           action = { id: exit ? -1 : goal.id };
+          AU.sfx('door');
           state('door');
         } else {
           const use = goal.use;
@@ -2287,6 +2289,7 @@ function createKettle() {
       q.y < (model.parts[2] ? 118 : 14) * seaScale(),
     onDeck: () => (inside < 0 || overview) && p.f === 0 && !goal && !action,
     enter,
+    below: () => p.f === -1,
     inRoom: () => inside >= 0 && !overview,
     menu: () => {
       if (inside >= 0 && !overview) roomMenu(slots.find(s => s.id === inside));

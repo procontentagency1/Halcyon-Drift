@@ -149,6 +149,7 @@ function tips() {
       : 'Pip the lantern crab lives on the roof. He would like breakfast every morning: tap him, with kelp or a fish aboard.'
   );
   if (ONE_KETTLE && scene === 'aboard' && !G.el?.matches(':not([hidden])')) {
+    once('boat-zoom', S.leg.tarp, 'Pinch or tap − and + to zoom. Whole boat brings every room into view.');
     once('wren-raft', raftDue(), 'Tobi found Grandpa’s raft. Visit the Slipway when you’re ready.');
     once(
       'swap-room',
