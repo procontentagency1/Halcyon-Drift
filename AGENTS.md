@@ -164,6 +164,11 @@ tests/                browser tests (Playwright); run with `npm test`
   35-kettle-growth    room swaps, upgrades, raft launch and economy
   36-release-recovery original export, failed writes, migration and room audio
   37-public-voyage    public URLs, regular slots, version and Build
+  38-painted          art loading, tints, cache reuse and procedural fallback
+  39-harbor-workshop  building previews and template export
+  40-coasts           six route anchors, zoom, parallax and return trip
+  tools/visual.js     matched harbor captures at three times and three viewport sizes
+  tools/coasts.js     captures at the six home arc stops
   tools/midway.js     two orientations, desktop and small-phone preview captures
   tools/              shots.js and panels.js: before/after pictures (not tests)
   out/                screenshots from the last run (ignored by git)
@@ -514,4 +519,4 @@ or secrets: the repository is public.
 
 ### Painted art workflow
 
-Use [art direction](docs/design/art-direction.md), [asset library](docs/design/asset-library.md) and [rendering](docs/rendering.md) before visual edits. Compare matched captures with node tests/tools/visual.js LABEL. Keep local WebP files in art/ alongside index.html and retain the fallback. lab/harbor.html uses production painters with no game boot. Run tests 26, 34 and 38 for kit changes. The screenshots in tests/out stay local.
+Use [art direction](docs/design/art-direction.md), [asset library](docs/design/asset-library.md) and [rendering](docs/rendering.md) before visual edits. Compare matched captures with node tests/tools/visual.js LABEL. Keep local WebP files in art/ alongside index.html and retain the fallback. lab/harbor.html uses production painters with no game boot. Run tests 26, 34, 38 and 39 for kit changes. Check new coastline anchors with 40 and tests/tools/coasts.js. The screenshots in tests/out stay local.

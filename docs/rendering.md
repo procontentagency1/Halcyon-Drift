@@ -22,3 +22,11 @@ On Chromium in the cloud with 4× CPU throttling, 844 × 390 at DPR 2, 90 frames
 | Painted route | 150, 149.9, 116.7 | 400, 216.7, 183.3 | 100 / 150 |
 
 All fixed samples exceeded 33.5 ms per frame. These stress results vary widely and exceed the regression threshold. Do not infer phone FPS from this run. Investigate the cost of blending distant scenery and the mirror. Confirm on a real phone before release.
+
+### Follow-up experiments
+
+The five-sheet build passed all 25 checks in npm run test:perf. Harbor used 1,148 calls against 2,400. Open sea used 1,062 against 2,200. Coral Mesas and Moonglass used 1,083 and 1,105 against 2,500. Drawing calls stay within budget even though frame time needs work.
+
+A separate alternating test compared a precomposed 1460 × 288 cloud bank with the same route code drawing the four sprites directly. Fixed medians were 116.8, 116.7, 133.3 ms with the extra cache and 116.7, 116.7, 133.3 ms without it. The p95 was worse in all three pairs (183.4 vs 150, 166.7 vs 133.4, 166.7 vs 150.1 ms). Keep the direct stamps and save 1.60 MiB. Single adaptive samples varied too much to base the decision on them. A separate trial copying the whole reflection also failed to improve the stress run. Both trials are excluded.
+
+Next, profile on the target Android GPU. Capture a warm crossing with the same start, weather and camera, then a second one with ?paint=0. Check the timeline for image uploads, canvas flushes and compositor work. Compare with 36ab3c7 before changing the quality controller.
