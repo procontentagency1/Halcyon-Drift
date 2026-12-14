@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Compare the restored boat at noon in the [Visual Lab](visual/?lab=1) without starting a voyage.
 
 - Try the painted scenery at [Visual Preview](visual/). The first visit copies your local voyages once. Progress and settings in the preview stay separate.
 

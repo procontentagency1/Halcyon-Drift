@@ -152,6 +152,12 @@ window.HD = {
   }
 };
 const boot = () => {
+  if (visualStudy) {
+    const script = document.createElement('script');
+    script.src = 'lab/visual.js?v=p0';
+    document.body.append(script);
+    return;
+  }
   if (window.claude?.hot?.ready) window.claude.hot.ready(start);
   else start(window.claude?.hot?.data ?? {});
 };

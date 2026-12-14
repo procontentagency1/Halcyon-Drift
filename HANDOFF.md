@@ -224,3 +224,5 @@ always feels good); four kinds of animals with separate roles (pets stay, the ca
 ### Painted preview · 14 December 2026
 
 Pages serves the opt-in preview at /Halcyon-Drift/visual/ from visual-overhaul commit 19aa009. The root remains 0.7.4. Refresh visual/index.html, visual/js and visual/art from that branch together. Preserve the visual: prefix in 01-utils and 04-state and update the script cache key in the preview HTML. Verify isolation and reload before publishing.
+
+Preview P0 · 14 December 2026. Compare the restored boat at noon in the [Visual Lab](visual/?lab=1) without starting a voyage. Source on visual-overhaul at ad003eac683a9f621d2a7ec83fe9e7db47169a62. Keep preview save prefixes separate.
