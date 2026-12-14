@@ -13,6 +13,11 @@ A personal side project by Ardy. Current version: **alpha 0.7.3 "Hands-on gather
 - **What changed in each version:** `CHANGELOG.md`
 - **Design (the full game plan and every decision):** `docs/DESIGN.md`
 
+Try [One Kettle](https://procontentagency1.github.io/Halcyon-Drift/?kettle=1) or the
+[funded trial](https://procontentagency1.github.io/Halcyon-Drift/?kettle=1&midway=1).
+Both keep separate saves. In Settings, export progress before deleting a voyage.
+Export original save retrieves a pre-conversion copy when available.
+
 ## Walking Lantern Harbor
 
 Dock at Lantern Harbor and choose **Step ashore**. Move with the lever, tap the promenade, or use A/D or

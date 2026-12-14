@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 13 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: growth and touch controls).
+**Last updated: 14 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: growth and touch controls).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -101,7 +101,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**0.7.4 One Kettle · D on the work branch.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
+**0.7.4 One Kettle · E preview restored.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
 [the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Ardy played C and requested the touch revision and D. On 12 December Ardy authorized publishing the opt-in midway build
 on main. Normal play stays at 0.7.3. The script build key keeps the preview and cached
 0.7.3 scripts from mixing. Remove the extra key when bumping the release version.
@@ -169,9 +169,14 @@ on main. Normal play stays at 0.7.3. The script build key keeps the preview and 
   orders, wake, refits, raft resume and material charges. All 36 economy runs passed.
   The modified JS files pass formatting. The repository-wide format check also flags
   unchanged 07c and 07d. No physical phone frame rate claim.
-- **Next.** E covers default cutover, backup and recovery, audio,
-  guides, transfer and final polish. Remove the funded shortcut before release. Keep legacy
-  checks and move the relevant scenarios to the new default. Get release approval for 0.7.4.
+- E was reconstructed from chat after the old workspace disappeared. Save each checkpoint
+  to the work branch before long tests. Never rely on an uncommitted workspace for recovery.
+  The preview backs up four-pot saves before conversion and exports originals through Settings.
+  Test 36 rehearses the release flag, three slots, storage failure, damaged data and room music.
+  The prior 846 + 10 checks predate reconstruction. Repeat the full suite before release.
+- **Next.** Keep KETTLE_RELEASED false until Ardy approves 0.7.4. Then enable it, retain
+  legacy test coverage, retest the default, update release numbers and check Pages. The
+  switch disables funded starts and uses ordinary voyage keys. Preview saves stay separate.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
