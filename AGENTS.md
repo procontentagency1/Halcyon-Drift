@@ -394,6 +394,7 @@ only to see which checks ran.
 - The 0.7.1 release suite passed **593 checks across 25 files** with no failures.
 - The 0.7.2.2 release suite passed **642 checks across 27 files** with no failures.
 - The 0.7.3 release suite passed **658 checks across 28 files** with no failures.
+- The 0.7.4 release passed 856 checks in files 00–36 and 10 more in 37-public-voyage. Historical tests use the local game.test route in tests/helpers.js. Tests 29 and 37 open the unmodified public build, and 36 loads historical saves into it.
 - The 0.7.2.3 release suite passed **642 checks across 27 files** with no failures.
 - Performance at 0.7.1, canvas calls per frame: harbor 1,667, sea 1,422, Mesas 1,510, Flats
   1,482, cabin 58 and dive 844. Harbor rain used 1,938, west-edge fog 1,235, and the east edge

@@ -1,10 +1,10 @@
 # Halcyon Drift
 
 A cozy houseboat life-sim for phone and PC. You inherit Grandpa Wren's wrecked houseboat, the Kettle,
-at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow a roof and raft garden, make
+at Lantern Harbor on the ocean planet Lumora. You fix her up, fish, grow crops in a greenhouse and on a raft, make
 friends, and relight the beacons of the Lantern Routes. Nothing can kill you and nothing is lost for good.
 
-A personal side project by Ardy. Current version: **alpha 0.7.3 "Hands-on gathering"**.
+A personal side project by Ardy. Current version: **alpha 0.7.4 "One Kettle"**.
 
 - **Play:** https://procontentagency1.github.io/Halcyon-Drift/ (GitHub Pages, built from `main`), or open `index.html` from this repository.
 - **For AI agents and developers: start with `AGENTS.md`.** It gives the reading order.
@@ -13,14 +13,14 @@ A personal side project by Ardy. Current version: **alpha 0.7.3 "Hands-on gather
 - **What changed in each version:** `CHANGELOG.md`
 - **Design (the full game plan and every decision):** `docs/DESIGN.md`
 
-Try [One Kettle](https://procontentagency1.github.io/Halcyon-Drift/?kettle=1) or the
-[funded trial](https://procontentagency1.github.io/Halcyon-Drift/?kettle=1&midway=1).
-Both keep separate saves. In Settings, export progress before deleting a voyage.
+Explore the Kettle from the helm. Tap to walk or use an object, and pinch to zoom.
+Open Build to plan extensions and arrange rooms. All links now use the regular
+voyage slots. Trial saves remain separate. In Settings, export progress before deleting a voyage.
 Export original save retrieves a pre-conversion copy when available.
 
 ## Walking Lantern Harbor
 
-Dock at Lantern Harbor and choose **Step ashore**. Move with the lever, tap the promenade, or use A/D or
+Dock at Lantern Harbor and choose **Step ashore**. Tap the promenade, or use A/D or
 the arrow keys. F or Space uses the closest action and G uses the secondary action. Return to the
 gangway and choose **Board the Kettle**.
 
@@ -43,7 +43,7 @@ the other to move your progress. Settings keeps up to three voyages (save slots)
 
 | Action | Phone | Keyboard |
 |---|---|---|
-| Sail; move in the cabin | brass lever at the bottom left: push further to go faster | `A` `D` or ← → |
+| Sail | brass lever at the bottom left: push further to go faster | `A` `D` or ← → |
 | Main action (Cast, Dock, Feed Pip, Sleep…) | pink life ring | `Space`, `F` or `Enter` |
 | Second action in reach | small button above it | `G` |
 | Fishing: line up or down; reel | the lever or drag; hold the ring | `W` `S` or ↑ ↓; hold `Space` |

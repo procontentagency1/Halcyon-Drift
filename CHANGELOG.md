@@ -11,6 +11,11 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+## 0.7.4 One Kettle (December 2026)
+
+One Kettle now opens on the main game link. Old trial links also open your regular
+voyages. Trial balances and progress stay separate.
+
 **One Kettle · sound and guidance.** Waves soften inside. The hold has its own music. Listen for the vent, ladder, doors, watering and completed jobs. Help and morning reports point to the new rooms.
 
 **One Kettle · recovery.** Settings can export the original voyage after conversion. Storage failures keep the original intact. Unreadable saves pause autosaving.
@@ -36,23 +41,22 @@ over the same harbor, sky, light and ripples. Pinch, use the zoom buttons or scr
 sailing. The controls stay in place as the lever becomes Deck or Room. Reduce Motion skips
 the camera glide and shortens guided walks from the wheel.
 
-**One Kettle · optional Pages preview.** With `?kettle=1`, Explore opens a walkable four-room
-boat with ladders, doors, close room views, drag, pinch and a whole-boat view. The preview
-uses separate voyage copies. Normal play retains the old cabin.
+**One Kettle · exploration.** Explore opens a walkable four-room
+boat with ladders, doors, close room views, drag, pinch and a whole-boat view.
 
-**One Kettle · midway preview.** The helm and Explore now show the same hull, including
+**One Kettle · life aboard.** The helm and Explore now show the same hull, including
 repairs, paint and the first dry bay. Cast from deck, tap to tend pets and Pip, collect mail
 or scrape the hull. The Deck list also reaches small or overlapping targets. Tap to walk
 ashore. Build at the helm menu or Tobi's slipway previews paint and either side of the hold
 by day or night. Fit Storage or display three recorded species in the Aquarium.
 
-**One Kettle · inheritance preview.** Lift the tarp and walk into four worn rooms.
+**One Kettle · inheritance.** Lift the tarp and walk into four worn rooms.
 Grandpa's bed and the workshop bench work from the first evening. Clear six greenhouse
 beds, plant Marisol's seeds and water by hand. Selling a harvest, picking twelve greenhouse
 beds and lighting Beacon One unlock Tobi's two-night wick installation. Older voyages
 keep their raft, crops, furnishings and watering orders. New voyages await Tobi's handover.
 
-**Fixed in preview.** A hidden Room button could intercept steering on a phone. Its
+**Fixed.** A hidden Room button could intercept steering on a phone. Its
 display rule now applies in every scene, including ordinary sailing.
 
 **Fixed.** Gullrest's flying gulls could lose their wing motion because the harbor gull

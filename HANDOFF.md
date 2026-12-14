@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 14 December 2026** (0.7.3 Hands-on gathering released; next, 0.7.4 One Kettle: growth and touch controls).
+**Last updated: 14 December 2026** (0.7.4 One Kettle released. Next, 0.7.5 festivals).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -95,88 +95,22 @@ writing goes (Stardew as the close reference).
 
 ## Current version
 
-**0.7.3 Hands-on gathering**, released on 11 December 2026 (before it, 0.7.2.3 One harbor, released the same day) on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
+**0.7.4 One Kettle**, released on 14 December 2026 on GitHub Pages. Every version and every fixed bug is in `CHANGELOG.md`; the
 numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5.2 data in
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
 
-**0.7.4 One Kettle · E preview restored.** Continue development on `work/0.7.4-one-kettle`. Ardy approved
-[the spec](docs/design/building.md#074-one-kettle-spec), including earned wicks. Ardy played C and requested the touch revision and D. On 12 December Ardy authorized publishing the opt-in midway build
-on main. Normal play stays at 0.7.3. The script build key keeps the preview and cached
-0.7.3 scripts from mixing. Remove the extra key when bumping the release version.
-- A adds the opt-in Explore view (`?kettle=1`), rig, frame graph and camera. Preview saves
-  copy once, separate from normal voyages. The ordinary game still uses the cabin.
-- 718 checks passed including 23 performance checks. Reviewed DPR 2 portraits, landscape
-  and desktop, day and night with `node tests/tools/kettle.js A`. Physical phone fps unmeasured.
-- B connects the four inherited rooms, five finds, bed, galley, workbench, decorating and six
-  manual beds. Roof coil ownership and pending work survive conversion, including HD1. The
-  internal garden key remains `pots`. New voyages have no field until D. Legacy rafts stay moored.
-- B tests 29–30 cover the phone opening and migration including owned and pending wicks.
-  Reproduce both orientations and desktop with `node tests/tools/kettle.js B`. A hidden room
-  control intercepted taps on the lever. Test 18 now checks visibility and the original tap.
-  Test 20 measures the first bite frame before transport latency consumes the timer.
-- All B checks passed across runs. The full run had 737 passes and three linked gathering failures under load. The unchanged gathering suite passed 51/51 on rerun.
-- C links the helm, harbor, shore and deck. Menu → Build or Slipway previews the first paint
-  and pump. Check `?kettle=1` for inheritance and `?kettle=1&midway=1` for a separate funded
-  voyage in slot 1. The latter starts with repairs, Beacon One, materials, three fish records
-  and 1,500 coins. Pages uses separate preview keys. The inheritance trial copies existing voyages once.
-  Use an empty slot for a fresh start.
-- Reviewed `node tests/tools/midway.js` at 390×844, 844×390, 360×640 and 1280×720. Also
-  played the HTTP preview through sleep into a left Aquarium. Tests 31–32 exercise both bay
-  choices, mail, Pip, pets, fishing, landings and larger mirrored controls. Test 21 waits for
-  the first visible ring button after reload before focusing it. Performance 25/25 including
-  2,161 calls at harbor and 1,462 at sea with rain, pets and a dry bay. No physical fps data.
-- Midway verification on 12 December 2026 passed all 777 checks in 33 files in a single
-  npm test run. Format and diff checks passed. The baseline economy replay is unchanged.
-- 13 December: Ardy found the helm and Explore too different. Both now call renderSea()
-  with one lens, one lit boat and one HUD grid. Zoom works while steering. Scenery stays
-  cached at sailing resolution during zoom. Keep the new build key on the work branch.
-  Ardy authorized publishing the camera revision on 13 December. Main advanced from
-  4292908 to 731d928. Verified all three live Pages URLs at 390 × 844, including the
-  separate save keys, 40 updated scripts, midway zoom and Explore without browser errors.
-- Compare with `node tests/tools/one-camera.js after` and run the same script with
-  `before` against 4292908. Clear harbor at 09:00 and 21:00, helm, 10/60 s after Explore
-  and galley, both phone orientations and desktop. Keep the captures out of Git.
-- Performance passed 25/25. Whole boat, climbing and room measured 1,844, 1,690 and 1,390
-  canvas calls per frame respectively. Harbor and sea with rain and pets measured 1,374
-  and 1,489. Physical phone frame rate remains unmeasured.
-- Targeted checks passed across runs: 00, 05, 07, 28, 29 and 31–33. Run browser
-  suites serially. The deck walk timed out under concurrent Chromium load and passed
-  21/21 in isolation. Test 33 checks exact morning/night harbor strips after the sprite
-  cache settles, projection continuity, real pinch input, controls and Reduce Motion.
-  Full suite last run on the original midway build.
-- 13 December, performance before D. Ardy reported stutter on both live paths. The work
-  branch reuses the lit harbor and reflection sprites, staggers tile refreshes and keeps
-  sprite density stable across adaptive resizes. See [measurements](tests/tools/harbor-profile.md).
-  145 checks passed in 00, 05, 06, 17, 26, 33 and 34. Reviewed both phone orientations and
-  desktop at 09:00 and 21:00. Phone stalls improved in emulation. Desktop timings varied
-  and adaptive midway was slower on average. No confirmed 60 fps. Ardy approved the performance push on 13 December. Main advanced to 2715e8c.
-  Verified the standard and opt-in Pages builds, separate save keys and midway zoom and Explore.
-- Ardy approved D after the control revision. Restored the life ring, slim zoom, shared Bag
-  and coins, hidden song title. The first control pass passed 63 checks (31–33).
-- D adds both ends, both remaining bays, free refits, swaps, accents, roofs, chimney caps,
-  bedroom wake points, Porch fishing, Pet Corner and the four plans from the workshop net.
-  Tap Menu → Build or visit the Slipway. After day 11 Tobi offers Wren's raft, independently
-  of paid work. The net and brace scene resumes after reload. Old rafts stay moored.
-- Run test 35 to regenerate controls, growth and room screenshots at 390×844, 844×390
-  and 1280×720. The added funds in that test are local to the test. The midway starter
-  still has 1,500 coins. Use `?kettle=1&midway=1` on Pages for D (bda1da0).
-- Verification: 00, 02, 03, 05, 10, 14–16, 24, 28–33 and 35 across runs. Test 31
-  intermittently timed out on return from fishing at line 57. The original test passed
-  in isolation with pointer tracing and again unmodified (21/21). Twelve short cycles did not reproduce
-  it. Cause unconfirmed. Recheck during E. Test 35 has 27 checks including all growth
-  orders, wake, refits, raft resume and material charges. All 36 economy runs passed.
-  The modified JS files pass formatting. The repository-wide format check also flags
-  unchanged 07c and 07d. No physical phone frame rate claim.
-- E was reconstructed from chat after the old workspace disappeared. Save each checkpoint
-  to the work branch before long tests. Never rely on an uncommitted workspace for recovery.
-  The preview backs up four-pot saves before conversion and exports originals through Settings.
-  Test 36 rehearses the release flag, three slots, storage failure, damaged data and room music.
-  The prior 846 + 10 checks predate reconstruction. Repeat the full suite before release.
-- **Next.** Keep KETTLE_RELEASED false until Ardy approves 0.7.4. Then enable it, retain
-  legacy test coverage, retest the default, update release numbers and check Pages. The
-  switch disables funded starts and uses ordinary voyage keys. Preview saves stay separate.
+**0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
+to the released Kettle. Do not replace the current game with the checkpoint.
+
+**0.7.4 One Kettle.** Ardy approved release on 14 December. All URLs use normal voyage keys.
+Preview balances stay separate. Settings can export the original four-pot save after conversion.
+Test 29 plays the public opening. Test 36 converts historical saves in the release build.
+Test files 00–36 passed 856 checks, plus 10 in file 37 run separately. All 36 economy scenarios passed.
+Historical fixtures use a browser-only route in tests/helpers.js. No public downgrade flag.
+Harbor rendering improved, but 60 fps on a physical mid-range phone remains unconfirmed.
+See [the spec](docs/design/building.md#074-one-kettle-spec) and CHANGELOG.md for details.
 
 The labs (standalone pages in `lab/`, not linked from the game, live on Pages):
 - `lab/motion.html` (`lab/NOTES.md`): the character's walk, ladders, doors and actions. The owner is
@@ -297,8 +231,8 @@ housing capacity and Deep Caves progression still apply.
 | 0.7.2 (released) | Year one, part 2 | The harbor boardwalk: walk Lantern Harbor among the people (stage A); Mira moves to the Mesas lagoon |
 | 0.7.2.1 to 0.7.2.3 (released) | A harbor worth walking, a warmer harbor, then one harbor (the same buildings from the sea and on foot) | The promenade rebuilt on one level with the building kit, materials, open shopfronts and panels with a face ([spec](docs/design/harbor.md#0721-a-harbor-worth-walking-promenade-rebuild-and-building-kit-spec-approved-10-december-2026)) |
 | 0.7.3 (released) | Hands-on gathering | Played hook, sickle and scraper actions, coral stone, Gullrest Islet ([spec](docs/design/homestead.md)) |
-| **0.7.4 (next)** | One Kettle, the foundation | The Kettle as one world to walk, fixed places with free rooms, growth templates, colours, the hold, three camera distances, the new character ([direction](docs/design/building.md#one-kettle-decided-12-december-2026)); played midway |
-| 0.7.5 | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
+| 0.7.4 (released) | One Kettle, the foundation | The Kettle as one world to walk, fixed places with free rooms, growth templates, colours, the hold, three camera distances, the new character ([direction](docs/design/building.md#one-kettle-decided-12-december-2026)); played midway |
+| **0.7.5 (next)** | Year one, part 3 | Festivals (spread over the home waters), calendar, birthdays, the Sharing Moon, lines and heart scenes (`docs/WRITING.md`) |
 | 0.7.6 | 1: Beacon Two | The ring's arc to quiet Hush Atoll, Wren's logbook pages as beacon supplies, the Wayfin calf and the first Beacon Night, the tidal cave (played midway) |
 | 0.7.7 | 1, continued | The Journal (Today, Goals, Collections, Legends), the Moon Observatory, skill branches, the shipping crate, Memories, the crow's nest, the view at anchor and the Kettle album |
 | 0.8 | 2: the Deep Caves | The Teacup submarine, auto-aim combat, sea companions, Diving skill, the blacksmith and material ladder |
