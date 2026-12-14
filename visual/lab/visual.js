@@ -12,6 +12,7 @@
   #lab button,#lab a{font:600 14px system-ui;color:inherit;white-space:nowrap;text-decoration:none;padding:11px 13px;min-height:44px;cursor:pointer;border:0;background:none;border-radius:12px}
   #lab button[aria-pressed=true],#lab button:hover{background:#ffdb9e;color:#142637}
   #lab section{top:10px;max-height:calc(100% - 90px);overflow:auto;padding:15px;width:min(288px,90vw)}
+  #lab nav,#lab section{touch-action:pan-x pan-y} #lab input{touch-action:auto}
   #lab label{display:block;margin:9px 0}#lab input{vertical-align:middle;max-width:100%}
   #lab input[type=range]{width:100%} #lab output{position:absolute;right:10px;top:10px;background:#102f42dd;padding:10px;border-radius:12px}
   #study{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#102f42}
@@ -34,13 +35,28 @@
   <label><input type="checkbox" id="stats"> Performance</label>
   <label>Reference · concept study or local file<input id="localArt" type="file" accept="image/*"></label>
   <small>Clean view · tap anywhere to return</small></section>
-  <nav><button data-view="latest" aria-pressed="true">Latest</button><button data-view="original" title="Previous preview">Original</button><button data-view="reference">Reference</button><button id="inspect">Layers</button><button id="clean">Clean</button><a href="./">Play ↗</a></nav>`;
+  <nav><button data-view="latest" aria-pressed="true">Latest</button><button id="scenery">Scenery</button><button data-view="original" title="Previous preview">Original</button><button data-view="reference">Reference</button><button id="inspect">Layers</button><button id="clean">Clean</button><a href="./">Play ↗</a></nav>`;
   document.body.append(lab);
   const panel = lab.querySelector('section'),
     meter = lab.querySelector('output'),
     concept = $('#study');
   const state = { original: false };
   window.harborStudy = state;
+  for (const [key, label] of Object.entries({
+    sky: 'Painted sky & cumulus',
+    clouds: 'Low clouds',
+    ridges: 'Distant ridges',
+    town: 'Wooded slopes & town'
+  })) {
+    const row = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = true;
+    input.id = key;
+    input.onchange = () => (state[key] = input.checked);
+    row.append(input, ' ' + label);
+    $('#farLayers').append(row);
+  }
   let local,
     count = 0,
     start = 0,
@@ -49,6 +65,7 @@
     for (const b of lab.querySelectorAll('[data-view]'))
       b.setAttribute('aria-pressed', String(b.dataset.view === view));
     state.original = view === 'original';
+    $('#farLayers').hidden = view !== 'latest';
     concept.hidden = view !== 'reference';
     if (!concept.hidden && !concept.src) concept.src = 'lab/noon.webp';
     meter.hidden = !concept.hidden || !$('#stats').checked;
@@ -56,6 +73,18 @@
     count = start = 0;
   }
   for (const b of lab.querySelectorAll('[data-view]')) b.onclick = () => choose(b.dataset.view);
+  const scenery = hidden => {
+    $('#vessel').checked = $('#quay').checked = !hidden;
+    $('#scenery').textContent = hidden ? 'Full scene' : 'Scenery';
+  };
+  $('#scenery').onclick = () => {
+    scenery($('#vessel').checked || $('#quay').checked);
+    choose(state.original ? 'original' : 'latest');
+  };
+  for (const id of ['vessel', 'quay'])
+    $('#' + id).onchange = () =>
+      ($('#scenery').textContent = $('#vessel').checked || $('#quay').checked ? 'Scenery' : 'Full scene');
+  if (new URLSearchParams(location.search).has('scenery')) scenery(true);
   $('#inspect').onclick = () => {
     panel.hidden = !panel.hidden;
   };

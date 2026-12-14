@@ -655,6 +655,7 @@ const SEA_TILE = 180;
 function drawSeaHarborRow(c, P, left, right) {
   const state = [
     LIQ,
+    Number(harborDaylight(P) > 0.5),
     Number(!!treeArt(P)),
     Number(!!flowerArt({ li: P.li > 0.5 ? 1 : 0 })),
     Number(nightStallOpen()),
@@ -705,21 +706,23 @@ function paintSeaHarborRow(c, P, left, right) {
   if (from >= to) return;
   const streets = seaHarborStreets();
   const ty = SHORE_TERRACE_Y;
-  c.fillStyle = rgba(mixc(P.gr, P.mi, 0.45 + P.li * 0.2));
-  c.beginPath();
-  c.moveTo(from - 30, ty);
-  for (let x = from - 30; x <= to + 30; x += 20) c.lineTo(x, ty - 44 - Math.sin(x * 0.011) * 12);
-  c.lineTo(to + 30, ty);
-  c.closePath();
-  c.fill();
-  drawShoreStreet(c, P, from, to, streets.hill, ty - 34, 0.6, 'sea-hill-');
-  const haze = c.createLinearGradient(0, ty - 90, 0, ty);
-  haze.addColorStop(0, rgba(P.sb, 0));
-  haze.addColorStop(0.72, rgba(mixc(P.mi, P.sb, 0.6), 0.33));
-  haze.addColorStop(1, rgba(P.mi, 0.25));
-  c.fillStyle = haze;
-  c.fillRect(from - 30, ty - 90, to - from + 60, 90);
-  drawShoreStreet(c, P, from, to, streets.terrace, ty, SHORE_TERRACE_SCALE, 'sea-terrace-');
+  if (harborDaylight(P) <= 0.5) {
+    c.fillStyle = rgba(mixc(P.gr, P.mi, 0.45 + P.li * 0.2));
+    c.beginPath();
+    c.moveTo(from - 30, ty);
+    for (let x = from - 30; x <= to + 30; x += 20) c.lineTo(x, ty - 44 - Math.sin(x * 0.011) * 12);
+    c.lineTo(to + 30, ty);
+    c.closePath();
+    c.fill();
+    drawShoreStreet(c, P, from, to, streets.hill, ty - 34, 0.6, 'sea-hill-');
+    const haze = c.createLinearGradient(0, ty - 90, 0, ty);
+    haze.addColorStop(0, rgba(P.sb, 0));
+    haze.addColorStop(0.72, rgba(mixc(P.mi, P.sb, 0.6), 0.33));
+    haze.addColorStop(1, rgba(P.mi, 0.25));
+    c.fillStyle = haze;
+    c.fillRect(from - 30, ty - 90, to - from + 60, 90);
+    drawShoreStreet(c, P, from, to, streets.terrace, ty, SHORE_TERRACE_SCALE, 'sea-terrace-');
+  }
   const grove = treeArt(P);
   if (grove)
     for (const [x, h] of [

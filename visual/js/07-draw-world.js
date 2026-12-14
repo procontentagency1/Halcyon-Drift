@@ -359,7 +359,8 @@ function zoneTint(z, base, P) {
   return z === 1 ? mixc(base, [226, 132, 140], 0.35) : z === 2 ? mixc(base, [150, 214, 236], 0.35) : base;
 }
 const ISLAND_PALM_SPRITES = new Map();
-function drawIslands(c, P) {
+function drawIslands(c, P, daylight = 0) {
+  if (daylight === 1) return;
   for (const s of W.islands) {
     const x = s.x - camX * 0.5;
     if (x > VW + 60 || x + s.w < -60) continue;
@@ -1210,5 +1211,65 @@ function drawItemShape(c, type, x, y, s) {
     circ(c, -1, -5, 2);
     c.fill();
   }
+  c.restore();
+}
+
+// Daylight study, confined to the harbor. Use decoded images directly, without
+// a full-size tint canvas. While decoding, the established route stays visible.
+const daylightSheets = (() => {
+  if (!STY.tex || new URLSearchParams(location.search).get('paint') === '0') return null;
+  return ['azure', 'ridges', 'lantern'].map(name => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = 'art/' + name + '.webp';
+    return image;
+  });
+})();
+function harborDaylight(P) {
+  if (!daylightSheets || window.harborStudy?.original || (S.wx !== 'clear' && (S.wx !== 'fog' || morningFog())))
+    return 0;
+  const distance = Math.abs(S.boatX - DOCKS[0].x);
+  const weight = clamp((730 - distance) / 300, 0, 1) * clamp((0.32 - P.li) / 0.32, 0, 1);
+  return weight && daylightSheets.every(img => img.complete && img.naturalWidth) ? weight : 0;
+}
+// Extend the outer edges only if a wide camera or pan exposes them. Flipping
+// at the same source column keeps the silhouette continuous in both directions.
+function drawHarborDistance(c, weight, P) {
+  const [sky, ridges, town] = daylightSheets;
+  const m = c.getTransform(),
+    left = -m.e / m.a,
+    right = left + c.canvas.width / m.a;
+  const travel = S.boatX - DOCKS[0].x;
+  const width = Math.max(640, VW);
+  const lift = Math.max(0, oy, m.d < 0 ? m.f / -m.d - 2 * HZ : m.f / m.d);
+  const lab = window.harborStudy;
+  function layer(img, rate, w, height, alpha = 1) {
+    const dx = (VW - w) * (img === sky && oy > 0 ? 0.72 : 0.5) - travel * rate,
+      y = HZ + 1 - height;
+    const first = Math.floor((left - dx) / w),
+      end = Math.ceil((right - dx) / w);
+    c.globalAlpha = weight * alpha;
+    for (let i = first; i < end; i++) {
+      const x = dx + i * w;
+      if (i % 2) {
+        c.save();
+        c.translate(2 * x + w, 0);
+        c.scale(-1, 1);
+        c.drawImage(img, x, y, w, height);
+        c.restore();
+      } else c.drawImage(img, x, y, w, height);
+    }
+  }
+  c.save();
+  if (lab?.sky !== false) layer(sky, 0.065, Math.max(width * 1.08, (HZ + lift) * 2.75), HZ + lift + 2);
+  if (lab?.clouds !== false) {
+    const cloud = cloudArt(P);
+    if (cloud) {
+      c.globalAlpha = weight * 0.76;
+      c.drawImage(cloud, VW * 0.19 - 151 - travel * 0.105 + Math.sin(T * 0.033) * MO(9, 0), HZ - 101, 282, 105);
+    }
+  }
+  if (lab?.ridges !== false) layer(ridges, 0.16, width * 1.17, 112, 0.74);
+  if (lab?.town !== false) layer(town, 0.32, width * 1.045, 145);
   c.restore();
 }
