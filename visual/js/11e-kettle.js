@@ -1485,23 +1485,127 @@ function createKettle() {
       );
     }
   }
+  // Master-space rectangles (not device pixels). A room's purpose travels with
+  // its illustration. Geometry, door and ladder targets remain boat-local.
+  const sheets =
+    STY.tex && new URLSearchParams(location.search).get('paint') !== '0'
+      ? ['rooms', 'ends', 'deck', 'hold'].map(key => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = 'art/kettle-' + key + '.webp';
+          return img;
+        })
+      : null;
+  const walls = [
+    [1, 10, 181, 605, 389],
+    [0, 652, 172, 580, 400],
+    [0, 22, 696, 584, 410],
+    [1, 636, 181, 607, 389],
+    [0, 21, 172, 585, 400],
+    [1, 10, 750, 606, 398],
+    [0, 647, 696, 586, 410]
+  ];
+  const submerged = {
+    7: [3, 10, 118, 705, 483],
+    8: [3, 734, 118, 705, 483],
+    10: [3, 1455, 118, 705, 483]
+  };
+  const boarded = [1, 636, 750, 607, 398];
+  const deckArt = {
+    roof: [2, 54, 495, 760, 370],
+    ladder: [2, 910, 392, 150, 485],
+    flag: [2, 1188, 525, 500, 236]
+  };
+  let illustrated = false;
+  function stamp([sheet, x, y, w, h], dx, dy, dw, dh) {
+    const img = sheets[sheet],
+      unit = img.naturalWidth / [1254, 1254, 1774, 2171][sheet];
+    // Filter stamps only during a rebuild. Keep the moving scene free of filters.
+    g.save();
+    g.filter = 'saturate(70%) contrast(89%) brightness(105%)';
+    g.drawImage(img, x * unit, y * unit, w * unit, h * unit, dx, dy, dw, dh);
+    g.restore();
+  }
+  function paintedWall(s) {
+    const locked = s.type === 1 && !S.leg.rest.upper;
+    // Fit by width, preserving round portholes. Frame the remaining space
+    // with structural timber. Never stretch the painting to floor height.
+    const panel = locked ? boarded : walls[s.type];
+    const width = 100,
+      h = (width * panel[4]) / panel[3],
+      top = -5 - h;
+    const band = s.f === 1 ? '#f3d6ab' : trim;
+    rect(-47, -86, 94, 86, band, 1, 1.4);
+    rect(-47, -86, 94, 5, trim, 1, 1);
+    for (const x of [-46, 42]) rect(x, -82, 4, top + 84, timber, 0, 0.7);
+    harborEaveShade(g, -46, -81, 92, top + 82, 0.35);
+    rect(-47, -9, 94, 8, band, 0, 1);
+    stamp(panel, -width / 2, top, width, h);
+    // A thin warm wash unifies the trim even without Canvas filter support.
+    rect(-46, top + 2, 92, h - 5, '#ffdfb516', 1);
+    if (model.color || model.accents?.[s.type]) {
+      rect(-47, -85, 94, 4, red, 1, 0.7);
+      rect(-46, -81, 92, 2, accent);
+      for (const x of [-45, 43]) rect(x, -79, 2, 76, trim);
+    }
+    if (s.type === 2) {
+      for (let i = 0; i < 3; i++) {
+        const pair = [S.gd.pots[i], S.gd.pots[i + 3]];
+        if (pair.some(q => q.st === 'dead')) rect(-39 + 16 * i, -63, 16, 43, '#66565699');
+        else if (pair.some(q => q.st === 'crop')) plant(-31 + 16 * i, -19, 0);
+      }
+    } else if (!locked) details(s, false);
+    if (night) {
+      rect(-46, -83, 92, 81, '#17295b55', 1);
+      glow(17, -54, 21, '#ffba4599');
+      if (!locked) glow(-10, -45, 31, '#ffba4644');
+    }
+  }
+  function paintedHull() {
+    // Retain both ends at native size. Each additional bay gets three
+    // complete portholes, with joins between windows.
+    const bays = Math.round((right - left - 336) / 96);
+    const slice = (sx, sw, x, w) => stamp([2, sx, 12, sw, 352], x, -56, w, 70);
+    slice(45, 584, left, 117);
+    for (let i = 0; i < bays; i++) slice(629, 443, left + 117 + i * 96 - 0.25, 96.5);
+    slice(629, 1102, left + 116.75 + bays * 96, 219.25);
+    if (model.color) {
+      stroke(red, 2, left + 3, -27, right - 31, -27);
+      stroke(trim, 4, left + 17, 3, right - 34, 3);
+    }
+    if (night) {
+      rect(left + 9, -25, right - left - 32, 25, '#28265044', 2);
+      for (let x = left + 44; x < right - 42; x += 30) glow(x, -12, 10, '#ffd676aa');
+    }
+  }
   function room(s, exteriorOnly) {
     g.save();
     g.translate(s.x, s.y);
-    facade(s, false);
-    details(s, false);
-    if (s.f >= 0 && [1, 4, 5, 6].includes(s.type) && (s.type !== 1 || S.leg.rest.upper)) {
-      if (s.f === 1 && s.id !== 0 && s.type === 1) {
-        // Curved sailcloth over the upper cabin. Keep the room badge clear.
-        for (let i = 0; i < 9; i++) {
-          const x = -45 + i * 10;
-          const shade =
-            i % 2 ? gradient(-82, -62, '#f6c998', '#fff6d6', '#ecc198') : gradient(-82, -62, red, '#fa8271', red);
-          path([x + 2, -82, x + 11, -82, x + 10, -65, x + 8, -62, x + 3, -62, x, -65], shade, 0.65);
+    const painted = illustrated && s.f >= 0 && !!walls[s.type];
+    if (illustrated && s.f < 0 && submerged[s.type]) {
+      const panel = submerged[s.type],
+        h = (94 * panel[4]) / panel[3];
+      rect(-47, -84, 94, 84, trim, 6, 1);
+      for (const y of [-79, -6]) stroke(accent, 1, -43, y, 43, y);
+      stamp(panel, -47, -42 - h / 2, 94, h);
+      if (night) glow(0, -58, 38, lights[s.type - 7] + '55');
+    } else if (painted) paintedWall(s);
+    else {
+      facade(s, false);
+      details(s, false);
+      if (s.f >= 0 && [1, 4, 5, 6].includes(s.type) && (s.type !== 1 || S.leg.rest.upper)) {
+        if (s.f === 1 && s.id !== 0 && s.type === 1) {
+          // Curved sailcloth over the upper cabin. Keep the room badge clear.
+          for (let i = 0; i < 9; i++) {
+            const x = -45 + i * 10;
+            const shade =
+              i % 2 ? gradient(-82, -62, '#f6c998', '#fff6d6', '#ecc198') : gradient(-82, -62, red, '#fa8271', red);
+            path([x + 2, -82, x + 11, -82, x + 10, -65, x + 8, -62, x + 3, -62, x, -65], shade, 0.65);
+          }
+          rect(-46, -84, 92, 4, red, 1, 1);
         }
-        rect(-46, -84, 92, 4, red, 1, 1);
+        windowBox(g, -17, -6, 52, night);
       }
-      windowBox(g, -17, -6, 52, night);
     }
     if (!exteriorOnly && s.type != null) {
       const c = g,
@@ -1523,7 +1627,15 @@ function createKettle() {
     g.save();
     g.translate(0, -31);
     g.scale(4 / 3, 1);
-    if (top) {
+    if (top && painted && !model.roof && s.id === 0) {
+      g.save();
+      g.scale(0.75, 1);
+      stamp(deckArt.roof, -54, -85, 108, 52);
+      g.restore();
+    } else if (top && painted && s.type === 1 && !model.roof) {
+      rect(-37, -59, 74, 6, red, 1, 1);
+      stroke('#ffb968', 1, -36, -58, 36, -58);
+    } else if (top) {
       const h = s.id === 0 ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
       path([-37, -53, -28, -57, 0, -56 - h, 28, -57, 37, -53], s.type === 2 ? '#94c7b4' : wall, 1.5);
       const roofColor = s.type === 2 ? '#44806e' : s.type === 5 ? '#926688' : s.type === 6 ? trim : red;
@@ -1559,8 +1671,11 @@ function createKettle() {
     g.translate(0, -60);
     rect(mast - 2, -173, 4, 206, timber, 2, 1.5);
     oval(mast, -174, 4, 4, gold, 1);
-    path([mast - 2, -170, mast - 39, -165, mast - 32, -159, mast - 42, -152, mast - 2, -155], red, 1.3);
-    oval(mast - 14, -162, 4, 4, white);
+    if (illustrated) stamp(deckArt.flag, mast - 44, -171, 44, 21);
+    else {
+      path([mast - 2, -170, mast - 39, -165, mast - 32, -159, mast - 42, -152, mast - 2, -155], red, 1.3);
+      oval(mast - 14, -162, 4, 4, white);
+    }
     stroke(outline, 1, mast, -148, right - 7, 25);
     g.restore();
     for (let i = 0; i < 2; i++) {
@@ -1624,37 +1739,40 @@ function createKettle() {
         }
       g.restore();
     }
-    g.beginPath();
-    g.moveTo(left + 2, -27);
-    g.lineTo(right - 40, -27);
-    g.quadraticCurveTo(right - 14, -28, right, -36);
-    g.quadraticCurveTo(right - 8, -8, right - 34, 7);
-    g.lineTo(left + 16, 9);
-    g.quadraticCurveTo(left, 4, left, -10);
-    g.closePath();
-    paint(gradient(-32, 9, '#c6774c', wall, wall, '#eacba2'), 2);
-    g.save();
-    g.clip();
-    rect(left, -19, right - left, 5, red);
-    rect(left, -19, right - left, 1, accent);
-    rect(left, -6, right - left, 16, gradient(-6, 9, trim, '#254961'));
-    rect(left, -7, right - left, 1.4, red);
-    for (let x = left + 14; x < right - 32; x += 19) {
-      stroke('#94584362', 0.65, x, -22, x + 9, -22);
-      stroke('#94584362', 0.65, x + 6, -9, x + 14, -9);
-    }
-    for (let x = left + 15; x < right - 30; x += 24) {
-      oval(x, -14, 5.5, 5.5, accent, 1);
-      oval(x, -14, 3.5, 3.5, night ? '#ffcb76' : trim, 1);
-      oval(x - 1, -15, 1, 1, white);
-    }
-    g.restore();
-    rect(left, -30, right - left - 28, 5, timber, 2, 1.5);
-    rect(left + 1, -30, right - left - 30, 2, accent, 1);
-    for (const x of [left + 8, right - 34]) {
-      oval(x, -21, 9, 9, red, 1.3);
-      oval(x, -21, 4, 4, wall, 1);
-      for (let i = 0; i < 4; i++) oval(x + 6.5 * cos((i * PI) / 2), -21 + 6.5 * sin((i * PI) / 2), 2, 2, white);
+    if (illustrated) paintedHull();
+    else {
+      g.beginPath();
+      g.moveTo(left + 2, -27);
+      g.lineTo(right - 40, -27);
+      g.quadraticCurveTo(right - 14, -28, right, -36);
+      g.quadraticCurveTo(right - 8, -8, right - 34, 7);
+      g.lineTo(left + 16, 9);
+      g.quadraticCurveTo(left, 4, left, -10);
+      g.closePath();
+      paint(gradient(-32, 9, '#c6774c', wall, wall, '#eacba2'), 2);
+      g.save();
+      g.clip();
+      rect(left, -19, right - left, 5, red);
+      rect(left, -19, right - left, 1, accent);
+      rect(left, -6, right - left, 16, gradient(-6, 9, trim, '#254961'));
+      rect(left, -7, right - left, 1.4, red);
+      for (let x = left + 14; x < right - 32; x += 19) {
+        stroke('#94584362', 0.65, x, -22, x + 9, -22);
+        stroke('#94584362', 0.65, x + 6, -9, x + 14, -9);
+      }
+      for (let x = left + 15; x < right - 30; x += 24) {
+        oval(x, -14, 5.5, 5.5, accent, 1);
+        oval(x, -14, 3.5, 3.5, night ? '#ffcb76' : trim, 1);
+        oval(x - 1, -15, 1, 1, white);
+      }
+      g.restore();
+      rect(left, -30, right - left - 28, 5, timber, 2, 1.5);
+      rect(left + 1, -30, right - left - 30, 2, accent, 1);
+      for (const x of [left + 8, right - 34]) {
+        oval(x, -21, 9, 9, red, 1.3);
+        oval(x, -21, 4, 4, wall, 1);
+        for (let i = 0; i < 4; i++) oval(x + 6.5 * cos((i * PI) / 2), -21 + 6.5 * sin((i * PI) / 2), 2, 2, white);
+      }
     }
     for (const s of slots) {
       const saved = accent,
@@ -1725,9 +1843,14 @@ function createKettle() {
       rect(a - 5, y, b - a + 10, 4, trim, 1, 1);
       rect(a - 4, y, b - a + 8, 1.6, gold);
     }
-    for (const x of [-7, 5]) rect(x, -131, 2.5, down ? 230 : 104, timber, 1, 1);
-    for (let y = -124; y < (down ? 98 : -28); y += 8) rect(-7, y, 14, 2.5, accent, 1, 1);
-    plant(left + 14, -30);
+    if (illustrated) {
+      stamp(deckArt.ladder, -10, -131, 20, 105);
+      if (down) stamp(deckArt.ladder, -10, -29, 20, 128);
+    } else {
+      for (const x of [-7, 5]) rect(x, -131, 2.5, down ? 230 : 104, timber, 1, 1);
+      for (let y = -124; y < (down ? 98 : -28); y += 8) rect(-7, y, 14, 2.5, accent, 1, 1);
+    }
+    if (!illustrated) plant(left + 14, -30);
     plant(right - 45, -30, 0);
     if (night) {
       g.globalCompositeOperation = 'source-atop';
@@ -2092,6 +2215,11 @@ function createKettle() {
   }
   let wear = '';
   function updateWear() {
+    const ready = !!sheets && !window.harborStudy?.original && sheets.every(img => img.complete && img.naturalWidth);
+    if (ready !== illustrated) {
+      illustrated = ready;
+      dirty = true;
+    }
     const current =
       JSON.stringify([
         S.placed,
@@ -2247,7 +2375,21 @@ function createKettle() {
     };
   }
   function sea(c, P) {
-    c.scale(seaScale(), seaScale());
+    const scale = seaScale();
+    // Lanterns share the existing post-tint glow pass. Follow the same
+    // local-to-sea projection as the room, including the lab framing.
+    if (illustrated && P.li > 0.12) {
+      const unit = scale * (window.harborStudy?.framing || 1);
+      for (const s of slots) {
+        if (s.f < 0 || s.fade > 0.1) continue;
+        const x = boatPos.x + (s.x + 15) * unit;
+        const y = boatPos.y + (s.y - 54) * unit;
+        glows.push({ x, y, r: 24 * unit, c: [255, 180, 70], a: P.li * 0.48 });
+        if (s.type === 4 || (s.type === 1 && S.leg.rest.upper))
+          glows.push({ x: x - 25 * unit, y: y + 13 * unit, r: 33 * unit, c: [255, 185, 80], a: P.li * 0.35 });
+      }
+    }
+    c.scale(scale, scale);
     paintHome(c, P);
   }
   // Keep helm and shore poses independent from an interrupted ladder or door action.
@@ -2356,6 +2498,7 @@ function createKettle() {
       overview,
       z,
       builds,
+      illustrated,
       feet: { x: p.x, y: p.y, f: p.f },
       moving: !!(goal || action)
     }),

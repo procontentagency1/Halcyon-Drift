@@ -228,3 +228,5 @@ Pages serves the opt-in preview at /Halcyon-Drift/visual/ from visual-overhaul c
 Preview P0 · 14 December 2026. Compare the restored boat at noon in the [Visual Lab](visual/?lab=1) without starting a voyage. Source on visual-overhaul at ad003eac683a9f621d2a7ec83fe9e7db47169a62. Keep preview save prefixes separate.
 
 Preview P1 · 14 December 2026. Inspect the [painted daylight panorama](visual/?lab=1&scenery) and toggle the near plane, mountains, town and sky. Source on visual-overhaul at e6e666cbcb1c12bdbb017c7bd1b193dc4dc86530. Keep preview save prefixes separate.
+
+Preview P2 · 14 December 2026. Explore the [modular Kettle](visual/?lab=1) in three repair states and watch passing gulls, moving clouds and shooting stars at night. Source on visual-overhaul at 4042224e22bd9914dc83f24a398da6258e8ae473. Keep preview save prefixes separate.

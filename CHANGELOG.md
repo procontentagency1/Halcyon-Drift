@@ -10,6 +10,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 `AGENTS.md` (Lessons from past bugs) keeps the general lessons.
 
 ## Unreleased
+- Explore the [modular Kettle](visual/?lab=1) in three repair states and watch passing gulls, moving clouds and shooting stars at night.
 - Inspect the [painted daylight panorama](visual/?lab=1&scenery) and toggle the near plane, mountains, town and sky.
 - Compare the restored boat at noon in the [Visual Lab](visual/?lab=1) without starting a voyage.
 
