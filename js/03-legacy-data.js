@@ -40,7 +40,8 @@ const SEASON_LEN = 21;
 const seasonOf = d => Math.floor((d - 1) / SEASON_LEN) % 4;
 const daysLeft = d => SEASON_LEN - (d - 1) % SEASON_LEN; // counting today
 
-const ONE_KETTLE = new URLSearchParams(location.search).get('kettle') === '1';
+const KETTLE_RELEASED = false;
+const ONE_KETTLE = KETTLE_RELEASED || new URLSearchParams(location.search).get('kettle') === '1';
 const RAFT_X = ONE_KETTLE ? 768 : 628, RAFT_W = 190;
 const REST = [
   { id: 'upper', name: 'Open up the galley', text: 'Pry the boards off the upper floor so you can cook again.', cost: 150, mat: { driftwood: 6 } },

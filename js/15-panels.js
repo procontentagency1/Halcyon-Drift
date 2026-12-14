@@ -850,7 +850,7 @@ function openSaveTransfer(exporting, pastedCode = '') {
   );
   const field = $('#save-code'),
     status = $('#save-code-status');
-  field.value = exporting ? exportSaveCode() : pastedCode;
+  field.value = exporting ? pastedCode || exportSaveCode() : pastedCode;
   pnl.querySelector('.sheet').scrollTop = 0;
   pB.oninput = () => (status.textContent = '');
   pB.onclick = async e => {
@@ -900,6 +900,7 @@ function confirmSaveImport(data, code) {
 /* ================= the helm ================= */
 // The helm (top-right brass wheel) holds the Logbook, the Map and Settings, and four quick switches.
 function savedAgo() {
+  if (saveProblem) return saveProblem;
   if (!savedAt) return 'not saved yet';
   const s = (performance.now() - savedAt) / 1000;
   return s < 90 ? 'saved a moment ago' : s < 3600 ? `saved ${Math.round(s / 60)} minutes ago` : 'saved a while ago';
@@ -997,6 +998,10 @@ function switchVoyage(n) {
 function restartHere() {
   try {
     localStorage.removeItem(KEY);
+    originalVoyage = null;
+    unreadableVoyage = false;
+    saveProblem = '';
+    if (ONE_KETTLE) localStorage.removeItem(backupKey(VOY));
   } catch (er) {}
   S = newState();
   genPickups();
@@ -1048,7 +1053,7 @@ function openSettings() {
       `<h3>Comfort</h3><div class="sws">${sw('calm', 'Reduce motion', CALM)}${sw('relaxed', 'Relaxed fishing', RELAXED)}</div>` +
       `<p class="note">Reduce motion calms the boat's rocking, the ripples and the little animations. Relaxed fishing gives every fish but the legends a longer bite and a line that never snaps.</p>` +
       `<div class="seg" role="group" aria-label="Text size"><span>Text size</span>${sizes}</div>` +
-      `<h3>More</h3><div class="acts" style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
+      `<h3>More</h3>${ONE_KETTLE && previousVoyage() ? '<p>Keep a copy of this voyage from before One Kettle. Import it in an empty voyage to recover it.</p><button class="btn alt big" data-original>Export original save</button>' : ''}<div class="acts"  style="justify-content:flex-start"><button class="btn alt big" data-act="export">Export save</button><button class="btn alt big" data-act="import">Import save</button><button class="btn alt big" data-act="full">Full screen</button><button class="btn alt big" data-act="tips">Show tips again</button><button class="btn alt big" data-act="help">How to play</button>${PLAYTEST ? '<button class="btn alt big" data-act="debug">Playtest tools</button>' : ''}</div>` +
       `<p class="note">Halcyon Drift alpha 0.7.3 · a personal side project. Your voyages are saved in this browser.</p>`
   );
   if (empty) S.tips.voyages = 1;
@@ -1057,6 +1062,7 @@ function openSettings() {
     if (r) AU.setVol(r.dataset.vol, r.value / 100);
   };
   pB.onclick = e => {
+    if (e.target.closest('[data-original]')) return openSaveTransfer(true, originalCode());
     const v = e.target.closest('[data-voy]');
     if (v) {
       const n = +v.dataset.n,
@@ -1072,6 +1078,7 @@ function openSettings() {
       if (n === VOY) return restartHere();
       try {
         localStorage.removeItem(voyKey(n));
+        if (ONE_KETTLE) localStorage.removeItem(backupKey(n));
       } catch (er) {}
       return keepScroll(openSettings);
     }

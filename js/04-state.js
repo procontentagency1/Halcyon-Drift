@@ -6,13 +6,13 @@
 /* ================= state ================= */
 /* Voyages (save slots): Voyage 1 keeps the key every older save used; Voyages 2 and 3 add ':2' and ':3'.
    The active voyage is remembered on the device. KEY always names the active voyage's save. */
-const midway = ONE_KETTLE && new URLSearchParams(location.search).get('midway') === '1';
-const previewPrefix = midway ? 'midway:' : ONE_KETTLE ? 'one-kettle:' : '';
+const midway = !KETTLE_RELEASED && ONE_KETTLE && new URLSearchParams(location.search).get('midway') === '1';
+const previewPrefix = midway ? 'midway:' : ONE_KETTLE && !KETTLE_RELEASED ? 'one-kettle:' : '';
 const VOYAGES = 3,
   VOY_KEY = previewPrefix + 'halcyon-drift-voyage';
 const voyKey = n => previewPrefix + (n > 1 ? `halcyon-drift-alpha-1:${n}` : 'halcyon-drift-alpha-1');
 // Seed a separate copy once. Deleting a preview voyage must not resurrect it on reload.
-if (ONE_KETTLE && !midway) {
+if (previewPrefix && !midway) {
   try {
     if (!localStorage.getItem(VOY_KEY + ':seeded')) {
       for (const key of [VOY_KEY, ...Array.from({ length: VOYAGES }, (_, i) => voyKey(i + 1))]) {
@@ -235,19 +235,63 @@ function newState() {
 let S = newState();
 let importingSave = false,
   stateReady = false;
+// Preserve the exact pre-conversion bytes until both storage writes succeed.
+let unreadableVoyage = false,
+  originalVoyage = null,
+  saveProblem = '';
+const backupKey = n => voyKey(n) + ':before-kettle';
+function previousVoyage() {
+  try {
+    return originalVoyage ?? localStorage.getItem(backupKey(VOY));
+  } catch {
+    return originalVoyage;
+  }
+}
+function protectOriginal() {
+  if (originalVoyage === null) return;
+  if (localStorage.getItem(KEY) !== originalVoyage) throw Error('Voyage changed in another tab.');
+  const backup = backupKey(VOY);
+  if (localStorage.getItem(backup) !== originalVoyage) localStorage.setItem(backup, originalVoyage);
+}
 function save() {
   // Visibility can change both before startup finishes and during a reload for import.
-  if (!stateReady || importingSave) return;
+  if (!stateReady || importingSave || unreadableVoyage) return;
   try {
+    if (originalVoyage !== null) {
+      if (!validImportedSave(S)) throw Error('Invalid conversion');
+      protectOriginal();
+    }
     localStorage.setItem(KEY, JSON.stringify(S));
+    originalVoyage = null;
+    saveProblem = '';
     savedAt = performance.now();
-  } catch (e) {}
+  } catch (e) {
+    if (!saveProblem) toast('Could not save. Open Settings to export your voyage.');
+    saveProblem = 'Not saved · Export in Settings';
+  }
 }
 function load(d) {
   let stored = null;
   try {
-    stored = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const raw = localStorage.getItem(KEY);
+    if (ONE_KETTLE && raw !== null) {
+      originalVoyage = raw;
+      unreadableVoyage = true;
+      stored = JSON.parse(raw);
+      if (
+        stored?.v !== 1 ||
+        (stored.leg && (!stored.gd || !Array.isArray(stored.gd.pots) || !Array.isArray(stored.gd.raft)))
+      )
+        throw Error('Unreadable voyage');
+      if (stored.kettle) originalVoyage = null;
+      unreadableVoyage = false;
+    } else stored = JSON.parse(raw || 'null');
   } catch (e) {}
+  if (unreadableVoyage) {
+    stateReady = true;
+    saveProblem = 'Unreadable save · Original kept';
+    return;
+  }
   // Artifact hosts can keep offering a snapshot from before the import on later reloads.
   // A snapshot from the imported voyage itself can still carry newer live progress.
   const imported = stored?.v === 1 && stored.pendingImport === true;
@@ -331,13 +375,29 @@ function load(d) {
     Object.assign(S.items, { driftwood: 24, scrap: 8 });
   }
   stateReady = true;
-  if (imported) save();
+  if (imported || originalVoyage !== null) save();
 }
 
 const SAVE_CODE_PREFIX = 'HD1:';
 function exportSaveCode() {
+  return encodeVoyage(JSON.stringify(S));
+}
+function originalCode() {
+  const raw = previousVoyage();
+  try {
+    const data = JSON.parse(raw);
+    if (data?.pendingImport) {
+      delete data.pendingImport;
+      return encodeVoyage(JSON.stringify(data));
+    }
+  } catch {
+    /* Keep the exact bytes available for manual recovery. */
+  }
+  return encodeVoyage(raw);
+}
+function encodeVoyage(raw) {
   // Encode the UTF-8 bytes so text in the save also survives copy and paste.
-  const bytes = new TextEncoder().encode(JSON.stringify(S));
+  const bytes = new TextEncoder().encode(raw);
   return SAVE_CODE_PREFIX + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
 }
 
@@ -506,6 +566,7 @@ function importSave(data) {
     const importId = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
       byte.toString(16).padStart(2, '0')
     ).join('');
+    protectOriginal();
     localStorage.setItem(KEY, JSON.stringify({ ...data, importId, pendingImport: true }));
   } catch (e) {
     return false;

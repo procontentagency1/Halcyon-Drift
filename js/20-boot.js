@@ -41,7 +41,14 @@ function start(data) {
     v.id = 'vign';
     g.after(v);
   }
-  if (!S.intro) intro();
+  if (unreadableVoyage) {
+    panel(
+      'Original save kept',
+      '<p>This voyage could not be opened. Saving is paused. Copy the original for recovery or select another voyage in Settings.</p><button class="btn big" data-recover>Export original data</button><button class="btn alt big" data-settings>Settings</button>'
+    );
+    pB.querySelector('[data-recover]').onclick = () => openSaveTransfer(true, originalCode());
+    pB.querySelector('[data-settings]').onclick = () => openSettings();
+  } else if (!S.intro) intro();
   else if (S.news && S.news.gift) {
     S.news = null;
     setTimeout(

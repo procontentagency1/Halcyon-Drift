@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+**One Kettle · recovery.** Settings can export the original voyage after conversion. Storage failures keep the original intact. Unreadable saves pause autosaving.
+
 **One Kettle · growing the boat.** Choose the bow or stern first at
 Tobi's Slipway. Preview the new room in daylight or at night. Swap rooms on the
 same floor, add a porch or a bedroom, fit a Pet Corner, and finish the hold with
