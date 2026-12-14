@@ -8,7 +8,9 @@ function loadTables(one=false) {
   const context = vm.createContext({ window: {}, location: { search: one?'?kettle=1':'' }, URLSearchParams });
   for (const file of ['01-utils', '02-data', '03-legacy-data', '03e-year-one']) {
     const filename = path.join(__dirname, '..', '..', 'js', file + '.js');
-    vm.runInContext(fs.readFileSync(filename, 'utf8'), context, { filename });
+    const source = fs.readFileSync(filename, 'utf8');
+    // Compare the original repair prices with the shipped One Kettle economy.
+    vm.runInContext(one ? source : source.replace('const KETTLE_RELEASED = true;', 'const KETTLE_RELEASED = false;'), context, { filename });
   }
   return vm.runInContext('({ CROPS, ITEMS, FM, FURN, REST, BEACON1, YEAR_SOURCES, RECIPES_COOK, RECIPES_CRAFT, FLOAT_RECIPE, COMPOST_RECIPE, FUEL_DIST, FUEL_PRICE, FREE_FUEL_DAYS, yearDishes, cropInSeason, seasonOf, daysLeft, rng, GIFTABLE, NPCS })', context);
 }
