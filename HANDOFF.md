@@ -20,6 +20,14 @@ The game used to be published as a Claude artifact too. Since 8 December 2026 th
 (frozen at 0.5.1, not updated any more); GitHub is the only home. The artifact never got save export,
 so the owner's progress there stays there; the owner starts fresh on Pages (decided 8 December 2026).
 
+## Visual work · read first
+
+Use [the cross-agent workflow](docs/visual-continuity.md). Push tested
+checkpoints only to `visual-overhaul`. Preserve `main`. Ardy has already
+approved the staged visual roadmap. Resume an explicitly requested stage
+without repeating the general planning interview below. Keep the R5 review
+and R9 acceptance gates. Check [current work](#what-comes-next) before coding.
+
 ## Starting a new conversation
 
 1. **Start each version in a new conversation** (`AGENTS.md`, Working efficiently). Read `AGENTS.md` and this file. Read the rest (`CHANGELOG.md`, `docs/DESIGN.md`, code) only as the
@@ -79,8 +87,8 @@ A prompt to build the next version:
     a burden; pacing quick at first and slower in the middle.
   - Simple to use but not too simple: controls should never block each other.
   - This is a personal side project, not for sale.
-- **Git and releases:** Ardy gave standing approval on 13 December 2026 to push each tested
-  update directly to `main` without a separate confirmation. Verify Pages after pushing. A push to
+- **Git and releases.** The 13 December 2026 general release approval
+  excludes this visual branch. Only push visual work to `visual-overhaul`. Verify Pages after pushing. A push to
   `main` goes live on GitHub Pages at once, so `main` only gets finished, tested work (see `AGENTS.md`,
   Versions, branches and releasing).
 
@@ -100,6 +108,14 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 `js/03c-surprises-data.js`; 0.6 routines and scenes in `js/03b-life-data.js`).
 
 ## What comes next
+
+**15 December 2026 · Continuity checkpoint.** Last rendering change
+`39b7a30` (R1). R2 is next. Start with the roof, foliage, smoke and joints
+in `lab/wren/cabin.js`. Keep E in `lab/wren/study.js` as the window control.
+Use the [reference hierarchy](docs/design/art-direction.md#visual-reference-hierarchy)
+and [technical art guide](docs/design/technical-art.md). The earlier milestones
+below explain how we got here. Neither a new editor nor a new reference
+generation is required. Ardy prefers the agent to edit and show PNGs.
 
 **14 December 2026 · P2.3R0 documentation updated on visual-overhaul.**
 Ardy selected the 1674×940 cel-shaded harbor. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)
@@ -136,7 +152,10 @@ and in-game integration remain open.
 
 **New conversation starter**
 
-> Bismillah. Continue the Wren cabin on visual-overhaul in Indonesian.
+> Bismillah. Resume Halcyon Drift from the latest visual-overhaul on
+> https://github.com/procontentagency1/Halcyon-Drift. Speak Indonesian.
+> Read docs/visual-continuity.md and start the next agreed checkpoint.
+> Test and push completed checkpoints to visual-overhaul only.
 > Read AGENTS.md, HANDOFF.md and the current roadmap. Use the cel-shaded
 > harbor for composition and the close-up for warm colors and shapes.
 > Prioritize the actual art and matched screenshots. No editor prerequisite.

@@ -11,6 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Document how to resume the Wren visual study across tools and reproduce the R1 controls.
 - Show the full Wren proportion study in the lab and provide script-free first frames in offline bundles.
 - Add direct Wren component editing and portable layout files to the standalone lab.
 - Add a draggable Wren comparison and portable material settings to the lab.

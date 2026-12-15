@@ -592,3 +592,23 @@ camera is a lab experiment. Production framing remains unchanged pending compari
 and [architecture sheet](architecture-kit.md) before shared material changes.
 Keep Canvas 2D and existing interactions. Vex remains an offline candidate.
 Choose by evidence at play size and review Wren’s cabin with Ardy before reuse.
+
+## 15 December 2026 · Visual continuity
+
+- Ardy confirmed the [four reference tiers](art-direction.md#visual-reference-hierarchy).
+  Repeated reinterpretation loses the original line and color relationships.
+  Return to the harbor for each new study. ImageGen is optional for concepts.
+- Keep JavaScript and Canvas 2D as the working foundation. [R0.5](wren-results.md)
+  showed editable native parts and limited phone-scale benefit from extra ink
+  and masks. D remains a candidate for selected details. No engine change
+  or final method was approved. Whole furnished plates prevent swaps and
+  independent lighting, so build static caches from editable inputs.
+- Keep Wren as the single pilot until R9. The [R1 fit study](architecture-kit.md#r1-elevation--15-december-2026)
+  found insufficient clearance at 96 and shifted anchors at 160. Both sizes
+  remain diagnostic. Validate the real walker, ladder and camera before
+  choosing production dimensions.
+- Ardy delegates visual editing to the agent. Freeze editor expansion and
+  provide PNGs with optional interactive files. A mobile preview failed to
+  populate controls. Script-disabled Chromium reproduced that appearance.
+  Keep source, decisions and reproduction commands in Git. Keep screenshots,
+  session attachments and local dependencies outside it.

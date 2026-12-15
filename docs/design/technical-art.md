@@ -1,0 +1,64 @@
+# Technical art guide for Wren
+
+Use [art direction](art-direction.md#p23-reference-guide) for appearance,
+[architecture](architecture-kit.md) for dimensions and [visual QA](visual-qa.md)
+for acceptance. The first reproducible full elevation is commit `39b7a30`.
+The playable rooms at that checkpoint still match `7616058`.
+
+## Where to work
+
+| Task | Entry point | Keep intact |
+|---|---|---|
+| Elevation | [cabin.html](../../lab/wren/cabin.html) and [cabin.js](../../lab/wren/cabin.js) | `draw` composes the shell, E insert, foreground and backdrop. `guide` overlays proportions. |
+| Window | [study.js](../../lab/wren/study.js) | `paint` builds editable components. `compose` caches the two window scales. A is the native control, E the refined starting point. |
+| Comparison | [review.html](../../lab/wren/review.html) | Left control, right live E, helm thumbnail. Preserve identical defaults and W1 import. |
+| Optional layout | [editor.html](../../lab/wren/editor.html) | Fixed depth order, Wren.json, independent lamp anchor. Editor expansion is frozen. |
+| Playable geometry | [11e-kettle.js](../../js/11e-kettle.js) | Inspect `geometry`, `cabinWindow`, `track` and `project` before integration. Keep the lab isolated. |
+
+## R2 starting procedure
+
+1. Compare clean R1 at portrait, landscape and desktop. Inspect the roof
+   silhouette and spacing first. Record what survives reduction. The lab
+   scales a whole composition for inspection. Check true helm sizes
+   independently using the [recorded zoom samples](wren-results.md).
+2. In `shingles`, keep the ridge and projected pitch fixed. Vary individual
+   cap lips and overlap in local coordinates. Use quadratic or cubic
+   Béziers between shared endpoints. For tapered ink, close the return
+   curve at the tip and fill the narrow shape. Give shade-side joins more
+   weight and use a lighter edge where the top catches sunlight.
+3. In `vine`, group leaves along stems, vary overlap and keep clear space
+   around the round light and door. R1 shares a random sequence between
+   several parts. Give a revised generator its own stable seed so adding a
+   leaf cannot change unrelated masonry. Repeat a capture after toggling
+   settings back to catch accidental variation.
+4. The smoke is drawn inside `draw` behind the chimney. Test joined,
+   asymmetric silhouettes and negative space instead of regular circles.
+   Keep the plume separate from the roof. In play, respect wind and Reduce
+   Motion. R1 has no live voyage animation.
+5. At the sill, check the insert clipping path and hanging spray at both
+   scales. Use small contact shadows where objects meet and a broader
+   cast shape following the upper-left light. Inspect dusk and night
+   for visible rectangular tint edges. Show the improvement next to R1.
+
+## Contracts for later stages
+
+- Keep the 640×400 bay and 460×265 inner glass in drawing coordinates.
+  The R1 elevation places the bay at (114, 389) before the view transform.
+  The 96 and 160 overlays are dimension checks. Measure the real player
+  and ladder at the threshold before changing any anchor or camera.
+- Use [materials](material-library.md) for local grain, bevels, chips
+  and cloth folds. Favor a few broad planes at phone size. Drop tiny
+  seams and glints that obscure bedding. Reserve hero detail for close zoom.
+- Follow [lighting](lighting-system.md). Paint room and furnishings,
+  grade the room, add the anchored lamp and spill, then transparent glass,
+  mullions and exterior foliage. Turn off the bulb and pool together.
+  Share furnishing data with the future [cutaway](interior-kit.md).
+- Key each cached surface on its actual inputs. A furniture change should
+  leave the shell intact. A lamp toggle should reuse static layers.
+  Translation can reuse the composite. Include dimensions and resolution
+  in cache decisions. Profile first build, warm stamps and frame intervals
+  separately. Count RGBA bytes as backing width × height × 4 per surface.
+  Do not extrapolate JS heap to GPU memory.
+- In play retain moving sky, smoke, birds, wind, meteors and water.
+  Reflect the lit near scene before speech and HUD. Preserve original room
+  functions, saves, navigation and mobile controls. No new runtime dependency.

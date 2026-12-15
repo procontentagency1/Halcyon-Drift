@@ -89,3 +89,36 @@ The first [window study](architecture-kit.md) takes its cue from the broad
 rectangular opening under the left gable, with a tied ivory curtain at left,
 a warm hanging lamp over a pink bed to the right and flowers below the sill.
 Preserve a glimpse of the room behind the glass even in daylight.
+
+## Visual reference hierarchy
+
+Ardy approved the following priorities for Lumora. They apply to ship,
+shore, underwater spaces, people, creatures and environment. Resolve conflicts
+upward. Only a new explicit owner decision replaces the primary reference.
+
+| Tier | Authority | Use |
+|---|---|---|
+| 1 | [Final cel-shaded daytime harbor](#p23-reference-guide) | Sets silhouette, composition, architectural scale, line rhythm, warm natural colors, soft cel planes and horizontal water reflections. |
+| 2 | Derived concept studies | Explore details missing from the harbor. Compare each directly to Tier 1 before reuse. |
+| 3 | Owner-approved in-game components | Reuse proven geometry, palettes, light response and attachment points within their accepted scope. |
+| 4 | Experiments | Compare techniques, alternates and rejected approaches. A successful build confers no art approval. |
+
+The owner's portrait close-up clarifies honey oak, cream plaster, faded
+teal, brick, round gable light, dusty rose bedding and flower placement.
+Treat it as supplemental color and shape evidence. Ignore phone chrome,
+compression and blur. The former painterly study informs warmth only.
+R1 and the E window are working controls pending acceptance.
+
+When Tier 1 lacks detail, ImageGen may help explore a character turnaround,
+an underwater porthole, machinery or a textile. Start from the original
+harbor each time. Record which features come from it, which are inventions
+and which remain open. Judge the concept at playing scale before drawing
+independent parts. Follow the [asset pipeline](asset-pipeline.md) for
+origin and rights. Never promote a generated proposal by repetition.
+
+For underwater designs, carry the same contour weights and warm local
+lights into cool ambient water. Keep fish, caustics and bubbles separate
+from glazing. For people, validate head, limb and costume silhouettes at
+door scale, then articulate joints and clothing independently. The harbor
+does not settle facial detail. These are future design constraints only.
+Preserve Lumora's moon and phases even when the daytime example omits them.

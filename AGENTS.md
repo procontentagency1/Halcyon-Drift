@@ -22,6 +22,15 @@ reaches it through `CLAUDE.md`). Read only what the task needs; tokens and the o
 
 Then follow "Starting a new conversation" in `HANDOFF.md`.
 
+### Visual overhaul branch exception
+
+For Halcyon Drift visual work on `visual-overhaul`, follow the
+[continuation guide](docs/visual-continuity.md) after HANDOFF. The owner
+authorized tested checkpoints on this branch only. This overrides the
+general release instructions below. Keep `main` untouched. Publication of
+the isolated preview belongs to P2.3F. A request to continue an agreed
+checkpoint is sufficient to start it within the agreed scope.
+
 ## Which file owns what
 
 Each kind of information has one home. Other files may summarize it, but if they disagree, the owner
@@ -501,7 +510,7 @@ under Releases on GitHub.
 **Branches.** `main` is what players get: GitHub Pages serves it at
 https://procontentagency1.github.io/Halcyon-Drift/ about a minute after each push. Work in progress
 goes on its own branch (for example `work/0.5.2-weather`); on 13 December 2026 Ardy gave standing
-approval to push completed, tested updates directly to `main` without asking again. Verify Pages
+approval for routine releases. This excludes work on `visual-overhaul`. Verify Pages
 after pushing. Keep previews opt-in until the owner approves the version release.
 
 **Commits.** English, short imperative subject ("Add morning fog"), one topic per commit, with its
@@ -528,7 +537,7 @@ For P2.3 use the [asset workflow](docs/design/asset-pipeline.md) and
 [review checklist](docs/design/visual-qa.md). Capture before editing.
 Keep experimental tools outside the site. Record source revisions and licenses.
 Follow the [P2.3R roadmap](docs/visual-overhaul.md#p23-coastal-architecture).
-Use the 1674×940 cel-shaded harbor as primary. Start with a code-only Wren
-sample. Keep furniture, glazing, lamps and moving parts independently editable
+Use the 1674×940 cel-shaded harbor as primary. Continue from the current Wren
+checkpoint in HANDOFF. Keep furniture, glazing, lamps and moving parts independently editable
 even when cached together. No baked interactive rooms. Review the window at
 R5 and stop at R9 for Ardy’s acceptance before C. Keep publication at F.
