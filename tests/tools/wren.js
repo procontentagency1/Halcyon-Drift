@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
-const out = 'tests/out/wren/';
+const out = 'tests/out/wren75/';
 fs.mkdirSync(out, { recursive: true });
 async function profile(mode) {
   state.time = 0;
@@ -96,7 +96,7 @@ async function profile(mode) {
       results = [];
     if (process.argv.includes('--bench')) {
       // Isolate decoded assets and collect the live JS heap after a forced GC.
-      for (const mode of 'ABCDDCBA') {
+      for (const mode of 'ABCDEEDCBA') {
         const p = await b.newPage({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true });
         await p.route('http://localhost/**', r =>
           r.fulfill({ path: 'lab/wren/' + r.request().url().split('/').pop() })
@@ -146,8 +146,8 @@ async function profile(mode) {
       p.on('pageerror', e => errors.push(e.message));
       await p.route('http://localhost/**', r => r.fulfill({ path: 'lab/wren/' + r.request().url().split('/').pop() }));
       await p.goto('http://localhost/index.html');
-      for (const mode of 'ABCD') {
-        await p.selectOption('#trial', { index: 'ABCD'.indexOf(mode) });
+      for (const mode of 'ABCDE') {
+        await p.selectOption('#trial', { index: 'ABCDE'.indexOf(mode) });
         await p.waitForFunction(m => state.mode === m, mode);
         for (const time of [0, 1, 2]) {
           await p.evaluate(time => {
@@ -180,7 +180,7 @@ async function profile(mode) {
         }
       }
       if (width === 844)
-        for (const mode of 'ABCDDCBA') {
+        for (const mode of 'ABCDEEDCBA') {
           const metrics = await p.evaluate(profile, mode);
           results.push(metrics);
           console.log(metrics);

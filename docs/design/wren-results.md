@@ -1,5 +1,7 @@
 # Wren window · R0.5 evidence · 15 December 2026
 
+See [R0.75](wren-refinement.md) for the later lab default, output folder and cache changes.
+
 **Review stop.** Retain A as the control. D is worth comparing on textiles
 at close zoom. No production selection, R1 work or player changes.
 

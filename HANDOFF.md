@@ -114,6 +114,8 @@ lighting and limited customization. Preserve these trials separately as evidence
 Do not publish them or assume they exist in a fresh checkout. The latest
 committed game baseline is 7616058. Production remains 0.7.4 on main.
 
+**15 December 2026 · R0.75 visual refinement.** Review the [A/E study](docs/design/wren-refinement.md) with Ardy. E is the new lab default. The close-up guides color and shape only. Retain crisp linework. No method selected. Wait for approval before R1.
+
 **15 December 2026 · R0 and R0.5 completed on visual-overhaul.** Read the
 [inventory](docs/design/raster-audit.md) and [Wren evidence](docs/design/wren-results.md).
 Stop for Ardy’s comparison before selecting a production approach or starting R1.
