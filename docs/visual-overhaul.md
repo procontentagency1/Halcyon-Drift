@@ -123,6 +123,7 @@ controls, saves, room functions and environment intact.
 | R0 | Recovery and audit | [Audit and captures complete](design/raster-audit.md). Local B unavailable. |
 | R0.5 | [Feasibility study](design/visual-feasibility.md) | [Four trials complete](design/wren-results.md). Await owner review before R1. |
 | R0.75 | [Refined Wren bay](design/wren-refinement.md) | Compare A and E with Ardy before R1. |
+| R0.8 | [Wren layout editor](design/wren-editor.md) | Test composition in isolation before approving R1. |
 | R1 | [Proportions](design/architecture-kit.md) | Overlay measured proportions, player and ladder at both phone orientations. Separate visual bounds from collision and tap anchors. |
 | R2 | Drawing primitives | Demonstrate tapered contours, bevels, folds and stable seeded variation at two zoom levels. |
 | R3 | [Materials](design/material-library.md) | Apply the same timber to frame, sill and door, then change its finish independently. |

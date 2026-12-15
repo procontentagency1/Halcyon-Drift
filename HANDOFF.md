@@ -114,6 +114,8 @@ lighting and limited customization. Preserve these trials separately as evidence
 Do not publish them or assume they exist in a fresh checkout. The latest
 committed game baseline is 7616058. Production remains 0.7.4 on main.
 
+**R0.8 · Wren layout editor.** [Open the editor](lab/wren/editor.html) and read [the workflow](docs/design/wren-editor.md). Accept a Wren.json design for review. No game changes or R1 approval.
+
 **Wren review tool ready.** Use [Compare and tune E](lab/wren/review.html) to review colors, linework and lamp spill. Ask for the W1 settings code if Ardy has a preferred variant. Stay in the lab until R1 approval.
 
 **15 December 2026 · R0.75 visual refinement.** Review the [A/E study](docs/design/wren-refinement.md) with Ardy. E is the new lab default. The close-up guides color and shape only. Retain crisp linework. No method selected. Wait for approval before R1.

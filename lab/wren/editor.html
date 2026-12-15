@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Studio Wren • Halcyon Drift</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f3e8;
+      color: #233f41;
+      font: 15px/1.4 system-ui;
+      margin: 0;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 22px;
+    }
+    header,
+    nav,
+    .row,
+    label,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    h1 {
+      font: normal 32px Georgia;
+      margin: 2px 0;
+    }
+    h2,
+    small {
+      font: bold 11px system-ui;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #486f69;
+    }
+    article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 24px;
+      margin-top: 16px;
+      align-items: start;
+    }
+    button,
+    select,
+    input,
+    summary {
+      font: inherit;
+      accent-color: #276a64;
+    }
+    button,
+    select,
+    summary {
+      background: #fffdf6;
+      color: inherit;
+      border: 1px solid #cbc9b7;
+      padding: 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'],
+    #save {
+      background: #225955;
+      color: white;
+      border-color: #225955;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    button:enabled:hover {
+      border-color: #388980;
+    }
+    figure {
+      margin: 0;
+      position: sticky;
+      top: 0;
+      background: #f7f3e8;
+      z-index: 1;
+      padding: 5px 0;
+    }
+    #stage {
+      position: relative;
+      touch-action: none;
+      cursor: grab;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #223f43;
+    }
+    #stage canvas {
+      width: 100%;
+      display: block;
+    }
+    #stage:active {
+      cursor: grabbing;
+    }
+    #outline {
+      position: absolute;
+      border: 2px solid white;
+      outline: 1px solid #175c58;
+      box-shadow: 0 0 0 1px #175c58 inset;
+      pointer-events: none;
+    }
+    #handle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #215653;
+      border: 3px solid white;
+      border-radius: 50%;
+      bottom: -12px;
+      right: -12px;
+      pointer-events: auto;
+      cursor: nwse-resize;
+    }
+    #handle:after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-right: 2px solid white;
+      border-bottom: 2px solid white;
+    }
+    p {
+      font-size: 13px;
+      color: #526965;
+      margin: 10px 0;
+    }
+    footer {
+      padding: 8px 14px;
+      background: #1e4144;
+      color: white;
+      margin-top: 10px;
+      border-radius: 10px;
+      min-height: 62px;
+    }
+    footer small {
+      color: #ede6cf;
+    }
+    footer select {
+      color: #1e4144;
+    }
+    aside {
+      background: #efe9d9;
+      padding: 16px;
+      border-radius: 14px;
+    }
+    h2 {
+      margin: 0 0 12px;
+    }
+    label {
+      margin: 13px 0;
+    }
+    output {
+      font: 14px monospace;
+      min-width: 48px;
+      text-align: right;
+    }
+    input[type='range'] {
+      width: 52%;
+    }
+    .row > * {
+      flex: 1;
+      min-width: 0;
+    }
+    #layers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    hr {
+      margin: 16px 0;
+      border: none;
+      border-top: 1px solid #d4cbb7;
+    }
+    summary {
+      margin-top: 12px;
+    }
+    textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 6px;
+    }
+    @media (max-width: 760px) {
+      main {
+        padding: 10px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      article {
+        display: block;
+        margin-top: 5px;
+      }
+      button,
+      select {
+        padding: 9px 7px;
+        font-size: 14px;
+      }
+      #layers {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      aside {
+        padding: 12px;
+      }
+      footer {
+        min-height: 50px;
+      }
+      figure p {
+        margin: 5px 0;
+      }
+    }
+    @media (max-height: 540px) {
+      figure {
+        position: static;
+      }
+      main {
+        padding: 8px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Halcyon Drift</small>
+        <h1>Studio Wren</h1>
+      </div>
+      <nav><button id="undo">Urung</button><button id="redo">Ulangi</button></nav>
+    </header>
+    <article>
+      <figure>
+        <div id="stage" tabindex="0" aria-label="Jendela Wren, gunakan tombol panah untuk menggeser objek">
+          <canvas id="scene" width="1280" height="800"></canvas>
+          <div id="outline"><div id="handle"></div></div>
+        </div>
+        <p>Geser objek untuk memindahkan. Tarik titik sudut untuk mengubah ukuran.</p>
+        <div class="row" id="times"><button>Siang</button><button>Sore</button><button>Malam</button></div>
+        <footer>
+          <small>Skala kemudi</small><canvas id="helm"></canvas
+          ><select id="zoom" aria-label="Ukuran layar">
+            <option value=".585">Tegak</option>
+            <option value=".7306667">Mendatar</option>
+            <option value="1.1066667">Desktop</option>
+          </select>
+        </footer>
+      </figure>
+      <aside>
+        <h2>Lapisan objek</h2>
+        <div id="layers"></div>
+        <div id="sliders"></div>
+        <div class="row"><button id="visible"></button><button id="restore">Posisi awal</button></div>
+        <hr />
+        <div class="row"><button id="bulb"></button><button id="swap"></button></div>
+        <hr />
+        <h2>Desain lokal</h2>
+        <div class="row">
+          <button id="save">Simpan</button><button id="load">Buka</button
+          ><input hidden type="file" id="file" accept=".json" />
+        </div>
+        <details>
+          <summary>Gunakan kode warna W1</summary>
+          <textarea rows="3" id="code" aria-label="Kode W1"></textarea
+          ><button id="apply">Terapkan warna dan cahaya</button>
+        </details>
+        <p id="message" role="status">Simpan desain sebagai berkas JSON sebelum menutup halaman.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="study.js"></script>
+  <script src="editor.js"></script>
+</html>
