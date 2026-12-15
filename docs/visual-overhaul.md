@@ -128,6 +128,24 @@ The R1 elevation is a free architectural sketch using the actual E window,
 not an accepted R6 facade. Carry this sketch through R2–R4 to judge
 contours, materials and lighting together. Preserve R5 and R9 reviews.
 
+### Delivery phases
+
+Use [the foundation plan](design/visual-foundation.md) for the four
+maturity levels, style ownership, future foliage and rollback. These
+phases group the existing milestones. Always use the original checkpoint
+IDs for commits and handoffs. In particular, P2.3D and P2.3E still mean
+exterior and composition. Historical A0–B remain comparison evidence.
+
+| Phase | Checkpoints | Outcome |
+|---|---|---|
+| A · Rendering foundation | R2 → R3 → R4 | One tested commit per stage, using the same Wren elevation. Establish the shared controls and visual identity. |
+| B · First complete cabin | R5 → R9 | Verify the window, facade, playable room and integration. Review the cabin in ship context before locking dimensions. R9 requires owner acceptance. |
+| C · Complete Kettle | P2.3C → P2.3F after R9 | Expand to the remaining rooms, deck, hull, ladder, machinery, greenhouse, submerged spaces and props. Check composition and isolated preview. |
+| D · World foundation | P3–P10 | Apply accepted principles to harbor, water, vegetation, people, creatures, islands and underwater settings within the existing feature scope. Keep P11 for the HUD. |
+| E · Progressive polish | Periodic passes from phase B onward | Revisit details in context, then harmonize the wider world. Preserve the reference and avoid delaying foundations for optional embellishments. |
+
+### Wren checkpoints
+
 | Step | Deliverable | Evidence required to proceed |
 | --- | --- | --- |
 | R0 | Recovery and audit | [Audit and captures complete](design/raster-audit.md). Local B unavailable. |
@@ -135,14 +153,14 @@ contours, materials and lighting together. Preserve R5 and R9 reviews.
 | R0.75 | [Refined Wren bay](design/wren-refinement.md) | E used in the cabin study. |
 | R0.8 | [Wren layout editor](design/wren-editor.md) | Optional only. Send images with offline previews. |
 | R1 | [Proportions](design/architecture-kit.md) | 96 and 160 diagnostic overlays captured. Neither changes the game. Validate actual walker and ladder fit before adoption. |
-| R2 | Drawing primitives | Next, refine roof contours, leaf silhouettes, smoke and joinery at helm and close zoom using the R1 elevation. |
-| R3 | [Materials](design/material-library.md) | Apply the same timber to frame, sill and door, then change its finish independently. |
-| R4 | [Lighting](design/lighting-system.md) | Compare noon, dusk and night, lamp on and off. Check contact shadows, glass and reflection. |
-| R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Resolve readability issues before building the facade. |
+| R2 | [Shared style and geometry](design/technical-art.md#r2-starting-procedure) | Next, establish palette and stroke defaults, material and instance overrides, stable seeds and a recorded preset revision. Exercise two consumers at helm and close zoom. Defer broken outlines and dense plant layers. |
+| R3 | [Materials](design/material-library.md) | Reuse directional oak on frame, sill and door. Verify inherited changes, one local finish, stable grain and restoration. |
+| R4 | [Lighting](design/lighting-system.md) | Demonstrate contact, cast and reflected light in three bands with lamp off/on. Measure reuse. Check the playable reflection at R8. |
+| R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Compare an early lab-only ship composition and resolve readability issues before finalizing the facade. |
 | R6 | Cabin exterior | Validate gable, glazed door, chimney, plants, repair and paint variants with the player at the threshold. |
 | R7 | [Playable interior](design/interior-kit.md) | Demonstrate walking, decorating, sleep, exit and reload. Compare the same furnishings through the glass. |
 | R8 | Integration | Run [verification](rendering.md#p23-verification), check cache invalidation, fallback, weather, motion and sailing. Separate emulation and hardware evidence. |
-| R9 | [Visual acceptance](design/visual-qa.md) | Present matched lab and voyage evidence, costs and remaining compromises. Stop for Ardy’s explicit approval before C. |
+| R9 | [Visual acceptance](design/visual-qa.md) | Present matched lab and voyage evidence, functional checks, costs and deferred polish. Require Foundation and Visual Identity across the pilot. Stop for Ardy’s explicit approval before C. |
 
 ### Deferred work after acceptance
 

@@ -17,6 +17,23 @@ The playable rooms at that checkpoint still match `7616058`.
 
 ## R2 starting procedure
 
+**First change.** Follow the [style contract](visual-foundation.md#style-ownership-and-resolution).
+Preserve the last R1 render before touching the painters. Introduce the
+smallest set of palette and contour controls needed by roof and chimney.
+Start with default values matching their current appearance. Exercise an
+inherited width, a material override, one local exception and a reset.
+Keep A and E, W1 and the optional layout reader usable. Record the first
+actual preset revision only once implemented. Add a deterministic regression
+test alongside the new consumers. Compare affected pixels and a stable
+neighbor before making intentional silhouette changes.
+
+**Scope.** Keep R2 geometry, edges and placement independent of later
+texture and light. Prioritize reusable contours over perfecting individual
+tiles. Retain the current simple foliage grouping. Reserve interrupted
+leaf strokes and dense depth layers for [later polish](visual-foundation.md#foliage-after-the-foundation).
+Capture a true helm-scale sample as well as a fit-to-screen lab image.
+The R1 page alone does not prove gameplay readability.
+
 1. Compare clean R1 at portrait, landscape and desktop. Inspect the roof
    silhouette and spacing first. Record what survives reduction. The lab
    scales a whole composition for inspection. Check true helm sizes

@@ -536,6 +536,7 @@ Use [art direction](docs/design/art-direction.md), [asset library](docs/design/a
 For P2.3 use the [asset workflow](docs/design/asset-pipeline.md) and
 [review checklist](docs/design/visual-qa.md). Capture before editing.
 Keep experimental tools outside the site. Record source revisions and licenses.
+Use the [foundation guide](docs/design/visual-foundation.md) for style inheritance, revisions and deferred polish.
 Follow the [P2.3R roadmap](docs/visual-overhaul.md#p23-coastal-architecture).
 Use the 1674×940 cel-shaded harbor as primary. Continue from the current Wren
 checkpoint in HANDOFF. Keep furniture, glazing, lamps and moving parts independently editable

@@ -8,9 +8,10 @@ and attachment points. The [kit](architecture-kit.md) owns the proportions study
 
 ## P2.3R production method
 
-Start with [four trials](visual-feasibility.md) in a separate lab. Prove a
-code-only window first and attempt the same for the full Wren cabin. Keep
-geometry and room state consistent. Prefer the simplest method that passes.
+The [four trials](wren-results.md), E window and R1 elevation are controls.
+Resume from the [active checkpoint](../visual-overhaul.md#wren-checkpoints).
+Build geometry and visual identity first. Record deferred detail, then move
+on within scope. Prefer the simplest method that passes.
 Vex and Loom remain optional offline tools. No runtime changes are approved.
 
 Use code for geometry, interaction, glazing and light. Consider isolated
@@ -54,3 +55,14 @@ and crsolver for reused code. Review dependencies separately.
    test captures outside the player download.
 4. Share the R9 comparison with Ardy. Wait for visual acceptance before C.
    Push tested checkpoints to visual-overhaul. Publish the isolated preview at F.
+
+## From control to reusable part
+
+Trace one visible component from local shape and anchor to material,
+contour, shadow and cached output. Keep the source independently editable.
+Measure a second use before generalizing the painter. Check the same
+layout at its old defaults, after one style edit and after restoration.
+Record the highest demonstrated [maturity](visual-foundation.md#when-to-move-on)
+and unresolved differences in the owning document. Promote only accepted
+components into the reusable production inventory. Always provide viewable
+PNGs. Studio Wren and portable HTML are optional conveniences.

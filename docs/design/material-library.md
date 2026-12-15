@@ -18,3 +18,18 @@ Start with broad cel-shaded planes. Test detail at gameplay scale.
 Cache seeded marks in object space. Avoid uniform noise and permanent
 directional shadows. Review individual samples beside their neighbors in
 three light states before expanding the library.
+
+## R3 proof and limits
+
+Build on [R2 inheritance](visual-foundation.md#style-ownership-and-resolution).
+For the same oak, test a horizontal sill and vertical jamb, then the door.
+Rotate grain in local coordinates while keeping incident light in scene
+coordinates. Change a shared color and verify all inheriting surfaces.
+Override one door finish and repeat. Clear the override and compare to the
+control. A density change must leave joints, fixture positions and plant
+seeds stable. A zero intensity must suppress the relevant marks.
+
+Keep broad bevels, face separation and local contacts at helm scale.
+Defer intricate knots, dense noise, moss and complex aging. For foliage
+separate fill, edge and accent placement now. See the [later leaf study](visual-foundation.md#foliage-after-the-foundation).
+Check texture build and reuse costs before introducing additional masks.

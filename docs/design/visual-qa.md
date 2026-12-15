@@ -95,3 +95,35 @@ pipeline revision (MIT, uilianks and crsolver), original polygons and ellipses,
 for four exports. All three rendered bed/shelf × off/on in the local fixture.
 A0 favored A for readability and direct edits. No repeating material visible to
 justify Loom. Physical Android and longer profiling remain open.
+
+## Foundation regression matrix
+
+Use the [maturity levels](visual-foundation.md#when-to-move-on) and the
+existing weighted criteria together. The score is a diagnostic. Leave
+unmeasured items open and keep the R9 decision with Ardy. Use the R1 lab
+for early evidence. Repeat in the playable build once integrated.
+
+| Comparison | Hold constant | Inspect |
+|---|---|---|
+| Prior vs candidate revision | Component IDs, seed, placement, time, camera, DPR, browser and quality | Silhouette, outline rhythm, joins, material readability and unrelated drift |
+| Shared vs material vs individual | Same layout and lighting | Inheritance, explicit zero, local exception, removal and exact restoration |
+| Noon, dusk, night × lamp off/on | Same furniture and view | Cool and warm separation, contact, cast reach and residual glow |
+| Bed vs shelves, oak vs alternate finish | Same surrounding scene | Only intended areas change. Check clipping and neighboring components. |
+| Close vs helm, fixed vs adaptive | Same design and scene | Color groups, lamp, curtain, door and sill survive reduction without shimmer. |
+| Restore and repeat | Same renderer and deterministic lab inputs | No stale cache, accumulating surfaces or shifted seeds. Check live motion separately. |
+
+Capture the baseline and candidate at 390×844, 844×390 and 1280×720.
+Inspect phone crops at their intended CSS size first, then the enlarged
+construction view and the composition. Repeat the relevant rows at each
+stage. Exercise all rows before accepting a shared foundation. Compare
+latency and memory per [rendering](../rendering.md#style-and-performance).
+Exact pixel equality is useful for unchanged regions on a controlled host.
+Allow for rasterizer differences between platforms and inspect visual
+changes directly. Capture a representative frame or isolate moving layers
+for comparisons. Never freeze the live game to make a test pass.
+
+Record the component, maturity, style revision or control commit, tested
+states, screenshot locations outside Git, measured costs, artistic defects,
+deferred detail and next decision. Mark lab, integrated play and physical
+Android results separately. The existing scripts cover subsets of this
+matrix. Add assertions with each implemented feature.

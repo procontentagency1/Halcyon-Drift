@@ -98,3 +98,15 @@ raster. Check the real walker, navigation, deck, reflections, smoke motion,
 phase lighting and Android performance separately. The backdrop here is
 static staging. Next reduce repetitive roof tiles and regular smoke lobes,
 improve edge contact at the sill and stop foliage obscuring the eave.
+
+## R2 through R6 handoff
+
+Hold the R1 anchors and measured proportions fixed for initial style tests.
+Keep true geometry and decorative stroke excursions separate. Expose
+attachment points for eaves, reveal, sill, hinge, climbing support and
+planter. Test local transforms without changing door, walk or tap targets.
+At R5 compose the candidate over the existing boat in a lab-only view with
+the current hull, neighboring bay, player, deck, harbor and ladder. Compare
+the same camera and a candidate fit before any close zoom. Include a width
+between 96 and 160. Mark proxy figures and actual player evidence separately.
+R6 validates the actual threshold. R8 owns integration and navigation checks.

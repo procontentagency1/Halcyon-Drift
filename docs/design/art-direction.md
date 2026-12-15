@@ -1,4 +1,4 @@
-# Painted Lumora
+# Coastal Lumora
 
 At 12:30 aim for azure above a pale cyan horizon, sunlit ivory cumulus with cool lilac undersides, blue-green hills and a crisp cream, teal and coral Kettle. At 18:36 keep cool open sky and peach edges against amber windows and broken reflections. By night preserve the moon phase and clear silhouettes. P2.2 used the earlier moonlit coastal study. Use its hazy blue moon, layered greens and clear turquoise water as atmosphere when appropriate to the time and phase. Use the isolated side elevation to study the boat. Neither image determines gameplay coordinates. Keep original places, lettering and navigation.
 
@@ -122,3 +122,17 @@ from glazing. For people, validate head, limb and costume silhouettes at
 door scale, then articulate joints and clothing independently. The harbor
 does not settle facial detail. These are future design constraints only.
 Preserve Lumora's moon and phases even when the daytime example omits them.
+
+## Finish in context
+
+Establish the silhouette, warm palette, selective line weight and hierarchy
+of light before spending time on tiny surface detail. Compare the whole
+scene as well as individual components. The [maturity plan](visual-foundation.md)
+keeps the final harbor as the target throughout.
+
+Ardy wants a future pass with broken leaf outlines and lush, layered
+foliage. Let light-facing contours taper away where colors separate the
+leaf. Recover the line at important overlaps. Keep fill shapes intact.
+Protect the distant silhouette and open space between clusters. The
+[foliage sequence](visual-foundation.md#foliage-after-the-foundation)
+places these refinements after the main foundation.

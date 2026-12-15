@@ -16,3 +16,19 @@ Check noon, amber dusk and cool night with the lamp both on and off. Inspect
 a changed door finish, a moved cabin and a sailing reflection. Check phase
 visibility, cloud drift and reduced motion. Profile any new compositing pass
 before adoption. No per-frame pixel reads or full-screen window layers.
+
+## R4 proof and limits
+
+Treat the existing lab bands as inputs. Separate stable contact at a joint
+from projected shade on a receiver and the movable lamp pool. Use the
+eave, sill and bed as the first receivers. Check the lit edge of the
+frame, cooler underside, falloff on the quilt and unchanged surrounding
+wall beyond the lamp reach. Hide and move the lamp as well as switching it
+off. No detached highlight or baked halo should survive.
+
+Check material identity through all three times at two detail levels.
+Compare warm cache hits and layer invalidation for lamp, furniture and
+light-band changes. R4 is a lab proof. Carry the game's existing weather
+and moon phase into integration and verify the single reflection pass
+at R8. Defer elaborate occlusion, moving penumbrae and leaf transmission
+until the composition and costs warrant them.

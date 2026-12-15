@@ -612,3 +612,5 @@ Choose by evidence at play size and review Wren’s cabin with Ardy before reuse
   populate controls. Script-disabled Chromium reproduced that appearance.
   Keep source, decisions and reproduction commands in Git. Keep screenshots,
   session attachments and local dependencies outside it.
+
+- 15 December 2026 (Ardy, documented by Codex). Prioritize the main visual foundation so the team can judge the scene at gameplay scale before refining individual surfaces. Keep texture, shadow and line settings adjustable independently of room layout and saves. Later foliage passes may interrupt selected contour strokes while preserving solid fills and layer dense clusters with visible gaps. Follow the [foundation plan](visual-foundation.md) and keep the R5 review and R9 acceptance gates. This records direction only. R2 implementation remains open.

@@ -138,3 +138,36 @@ surface on edits. Keep live smoke, wind, clouds, birds, meteors and water
 independent. Apply [lighting](design/lighting-system.md) before reflection.
 Account for resident tiles and DPR. Separate Android measurements from
 browser timing and RGBA estimates.
+
+## Style and performance
+
+Apply the [style design](design/visual-foundation.md) incrementally from R2.
+Resolve shared values once per relevant change. Bound cached surfaces by
+visible region, padding and measured zoom needs. Include geometry revision,
+resolved appearance dependencies, stable seed, light band where applicable,
+LOD and backing scale in invalidation decisions. Include style revision in
+the comparison record. Prefer a material or component revision for cache
+keys when a global revision would rebuild unrelated surfaces. Reuse or
+evict superseded entries. Never retain a full cache for every past style.
+
+| Change | Expected work |
+|---|---|
+| Global ink change | Repaint inheriting contours and their composites. Check padding and neighboring seams. |
+| Oak finish or local wear | Repaint actual consumers only. Keep unrelated geometry and random streams stable. |
+| Lamp switch | Recompose the local core and spill. Reuse room and shell where possible. |
+| Translation | Reuse the local sprite, then update placement, projected contacts and reflections as needed. |
+| Camera scale or quality | Rebuild at a chosen resolution boundary, avoiding repeated churn near the threshold. |
+| Idle frame | Reuse static surfaces. Continue independent environment and character animation. |
+
+Treat artistic style and performance quality as separate inputs. Preserve
+proportions, silhouettes, key colors, dominant shadow shapes, time cues and
+interaction readability at every supported quality. First measure whether
+cache resolution, refresh cadence, invisible detail, particle counts or
+dynamic effects can be reduced without losing these cues. Respect Reduce
+Motion independently. Never simplify gameplay updates to meet a visual budget.
+
+Measure both fixed and adaptive quality at matched zoom. Record build and
+warm costs, reuse, frame p50/p95, asset bytes, RGBA estimates and device
+observations separately. Distinguish JS heap, backing surfaces and unknown
+GPU allocations. Recheck after repeated switches. Compare the affected
+asset and a neighboring unchanged one before accepting a speedup.

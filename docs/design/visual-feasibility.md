@@ -1,6 +1,6 @@
 # P2.3R0.5 · Wren window feasibility
 
-[Results and reproduction](wren-results.md) · awaiting owner review.
+[Results and reproduction](wren-results.md) · historical R0.5 protocol. The [E refinement](wren-refinement.md) is the current window control. See the [roadmap](../visual-overhaul.md#p23-coastal-architecture) for the active step.
 
 Which parts need authored art to match the [new harbor](art-direction.md#p23-reference-guide)
 at mobile scale? Keep the study outside the game. No winner has been selected.

@@ -44,7 +44,7 @@ verify later changes against the current handoff.
 
 1. Read [AGENTS](../AGENTS.md) and [HANDOFF](../HANDOFF.md). Claude may
    import them via [CLAUDE](../CLAUDE.md). Skip duplicates already loaded.
-2. Locate the active row and review gates in the [roadmap](visual-overhaul.md#p23-coastal-architecture).
+2. Read the [foundation guide](design/visual-foundation.md) for planned controls and deferred details. Locate the active row and review gates in the [roadmap](visual-overhaul.md#p23-coastal-architecture).
    Check [decisions](design/decisions.md#15-december-2026--visual-continuity)
    and the [reference hierarchy](design/art-direction.md#visual-reference-hierarchy).
 3. Use the [technical guide](design/technical-art.md) for the relevant

@@ -109,7 +109,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**15 December 2026 · Continuity checkpoint.** Last rendering change
+**15 December 2026 · Foundation plan updated.** Start with the [foundation guide](docs/design/visual-foundation.md). Its shared controls are planned work. **Drawing baseline.** Last rendering change
 `39b7a30` (R1). R2 is next. Start with the roof, foliage, smoke and joints
 in `lab/wren/cabin.js`. Keep E in `lab/wren/study.js` as the window control.
 Use the [reference hierarchy](docs/design/art-direction.md#visual-reference-hierarchy)
@@ -138,12 +138,12 @@ Script-disabled Chromium reproduced it. Use the downloadable fallback
 from `node tests/tools/wren-cabin.js` and always include PNG evidence.
 
 **Next work.** Read [the current roadmap](docs/visual-overhaul.md#p23-coastal-architecture)
-and [R1 findings](docs/design/architecture-kit.md). Continue with R2–R4 on
+and [R1 findings](docs/design/architecture-kit.md). Follow the [R2 procedure](docs/design/technical-art.md#r2-starting-procedure). Commit and test each of R2–R4 separately on
 the Wren elevation, then show R5 in context. Compare player clearance and
 the actual ship silhouette before choosing a width. The 160-unit study is
 a diagnostic only. No grid, camera, save or movement change approved.
 The playable branch still uses the 7616058 rooms. Keep the HUD and other
-rooms untouched. Stop at R9 for acceptance before C. Publish only at F.
+rooms untouched. Pause for review at R5. Require explicit R9 acceptance before P2.3C. Reserve isolated preview for P2.3F. Defer broken leaf contours and dense layers until the main foundation is in place.
 
 Previous evidence includes the [inventory](docs/design/raster-audit.md),
 [method comparison](docs/design/wren-results.md), [E refinement](docs/design/wren-refinement.md)

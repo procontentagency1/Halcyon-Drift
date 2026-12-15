@@ -155,3 +155,23 @@ facades, clouds and trees. Treat local whole-room plates as comparison evidence.
 A composite cache should regenerate from editable state. Keep separate inputs
 for curtains, lamps, furniture, glazing and plants. See [materials](material-library.md)
 and [lighting](lighting-system.md).
+
+## Registering reusable components
+
+Use this record when a new part reaches a second consumer. Keep old asset
+records valid. Fill fields from actual implementation and mark gaps open.
+
+| Record | Include |
+|---|---|
+| Identity | Stable ID, owner file and painter, users, maturity and evidence revision |
+| Shape | Local bounds, origin, anchor, clipping, stroke and shadow padding |
+| Appearance | Material role, inherited properties, local exceptions and seed source |
+| State | Editable parts, shared furnishing data, animation hooks and separate hit geometry |
+| Cost | Detail levels, cache dependencies, reuse, measured bytes and rebuild cost |
+| Evidence | Matched captures, tests, fallback, rights and remaining issues |
+
+The E bay in study.js supplies the R1 elevation and lab tools. Treat it
+as a working control. The first shared style proof uses roof and chimney
+in the same cabin. An eventual submerged window may reuse glazing and
+lighting while retaining a round seal. No other room is in scope yet.
+See the [style contract](visual-foundation.md).
