@@ -120,7 +120,7 @@ controls, saves, room functions and environment intact.
 
 | Step | Deliverable | Evidence required to proceed |
 | --- | --- | --- |
-| R0 | Recovery and audit | Documentation revised. Still inventory raster dependencies and capture 7616058 from a clean checkout. Preserve local trials separately. |
+| R0 | Recovery and audit | [Audit and captures complete](design/raster-audit.md). Local B unavailable. |
 | R0.5 | [Feasibility study](design/visual-feasibility.md) | Compare four methods on the same bay. Record unresolved issues and select per component. |
 | R1 | [Proportions](design/architecture-kit.md) | Overlay measured proportions, player and ladder at both phone orientations. Separate visual bounds from collision and tap anchors. |
 | R2 | Drawing primitives | Demonstrate tapered contours, bevels, folds and stable seeded variation at two zoom levels. |

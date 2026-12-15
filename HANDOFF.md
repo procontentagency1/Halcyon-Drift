@@ -114,8 +114,7 @@ lighting and limited customization. Preserve these trials separately as evidence
 Do not publish them or assume they exist in a fresh checkout. The latest
 committed game baseline is 7616058. Production remains 0.7.4 on main.
 
-**Next when engineering resumes.** Finish the R0 asset audit against a clean
-baseline, then run [R0.5](docs/design/visual-feasibility.md) for Wren alone.
+**R0 completed.** See [inventory](docs/design/raster-audit.md). Next run R0.5 for Wren alone.
 The request for more space inside remains open. Test actual walkable space,
 camera fit and fixture reach together. No room size or movement change is approved.
 Android memory, cold start, three returns and crossing remain unverified.
@@ -126,8 +125,7 @@ Android memory, cold start, three returns and crossing remain unverified.
 > AGENTS.md, HANDOFF.md and P2.3R. Use the latest cel-shaded harbor with
 > outlined leaves and stepped clouds. Keep the older painterly image for warmth.
 > Check local B experiments before edits. Complete R0 and start R0.5 only
-> when asked. Keep other rooms, HUD, main and deployment untouched.
-
+> Continue with Wren only. Keep other rooms, HUD, main and deployment untouched.
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.
 
