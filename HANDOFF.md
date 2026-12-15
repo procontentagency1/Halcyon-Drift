@@ -109,7 +109,13 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**15 December 2026 · R4 lab checkpoint** (previous control 847b361). See [results](docs/design/technical-art.md#lab-checkpoints) and run node tests/tools/wren-foundation.js. R5 review pending. Run node tests/tools/wren-fit.js for matched layouts. Follow [vessel ownership](docs/design/architecture-kit.md#configurable-vessel-ownership). Lower Wren is a visual fixture only. Stop for Ardy before R6. No gameplay changes or deployment.
+**15 December 2026 · R5 master window candidate awaiting Ardy.** Compare
+against remote R4 `8a567f1`. See [the review](docs/design/technical-art.md#r5-master-window-review).
+Run `node tests/tools/wren-fit.js` for matched phone and desktop captures.
+Keep 128 diagnostic. Ask for the window decision before R6. Preserve
+[vessel ownership](docs/design/architecture-kit.md#configurable-vessel-ownership)
+and the covered-room probe. No Build, save, HUD or playable changes.
+No deployment before F.
 
 **14 December 2026 · P2.3R0 documentation updated on visual-overhaul.**
 Ardy selected the 1674×940 cel-shaded harbor. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)

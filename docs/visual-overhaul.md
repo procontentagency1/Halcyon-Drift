@@ -119,7 +119,7 @@ bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
 controls, saves, room functions and environment intact.
 
 For a new conversation or model, use the [continuation workflow](visual-continuity.md)
-and [technical art guide](design/technical-art.md). Lab through R4. Next R5.
+and [technical art guide](design/technical-art.md). [R5 candidate](design/technical-art.md#r5-master-window-review) ready for owner review. Pause before R6.
 
 **Current priority.** The agent edits the art directly and shows matched
 images first. Text feedback is sufficient. Freeze editor feature work.

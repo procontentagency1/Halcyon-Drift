@@ -145,3 +145,31 @@ and 15-farm-economy. Both files passed separately on the candidate and an
 archive of c119d69 (48/48 each). The cause remains unconfirmed. Wren
 foundation, cabin, fit, review and editor checks passed. No physical
 Android, sailing integration or release acceptance was tested.
+
+## R5 master window review
+
+The lab-only candidate follows remote R4 `8a567f1` with the same coast-4
+style controls, bay bounds and doorway. The local study.js changes apply
+to the elevation. Keep standalone E, W1 and the editor as controls.
+The planter center moves from 296 to 252 to expose the bedding. Warm
+cream at the folded edge separates coral fabric from the pillow. Two
+broad shelves and alternating spines replace the fine insert at this bay.
+The bulb has a larger core at distance, with less spill across the quilt.
+Two thicker vertical bars replace three fine bars at helm detail only.
+
+Run `node tests/tools/wren-fit.js` after installing the development tools.
+In tests/out/wren-fit, compare window-WIDTH-bed, shelf, off and restored
+PNGs for 390, 844 and 1280. The fixture holds the camera and width 128
+constant. It checks distinct changes and byte-identical restoration for
+each viewport. Keep the 96, 160 and lower probes. The 128 option gives
+about 36 CSS pixels of glass at portrait helm zoom. Judge the lit pool,
+pale pillow and shelf bands at that scale. Individual titles and folds are
+close-view details. The candidate still crowds the neighboring roof.
+Do not lock dimensions or change the playable camera before checking
+threshold and ladder clearance with the walker at R6.
+
+The R5 edits add 1,939 raw bytes to study.js and no extra canvas. In one
+Cloud Chromium run of tests/tools/wren-foundation.js the reduced-detail
+warm lamp draw took 0.5–0.7 ms and a band switch took 48–51 ms. These
+samples cover the lab alone. Run the device checks again at integration.
+Wait for Ardy to review the window before starting the exterior checkpoint.

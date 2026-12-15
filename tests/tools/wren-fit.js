@@ -1,6 +1,7 @@
 'use strict';
 // R5 review fixture. Redirect the exterior in a disposable browser only.
 // The walkthrough, collision, camera and save code are untouched.
+const assert = require('node:assert/strict');
 const fs = require('fs'),
   H = require('../helpers'),
   { chromium } = require('playwright');
@@ -82,7 +83,7 @@ const fs = require('fs'),
         }
       });
       await p.waitForTimeout(1200);
-      // Hold one simulation instant across the four lab-only facade samples.
+      // Hold one simulation instant across the lab-only facade samples.
       await p.evaluate(() => {
         talk.id = null;
         talkT = 60;
@@ -104,6 +105,33 @@ const fs = require('fs'),
         }, fit);
         await p.screenshot({ path: dir + 'fit' + width + '-' + fit + '.png' });
       }
+      // Compare each change at the same camera and provisional width.
+      const bay = p.frames().find(f => f.url().endsWith('?isolate=exposed'));
+      const shots = {};
+      for (const [variant, shelf, lamp] of [
+        ['bed', false, true],
+        ['shelf', true, true],
+        ['off', false, false],
+        ['restored', false, true]
+      ]) {
+        await bay.evaluate(
+          ([shelf, lamp]) => {
+            Object.assign(elevation, { shelf, lamp });
+            elevation.apply({}, true);
+          },
+          [shelf, lamp]
+        );
+        await p.evaluate(() => {
+          window.fit = 128;
+          window.parts = window.projectStudy(kettle.view().slots, window.fit);
+          window.redrawStudy();
+          render();
+        });
+        shots[variant] = await p.screenshot({ path: dir + 'window-' + width + '-' + variant + '.png' });
+      }
+      assert(!shots.bed.equals(shots.shelf), 'Insert change missing at ' + width);
+      assert(!shots.bed.equals(shots.off), 'Lamp change missing at ' + width);
+      assert(shots.bed.equals(shots.restored), 'Frame changed after reset at ' + width);
       await p.close();
       if (errors.length) throw errors[0];
     }

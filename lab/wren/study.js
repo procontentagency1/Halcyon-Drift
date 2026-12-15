@@ -34,6 +34,9 @@ function paint(c, s, lod, layers) {
   let seed = 735;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const refined = s.mode === 'E';
+  // The standalone E study stays frozen. Only the elevation opts into the master bay.
+  const master = refined && !!s.finish;
+  const distant = master && lod;
   const {
     line = 100,
     texture = 100,
@@ -208,7 +211,7 @@ function paint(c, s, lod, layers) {
         for (let j = 0; j < 3; j++) {
           let base = y + 47 + j * 48;
           for (let u = 10; u < w - 21;) {
-            let a = 8 + rand() * 9,
+            let a = distant ? 19 + rand() * 10 : 8 + rand() * 9,
               h = 20 + rand() * 21;
             local(
               x + u,
@@ -252,8 +255,37 @@ function paint(c, s, lod, layers) {
           rect(314, 154, 237, 138, wash(0, 154, 0, 277, '#2e292941', '#ffcc7604', '#56322044'));
         });
         component('bed', () => {
-          if (s.shelf) books(320, 213, 190);
-          else {
+          if (s.shelf) {
+            if (master) {
+              // Two broad shelves keep the silhouette distinct from the quilt.
+              rect(334, 204, 205, 142, '#47302b', 4);
+              rect(341, 209, 192, 132, '#382f31');
+              for (const y of [264, 327]) {
+                for (let i = 0; i < 8; i++) {
+                  const x = 347 + i * 22,
+                    h = [40, 49, 44, 36, 47, 42, 50, 38][y === 264 ? i : 7 - i];
+                  local(
+                    x,
+                    y,
+                    () => {
+                      rect(
+                        0,
+                        -h,
+                        20,
+                        h,
+                        ['#548784', '#d99852', '#b75d47', '#ecd19a', '#54747d'][(i + (y === 264 ? 0 : 3)) % 5],
+                        2
+                      );
+                      if (!lod) rect(3, 5 - h, 14, 3, '#ffda95');
+                    },
+                    i === 7 ? 0.12 : 0
+                  );
+                }
+                rect(335, y, 202, 11, '#845137', 2);
+                rect(335, y, 202, 4, '#eab47a');
+              }
+            } else books(320, 213, 190);
+          } else {
             path('M368 300V222Q375 204 406 211Q442 199 478 211Q520 205 522 235V310Z', '#47332c77');
             path('M375 291V217Q410 221 437 212Q469 220 511 215V294Z', '#775039', 3);
             path('M384 266V225Q437 216 501 224V268Z', '#986d49', 2);
@@ -264,18 +296,20 @@ function paint(c, s, lod, layers) {
             path('M324 267Q353 248 381 255Q423 239 504 255Q534 256 539 283V345H316Z', '#ceb699', 3);
             path(
               'M365 259Q385 252 383 228Q389 222 403 228Q440 234 472 225Q490 219 497 225Q492 245 507 259Q487 268 461 260Q406 267 365 259Z',
-              '#dfcba6',
+              master ? '#fff0cd' : '#dfcba6',
               2.8,
               '#604935'
             );
             path(
               'M369 258Q388 253 391 232L401 245L396 236Q417 245 442 236Q476 230 488 229L478 241L490 237L503 257Q456 246 429 258Z',
-              '#857e6a'
+              master ? '#c9a786' : '#857e6a'
             );
             path('M395 228Q438 238 478 225Q447 240 395 228M385 252Q402 240 427 250Q401 247 385 252', '#fff1cb');
             path(
               'M290 345L293 294Q299 278 327 277Q404 267 485 274Q531 272 535 297L538 345Z',
-              wash(0, 275, 0, 342, '#f2b4a2', '#e89a91', '#b5686b', '#8a5253'),
+              master
+                ? wash(0, 275, 0, 342, '#faad87', '#d87160', '#9d3f46')
+                : wash(0, 275, 0, 342, '#f2b4a2', '#e89a91', '#b5686b', '#8a5253'),
               3,
               '#684039'
             );
@@ -287,12 +321,21 @@ function paint(c, s, lod, layers) {
             );
             path('M338 278Q430 268 505 278L519 287Q409 280 334 289Z', '#ffdfc455');
             path('M330 330Q402 321 533 329L535 340Q397 333 331 342Z', '#783d405e');
+            if (master) {
+              path(
+                'M338 274Q381 267 429 271T510 277Q531 281 532 298Q493 284 459 289Q390 284 337 292Z',
+                '#ffe3bd',
+                2,
+                '#995c45'
+              );
+              path('M455 289Q510 283 530 299L532 326Q520 296 455 289Z', '#8c404659');
+            }
             if (!lod)
               for (let i = 0; i < 8; i++)
                 local(318 + i * 27, 303 + Math.cos(i) * 3, () => path('M0 0l3 -3 3 3 -3 3Z', '#f7d2af9f'));
           }
         });
-        path('M90 78H550V343H90Z', '#28485221');
+        path('M90 78H550V343H90Z', master ? '#2848520f' : '#28485221');
       } else {
         books(105, 130, 157);
         rect(333, 145, 59, 68, '#633c2e66');
@@ -410,7 +453,7 @@ function paint(c, s, lod, layers) {
         if (s.lighting) {
           c.save();
           c.globalCompositeOperation = 'screen';
-          glow(0, 116, 129, s.time === 2 ? '#ffab5580' : '#ff973342');
+          glow(0, 112, 124, s.time === 2 ? '#ffac565d' : '#ff973329');
           glow(-34, 121, 68, '#ffd16024');
           c.restore();
         }
@@ -428,7 +471,7 @@ function paint(c, s, lod, layers) {
         );
         if (s.lamp) {
           glow(0, 14, 54, '#ffc233eb');
-          oval(0, 14, lod ? 17 : 12, 14, '#fff4ac');
+          oval(0, 14, distant ? 21 : lod ? 17 : 12, distant ? 20 : 14, '#fff4ac');
           oval(-6, 9, 4, 6, '#fffdea');
         }
         return;
@@ -515,8 +558,9 @@ function paint(c, s, lod, layers) {
       c.restore();
       for (const x of [82, 567]) timber(x, 55, 299, 16, true);
       timber(57, 51, 526, 15);
-      for (const x of refined ? [181, 252, 328] : [214, 315, 514]) timber(x, 75, 269, 9, true);
-      for (const y of [157, 244]) timber(90, y, refined ? 237 : 222, 8);
+      const bars = distant ? [213, 328] : refined ? [181, 252, 328] : [214, 315, 514];
+      for (const x of bars) timber(x, 75, 269, distant ? 15 : 9, true);
+      for (const y of [157, 244]) timber(90, y, refined ? 237 : 222, distant ? 13 : 8);
       rect(90, 78, 460, 265, 'transparent', 4);
       if (!s.lighting) path('M48 366H592L612 386H72Z', '#62505459');
       timber(45, 345, 550, 21);
@@ -650,8 +694,8 @@ function paint(c, s, lod, layers) {
       c.globalCompositeOperation = 'source-over';
       c = facade;
       component('plant', () => {
-        for (const x of refined ? (s.extra ? [296, 446] : [296]) : s.extra ? [215, 446] : [215])
-          c.drawImage(flowers, x - 112, 222, 224, 178);
+        const center = master ? 252 : refined ? 296 : 215;
+        for (const x of s.extra ? [center, 446] : [center]) c.drawImage(flowers, x - 112, 222, 224, 178);
       });
     }
   );
