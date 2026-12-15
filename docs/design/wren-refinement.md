@@ -48,3 +48,20 @@ At helm scale the glass has better cool/warm separation and the lamp is
 clear of the muntins. Fine leaf veins and shelf details recede in portrait.
 The night pool still masks some pillow contrast. No game integration,
 production decision or R1 work. Review the rendering with Ardy first.
+
+## Interactive review before R1
+
+Open [Compare and tune E](../../lab/wren/review.html). The left side is
+A or the untouched E. The right side and the helm thumbnail show edited E.
+Drag the divider or use the arrow keys. The helm selector uses the three
+recorded zoom samples. Time, lamp, bed and second pot are shared. Adjust
+plaster, beam, oak, contour weight, wear density and reflected light on E.
+Lamp spill affects the pool and halo while the bulb stays lit.
+
+Copy the W1 code to preserve the six material and lighting parameters,
+time, lamp, furniture and planting. Paste and apply to reproduce them.
+The comparison divider, zoom and control are viewing preferences and stay
+local. No game save, persistence or network is involved. Changes are
+coalesced to the next animation frame. The split only clips a cached image.
+Run `node tests/tools/wren-review.js` for viewport, pixel and code checks.
+No production selection or approval for R1 is implied.

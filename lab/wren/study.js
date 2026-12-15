@@ -12,8 +12,16 @@ function paint(c, s, lod, layers) {
   let seed = 735;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const refined = s.mode === 'E';
+  const {
+    line = 100,
+    texture = 100,
+    spill = 100,
+    wall = '#eed7ad',
+    beam = '#376f6e',
+    wood = '#98653c'
+  } = s.style || {};
   const ink = refined ? '#42372d' : '#402f2a',
-    oak = s.paint ? '#548684' : refined ? '#98653c' : '#ad6942',
+    oak = s.paint ? '#548684' : refined ? wood : '#ad6942',
     edge = s.paint ? '#addecc' : refined ? '#dba567' : '#f2bf76';
   function path(d, f, w = 0, k = ink) {
     const p = new Path2D(d);
@@ -23,7 +31,7 @@ function paint(c, s, lod, layers) {
     }
     if (w) {
       c.strokeStyle = k;
-      c.lineWidth = w;
+      c.lineWidth = w * (line / 100);
       c.stroke(p);
     }
   }
@@ -48,7 +56,10 @@ function paint(c, s, lod, layers) {
     let g = c.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, f);
     g.addColorStop(1, '#ffa43800');
+    c.save();
+    c.globalAlpha = spill / 100;
     rect(x - r, y - r, r * 2, r * 2, g);
+    c.restore();
   }
   function wash(x, y, x2, y2, ...colors) {
     const g = c.createLinearGradient(x, y, x2, y2);
@@ -68,11 +79,12 @@ function paint(c, s, lod, layers) {
             h > 10 ? 3.4 : 2.3
           );
           if (!lod) {
-            for (let i = 0; i < w / 16; i++)
+            for (let i = 0; i < ((w / 16) * texture) / 100; i++)
               local(rand() * (w - 44), 2 + rand() * (h - 4), () =>
                 path('M0 0Q15 -2 42 0Q17 -.3 0 0', rand() < 0.5 ? '#ffe0a352' : '#482f2588')
               );
-            if (h > 14) path('M6 3Q34 1 107 3L32 4ZM135 9Q160 4 174 8T229 9Q184 12 172 9T135 9', '#ffe8a65c');
+            if (texture && h > 14)
+              path('M6 3Q34 1 107 3L32 4ZM135 9Q160 4 174 8T229 9Q184 12 172 9T135 9', '#ffe8a65c');
           }
           return;
         }
@@ -149,7 +161,7 @@ function paint(c, s, lod, layers) {
   }
   layer(
     'room',
-    [refined, s.mode === 'D', s.time, s.shelf].join(),
+    [line, refined, s.mode === 'D', s.time, s.shelf].join(),
     () => {
       rect(90, 78, 460, 265, '#b88560');
       path('M90 78H550V343H443L268 133H90Z', '#e7b97e');
@@ -370,13 +382,14 @@ function paint(c, s, lod, layers) {
   });
 
   c.restore();
-  layer('shell', [s.mode, s.paint, s.extra, s.time].join(), () => {
-    rect(0, 0, 640, 400, refined ? '#eed7ad' : '#fff0cf');
+  layer('shell', [line, texture, wall, beam, wood, s.mode, s.paint, s.extra, s.time].join(), () => {
+    rect(0, 0, 640, 400, refined ? wall : '#fff0cf');
     if (s.mode === 'C') material(640, 400, false);
     path(s.time === 1 ? 'M0 0H640V130L0 149Z' : 'M0 0H640V95L0 110Z', '#dcc5a7');
     path('M0 38H640V63L0 78Z', '#84748066');
-    for (let i = 0; i < 65; i++) local(rand() * 640, rand() * 400, () => path('M0 0l6 -2 3 3 -7 1Z', '#be855842'));
-    rect(0, -5, 640, 44, refined ? '#376f6e' : '#408784', 5);
+    for (let i = 0; i < (65 * texture) / 100; i++)
+      local(rand() * 640, rand() * 400, () => path('M0 0l6 -2 3 3 -7 1Z', '#be855842'));
+    rect(0, -5, 640, 44, refined ? beam : '#408784', 5);
     path('M0 19Q160 10 310 14T640 9V5H0Z', '#7db3a65a');
     path('M46 25Q123 21 233 24Q120 23 46 25M347 18Q482 11 590 14Q511 13 347 18', '#214b4c');
     rect(0, 31, 640, 6, '#275054');
@@ -387,7 +400,7 @@ function paint(c, s, lod, layers) {
     }
     if (refined) {
       if (!lod)
-        for (let i = 0; i < 430; i++) {
+        for (let i = 0; i < (430 * texture) / 100; i++) {
           let x = rand() * 640,
             y = rand() * 400;
           if (x > 56 && x < 580 && y > 45 && y < 365) continue;
@@ -600,18 +613,20 @@ async function select(mode) {
   state.mode = mode;
   show();
 }
-const [trial, light] = document.querySelectorAll('select');
-trial.onchange = () => select(trial.value[0]);
-light.onchange = () => {
-  state.time = light.selectedIndex;
-  show();
-};
-document.querySelectorAll('button').forEach((button, i) => {
-  const field = ['lamp', 'shelf', 'paint', 'move', 'extra'][i];
-  button.onclick = () => {
-    state[field] = !state[field];
+if (document.querySelector('#trial')) {
+  const [trial, light] = document.querySelectorAll('select');
+  trial.onchange = () => select(trial.value[0]);
+  light.onchange = () => {
+    state.time = light.selectedIndex;
     show();
   };
-});
-window.onresize = show;
-show();
+  document.querySelectorAll('button').forEach((button, i) => {
+    const field = ['lamp', 'shelf', 'paint', 'move', 'extra'][i];
+    button.onclick = () => {
+      state[field] = !state[field];
+      show();
+    };
+  });
+  window.onresize = show;
+  show();
+}

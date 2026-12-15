@@ -11,6 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Add a draggable Wren comparison and portable material settings to the lab.
 - Refine the standalone Wren study with a fifth native Canvas treatment.
 - Compare four Wren window treatments in a standalone lab.
 - Record the R0 raster inventory and clean control without changing play.
