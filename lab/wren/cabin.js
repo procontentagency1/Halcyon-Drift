@@ -1,5 +1,5 @@
 'use strict';
-// R1 free elevation. The original window uses ten drawing pixels per local unit.
+// Wren lab elevation. The original window uses ten drawing pixels per local unit.
 const elevation = (() => {
   let c = large.getContext('2d'),
     ink = '#392f2c',
@@ -12,7 +12,7 @@ const elevation = (() => {
   bay.width = 1280;
   bay.height = 800;
   const bayCtx = bay.getContext('2d');
-  bayCtx.scale(2, 2);
+
   let seed,
     preset = {},
     lod = false;
@@ -105,8 +105,10 @@ const elevation = (() => {
     for (let i = 0; i < 90; i++) box(rand() * 1240, 760 + rand() * 230, 40 + rand() * 100, 2 + rand() * 6, '#fff7e032');
   }
   function chimney(part) {
-    box(715, -28, 119, 262, '#835443', 7);
-    for (let i = 0; i < 8; i++) {
+    // Leave a long flue behind the decks in the isolated ship layer.
+    const courses = view.room ? 8 : 29;
+    box(715, -28, 119, courses * 32 + 6, '#835443', 7);
+    for (let i = 0; i < courses; i++) {
       for (const [x, w] of i % 2
         ? [
             [716, 38],
@@ -121,7 +123,7 @@ const elevation = (() => {
         box(x + 3, y + 2, w - 6, 4, '#f0b476');
       }
     }
-    box(810, -20, 23, 242, '#5b39485c');
+    box(810, -20, 23, courses * 32 - 14, '#5b39485c');
     box(706, -36, 137, 22, '#d58c4d', 5);
     box(710, -34, 128, 5, '#ffd289');
     box(719, -76, 110, 41, '#394244', 5);
@@ -150,11 +152,13 @@ const elevation = (() => {
       box(x, y, 3, 374 - y, '#a58c69');
       box(x + 3, y, 2, 374 - y, '#ffedc2');
     }
-    shape('M115 375L600 86L1080 375H955L583 185L236 375Z', '#4b45445a');
+    shade(light.cast, () =>
+      shape(`M115 375L600 86L1080 375H955L${600 + light.offset} ${137 + light.reach * 0.62}L226 375Z`, '#423446')
+    );
     oval(607, 284, 81, 81, '#6d513d66');
     oval(600, 270, 79, 79, '#326768', 6);
-    oval(600, 270, 61, 61, view.lamp ? '#ffbb5d' : '#47606a', 5);
-    if (view.lamp) oval(600, 271, 47, 47, '#ffde86');
+    oval(600, 270, 61, 61, '#47606a', 5);
+
     box(594, 211, 12, 118, '#886037', 3);
     box(541, 264, 118, 12, '#886037', 3);
     shape('M529 270A71 71 0 0 1 605 199', null, 4, '#8db3a0');
@@ -196,8 +200,7 @@ const elevation = (() => {
     }
     c.restore();
     seed = 512;
-    box(123, 420, 954, 57, '#8976685c');
-    box(123, 421, 954, 19, '#604d3d52');
+    shade(light.contact, () => box(123, 418, 954, 17, '#483333'));
     box(121, 420, 22, 459, '#8a725d', 4);
     box(1060, 416, 18, 460, '#906948', 4);
     box(101, 364, 998, 55, style('timber').teal, 6);
@@ -221,7 +224,7 @@ const elevation = (() => {
     box(751, 443, 198, 423, style('oak', 'door').oak, 6);
     box(758, 449, 182, 408, '#4c362c', 4);
     WrenStyle.plank(c, preset, 'door', 933, 460, 395, 165, true, lod);
-    shape('M751 443H950V490L751 474Z', '#492f2266');
+
     box(787, 483, 127, 174, '#593e32', 5);
     for (const x of [793, 855]) {
       box(x, 490, 52, 158, grad(490, 158, '#567271', '#8d9b90', '#d4c99f'), 3);
@@ -240,32 +243,33 @@ const elevation = (() => {
     box(785, 674, 19, 47, '#66402c', 3);
     oval(793, 684, 12, 13, style('brass').brass, 4);
     oval(789, 679, 5, 5, '#ffe59a');
+    shade(light.bounce, () => {
+      shape('M788 693Q800 694 804 682Q804 697 788 693Z', '#a6dbcc');
+      for (const x of [795, 857])
+        at(x, 492, 0, () => {
+          shape('M0 24L19 0H39L0 48ZM14 53L49 8V16L18 53Z', style('glass').glint);
+        });
+    });
     box(755, 854, 191, 11, '#dca668', 3);
+  }
+  const leafPath = new Path2D('M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z');
+  function spray(x, y, n) {
+    const random = WrenStyle.stream('anchor' + x + ':' + y);
+    const count = Math.ceil(n * style('leaf', 'spray' + x).density);
+    return Array.from({ length: count }, (_, i) => [i * 18, Math.sin(i * 1.6) * 15 + random() * 12]);
   }
   function vine(x, y, angle, n, color) {
     const rand = WrenStyle.stream('spray' + x + ':' + y);
     const leaf = style('leaf', 'spray' + x);
     at(x, y, angle, () => {
       shape('M0 0Q65 15 ' + n * 18 + ' 0', null, 7, '#4d4b28');
-      for (let i = 0; i < n * leaf.density; i++) {
-        const dx = i * 18,
-          dy = Math.sin(i * 1.6) * 15 + rand() * 12;
+      for (const [i, [dx, dy]] of spray(x, y, n).entries()) {
         for (let j = 0; j < 3; j++)
           at(dx, dy, rand() * 1.65 + j * 2, () => {
             const s = 0.62 + rand() * 0.76;
             c.scale(s, s);
-            shape(
-              'M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z',
-              j === 0 ? '#406338' : j === 1 ? leaf.green : '#acbb42',
-              0,
-              '#37452b'
-            );
-            shape(
-              'M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z',
-              null,
-              leaf.width * 2.5,
-              '#37452b'
-            );
+            shape(leafPath, j === 0 ? '#406338' : j === 1 ? leaf.green : '#acbb42', 0, '#37452b');
+            shape(leafPath, null, leaf.width * 2.5, '#37452b');
             if (!lod || j === 2) shape('M0 -1L-5 -35Q-12 -13 0 -1', j === 2 ? '#f6de64' : '#91b14b');
           });
         if (i % 4 === 3 || i === n - 1)
@@ -276,24 +280,74 @@ const elevation = (() => {
       }
     });
   }
-  function draw() {
-    seed = 715;
-    c.resetTransform();
-    c.clearRect(0, 0, 1240, 1140);
-    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
-    c.lineJoin = c.lineCap = 'round';
-    styled('brick', 'stack', chimney);
+  let light,
+    shellKey,
+    shellBuilds = 0;
+  function shade(alpha, fn) {
+    c.save();
+    c.globalAlpha = Math.min(1, alpha);
+    fn();
+    c.restore();
+  }
+  function roomShell(exposed) {
     wall();
-    styled('tile', 'roof', shingles);
+    if (exposed) styled('tile', 'roof', shingles);
     seed = 912;
     door();
+    shade(light.cast, () => shape(`M143 419H1060V${419 + light.reach}H${143 + light.offset}Z`, '#49354b'));
+    shade(light.occlusion, () => {
+      box(145, 421, 18, 442, grad(421, 442, '#493333', '#73514b44'));
+      box(949, 450, 13, 414, '#72452b');
+      box(145, 848, 604, 14, '#5c4031');
+      if (exposed) shape('M964 357L1078 376V539L1050 496L1043 505L1021 440L994 449Z', '#374640');
+    });
+    shade(light.bounce, () => box(154, 406, 900, 5, '#8ec1ad'));
+    shade(light.cast, () => {
+      shape(`M159 755H709l${light.offset * 0.45} ${light.reach * 0.42}H181Z`, '#463347');
+      shape(`M691 440l${light.offset * 0.36} ${light.reach * 0.4}V734H691Z`, '#463347');
+    });
+    shade(light.contact, () => box(169, 755, 540, 8, '#392b28'));
+  }
+  function planting(exposed) {
+    // Project the trailing stems onto the wall only. Keep foliage opaque.
+    c.save();
+    c.clip(new Path2D('M123 365H1078V882H123Z'));
+    shade(light.cast, () =>
+      at(light.offset * 0.48, light.reach * 0.36, 0, () => {
+        for (const [x, y, a, n] of [
+          ...(exposed
+            ? [
+                [113, 376, 1.88, 11],
+                [1065, 360, 1.14, 9]
+              ]
+            : []),
+          [123, 875, -0.17, 18]
+        ]) {
+          at(x, y, a, () => {
+            const mass = new Path2D();
+            for (const [dx, dy] of spray(x, y, n)) {
+              mass.moveTo(dx + 28, dy);
+              mass.ellipse(dx, dy, 28, 25, 0, 0, 2 * Math.PI);
+            }
+            shape(mass, '#423445');
+          });
+        }
+      })
+    );
+    c.restore();
     seed = 187;
     for (const [x, y, a] of [
-      [165, 328, -0.55],
-      [87, 365, -0.2],
-      [930, 282, 0.48],
-      [145, 836, -0.6]
+      ...(exposed
+        ? [
+            [165, 328, -0.55],
+            [87, 365, -0.2],
+            [930, 282, 0.48]
+          ]
+        : []),
+      [151, 851, -0.18]
     ]) {
+      // Preserve the original base spray when the roof is absent.
+      if (y === 851) seed = 699068744;
       at(x, y, a, () => {
         for (let i = 0; i < 10; i++) {
           const dx = rand() * 130,
@@ -313,17 +367,81 @@ const elevation = (() => {
         }
       });
     }
-    vine(113, 376, 1.88, 11, '#f28b9b');
-    vine(77, 375, -0.49, 14, '#f696aa');
-    vine(1065, 360, 1.14, 9, '#f5d552');
-    vine(954, 307, 0.4, 7, '#ffda60');
+    if (exposed) {
+      vine(113, 376, 1.88, 11, '#f28b9b');
+      vine(77, 375, -0.49, 14, '#f696aa');
+      vine(1065, 360, 1.14, 9, '#f5d552');
+      vine(954, 307, 0.4, 7, '#ffda60');
+    }
     vine(123, 875, -0.17, 18, '#ec84a0');
     vine(120, 883, 2.04, 6, '#f6ab96');
+  }
+  function plume() {
+    shape(
+      'M750 -100C730 -154 818 -136 803 -183C797 -211 835 -230 864 -223C873 -260 933 -272 962 -241Q912 -257 902 -220C898 -198 880 -193 856 -195C828 -196 852 -162 816 -149Q780 -137 788 -101Z',
+      ['#fff9e8a8', '#ffe8d78a', '#becae346'][view.time]
+    );
+    shape('M865 -179Q895 -182 910 -206Q909 -176 865 -179Z', '#fff8df66');
+  }
+  function shell() {
+    seed = 715;
+    c.resetTransform();
+    c.clearRect(0, 0, 1240, 1140);
+    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    c.lineJoin = c.lineCap = 'round';
+    if (view.infrastructure) styled('brick', 'stack', chimney);
+    if (view.room) {
+      roomShell(view.exposed);
+      planting(view.exposed);
+    }
     c.save();
     c.globalCompositeOperation = 'source-atop';
-    box(-150, -300, 1600, 1400, ['transparent', '#b84d3050', '#11254da0'][view.time]);
+    box(-150, -300, 1600, 1400, light.exterior);
     c.restore();
-    if (view.lamp) {
+    c.save();
+    c.globalCompositeOperation = 'destination-over';
+    if (view.infrastructure) plume();
+    c.resetTransform();
+    c.drawImage(large, 0, 0);
+    c.restore();
+  }
+  function draw() {
+    light = coastalLight(view.time, preset.light);
+    const { global, materials, objects } = preset;
+    const finish = { global, materials, objects };
+    const { spill, interior, ...daylight } = light;
+    const key = JSON.stringify([
+      view.time,
+      view.room,
+      view.exposed,
+      view.infrastructure,
+      view.isolate,
+      lod,
+      finish,
+      daylight,
+      large.width,
+      large.height
+    ]);
+    if (key !== shellKey) {
+      const front = c;
+      c.resetTransform();
+      c.clearRect(0, 0, large.width, large.height);
+      c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+      seed = 715;
+      if (!view.isolate) sky();
+      c = back.getContext('2d');
+      shell();
+      c = front;
+      shellKey = key;
+      shellBuilds++;
+    }
+    c.resetTransform();
+    if (view.isolate) c.clearRect(0, 0, large.width, large.height);
+    c.drawImage(back, 0, 0);
+    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    c.lineJoin = c.lineCap = 'round';
+    if (!view.room) return;
+    if (view.exposed && view.lamp && !view.layout?.pendant?.hidden) {
       const g = c.createRadialGradient(600, 270, 8, 600, 270, 102);
       g.addColorStop(0, '#ffdf82b8');
       g.addColorStop(1, '#ffb43800');
@@ -334,33 +452,17 @@ const elevation = (() => {
       shape('M550 262Q553 234 591 219L560 261Z', '#fff6b8');
       shape('M609 315L643 279H652L619 317Z', '#ffeeb6');
     }
-    const light = bayCtx;
-    if (layers.small !== lod) layers = { small: lod };
-    paint(light, { ...state, ...view, finish: preset }, lod, layers);
-    c.save();
-    c.clip(new Path2D('M171 440H701V731H711V756H688L705 774H468L455 787H408L394 773H193L161 756V731H174Z'));
-    c.drawImage(bay, 114, 389, 640, 400);
-    c.restore();
-    shape('M159 755H709L729 778H181Z', '#43363845');
-    c.save();
-    c.globalCompositeOperation = 'destination-over';
-    shape(
-      'M750 -100C730 -154 818 -136 803 -183C797 -211 835 -230 864 -223C873 -260 933 -272 962 -241Q912 -257 902 -220C898 -198 880 -193 856 -195C828 -196 852 -162 816 -149Q780 -137 788 -101Z',
-      ['#fff9e8a8', '#ffe8d78a', '#becae346'][view.time]
-    );
-    shape('M865 -179Q895 -182 910 -206Q909 -176 865 -179Z', '#fff8df66');
-    const front = c;
-    c = back.getContext('2d');
-    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
-    sky();
-    c = front;
-    c.resetTransform();
-    c.drawImage(back, 0, 0);
-    c.restore();
-    if (view.guides || view.wide) {
-      c.setTransform(0.88, 0, 0, 0.88, 92, 250);
-      guide();
+
+    if (layers.small !== lod) {
+      layers = { small: lod };
+      const scale = lod ? 0.4 : 2;
+      bay.width = 640 * scale;
+      bay.height = 400 * scale;
+      bayCtx.scale(scale, scale);
     }
+    bayCtx.clearRect(0, 0, 640, 400);
+    paint(bayCtx, { ...state, ...view, finish, lighting: light }, lod, layers);
+    c.drawImage(bay, 114, 389, 640, 400);
   }
   function guide() {
     c.save();
@@ -421,11 +523,19 @@ const elevation = (() => {
   }
   document.querySelector('main').hidden = false;
   document.querySelector('#fallback').hidden = true;
+  // Full elevation is a composition fixture. The fit study requests parts.
+  const part = new URLSearchParams(location.search).get('isolate');
+  view.infrastructure = part === null || part === 'stack';
+  view.room = part !== 'stack';
+  view.exposed = part !== 'covered';
+  view.isolate = lod = part !== null;
+  window.wrenProjection = coastalAssembly;
   render();
   view.apply = (next = {}, small = false) => {
     preset = next;
     lod = small;
     render();
   };
+  view.stats = () => ({ shellBuilds, layerBuilds });
   return view;
 })();

@@ -79,7 +79,7 @@ function paint(c, s, lod, layers) {
     g.addColorStop(0, f);
     g.addColorStop(1, '#ffa43800');
     c.save();
-    c.globalAlpha *= spill / 100;
+    c.globalAlpha = Math.min(1, ((c.globalAlpha * spill) / 100) * (s.lighting?.spill ?? 1));
     rect(x - r, y - r, r * 2, r * 2, g);
     c.restore();
   }
@@ -187,6 +187,7 @@ function paint(c, s, lod, layers) {
     'room',
     [
       JSON.stringify([s.layout?.books, s.layout?.ledge, s.layout?.bed, s.layout?.curtain]),
+      s.lighting?.interior,
       s.finish && WrenStyle.resolve(s.finish, 'fabric').linen,
       line,
       refined,
@@ -383,7 +384,7 @@ function paint(c, s, lod, layers) {
         oval(150, 271, 4, 8, '#f3c676', 2);
       }
       component('curtain', curtain);
-      rect(90, 78, 460, 265, ['#38537810', '#a8443544', '#13234eaa'][s.time]);
+      rect(90, 78, 460, 265, s.lighting?.interior ?? ['#38537810', '#a8443544', '#13234eaa'][s.time]);
     },
     true
   );
@@ -406,7 +407,14 @@ function paint(c, s, lod, layers) {
           glow(0, 74, 95, '#ffa72445');
           c.restore();
         } else glow(0, 24, 140, '#ffb33099');
-        glow(0, 112, 114, s.time === 2 ? '#ffbb557d' : '#ffbc5532');
+        if (s.lighting) {
+          c.save();
+          c.globalCompositeOperation = 'screen';
+          glow(0, 116, 129, s.time === 2 ? '#ffab5580' : '#ff973342');
+          glow(-34, 121, 68, '#ffd16024');
+          c.restore();
+        }
+        if (!s.lighting || s.time !== 2) glow(0, 112, 114, s.time === 2 ? '#ffbb557d' : '#ffbc5532');
       }
       if (refined) {
         if (!pendant) path('M0 -96V-42', null, 4);
@@ -442,6 +450,8 @@ function paint(c, s, lod, layers) {
     'shell',
     [
       JSON.stringify(s.finish),
+      s.lighting?.exterior,
+      s.lighting?.bounce,
       JSON.stringify(s.layout?.plant),
       line,
       texture,
@@ -454,34 +464,37 @@ function paint(c, s, lod, layers) {
       s.time
     ].join(),
     () => {
-      rect(0, 0, 640, 400, refined ? wall : '#fff0cf');
-      if (s.mode === 'C') material(640, 400, false);
-      path(s.time === 1 ? 'M0 0H640V130L0 149Z' : 'M0 0H640V95L0 110Z', '#dcc5a7');
-      path('M0 38H640V63L0 78Z', '#84748066');
-      for (let i = 0; i < (65 * texture) / 100; i++)
-        local(rand() * 640, rand() * 400, () => path('M0 0l6 -2 3 3 -7 1Z', '#be855842'));
-      rect(0, -5, 640, 44, refined ? beam : '#408784', 5);
-      path('M0 19Q160 10 310 14T640 9V5H0Z', '#7db3a65a');
-      path('M46 25Q123 21 233 24Q120 23 46 25M347 18Q482 11 590 14Q511 13 347 18', '#214b4c');
-      rect(0, 31, 640, 6, '#275054');
-      rect(0, 1, 640, 4, '#91c6ad');
-      for (const x of [20, 611]) {
-        rect(x, 0, 9, 39, '#274946', 2);
-        oval(x + 4, 15, 3, 3, '#e4bb6f', 1);
+      // In the elevation the wall and projected shadows belong to the receiving shell.
+      if (!s.lighting) {
+        rect(0, 0, 640, 400, refined ? wall : '#fff0cf');
+        if (s.mode === 'C') material(640, 400, false);
+        path(s.time === 1 ? 'M0 0H640V130L0 149Z' : 'M0 0H640V95L0 110Z', '#dcc5a7');
+        path('M0 38H640V63L0 78Z', '#84748066');
+        for (let i = 0; i < (65 * texture) / 100; i++)
+          local(rand() * 640, rand() * 400, () => path('M0 0l6 -2 3 3 -7 1Z', '#be855842'));
+        rect(0, -5, 640, 44, refined ? beam : '#408784', 5);
+        path('M0 19Q160 10 310 14T640 9V5H0Z', '#7db3a65a');
+        path('M46 25Q123 21 233 24Q120 23 46 25M347 18Q482 11 590 14Q511 13 347 18', '#214b4c');
+        rect(0, 31, 640, 6, '#275054');
+        rect(0, 1, 640, 4, '#91c6ad');
+        for (const x of [20, 611]) {
+          rect(x, 0, 9, 39, '#274946', 2);
+          oval(x + 4, 15, 3, 3, '#e4bb6f', 1);
+        }
+        if (refined) {
+          if (!lod)
+            for (let i = 0; i < (430 * texture) / 100; i++) {
+              let x = rand() * 640,
+                y = rand() * 400;
+              if (x > 56 && x < 580 && y > 45 && y < 365) continue;
+              oval(x, y, rand() * 2 + 0.4, rand() + 0.3, i % 2 ? '#80503148' : '#fff7c473');
+            }
+          path('M0 39H640V60L0 65Z', '#30343450');
+          path('M429 0H640V38L549 33Z', '#2039415a');
+          path('M0 57L38 62L20 99L41 88L29 128L14 119L0 151Z', '#56503b45');
+        }
+        rect(73, 69, 516, 303, '#73433955');
       }
-      if (refined) {
-        if (!lod)
-          for (let i = 0; i < (430 * texture) / 100; i++) {
-            let x = rand() * 640,
-              y = rand() * 400;
-            if (x > 56 && x < 580 && y > 45 && y < 365) continue;
-            oval(x, y, rand() * 2 + 0.4, rand() + 0.3, i % 2 ? '#80503148' : '#fff7c473');
-          }
-        path('M0 39H640V60L0 65Z', '#30343450');
-        path('M429 0H640V38L549 33Z', '#2039415a');
-        path('M0 57L38 62L20 99L41 88L29 128L14 119L0 151Z', '#56503b45');
-      }
-      rect(73, 69, 516, 303, '#73433955');
       rect(61, 51, 518, 310, '#674036', 5);
       path('M65 55L92 78H550L576 55Z', '#442e29');
       path('M550 77L574 55V351L550 344Z', '#e4a25e');
@@ -505,7 +518,7 @@ function paint(c, s, lod, layers) {
       for (const x of refined ? [181, 252, 328] : [214, 315, 514]) timber(x, 75, 269, 9, true);
       for (const y of [157, 244]) timber(90, y, refined ? 237 : 222, 8);
       rect(90, 78, 460, 265, 'transparent', 4);
-      path('M48 366H592L612 386H72Z', '#62505459');
+      if (!s.lighting) path('M48 366H592L612 386H72Z', '#62505459');
       timber(45, 345, 550, 21);
       if (s.mode === 'B') c.drawImage(assets.casement, 40, 45, 560, 328);
       for (const x of [73, 558])
@@ -513,7 +526,10 @@ function paint(c, s, lod, layers) {
           oval(x, y, 3.4, 3.4, '#633e2e', 1);
           oval(x - 1, y - 1, 1.6, 1.4, '#ffd889');
         }
-      rect(49, 361, 542, 3, '#729398');
+      c.save();
+      c.globalAlpha *= s.lighting?.bounce ?? 1;
+      rect(49, 361, 542, 3, s.lighting ? '#9ecace' : '#729398');
+      c.restore();
       function planter(x) {
         seed = 202;
         local(x, 337, () => {
@@ -620,7 +636,7 @@ function paint(c, s, lod, layers) {
       c.save();
       // Grade mullions inside the opening too. Transparent pixels keep the lamp pool.
       c.globalCompositeOperation = 'source-atop';
-      rect(0, 0, 640, 400, ['transparent', '#ce582e48', '#132653a8'][s.time]);
+      rect(0, 0, 640, 400, s.lighting?.exterior ?? ['transparent', '#ce582e48', '#132653a8'][s.time]);
       c.restore();
       // The leaves overlap the glazing but belong to exterior light.
       const facade = c;

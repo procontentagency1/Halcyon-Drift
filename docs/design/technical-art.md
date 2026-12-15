@@ -91,3 +91,57 @@ The initial palette extraction matched R1 day PNG bytes. Global width and ink fl
 ### coast-3 · R3 from e1ca16b
 
 Oak uses local length and depth, with a clockwise turn for posts and a scene-left bevel. Grain paths cache by member and depth with one density per size. Flat marks at zero density or intensity, teal oak everywhere, a retained door finish and reset pass at both levels. Cream plaster, painted timber, glint, brass, linen and foliage expose selected swatches. Fine knots are deferred. At portrait helm scale the door reads by its inset and bright rim. The shell still rebuilds on every switch.
+
+### coast-4 · R4 from 847b361
+
+Discrete noon, evening and night bands grade the shell and interior separately. The back canvas caches the exterior and backdrop. Lamp visibility, position and local spill reuse both E tiles and that exterior. Furniture replaces only the room. A time switch replaces all three. The plaster, gable and sill receive projected shade. The linked attic light is a separate fixture. No game assets, saves or weather code changed.
+
+The standalone E page still paints its own backdrop. In the elevation,
+the window now supplies transparent joinery and the wall receives one
+sill shadow. The overlapping leaf stays in front of that shadow.
+Keep the lower room, roof and independent flue separate per the
+[ownership audit](architecture-kit.md#configurable-vessel-ownership).
+The R5 fit fixture is disposable and its source substitutions depend on
+the current kettle painter. Recheck those hooks after painter edits.
+
+Example in the cabin page console, followed by a reset:
+
+```js
+elevation.apply({
+  global: { width: 1.2 },
+  materials: { oak: { oak: '#448587', intensity: 0.4 } },
+  objects: { door: { oak: '#ae7043' } },
+  light: { contact: 0.26 }
+});
+elevation.apply();
+```
+
+On the Cloud system Chromium with local font fallback, one isolated run of
+the foundation test measured the following milliseconds. Build includes a
+band switch. Warm samples use the seventh sorted value of 12 synchronous
+lamp draws in shelf mode. Frame intervals use 30 separate animation frames
+with alternating lamp state. These are lab timings, not phone or voyage FPS.
+
+| Detail | Build day / dusk / night | Warm day / dusk / night | Frame p50 / p95 | Canvas RGBA bytes |
+| --- | --- | --- | --- | --- |
+| Close | 59.3 / 58.3 / 57.4 | 4.3 / 4.4 / 4.2 | 16.7 / 16.8 | 22,089,152 |
+| Reduced | 44.9 / 39.0 / 39.7 | 0.5 / 0.4 / 0.5 | 16.7 / 50.0 | 12,352,448 |
+
+Bytes count two 1240×1140 canvases, flowers 448×356, the bay, glazing
+and inset at 2 or 0.4 scale in one elevation, excluding Path2D, browser
+and GPU copies. Reduced detail still composites the full lab stage.
+Avoid rebuilding on a frame deadline. Reprofile the interval tail, use
+bounded shared shell surfaces and stagger band transitions at integration.
+Five lab JS files total 50,135 raw bytes versus 39,359 at R1. No playable
+transfer increase. Tests write the two detail levels and six lamp states
+under tests/out/wren-foundation. See tests/out/r1 for fit-to-screen and
+tests/out/wren-fit for matched ship context. Do not commit those artifacts.
+
+QA on this host used system Chromium via a temporary Playwright launch
+override. A Google Fonts certificate error required local font fallback
+for game tests. Performance passed 25/25 and structure plus coastal 52/52.
+One full run reported 914 passes and five failures across 12-daily-surprises
+and 15-farm-economy. Both files passed separately on the candidate and an
+archive of c119d69 (48/48 each). The cause remains unconfirmed. Wren
+foundation, cabin, fit, review and editor checks passed. No physical
+Android, sailing integration or release acceptance was tested.

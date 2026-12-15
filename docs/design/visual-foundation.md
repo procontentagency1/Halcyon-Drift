@@ -132,3 +132,11 @@ Other later passes can deepen wood grain and wear, plaster cracks, roof
 weathering, cloth stitching, character expression, clouds, caustics and
 reflections. These are opportunities within their existing milestones.
 They do not expand the current pilot or add gameplay requirements.
+
+## Implemented lab scope
+
+The [checkpoint record](technical-art.md#lab-checkpoints) tracks coast-2
+through coast-4. WrenStyle is local to the elevation. Existing W1,
+standalone E and the game remain independent. Keep style, room identity,
+ship services, occupancy and mounting separate when promoting components.
+See [configurable vessel ownership](architecture-kit.md#configurable-vessel-ownership).

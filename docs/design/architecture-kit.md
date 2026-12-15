@@ -110,3 +110,64 @@ the current hull, neighboring bay, player, deck, harbor and ladder. Compare
 the same camera and a candidate fit before any close zoom. Include a width
 between 96 and 160. Mark proxy figures and actual player evidence separately.
 R6 validates the actual threshold. R8 owns integration and navigation checks.
+
+## Configurable vessel ownership
+
+15 December 2026 · Ardy requested this boundary during R4. Use the visible
+configuration for placement. Wren is a room identity, never a synonym for
+the left gable, the highest deck or the ship exhaust.
+
+| Owner | Audit and integration rule |
+| --- | --- |
+| Ship structure | Hull ends, deck spans, floor bounds, wheel, rails and hold openings follow the vessel. Recompute endpoints with bow, stern and third bay growth. Preserve hull and hatch clearance. |
+| Ship infrastructure | One engine flue, outlet, plume, mast, flag and rigging belong to the ship. Recheck clearance against the projected roof envelope, stays, pennants and cloud of smoke when height changes. Keep stack finish and engine repair state. Drive moving smoke from the same outlet with wind and Reduce Motion. |
+| Room module | Walls, reveal, door, glazing, fixtures, furnishing layout and cutaway travel with the room type. Resolve position from the current slot. Invalidate the old footprint, glows, interaction projections and reflection when moving. Never transfer wallpaper or contents to the next tenant of a slot. |
+| Adaptive architecture | Derive exposed edges from occupied neighbors before painting. Choose gable, flat cap, beam, support, ladder, hatch and flashing per edge. A covered room loses its roof, attic light, eave planting and corresponding shade. The next exposed occupant can have its own roof. Preserve the dry corridor. |
+| Decoration and furniture | Bind each item to its actual mount. A sill pot, curtain, bed, shelf and pendant use room coordinates. Roof sprays follow an exposed edge. Rail planters and deck props use vessel sockets. Remove unsupported decorative draws and their shadows. Respect existing saved item assignments. |
+
+### Existing system audit
+
+- In js/04-state.js, boatLayout copies types, parts, hold choice, roof,
+  stack, color and type accents. growBoat adds extensions and hold bays.
+  validBoat currently fixes type 4 to index 0. In js/15-panels.js, canSwap
+  excludes 0 and requires equal layers. The lower Wren study is a hypothetical
+  paint projection only. It grants no new Build operation or save format.
+- In js/11e-kettle.js, geometry assigns stable frame IDs and dry and submerged
+  floors. preview temporarily uses draft geometry, then restores live state.
+  Keep both consumers on the same placement rules. room already checks above
+  on two decks, but its special gable, fallback height and emblem rely on
+  slot 0. Decide their ownership explicitly before reusing them elsewhere.
+  rebuild draws one stack at a fixed position, extension braces, strings,
+  deck ladders and hold access. Recheck anchors on growth and removal.
+  The old smoke in js/08-draw-boat.js follows a different rendering path.
+  Do not copy its coordinates into One Kettle.
+- decorateRoom and wake use room identity. Preserve these associations
+  alongside type accents, door offset, furniture visibility and the night
+  glow pass in sea. Recompute generated surface keys on swap, repair and
+  layout changes, including vacated sockets, without invalidating unrelated
+  furnishing textures.
+
+### R4 evidence and limits
+
+Run node tests/tools/wren-fit.js for tests/out/wren-fit. The fixture redirects
+the exterior painter only inside Playwright, holds one simulation instant
+and silences transient chatter. It uses copies of kettle.view().slots.
+The stock pose and 96, 128, 160 widths share the same viewport. The lower
+case exchanges only the paint identities of Wren and the room below at 96.
+It retains the ship stack, borrows the existing upper room roof and uses
+temporary plaster infill. There is spare wall above the door. At 128 the
+eave approaches the ladder and the neighboring roof. At 160 the facade
+overruns the available span. The current player is at the helm, not walking
+through the new doorway. No fit has been accepted.
+
+lab/wren/assembly.js handles aligned dry columns and a provisional outlet.
+The ship layer uses an extended flue behind the rooms. Exposed and covered
+variants share their window and furnishings. The fixture uses multiple lab
+canvases for comparison only. Do not allocate them per room in play.
+At R6 measure the real walker against both exposed and covered variants.
+At R8 implement shared dynamic placement for Build and play, then exercise
+addition, removal, exchange, upper extensions, empty neighbors, roof and
+stack styles, cutaway, held drafts, reload, reflections and reduced motion.
+Check daylight and night for orphaned shadows, double roofs, disconnected
+smoke and stale light pools. Any change to valid layouts is a separate
+gameplay decision.

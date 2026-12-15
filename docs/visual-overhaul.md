@@ -119,7 +119,7 @@ bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
 controls, saves, room functions and environment intact.
 
 For a new conversation or model, use the [continuation workflow](visual-continuity.md)
-and [technical art guide](design/technical-art.md). Lab through R3. Next R4.
+and [technical art guide](design/technical-art.md). Lab through R4. Next R5.
 
 **Current priority.** The agent edits the art directly and shows matched
 images first. Text feedback is sufficient. Freeze editor feature work.
@@ -152,13 +152,13 @@ exterior and composition. Historical A0–B remain comparison evidence.
 | R0.75 | [Refined Wren bay](design/wren-refinement.md) | E used in the cabin study. |
 | R0.8 | [Wren layout editor](design/wren-editor.md) | Optional only. Send images with offline previews. |
 | R1 | [Proportions](design/architecture-kit.md) | 96 and 160 diagnostic overlays captured. Neither changes the game. Validate actual walker and ladder fit before adoption. |
-| R2 | [Shared style and geometry](design/technical-art.md#r2-starting-procedure) | Next, establish palette and stroke defaults, material and instance overrides, stable seeds and a recorded preset revision. Exercise two consumers at helm and close zoom. Defer broken outlines and dense plant layers. |
+| R2 | [Shared style and geometry](design/technical-art.md#r2-starting-procedure) | Establish palette and stroke defaults, material and instance overrides, stable seeds and a recorded preset revision. Exercise two consumers at helm and close zoom. Defer broken outlines and dense plant layers. |
 | R3 | [Materials](design/material-library.md) | Reuse directional oak on frame, sill and door. Verify inherited changes, one local finish, stable grain and restoration. |
 | R4 | [Lighting](design/lighting-system.md) | Demonstrate contact, cast and reflected light in three bands with lamp off/on. Measure reuse. Check the playable reflection at R8. |
 | R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Compare an early lab-only ship composition and resolve readability issues before finalizing the facade. |
-| R6 | Cabin exterior | Validate gable, glazed door, chimney, plants, repair and paint variants with the player at the threshold. |
+| R6 | Cabin exterior | Validate exposed and covered modules, independent stack, mounted plants, repair and paint variants with the player at the threshold. |
 | R7 | [Playable interior](design/interior-kit.md) | Demonstrate walking, decorating, sleep, exit and reload. Compare the same furnishings through the glass. |
-| R8 | Integration | Run [verification](rendering.md#p23-verification), check cache invalidation, fallback, weather, motion and sailing. Separate emulation and hardware evidence. |
+| R8 | Integration | Implement [adaptive placement](design/architecture-kit.md#configurable-vessel-ownership) for Build and play. Run [verification](rendering.md#p23-verification), check cache invalidation, fallback, weather, motion and sailing. Separate emulation and hardware evidence. |
 | R9 | [Visual acceptance](design/visual-qa.md) | Present matched lab and voyage evidence, functional checks, costs and deferred polish. Require Foundation and Visual Identity across the pilot. Stop for Ardy’s explicit approval before C. |
 
 ### Deferred work after acceptance

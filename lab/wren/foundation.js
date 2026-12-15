@@ -1,6 +1,6 @@
 'use strict';
 const WrenStyle = (() => {
-  const revision = 'coast-3';
+  const revision = 'coast-4';
   const defaults = {
     intensity: 1,
     oak: '#ae7043',
