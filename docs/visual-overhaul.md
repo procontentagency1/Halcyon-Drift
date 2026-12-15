@@ -35,11 +35,12 @@ The V series proved technical systems. It did not establish visual acceptance. J
 | P4 | Establish quay, tree masses and vegetation. |
 | P5 | Tune water, wave scale and broken reflections. |
 | P6 | Unify directional light and atmosphere. |
-| P7 | Redraw people and animated poses. |
+| P7 | Redraw people and animated poses. Check hand anchors for tools. |
+| P7.5 | [Items and resources](design/item-art.md) · Match world, held and inventory art with pickup and use feedback for existing activities. |
 | P8 | Extend the approved scene language to other stops and beacons. |
 | P9 | Validate weather, seasons and time transitions. |
 | P10 | Add small decorations and ambient animation. |
-| P11 | Revisit the HUD after the scene works on its own. |
+| P11 | Revisit the HUD, inventory, crafting and shop layouts with the P7.5 art. |
 
 For the P0–P2 comparison baseline at 16:9 center the hull around 43.5% across, 32–35% wide, 40–44% tall with the mast, waterline at 70%, actors 7–9% high. In the lab apply a framing adjustment only to the existing Kettle. Keep gameplay projection and touch targets intact. Allow extra horizontal reach on ultrawide phones and keep the Kettle centered in portrait. Light comes from the upper left. Set warm ivory edges against blue shadows and keep the darkest lines in the foreground. Retain source resolution up to 2× the intended phone display size where practical. Measure memory and frame time before expanding beyond the harbor.
 
@@ -140,7 +141,7 @@ exterior and composition. Historical A0–B remain comparison evidence.
 | A · Rendering foundation | R2 → R3 → R4 | One tested commit per stage, using the same Wren elevation. Establish the shared controls and visual identity. |
 | B · First complete cabin | R5 → R9 | Verify the window, facade, playable room and integration. Review the cabin in ship context before locking dimensions. R9 requires owner acceptance. |
 | C · Complete Kettle | P2.3C → P2.3F after R9 | Expand to the remaining rooms, deck, hull, ladder, machinery, greenhouse, submerged spaces and props. Check composition and isolated preview. |
-| D · World foundation | P3–P10 | Apply accepted principles to harbor, water, vegetation, people, creatures, islands and underwater settings within the existing feature scope. Keep P11 for the HUD. |
+| D · World foundation | P3–P10 | Apply accepted principles to harbor, water, vegetation, people, P7.5 items and resources, creatures, islands and underwater settings within the existing feature scope. Keep P11 for the HUD. |
 | E · Progressive polish | Periodic passes from phase B onward | Revisit details in context, then harmonize the wider world. Preserve the reference and avoid delaying foundations for optional embellishments. |
 
 ### Wren checkpoints
@@ -157,7 +158,7 @@ exterior and composition. Historical A0–B remain comparison evidence.
 | R4 | [Lighting](design/lighting-system.md) | Demonstrate contact, cast and reflected light in three bands with lamp off/on. Measure reuse. Check the playable reflection at R8. |
 | R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Compare an early lab-only ship composition and resolve readability issues before finalizing the facade. |
 | R6 | Cabin exterior | Validate exposed and covered modules, independent stack, mounted plants, repair and paint variants with the player at the threshold. |
-| R7 | [Playable interior](design/interior-kit.md) | Demonstrate walking, decorating, sleep, exit and reload. Compare the same furnishings through the glass. |
+| R7 | [Playable interior](design/interior-kit.md) | Demonstrate walking, decorating, sleep, exit and reload. Compare the same furnishings through the glass and prepare [reusable item anchors](design/item-art.md). |
 | R8 | Integration | Implement [adaptive placement](design/architecture-kit.md#configurable-vessel-ownership) for Build and play. Run [verification](rendering.md#p23-verification), check cache invalidation, fallback, weather, motion and sailing. Separate emulation and hardware evidence. |
 | R9 | [Visual acceptance](design/visual-qa.md) | Present matched lab and voyage evidence, functional checks, costs and deferred polish. Require Foundation and Visual Identity across the pilot. Stop for Ardy’s explicit approval before C. |
 

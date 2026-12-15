@@ -109,6 +109,11 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
+**15 December 2026 · Planning update.** Ardy approved [P7.5 items and resources](docs/design/item-art.md)
+between P7 and P8. Prepare furniture mounts in R7 and hand anchors in P7.
+P11 owns interface layout. No new mechanics or art implementation in this update.
+The active drawing checkpoint is still R5 (`7243270`).
+
 **15 December 2026 · R5 master window candidate awaiting Ardy.** Compare
 against remote R4 `8a567f1`. See [the review](docs/design/technical-art.md#r5-master-window-review).
 Run `node tests/tools/wren-fit.js` for matched phone and desktop captures.

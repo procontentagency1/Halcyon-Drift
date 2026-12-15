@@ -6,6 +6,7 @@ Start with HARBOR_PACK in js/03f-shore-data.js. Copy the nearest record into a d
 | --- | --- | --- |
 | Shop or house | 07c materials and 07d storefront, workshop or cottage | 26-harbor-materials, 34-harbor-render |
 | Cabin | 11e facade, details, room and rebuild | 28-one-kettle, 35-kettle-growth |
+| Item or resource | [P7.5 item guide](item-art.md) and existing data IDs | Compare world, bag and held art where supported |
 | Person | 08b body kit, 11e traveler | idle, walk and ladder |
 | Festival | 03f place IDs square and stall | keep paths and prompts clear |
 | HUD | index.html control styles | short phone, portrait and left hand |

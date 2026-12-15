@@ -1,5 +1,9 @@
 # Wren interior · R7 study
 
+For [P7.5 item art](item-art.md), use one existing movable furnishing to
+check a stable identity, local mount and simplified distant view. Move it
+in the cutaway and verify its placement through glass. Keep R7 focused on Wren.
+
 Give the closed window and open room one source of furnishing and lamp state.
 Use simplified silhouettes at helm zoom and fuller shapes in the cutaway.
 Build wall, floor, sea view, bed, pillow, quilt, cabinet, books, lamp and
