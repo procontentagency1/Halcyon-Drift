@@ -1,5 +1,7 @@
 # R0.8 · Wren component editor
 
+
+**Current workflow.** Editing is agent-led. This utility is optional. To build a portable copy with a static image when scripts are disabled, run `node tests/tools/wren-cabin.js` and use `tests/out/r1/editor.html`. The source page needs JavaScript and its sibling files.
 Open [Studio Wren](../../lab/wren/editor.html) directly. The review UI is
 in Indonesian for Ardy. The game still uses its committed rooms. Nothing
 in the player entry point loads the editor.

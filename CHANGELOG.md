@@ -11,6 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Show the full Wren proportion study in the lab and provide script-free first frames in offline bundles.
 - Add direct Wren component editing and portable layout files to the standalone lab.
 - Add a draggable Wren comparison and portable material settings to the lab.
 - Refine the standalone Wren study with a fifth native Canvas treatment.

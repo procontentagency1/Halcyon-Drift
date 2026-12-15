@@ -1,4 +1,4 @@
-# Painterly update · branch specification · 14 December 2026
+# Coastal visual overhaul · branch specification · 15 December 2026
 
 The branch began at 36ab3c7. Current work follows [P2.3R](#p23-coastal-architecture) on `visual-overhaul`. Keep 0.7.4 playable and the festival checkpoint 7142904 intact. No migration, new game rules or release in this pass.
 
@@ -113,19 +113,25 @@ unchanged. Desktop Chromium coverage does not replace the Android crossing check
 
 ## P2.3 Coastal architecture
 
-**P2.3R · revised 14 December 2026.** The [new harbor](design/art-direction.md#p23-reference-guide)
+**P2.3R · revised 15 December 2026.** The [new harbor](design/art-direction.md#p23-reference-guide)
 replaces the painterly production target. R0–R9 supersede A0–B. Use Wren’s
 bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
 controls, saves, room functions and environment intact.
 
+**Current priority.** The agent edits the art directly and shows matched
+images first. Text feedback is sufficient. Freeze editor feature work.
+The R1 elevation is a free architectural sketch using the actual E window,
+not an accepted R6 facade. Carry this sketch through R2–R4 to judge
+contours, materials and lighting together. Preserve R5 and R9 reviews.
+
 | Step | Deliverable | Evidence required to proceed |
 | --- | --- | --- |
 | R0 | Recovery and audit | [Audit and captures complete](design/raster-audit.md). Local B unavailable. |
-| R0.5 | [Feasibility study](design/visual-feasibility.md) | [Four trials complete](design/wren-results.md). Await owner review before R1. |
-| R0.75 | [Refined Wren bay](design/wren-refinement.md) | Compare A and E with Ardy before R1. |
-| R0.8 | [Wren layout editor](design/wren-editor.md) | Test composition in isolation before approving R1. |
-| R1 | [Proportions](design/architecture-kit.md) | Overlay measured proportions, player and ladder at both phone orientations. Separate visual bounds from collision and tap anchors. |
-| R2 | Drawing primitives | Demonstrate tapered contours, bevels, folds and stable seeded variation at two zoom levels. |
+| R0.5 | [Feasibility study](design/visual-feasibility.md) | [Four trials complete](design/wren-results.md). A retained as control. |
+| R0.75 | [Refined Wren bay](design/wren-refinement.md) | E used in the cabin study. |
+| R0.8 | [Wren layout editor](design/wren-editor.md) | Optional only. Send images with offline previews. |
+| R1 | [Proportions](design/architecture-kit.md) | 96 and 160 diagnostic overlays captured. Neither changes the game. Validate actual walker and ladder fit before adoption. |
+| R2 | Drawing primitives | Next, refine roof contours, leaf silhouettes, smoke and joinery at helm and close zoom using the R1 elevation. |
 | R3 | [Materials](design/material-library.md) | Apply the same timber to frame, sill and door, then change its finish independently. |
 | R4 | [Lighting](design/lighting-system.md) | Compare noon, dusk and night, lamp on and off. Check contact shadows, glass and reflection. |
 | R5 | Master window | Show Ardy matched phone captures, an insert swap and a lamp change. Resolve readability issues before building the facade. |

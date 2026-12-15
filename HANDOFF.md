@@ -114,27 +114,32 @@ lighting and limited customization. Preserve these trials separately as evidence
 Do not publish them or assume they exist in a fresh checkout. The latest
 committed game baseline is 7616058. Production remains 0.7.4 on main.
 
-**R0.8 · Wren layout editor.** [Open the editor](lab/wren/editor.html) and read [the workflow](docs/design/wren-editor.md). Accept a Wren.json design for review. No game changes or R1 approval.
+**15 December 2026 · R1 proportion study on visual-overhaul.** Ardy wants
+the agent to do the editing. Show actual images directly in chat. Treat
+Studio Wren and W1 as optional tools. No editor expansion or configuration
+handoff is needed. The old HTML preview appeared empty on his phone.
+Script-disabled Chromium reproduced it. Use the downloadable fallback
+from `node tests/tools/wren-cabin.js` and always include PNG evidence.
 
-**Wren review tool ready.** Use [Compare and tune E](lab/wren/review.html) to review colors, linework and lamp spill. Ask for the W1 settings code if Ardy has a preferred variant. Stay in the lab until R1 approval.
+**Next work.** Read [the current roadmap](docs/visual-overhaul.md#p23-coastal-architecture)
+and [R1 findings](docs/design/architecture-kit.md). Continue with R2–R4 on
+the Wren elevation, then show R5 in context. Compare player clearance and
+the actual ship silhouette before choosing a width. The 160-unit study is
+a diagnostic only. No grid, camera, save or movement change approved.
+The playable branch still uses the 7616058 rooms. Keep the HUD and other
+rooms untouched. Stop at R9 for acceptance before C. Publish only at F.
 
-**15 December 2026 · R0.75 visual refinement.** Review the [A/E study](docs/design/wren-refinement.md) with Ardy. E is the new lab default. The close-up guides color and shape only. Retain crisp linework. No method selected. Wait for approval before R1.
-
-**15 December 2026 · R0 and R0.5 completed on visual-overhaul.** Read the
-[inventory](docs/design/raster-audit.md) and [Wren evidence](docs/design/wren-results.md).
-Stop for Ardy’s comparison before selecting a production approach or starting R1.
-A remains the control. D merits close-up review. Lab only, no deployment.
-The request for more space inside remains open. Test actual walkable space,
-camera fit and fixture reach together. No room size or movement change is approved.
-Android memory, cold start, three returns and crossing remain unverified.
+Previous evidence includes the [inventory](docs/design/raster-audit.md),
+[method comparison](docs/design/wren-results.md), [E refinement](docs/design/wren-refinement.md)
+and [optional editor](docs/design/wren-editor.md). Physical Android tests
+and in-game integration remain open.
 
 **New conversation starter**
 
-> Bismillah. Continue Halcyon Drift on visual-overhaul in Indonesian. Read
-> AGENTS.md, HANDOFF.md and P2.3R. Use the latest cel-shaded harbor with
-> outlined leaves and stepped clouds. Keep the older painterly image for warmth.
-> Review the Wren comparisons with Ardy first. R1 needs his go-ahead.
-> Keep other rooms, HUD, main and deployment untouched.
+> Bismillah. Continue the Wren cabin on visual-overhaul in Indonesian.
+> Read AGENTS.md, HANDOFF.md and the current roadmap. Use the cel-shaded
+> harbor for composition and the close-up for warm colors and shapes.
+> Prioritize the actual art and matched screenshots. No editor prerequisite.
 
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.

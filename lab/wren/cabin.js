@@ -1,0 +1,385 @@
+'use strict';
+// R1 free elevation. The original window uses ten drawing pixels per local unit.
+const elevation = (() => {
+  let c = large.getContext('2d'),
+    ink = '#392f2c',
+    layers = {};
+  const view = { time: 0, lamp: true, shelf: false, guides: false, wide: false };
+  const back = document.createElement('canvas');
+  back.width = 1240;
+  back.height = 1140;
+  const bay = document.createElement('canvas');
+  bay.width = 1280;
+  bay.height = 800;
+  const bayCtx = bay.getContext('2d');
+  bayCtx.scale(2, 2);
+  let seed;
+  function rand() {
+    return (seed = (seed * 16807) % 2147483647) / 2147483647;
+  }
+  function at(x, y, angle, fn) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    fn();
+    c.restore();
+  }
+  function shape(d, fill, w = 0, line = ink) {
+    const p = new Path2D(d);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill(p);
+    }
+    if (w) {
+      c.strokeStyle = line;
+      c.lineWidth = w;
+      c.stroke(p);
+    }
+  }
+  function box(x, y, w, h, f, b = 0, k = ink) {
+    const p = new Path2D();
+    p.rect(x, y, w, h);
+    shape(p, f, b, k);
+  }
+  function oval(x, y, w, h, f, b = 0, k = ink) {
+    const p = new Path2D();
+    p.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+    shape(p, f, b, k);
+  }
+  function grad(y, h, ...colors) {
+    const g = c.createLinearGradient(0, y, 0, y + h);
+    colors.forEach((k, i) => g.addColorStop(i / (colors.length - 1), k));
+    return g;
+  }
+  function sky() {
+    const t = view.time;
+    box(
+      -180,
+      -372,
+      1700,
+      1550,
+      [
+        grad(-150, 1100, '#419bd0', '#8ed5e3', '#f2ecc4'),
+        grad(-150, 1100, '#796e9a', '#ec9870', '#ffe6ad'),
+        grad(-150, 1100, '#17284e', '#365989', '#88a9b8')
+      ][t]
+    );
+    if (t === 2) for (let i = 0; i < 75; i++) oval(rand() * 1240, rand() * 550 - 150, 1.8, 1.8, '#fef3c7');
+    seed = 317;
+    for (const [x, y, s] of [
+      [60, 260, 1],
+      [1130, 110, 0.73],
+      [350, 65, 0.48]
+    ]) {
+      at(x, y, 0, () => {
+        c.scale(s, s);
+        for (let i = 0; i < 19; i++) {
+          const dx = rand() * 510 - 255,
+            r = 25 + rand() * 55,
+            dy = (dx * dx) / 1600 + rand() * 100;
+          oval(dx, dy, r * 1.45, r, ['#cee2ee', '#efb5a4', '#566d94'][t]);
+          oval(dx - 5, dy - 12, r * 1.42, r * 0.84, ['#fff7eb', '#ffdcc2', '#667c9e'][t]);
+        }
+      });
+    }
+    for (let i = -3; i < 24; i++) {
+      const x = i * 65 - 50,
+        y = 600 + Math.sin(i) * 63;
+      oval(x, y, 110, 133, ['#579996', '#886e71', '#384d65'][t]);
+      oval(x, y + 83, 104, 128, ['#427e72', '#5f6865', '#283e50'][t]);
+    }
+    box(-180, 760, 1600, 340, ['#488e9f', '#a77a75', '#2a526e'][t]);
+    for (let i = 0; i < 90; i++) box(rand() * 1240, 760 + rand() * 230, 40 + rand() * 100, 2 + rand() * 6, '#fff7e032');
+  }
+  function chimney() {
+    box(715, -28, 119, 262, '#835443', 7);
+    for (let i = 0; i < 8; i++) {
+      for (const [x, w] of i % 2
+        ? [
+            [716, 38],
+            [754, 79]
+          ]
+        : [
+            [716, 74],
+            [790, 43]
+          ]) {
+        const y = -22 + i * 32;
+        box(x, y, w, 31, i % 3 ? '#bc7351' : '#c8825c', 3, '#704538');
+        box(x + 3, y + 2, w - 6, 4, '#f0b476');
+      }
+    }
+    box(810, -20, 23, 242, '#5b39485c');
+    box(706, -36, 137, 22, '#d58c4d', 5);
+    box(710, -34, 128, 5, '#ffd289');
+    box(719, -76, 110, 41, '#394244', 5);
+    for (const x of [725, 765, 809]) box(x, -73, 9, 33, '#b0855c', 2);
+    shape(
+      'M689 -85Q693 -126 773 -127Q850 -125 859 -85V-66Q777 -79 689 -65Z',
+      grad(-120, 60, '#a8b7ac', '#5b6965', '#3c4544'),
+      6
+    );
+    shape('M699 -92Q709 -118 772 -119L746 -94Z', '#efdeaf');
+    oval(774, -70, 85, 9, '#383634', 4);
+  }
+  function shingles() {
+    shape('M110 377L600 87L1090 377Z', '#edd6ab', 6);
+    for (let x = 186; x < 1080; x += 76) {
+      const y = 95 + Math.abs(x - 600) * 0.59;
+      box(x, y, 3, 374 - y, '#a58c69');
+      box(x + 3, y, 2, 374 - y, '#ffedc2');
+    }
+    shape('M115 375L600 86L1080 375H955L583 185L236 375Z', '#4b45445a');
+    oval(607, 284, 81, 81, '#6d513d66');
+    oval(600, 270, 79, 79, '#326768', 6);
+    oval(600, 270, 61, 61, view.lamp ? '#ffbb5d' : '#47606a', 5);
+    if (view.lamp) oval(600, 271, 47, 47, '#ffde86');
+    box(594, 211, 12, 118, '#886037', 3);
+    box(541, 264, 118, 12, '#886037', 3);
+    shape('M529 270A71 71 0 0 1 605 199', null, 4, '#8db3a0');
+    for (const side of [-1, 1]) {
+      at(600, 91, 0, () => {
+        c.scale(side, 1);
+        c.rotate(0.48);
+        box(0, -12, 607, 48, '#593f34', 6);
+        box(1, 18, 603, 8, '#93623c');
+        for (let i = 0; i < 11; i++) {
+          at(i * 55, -rand() * 3, 0, () => {
+            shape('M-1 -14Q7 -25 27 -23L58 -18L60 14Q38 11 0 17Z', i % 3 ? '#bc5045' : '#cf6150', 4);
+            shape('M3 -13Q14 -22 53 -15L48 -10L13 -8Z', '#f18b6c');
+            shape('M3 8L57 4V12L1 15Z', '#8a3838');
+          });
+        }
+      });
+    }
+    shape('M571 94Q577 55 600 58Q626 58 631 94L599 83Z', '#c35b48', 5);
+    shape('M580 79Q593 55 614 73', null, 5, '#eca27e');
+  }
+  function wall() {
+    box(120, 374, 960, 516, '#edd6ac', 7);
+    for (let i = 0; i < 700; i++) {
+      const x = 120 + rand() * 956,
+        y = 400 + rand() * 475;
+      box(x, y, rand() * 6, rand() * 3, i % 2 ? '#72472935' : '#ffffcf75');
+    }
+    box(123, 420, 954, 57, '#8976685c');
+    box(123, 421, 954, 19, '#604d3d52');
+    box(121, 420, 22, 459, '#8a725d', 4);
+    box(1060, 416, 18, 460, '#906948', 4);
+    box(101, 364, 998, 55, '#397b78', 6);
+    box(105, 367, 990, 7, '#76a49a');
+    box(106, 406, 989, 10, '#245457');
+    shape('M808 368L1005 368L1094 403H977Z', '#203e504a');
+    for (let i = 0; i < 46; i++) {
+      const x = 120 + rand() * 840;
+      box(x, 368 + rand() * 31, 5 + rand() * 33, 1 + rand() * 1.6, i % 2 ? '#b4d4ad55' : '#25495577');
+      box(x, 909 + rand() * 30, 4 + rand() * 48, 1 + rand() * 1.6, i % 2 ? '#b4d4ad55' : '#25495577');
+    }
+    box(105, 863, 990, 24, '#af7548', 5);
+    box(109, 865, 981, 5, '#efc284');
+    box(83, 887, 1034, 72, '#397876', 6);
+    box(86, 892, 1028, 15, '#225452');
+    box(88, 949, 1022, 7, '#6ba392');
+    box(100, 960, 1000, 30, '#dbbd96', 5);
+  }
+  function door() {
+    box(749, 458, 212, 409, '#6646324d');
+    box(751, 443, 198, 423, '#966040', 6);
+    box(758, 449, 182, 408, '#4c362c', 4);
+    box(768, 460, 165, 395, grad(460, 395, '#8b573a', '#b37649', '#935a37'), 4);
+    box(775, 467, 5, 380, '#d29453');
+    shape('M751 443H950V490L751 474Z', '#492f2266');
+    for (let i = 0; i < 25; i++) {
+      const x = 771 + rand() * 153;
+      box(x, 663 + rand() * 10, 2, rand() * 12, '#6b452866');
+    }
+    box(787, 483, 127, 174, '#593e32', 5);
+    for (const x of [793, 855]) {
+      box(x, 490, 52, 158, grad(490, 158, '#567271', '#8d9b90', '#d4c99f'), 3);
+      shape('M' + x + ' 648v-92q25 -23 51 10v82Z', '#e1d2b7');
+      box(x + 13, 567, 6, 81, '#b3a99b');
+      box(x + 41, 563, 4, 85, '#f8e7c7');
+    }
+    box(789, 560, 123, 10, '#945332', 3);
+    box(786, 687, 128, 144, '#6c412c', 4);
+    for (let j = 0; j < 5; j++) {
+      const x = 789 + 25 * j;
+      box(x, 691, 22, 137, '#a0653b');
+      box(x + 1, 693, 3, 131, '#d28d52');
+    }
+    box(787, 833, 126, 5, '#d5965a');
+    box(785, 674, 19, 47, '#66402c', 3);
+    oval(793, 684, 12, 13, '#d5933d', 4);
+    oval(789, 679, 5, 5, '#ffe59a');
+    box(755, 854, 191, 11, '#dca668', 3);
+  }
+  function vine(x, y, angle, n, color) {
+    at(x, y, angle, () => {
+      shape('M0 0Q65 15 ' + n * 18 + ' 0', null, 7, '#4d4b28');
+      for (let i = 0; i < n; i++) {
+        const dx = i * 18,
+          dy = rand() * 32 - 16;
+        for (let j = 0; j < 3; j++)
+          at(dx, dy, rand() * 4 + j * 2, () => {
+            const s = 0.55 + rand() * 0.9;
+            c.scale(s, s);
+            shape(
+              'M0 0Q-13 -5 -16 -21L-9 -19L-5 -39L5 -26L11 -29Q19 -8 0 0Z',
+              j === 0 ? '#406338' : j === 1 ? '#749533' : '#acbb42',
+              2.6,
+              '#37452b'
+            );
+            shape('M0 -1L-5 -35Q-12 -13 0 -1', j === 2 ? '#f6de64' : '#91b14b');
+          });
+        if (i % 4 === 1)
+          at(dx, dy, 0.2, () => {
+            for (let k = 0; k < 5; k++) at(0, 0, k * 1.257, () => oval(0, -12, 9, 12, color, 2, '#996042'));
+            oval(0, 0, 6, 6, '#ffdf72');
+          });
+      }
+    });
+  }
+  function draw() {
+    seed = 715;
+    c.resetTransform();
+    c.clearRect(0, 0, 1240, 1140);
+    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    c.lineJoin = c.lineCap = 'round';
+    chimney();
+    wall();
+    shingles();
+    door();
+    for (const [x, y, a] of [
+      [165, 328, -0.55],
+      [87, 365, -0.2],
+      [930, 282, 0.48],
+      [145, 836, -0.6]
+    ]) {
+      at(x, y, a, () => {
+        for (let i = 0; i < 10; i++) {
+          const dx = rand() * 130,
+            dy = -rand() * 58;
+          shape('M' + dx + ' 28L' + dx + ' ' + dy, null, 4, '#536938');
+          oval(dx + 9, dy + 15, 12, 6, '#9aad41', 2, '#556832');
+          for (let j = 0; j < 5; j++)
+            oval(
+              dx + Math.cos(j * 1.257) * 8,
+              dy + Math.sin(j * 1.257) * 8,
+              6,
+              6,
+              i % 3 ? '#ffdf69' : '#ffa7ac',
+              1,
+              '#9d6a3f'
+            );
+        }
+      });
+    }
+    vine(113, 376, 1.88, 11, '#f28b9b');
+    vine(77, 375, -0.49, 14, '#f696aa');
+    vine(1065, 360, 1.14, 9, '#f5d552');
+    vine(954, 307, 0.4, 7, '#ffda60');
+    vine(123, 875, -0.17, 18, '#ec84a0');
+    vine(120, 883, 2.04, 6, '#f6ab96');
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    box(-150, -300, 1600, 1400, ['transparent', '#b84d3050', '#11254da0'][view.time]);
+    c.restore();
+    if (view.lamp) {
+      const g = c.createRadialGradient(600, 270, 8, 600, 270, 102);
+      g.addColorStop(0, '#ffdf82b8');
+      g.addColorStop(1, '#ffb43800');
+      oval(600, 270, 102, 102, g);
+      oval(600, 270, 58, 58, '#ffda73');
+      box(594, 210, 12, 119, '#785132', 3);
+      box(540, 264, 120, 12, '#785132', 3);
+      shape('M550 262Q553 234 591 219L560 261Z', '#fff6b8');
+      shape('M609 315L643 279H652L619 317Z', '#ffeeb6');
+    }
+    const light = bayCtx;
+    paint(light, { ...state, ...view }, false, layers);
+    c.save();
+    c.clip(new Path2D('M171 440H701V731H711V756H688L705 774H468L455 787H408L394 773H193L161 756V731H174Z'));
+    c.drawImage(bay, 114, 389, 640, 400);
+    c.restore();
+    shape('M159 755H709L729 778H181Z', '#43363845');
+    c.save();
+    c.globalCompositeOperation = 'destination-over';
+    for (let i = 0; i < 11; i++) {
+      const x = 770 + i * 19 + Math.sin(i * 0.67) * 19,
+        y = -111 - i * 14;
+      oval(x, y, 19 + i * 3.4, 22 + i * 2.2, ['#f7f4ea8a', '#ffe8d78a', '#becae346'][view.time]);
+    }
+    const front = c;
+    c = back.getContext('2d');
+    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    sky();
+    c = front;
+    c.resetTransform();
+    c.drawImage(back, 0, 0);
+    c.restore();
+    if (view.guides || view.wide) {
+      c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+      guide();
+    }
+  }
+  function guide() {
+    c.save();
+    c.strokeStyle = '#ffed76';
+    c.lineWidth = 4;
+    c.setLineDash([14, 8]);
+    // Compare the same 54-unit figure against a larger rendering without altering movement.
+    if (!view.wide) c.strokeRect(120, 40, 960, 840);
+    c.save();
+    if (view.wide) {
+      c.translate(850, 880);
+      c.scale(0.6, 0.6);
+      c.translate(-850, -880);
+    }
+    c.strokeRect(760, 340, 180, 540);
+    c.setLineDash([]);
+    c.fillStyle = '#f8db7780';
+    oval(850, 408, 58, 68, '#ffdd8199', 4, '#fff7c0');
+    shape(
+      'M800 477Q850 446 900 477L932 660H897L911 880H859L850 665L842 880H788L804 660H768Z',
+      '#ffdd8177',
+      5,
+      '#fff7c0'
+    );
+    c.restore();
+    c.fillStyle = '#15353d';
+    c.fillRect(150, 50, 370, 56);
+    c.font = 'bold 32px sans-serif';
+    c.fillStyle = '#fff';
+    c.fillText(view.wide ? '160   /   54 unit' : '96 × 84   /   54 unit', 168, 89);
+    c.strokeStyle = '#ffe78e';
+    c.lineWidth = 6;
+    const step = view.wide ? 48 : 80;
+    for (let y = 880 - step; y > 40; y -= step) c.strokeRect(1080 + step / 4, y, step * 1.75, 6);
+    c.strokeRect(1080 - step / 8, 40, step * 2.5, 840);
+    c.restore();
+  }
+  document.querySelectorAll('button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (i < 3) view.time = i;
+        else {
+          const key = ['lamp', 'shelf', 'guides', 'wide'][i - 3];
+          view[key] = !view[key];
+          if (i === 5) view.wide = false;
+          if (i === 6) view.guides = false;
+        }
+        render();
+      })
+  );
+  function render() {
+    draw();
+    document
+      .querySelectorAll('button')
+      .forEach((b, i) =>
+        b.setAttribute('aria-pressed', i < 3 ? view.time === i : [view.lamp, view.shelf, view.guides, view.wide][i - 3])
+      );
+  }
+  document.querySelector('main').hidden = false;
+  document.querySelector('#fallback').hidden = true;
+  render();
+  return view;
+})();

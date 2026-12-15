@@ -59,3 +59,42 @@ Compare labBefore750 and labA750 (also 1320), Latest Clean, 844×390 DPR 2.
 The continuous #347775 beam now separates the #b85e48 roof from #e8d5aa
 plaster. A narrow #895d3d lip and translucent #503b2d wedge fall down and
 right. Retain player paint. Use #465251 glass and #ffd582 for the pendant.
+
+## R1 elevation · 15 December 2026
+
+[Open the study](../../lab/wren/cabin.html). The agent maintains the
+art. Lead reviews with PNGs, including on phones. No Studio input required.
+Use the full daytime harbor for silhouette and the owner's close-up for
+honey oak, warm plaster, grouped foliage, off-white curtains and the
+glowing gable. Keep outlines sharp. The live E window retains the lamp
+and furniture switches. All scene parts are Canvas paths or cached layers.
+
+| Measured edges in drawing pixels | Study ratio | Guide ratio |
+|---|---:|---:|
+| 960 wide, ridge y=91 to floor y=880 | 1.217 | 1.22 |
+| 960 wide, beam underside y=420 to floor | 2.087 | 2.08 |
+| Glass 460 × 265 | 1.736 | 1.74 |
+| Jamb 198 × 423 | 0.468 | 0.47 |
+
+Press 96 or 160 to overlay the 54-unit height proxy and a ladder with
+8-unit rung spacing. The yellow figure is a dimensional guide only.
+The drawing remains framed identically while units per pixel change.
+At width 96 the outer jamb is 42.3 units high, already 11.7 short of
+the walker. The clear opening between y=460 and 854 gives 39.4.
+At 160 the clear opening gives 65.7, about 11.7 spare. However the
+same threshold moves from +25 to +41.7. The existing 90-unit pitch,
+18-unit gap and ladder cannot simply be scaled with the art. A 160-wide
+room projects a 131.5-unit ridge height. Compare an intermediate width
+and a separate view transform with actual deck and door targets before
+any change to the fitted silhouette. Never shrink the walker to fit.
+
+Run `node tests/tools/wren-cabin.js` for three viewport pairs of guide
+captures, daylight, dusk, night, lamp and shelf changes, restoration and
+offline HTML in tests/out/r1. The mobile preview failure matched a
+JavaScript-disabled browser. Device cause remains unconfirmed. Downloads
+embed only a first frame for script-free viewing. Source pages show a
+message until JavaScript runs. No gameplay dependency or new production
+raster. Check the real walker, navigation, deck, reflections, smoke motion,
+phase lighting and Android performance separately. The backdrop here is
+static staging. Next reduce repetitive roof tiles and regular smoke lobes,
+improve edge contact at the sill and stop foliage obscuring the eave.

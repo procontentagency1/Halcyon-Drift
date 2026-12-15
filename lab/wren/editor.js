@@ -297,4 +297,6 @@
   $('zoom').selectedIndex =
     document.documentElement.clientWidth <= 480 ? 0 : document.documentElement.clientHeight <= 510 ? 1 : 2;
   refresh();
+  document.querySelector('main').hidden = false;
+  $('fallback').hidden = true;
 })();
