@@ -11,6 +11,7 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Compare four Wren window treatments in a standalone lab.
 - Record the R0 raster inventory and clean control without changing play.
 - Keep the chimney and flag visible above the normal crop in Visual Lab’s closer landscape view.
 - The six greenhouse beds now show through the glass. Look for brass workshop gears, new room signs and matching timber on the extensions. The striped hull gains four round ports with each extension.

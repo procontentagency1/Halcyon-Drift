@@ -114,7 +114,10 @@ lighting and limited customization. Preserve these trials separately as evidence
 Do not publish them or assume they exist in a fresh checkout. The latest
 committed game baseline is 7616058. Production remains 0.7.4 on main.
 
-**R0 completed.** See [inventory](docs/design/raster-audit.md). Next run R0.5 for Wren alone.
+**15 December 2026 · R0 and R0.5 completed on visual-overhaul.** Read the
+[inventory](docs/design/raster-audit.md) and [Wren evidence](docs/design/wren-results.md).
+Stop for Ardy’s comparison before selecting a production approach or starting R1.
+A remains the control. D merits close-up review. Lab only, no deployment.
 The request for more space inside remains open. Test actual walkable space,
 camera fit and fixture reach together. No room size or movement change is approved.
 Android memory, cold start, three returns and crossing remain unverified.
@@ -124,8 +127,9 @@ Android memory, cold start, three returns and crossing remain unverified.
 > Bismillah. Continue Halcyon Drift on visual-overhaul in Indonesian. Read
 > AGENTS.md, HANDOFF.md and P2.3R. Use the latest cel-shaded harbor with
 > outlined leaves and stepped clouds. Keep the older painterly image for warmth.
-> Check local B experiments before edits. Complete R0 and start R0.5 only
-> Continue with Wren only. Keep other rooms, HUD, main and deployment untouched.
+> Review the Wren comparisons with Ardy first. R1 needs his go-ahead.
+> Keep other rooms, HUD, main and deployment untouched.
+
 **0.7.5 Festivals and year-one writing.** Review the festival checkpoint below and adapt it
 to the released Kettle. Do not replace the current game with the checkpoint.
 

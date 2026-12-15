@@ -145,6 +145,8 @@ existing building anchors in `js/07c-harbor-materials.js` and
 
 ## R0 audit and reuse
 
+See the [committed inventory](raster-audit.md) and [lab-only additions](wren-results.md).
+
 Inventory 7616058 and local trials separately. Record each asset’s path,
 rights, bytes, decoded dimensions, cache copies, baked light, editable content,
 fallback and keep/split/replace decision. Start with Kettle sheets, town

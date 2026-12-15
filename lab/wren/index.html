@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Wren • Light study</title>
+<style>
+  body {
+    margin: 0;
+    background: #183841;
+    color: #f5e8cd;
+    text-align: center;
+    font: 16px Georgia;
+  }
+  main {
+    max-width: 720px;
+    margin: auto;
+  }
+  button,
+  select {
+    background: #faebd3;
+    color: #283c42;
+    border: none;
+    border-radius: 5px;
+    padding: 9px;
+    margin: 3px;
+  }
+  canvas {
+    display: block;
+    margin: 10px auto;
+    max-width: 95%;
+    height: auto;
+  }
+  h2 {
+    font-weight: 400;
+    margin: 12px;
+  }
+  small {
+    letter-spacing: 2px;
+  }
+</style>
+<main>
+  <h2>Wren’s cabin</h2>
+  <select id="trial">
+    <option>A · Canvas</option>
+    <option>B · Vex ink</option>
+    <option>C · Material</option>
+    <option>D · Illustration</option>
+  </select>
+  <select id="light">
+    <option>Noon</option>
+    <option>Dusk</option>
+    <option>Night</option></select
+  ><br />
+  <button>Lamp</button><button>Furniture</button><button>Oak</button><button>Move</button><button>Plant</button>
+  <canvas width="1280" height="800" style="width: min(93vw, 640px, 66vh)"></canvas>
+  <small>HELM SCALE</small><canvas></canvas>
+</main>
+<script src="study.js"></script>
