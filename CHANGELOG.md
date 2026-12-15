@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Wren lab R2 · Share contours and refine the roof and vines. Playable rooms unchanged.
+
 - Align the Wren roadmap and handoff with the foundation plan, style revisions and later foliage work.
 - Document how to resume the Wren visual study across tools and reproduce the R1 controls.
 - Show the full Wren proportion study in the lab and provide script-free first frames in offline bundles.

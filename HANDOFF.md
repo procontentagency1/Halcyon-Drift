@@ -1,6 +1,6 @@
 # Handoff: Halcyon Drift
 
-**Last updated: 14 December 2026** (0.7.4 One Kettle released. Next, painted visuals before 0.7.5).
+**Last updated: 15 December 2026** (0.7.4 One Kettle released. Next, painted visuals before 0.7.5).
 Update this date and the sections below at the end of every working session. Read `AGENTS.md` first.
 
 ## Where things are
@@ -109,13 +109,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**15 December 2026 · Foundation plan updated.** Start with the [foundation guide](docs/design/visual-foundation.md). Its shared controls are planned work. **Drawing baseline.** Last rendering change
-`39b7a30` (R1). R2 is next. Start with the roof, foliage, smoke and joints
-in `lab/wren/cabin.js`. Keep E in `lab/wren/study.js` as the window control.
-Use the [reference hierarchy](docs/design/art-direction.md#visual-reference-hierarchy)
-and [technical art guide](docs/design/technical-art.md). The earlier milestones
-below explain how we got here. Neither a new editor nor a new reference
-generation is required. Ardy prefers the agent to edit and show PNGs.
+**15 December 2026 · R2 lab checkpoint** (previous control c119d69). See [results](docs/design/technical-art.md#lab-checkpoints) and run node tests/tools/wren-foundation.js. Next R3. Stop for Ardy at R5 before R6. No gameplay changes or deployment.
 
 **14 December 2026 · P2.3R0 documentation updated on visual-overhaul.**
 Ardy selected the 1674×940 cel-shaded harbor. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)

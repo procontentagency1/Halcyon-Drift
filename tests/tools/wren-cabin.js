@@ -60,7 +60,7 @@ fs.mkdirSync(out, { recursive: true });
       );
       const image = await p.evaluate(() => document.querySelector('canvas').toDataURL());
       let html = fs.readFileSync('lab/wren/' + app + '.html', 'utf8');
-      for (const file of ['study', app]) {
+      for (const file of ['study', 'foundation', app]) {
         const js = fs.readFileSync('lab/wren/' + file + '.js', 'utf8');
         html = html.replace('<script src="' + file + '.js"></script>', () => '<script>' + js + '</script>');
       }

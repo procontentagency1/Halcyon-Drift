@@ -79,3 +79,11 @@ The R1 page alone does not prove gameplay readability.
 - In play retain moving sky, smoke, birds, wind, meteors and water.
   Reflect the lit near scene before speech and HUD. Preserve original room
   functions, saves, navigation and mobile controls. No new runtime dependency.
+
+## Lab checkpoints
+
+Run node tests/tools/wren-foundation.js and node tests/tools/wren-cabin.js with Playwright. Compare the previous Git control in a separate checkout. Use elevation.apply({}, true) for reduced detail at 1240 × zoom / 8.8 CSS pixels, elevation.apply() for clean close defaults. PNGs stay local.
+
+### coast-2 · R2 from c119d69
+
+The initial palette extraction matched R1 day PNG bytes. Global width and ink flow to tile and brick then roof and stack exceptions. Independent cap and spray streams, tapered lips, rounded ridge and connected smoke replace repeated shapes. The portrait helm sample keeps the gable and lamp clear but flowers merge. E remains the standalone control. Reuse E layers between changes at one detail level. Shell still redraws on lab input.

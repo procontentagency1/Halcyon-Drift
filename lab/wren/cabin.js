@@ -13,7 +13,20 @@ const elevation = (() => {
   bay.height = 800;
   const bayCtx = bay.getContext('2d');
   bayCtx.scale(2, 2);
-  let seed;
+  let seed,
+    preset = {},
+    lod = false;
+  const style = (material, id) => WrenStyle.resolve(preset, material, id);
+  function styled(material, id, paintPart) {
+    const part = style(material, id);
+    const previous = ink;
+    ink = part.ink;
+    weight = part.width;
+    paintPart(part);
+    weight = 1;
+    ink = previous;
+  }
+  let weight = 1;
   function rand() {
     return (seed = (seed * 16807) % 2147483647) / 2147483647;
   }
@@ -30,9 +43,9 @@ const elevation = (() => {
       c.fillStyle = fill;
       c.fill(p);
     }
-    if (w) {
+    if (w && weight) {
       c.strokeStyle = line;
-      c.lineWidth = w;
+      c.lineWidth = w * weight;
       c.stroke(p);
     }
   }
@@ -91,7 +104,7 @@ const elevation = (() => {
     box(-180, 760, 1600, 340, ['#488e9f', '#a77a75', '#2a526e'][t]);
     for (let i = 0; i < 90; i++) box(rand() * 1240, 760 + rand() * 230, 40 + rand() * 100, 2 + rand() * 6, '#fff7e032');
   }
-  function chimney() {
+  function chimney(part) {
     box(715, -28, 119, 262, '#835443', 7);
     for (let i = 0; i < 8; i++) {
       for (const [x, w] of i % 2
@@ -104,7 +117,7 @@ const elevation = (() => {
             [790, 43]
           ]) {
         const y = -22 + i * 32;
-        box(x, y, w, 31, i % 3 ? '#bc7351' : '#c8825c', 3, '#704538');
+        box(x, y, w, 31, i % 3 ? part.brick : '#c8825c', 3, '#704538');
         box(x + 3, y + 2, w - 6, 4, '#f0b476');
       }
     }
@@ -120,8 +133,17 @@ const elevation = (() => {
     );
     shape('M699 -92Q709 -118 772 -119L746 -94Z', '#efdeaf');
     oval(774, -70, 85, 9, '#383634', 4);
+    taper(691, -66, 166, -85, part, part.ink);
   }
-  function shingles() {
+  function taper(x, y, length, bend, part, color) {
+    const h = part.taper * part.width * 4;
+    if (h)
+      shape(
+        `M${x} ${y}q${length * 0.4} ${bend - y + h} ${length} 0q${-length * 0.6} ${bend - y - h} ${-length} 0`,
+        color
+      );
+  }
+  function shingles(part) {
     shape('M110 377L600 87L1090 377Z', '#edd6ab', 6);
     for (let x = 186; x < 1080; x += 76) {
       const y = 95 + Math.abs(x - 600) * 0.59;
@@ -143,15 +165,22 @@ const elevation = (() => {
         box(0, -12, 607, 48, '#593f34', 6);
         box(1, 18, 603, 8, '#93623c');
         for (let i = 0; i < 11; i++) {
-          at(i * 55, -rand() * 3, 0, () => {
-            shape('M-1 -14Q7 -25 27 -23L58 -18L60 14Q38 11 0 17Z', i % 3 ? '#bc5045' : '#cf6150', 4);
-            shape('M3 -13Q14 -22 53 -15L48 -10L13 -8Z', '#f18b6c');
-            shape('M3 8L57 4V12L1 15Z', '#8a3838');
+          const random = WrenStyle.stream('cap' + side + ':' + i);
+          const lip = 15 + random() * 5 * part.variation;
+          at(i * 55, 0, 0, () => {
+            shape(
+              `M-2 -16Q14 ${-26 - random() * 4 * part.variation} 55 -16Q62 -8 59 15Q35 ${lip + 4} -2 16Q-6 1 -2 -16Z`,
+              i % 3 ? part.coral : '#cf6150',
+              3.6
+            );
+            shape('M0 6Q26 11 58 3L58 14Q27 20 0 15Z', '#87373a');
+            shape('M3 -15Q19 -24 52 -15Q24 -16 5 -9Z', side < 0 ? '#ffac78' : '#ed8260');
+            taper(0, 15, 57, lip, part, '#552e30');
           });
         }
       });
     }
-    shape('M571 94Q577 55 600 58Q626 58 631 94L599 83Z', '#c35b48', 5);
+    shape('M574 90C569 48 630 46 627 89Q603 120 574 90Z', '#c35b48', 5);
     shape('M580 79Q593 55 614 73', null, 5, '#eca27e');
   }
   function wall() {
@@ -213,24 +242,32 @@ const elevation = (() => {
     box(755, 854, 191, 11, '#dca668', 3);
   }
   function vine(x, y, angle, n, color) {
+    const rand = WrenStyle.stream('spray' + x + ':' + y);
+    const leaf = style('leaf', 'spray' + x);
     at(x, y, angle, () => {
       shape('M0 0Q65 15 ' + n * 18 + ' 0', null, 7, '#4d4b28');
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < n * leaf.density; i++) {
         const dx = i * 18,
-          dy = rand() * 32 - 16;
+          dy = Math.sin(i * 1.6) * 15 + rand() * 12;
         for (let j = 0; j < 3; j++)
-          at(dx, dy, rand() * 4 + j * 2, () => {
-            const s = 0.55 + rand() * 0.9;
+          at(dx, dy, rand() * 1.65 + j * 2, () => {
+            const s = 0.62 + rand() * 0.76;
             c.scale(s, s);
             shape(
-              'M0 0Q-13 -5 -16 -21L-9 -19L-5 -39L5 -26L11 -29Q19 -8 0 0Z',
+              'M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z',
               j === 0 ? '#406338' : j === 1 ? '#749533' : '#acbb42',
-              2.6,
+              0,
               '#37452b'
             );
-            shape('M0 -1L-5 -35Q-12 -13 0 -1', j === 2 ? '#f6de64' : '#91b14b');
+            shape(
+              'M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z',
+              null,
+              leaf.width * 2.5,
+              '#37452b'
+            );
+            if (!lod || j === 2) shape('M0 -1L-5 -35Q-12 -13 0 -1', j === 2 ? '#f6de64' : '#91b14b');
           });
-        if (i % 4 === 1)
+        if (i % 4 === 3 || i === n - 1)
           at(dx, dy, 0.2, () => {
             for (let k = 0; k < 5; k++) at(0, 0, k * 1.257, () => oval(0, -12, 9, 12, color, 2, '#996042'));
             oval(0, 0, 6, 6, '#ffdf72');
@@ -244,10 +281,12 @@ const elevation = (() => {
     c.clearRect(0, 0, 1240, 1140);
     c.setTransform(0.88, 0, 0, 0.88, 92, 250);
     c.lineJoin = c.lineCap = 'round';
-    chimney();
+    styled('brick', 'stack', chimney);
     wall();
-    shingles();
+    styled('tile', 'roof', shingles);
+    seed = 912;
     door();
+    seed = 187;
     for (const [x, y, a] of [
       [165, 328, -0.55],
       [87, 365, -0.2],
@@ -295,7 +334,8 @@ const elevation = (() => {
       shape('M609 315L643 279H652L619 317Z', '#ffeeb6');
     }
     const light = bayCtx;
-    paint(light, { ...state, ...view }, false, layers);
+    if (layers.small !== lod) layers = { small: lod };
+    paint(light, { ...state, ...view }, lod, layers);
     c.save();
     c.clip(new Path2D('M171 440H701V731H711V756H688L705 774H468L455 787H408L394 773H193L161 756V731H174Z'));
     c.drawImage(bay, 114, 389, 640, 400);
@@ -303,11 +343,11 @@ const elevation = (() => {
     shape('M159 755H709L729 778H181Z', '#43363845');
     c.save();
     c.globalCompositeOperation = 'destination-over';
-    for (let i = 0; i < 11; i++) {
-      const x = 770 + i * 19 + Math.sin(i * 0.67) * 19,
-        y = -111 - i * 14;
-      oval(x, y, 19 + i * 3.4, 22 + i * 2.2, ['#f7f4ea8a', '#ffe8d78a', '#becae346'][view.time]);
-    }
+    shape(
+      'M750 -100C730 -154 818 -136 803 -183C797 -211 835 -230 864 -223C873 -260 933 -272 962 -241Q912 -257 902 -220C898 -198 880 -193 856 -195C828 -196 852 -162 816 -149Q780 -137 788 -101Z',
+      ['#fff9e8a8', '#ffe8d78a', '#becae346'][view.time]
+    );
+    shape('M865 -179Q895 -182 910 -206Q909 -176 865 -179Z', '#fff8df66');
     const front = c;
     c = back.getContext('2d');
     c.setTransform(0.88, 0, 0, 0.88, 92, 250);
@@ -381,5 +421,10 @@ const elevation = (() => {
   document.querySelector('main').hidden = false;
   document.querySelector('#fallback').hidden = true;
   render();
+  view.apply = (next = {}, small = false) => {
+    preset = next;
+    lod = small;
+    render();
+  };
   return view;
 })();

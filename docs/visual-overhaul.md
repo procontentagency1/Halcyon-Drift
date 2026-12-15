@@ -119,8 +119,7 @@ bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
 controls, saves, room functions and environment intact.
 
 For a new conversation or model, use the [continuation workflow](visual-continuity.md)
-and [technical art guide](design/technical-art.md). The R1 study is the
-last drawing checkpoint. Resume at R2.
+and [technical art guide](design/technical-art.md). Lab through R2. Next R3.
 
 **Current priority.** The agent edits the art directly and shows matched
 images first. Text feedback is sufficient. Freeze editor feature work.
