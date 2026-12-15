@@ -89,6 +89,8 @@ function paint(c, s, lod, layers) {
     return g;
   }
   function timber(x, y, w, h, vertical = false) {
+    if (s.finish)
+      return WrenStyle.plank(c, s.finish, y === 345 ? 'sill' : 'frame' + x + '-' + y, x, y, w, h, vertical, lod);
     seed = 781 + x + y;
     local(
       x,
@@ -185,6 +187,7 @@ function paint(c, s, lod, layers) {
     'room',
     [
       JSON.stringify([s.layout?.books, s.layout?.ledge, s.layout?.bed, s.layout?.curtain]),
+      s.finish && WrenStyle.resolve(s.finish, 'fabric').linen,
       line,
       refined,
       s.mode === 'D',
@@ -338,7 +341,16 @@ function paint(c, s, lod, layers) {
           path('M77 63H244Q225 175 138 271L160 350H77Z', '#47393266');
           path(
             'M80 66H232Q210 193 123 266Q136 306 143 346H82Z',
-            wash(85, 0, 217, 45, '#bcab8e', '#fff3d9', '#ded2b9', '#f9eed8'),
+            wash(
+              85,
+              0,
+              217,
+              45,
+              '#bcab8e',
+              s.finish ? WrenStyle.resolve(s.finish, 'fabric').linen : '#fff3d9',
+              '#ded2b9',
+              '#f9eed8'
+            ),
             3,
             '#76624a'
           );
@@ -402,7 +414,10 @@ function paint(c, s, lod, layers) {
         path('M-12 -16L-9 -32H9L12 -16Z', '#60402c', 3);
         oval(0, 11, 20, 21, s.lamp ? '#ffd56a' : s.time === 2 ? '#666676' : '#9f9279', 2, '#744b2e');
         path('M-31 0Q-25 -4 -18 -15Q0 -23 18 -15Q22 -6 31 0Z', s.lamp ? '#65432e' : '#514441', 3);
-        path('M-23 -4L-14 -14L-4 -16L-10 -5Z', s.lamp ? '#c49143' : '#8a7660');
+        path(
+          'M-23 -4L-14 -14L-4 -16L-10 -5Z',
+          s.lamp ? (s.finish ? WrenStyle.resolve(s.finish, 'brass').brass : '#c49143') : '#8a7660'
+        );
         if (s.lamp) {
           glow(0, 14, 54, '#ffc233eb');
           oval(0, 14, lod ? 17 : 12, 14, '#fff4ac');
@@ -425,7 +440,19 @@ function paint(c, s, lod, layers) {
   c.restore();
   layer(
     'shell',
-    [JSON.stringify(s.layout?.plant), line, texture, wall, beam, wood, s.mode, s.paint, s.extra, s.time].join(),
+    [
+      JSON.stringify(s.finish),
+      JSON.stringify(s.layout?.plant),
+      line,
+      texture,
+      wall,
+      beam,
+      wood,
+      s.mode,
+      s.paint,
+      s.extra,
+      s.time
+    ].join(),
     () => {
       rect(0, 0, 640, 400, refined ? wall : '#fff0cf');
       if (s.mode === 'C') material(640, 400, false);
@@ -466,7 +493,10 @@ function paint(c, s, lod, layers) {
       c.clip();
       rect(90, 78, 460, 265, refined ? wash(90, 0, 550, 0, '#96c4cc25', '#4b98b02c', '#ecd28f08') : '#86c9e111');
       if (!lod)
-        path('M90 139L145 78H168L90 184ZM328 78H373L263 232ZM390 78H398L335 161Z', refined ? '#e3f4f816' : '#fffce527');
+        path(
+          'M90 139L145 78H168L90 184ZM328 78H373L263 232ZM390 78H398L335 161Z',
+          s.finish ? WrenStyle.resolve(s.finish, 'glass').glint : refined ? '#e3f4f816' : '#fffce527'
+        );
       path('M90 78H550V99L90 112Z', '#34203328');
       rect(90, 78, 460, 12, '#38253a66');
       c.restore();

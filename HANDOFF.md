@@ -109,7 +109,7 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**15 December 2026 · R2 lab checkpoint** (previous control c119d69). See [results](docs/design/technical-art.md#lab-checkpoints) and run node tests/tools/wren-foundation.js. Next R3. Stop for Ardy at R5 before R6. No gameplay changes or deployment.
+**15 December 2026 · R3 lab checkpoint** (previous control e1ca16b). See [results](docs/design/technical-art.md#lab-checkpoints) and run node tests/tools/wren-foundation.js. Next R4. Stop for Ardy at R5 before R6. No gameplay changes or deployment.
 
 **14 December 2026 · P2.3R0 documentation updated on visual-overhaul.**
 Ardy selected the 1674×940 cel-shaded harbor. Read the [reference guide](docs/design/art-direction.md#p23-reference-guide)

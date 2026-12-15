@@ -87,3 +87,7 @@ Run node tests/tools/wren-foundation.js and node tests/tools/wren-cabin.js with 
 ### coast-2 · R2 from c119d69
 
 The initial palette extraction matched R1 day PNG bytes. Global width and ink flow to tile and brick then roof and stack exceptions. Independent cap and spray streams, tapered lips, rounded ridge and connected smoke replace repeated shapes. The portrait helm sample keeps the gable and lamp clear but flowers merge. E remains the standalone control. Reuse E layers between changes at one detail level. Shell still redraws on lab input.
+
+### coast-3 · R3 from e1ca16b
+
+Oak uses local length and depth, with a clockwise turn for posts and a scene-left bevel. Grain paths cache by member and depth with one density per size. Flat marks at zero density or intensity, teal oak everywhere, a retained door finish and reset pass at both levels. Cream plaster, painted timber, glint, brass, linen and foliage expose selected swatches. Fine knots are deferred. At portrait helm scale the door reads by its inset and bright rim. The shell still rebuilds on every switch.

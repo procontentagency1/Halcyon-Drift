@@ -128,7 +128,7 @@ const elevation = (() => {
     for (const x of [725, 765, 809]) box(x, -73, 9, 33, '#b0855c', 2);
     shape(
       'M689 -85Q693 -126 773 -127Q850 -125 859 -85V-66Q777 -79 689 -65Z',
-      grad(-120, 60, '#a8b7ac', '#5b6965', '#3c4544'),
+      grad(-120, 60, '#a8b7ac', style('metal').metal, '#3c4544'),
       6
     );
     shape('M699 -92Q709 -118 772 -119L746 -94Z', '#efdeaf');
@@ -184,17 +184,23 @@ const elevation = (() => {
     shape('M580 79Q593 55 614 73', null, 5, '#eca27e');
   }
   function wall() {
-    box(120, 374, 960, 516, '#edd6ac', 7);
-    for (let i = 0; i < 700; i++) {
-      const x = 120 + rand() * 956,
-        y = 400 + rand() * 475;
-      box(x, y, rand() * 6, rand() * 3, i % 2 ? '#72472935' : '#ffffcf75');
+    box(120, 374, 960, 516, style('plaster').cream, 7);
+    const plaster = style('plaster');
+    const wear = WrenStyle.stream('wall');
+    c.save();
+    c.globalAlpha = Math.min(1, plaster.intensity);
+    for (let i = 0; !lod && i < 210 * plaster.density; i++) {
+      const x = 120 + wear() * 956,
+        y = 400 + wear() * 475;
+      box(x, y, wear() * 13, wear() * 3, i % 2 ? '#72472935' : '#ffffcf75');
     }
+    c.restore();
+    seed = 512;
     box(123, 420, 954, 57, '#8976685c');
     box(123, 421, 954, 19, '#604d3d52');
     box(121, 420, 22, 459, '#8a725d', 4);
     box(1060, 416, 18, 460, '#906948', 4);
-    box(101, 364, 998, 55, '#397b78', 6);
+    box(101, 364, 998, 55, style('timber').teal, 6);
     box(105, 367, 990, 7, '#76a49a');
     box(106, 406, 989, 10, '#245457');
     shape('M808 368L1005 368L1094 403H977Z', '#203e504a');
@@ -205,22 +211,17 @@ const elevation = (() => {
     }
     box(105, 863, 990, 24, '#af7548', 5);
     box(109, 865, 981, 5, '#efc284');
-    box(83, 887, 1034, 72, '#397876', 6);
+    box(83, 887, 1034, 72, style('timber').teal, 6);
     box(86, 892, 1028, 15, '#225452');
     box(88, 949, 1022, 7, '#6ba392');
     box(100, 960, 1000, 30, '#dbbd96', 5);
   }
   function door() {
     box(749, 458, 212, 409, '#6646324d');
-    box(751, 443, 198, 423, '#966040', 6);
+    box(751, 443, 198, 423, style('oak', 'door').oak, 6);
     box(758, 449, 182, 408, '#4c362c', 4);
-    box(768, 460, 165, 395, grad(460, 395, '#8b573a', '#b37649', '#935a37'), 4);
-    box(775, 467, 5, 380, '#d29453');
+    WrenStyle.plank(c, preset, 'door', 933, 460, 395, 165, true, lod);
     shape('M751 443H950V490L751 474Z', '#492f2266');
-    for (let i = 0; i < 25; i++) {
-      const x = 771 + rand() * 153;
-      box(x, 663 + rand() * 10, 2, rand() * 12, '#6b452866');
-    }
     box(787, 483, 127, 174, '#593e32', 5);
     for (const x of [793, 855]) {
       box(x, 490, 52, 158, grad(490, 158, '#567271', '#8d9b90', '#d4c99f'), 3);
@@ -232,12 +233,12 @@ const elevation = (() => {
     box(786, 687, 128, 144, '#6c412c', 4);
     for (let j = 0; j < 5; j++) {
       const x = 789 + 25 * j;
-      box(x, 691, 22, 137, '#a0653b');
-      box(x + 1, 693, 3, 131, '#d28d52');
+      WrenStyle.plank(c, preset, 'door', x + 22, 691, 137, 22, true, lod);
+      box(x, 691, 22, 137, '#8d532c42');
     }
     box(787, 833, 126, 5, '#d5965a');
     box(785, 674, 19, 47, '#66402c', 3);
-    oval(793, 684, 12, 13, '#d5933d', 4);
+    oval(793, 684, 12, 13, style('brass').brass, 4);
     oval(789, 679, 5, 5, '#ffe59a');
     box(755, 854, 191, 11, '#dca668', 3);
   }
@@ -255,7 +256,7 @@ const elevation = (() => {
             c.scale(s, s);
             shape(
               'M0 0Q-20 -6 -19 -24Q-15 -21 -11 -23Q-11 -30 -4 -43Q0 -31 8 -28L14 -31Q20 -8 0 0Z',
-              j === 0 ? '#406338' : j === 1 ? '#749533' : '#acbb42',
+              j === 0 ? '#406338' : j === 1 ? leaf.green : '#acbb42',
               0,
               '#37452b'
             );
@@ -335,7 +336,7 @@ const elevation = (() => {
     }
     const light = bayCtx;
     if (layers.small !== lod) layers = { small: lod };
-    paint(light, { ...state, ...view }, lod, layers);
+    paint(light, { ...state, ...view, finish: preset }, lod, layers);
     c.save();
     c.clip(new Path2D('M171 440H701V731H711V756H688L705 774H468L455 787H408L394 773H193L161 756V731H174Z'));
     c.drawImage(bay, 114, 389, 640, 400);
