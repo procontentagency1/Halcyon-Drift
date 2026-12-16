@@ -12,11 +12,10 @@ const wrenRoom = {
   band() {
     return S.time < 360 || S.time >= 1140 ? 2 : S.time >= 990 ? 1 : 0;
   },
-  draw(c, w = 96, h = 84, far = false) {
+  draw(c, w = 96, h = 84, far = false, band = this.band()) {
     const l = -w / 2,
       r = w / 2,
       t = -h,
-      band = this.band(),
       m = WrenStyle.resolve(this.finish, 'oak');
     const box = (x, y, a, b, f) => {
       c.fillStyle = f;
@@ -60,7 +59,7 @@ const wrenRoom = {
     box(-11, -47, 28, 12, ['#358c9d', '#796d82', '#1e3857'][band]);
     if (Math.abs(S.boatX - HARBOR_X) < 220) shape('M-11 -45V-51Q-7 -59 0 -52Q6 -56 17 -48V-45Z', '#497e79', 0);
     for (let i = 0; i < 8; i++) box(-10 + ((i * 7) % 22), -46 + i * 1.4, 3 + (i % 3), 0.45, '#f7efc8ab');
-    if (S.wx !== 'clear')
+    if (S.wx === 'rain' || S.wx === 'storm')
       for (let i = 0; i < 13; i++)
         shape('M' + (-9 + ((i * 7) % 26)) + ' ' + (-63 + ((i * 5) % 23)) + 'l-1 4', null, 0.4, '#eef9ff9e');
     wood('mullion', 2, -65, 1.3, 30, true);

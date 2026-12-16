@@ -171,3 +171,30 @@ warm costs, reuse, frame p50/p95, asset bytes, RGBA estimates and device
 observations separately. Distinguish JS heap, backing surfaces and unknown
 GPU allocations. Recheck after repeated switches. Compare the affected
 asset and a neighboring unchanged one before accepting a speedup.
+
+## R8 voyage check
+
+Serve the repository root over HTTP on a separate local origin with
+a clean profile and visit /lab/wren/voyage.html?aq=0. It embeds the game
+and shares that origin's save. The normal entry page loads no study assets.
+Use ?paint=0 to bypass the pilot. No publication before F.
+
+Run `node tests/tools/visual.js r8before` and `node tests/tools/wren-voyage.js`.
+The latter runs fresh Chromium profiles. Review tests/out/r8-*.png outside
+Git. Compare the nine matched scenes, the open and closed room, rain,
+fallback and five draft renders. The lower example is a synthetic layout.
+Reload a production save only in a copy. Keep the R6 and R7 control scripts.
+
+The hidden elevation reuses two 620 × 570 RGBA surfaces (2.70 MiB
+combined, excluding browser, window layers and game caches). The nine
+study files total about 69 KiB raw. No new raster or runtime dependency.
+The helm test counts one near-layer copy into the mirror, no idle rebuild
+between samples and four rebuilds for four forced lamp toggles.
+
+In a separate Cloud Chromium run at 390 × 844, eight consecutive pairs
+of synchronous render() calls measured 4–12 ms unchanged and 63–105 ms
+when flipping wrenRoom.lamp immediately before the second call. These
+are CPU-side samples, excluding presentation. The normal performance
+suite measures the default renderer. Profile smaller invalidation regions
+before making the lamp a frequent animation. Android, sustained crossing
+and total resident memory remain unverified.

@@ -18,7 +18,10 @@ const H = require('../helpers'),
     const read = name => fs.readFileSync(name, 'utf8');
     const code = read('js/11e-kettle.js')
       .replace('facade(s, true);', 'if (s.type===4 && wrenRoom.active) wrenRoom.draw(g); else facade(s,true);')
-      .replace('if (inner && wallKey[s.type])', 'if (inner && wallKey[s.type] && !(s.type===4 && wrenRoom.active))')
+      .replace(
+        'if (inner && wallKey[s.type] && !furnished)',
+        'if (inner && wallKey[s.type] && !(s.type===4 && wrenRoom.active))'
+      )
       .replace(
         'window.harborStudy?.seaGlass,',
         'window.harborStudy?.seaGlass,wrenRoom.active,wrenRoom.quilt,wrenRoom.mount,wrenRoom.lamp,wrenRoom.finish,wrenRoom.band(),S.wx,Math.abs(S.boatX-HARBOR_X)<220,'

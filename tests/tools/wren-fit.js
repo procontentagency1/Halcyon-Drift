@@ -33,7 +33,7 @@ const fs = require('fs'),
  g.drawImage(window.proof.stack,x-(92+774*.88)*k,y+61-(250-85*.88)*k,1240*k,1140*k);
  }else{const chimney=-26;`
             )
-            .replace('trim, 1.3);\n    g.restore();\n    if (!down)', 'trim, 1.3);}\n    g.restore();\n    if (!down)')
+            .replace('chimney + 10, -189], trim, 1.3);', 'chimney + 10, -189], trim, 1.3);}')
             .replace(
               'traveler(g, right - 42, deck, 1, 0, false);',
               `if(window.atDoor){
@@ -43,8 +43,8 @@ const fs = require('fs'),
             )
             .replace('function project(P) {', 'function project(P) {window.redrawStudy=()=>dirty=true;')
             .replace(
-              'function room(s, exteriorOnly) {',
-              `function room(s, exteriorOnly) {
+              'function room(s, exteriorOnly, assembly) {',
+              `function room(s, exteriorOnly, assembly) {
  if(window.fit && s.f>=0){
  const item=window.parts.rooms.find(r=>r.id===s.id);
  if(item?.type===4){

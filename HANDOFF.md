@@ -109,11 +109,13 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**16 December 2026 · R7 playable interior study.** See [the browser fixture](docs/design/interior-kit.md#r7-browser-study--16-december-2026).
-Use `node tests/tools/wren-room.js --play` for a disposable desktop trial.
-R6 control is `00fd183`. Keep 96 × 84 provisional. R8 is next for adaptive
-ship integration, cache and reflection checks. The live game still uses
-the released rooms. Stop for Ardy’s acceptance at R9. No deployment before F.
+**16 December 2026 · R8 integrated study, R9 awaiting Ardy.** Stop before
+P2.3C. Show the [review](docs/design/visual-qa.md#r9-candidate-review),
+including [greenhouse and Wren scale](docs/design/architecture-kit.md#r8-integration-and-scale-audit).
+Follow [voyage checks](docs/rendering.md#r8-voyage-check) to reproduce.
+R7 control is 221a87e. Default game and saves retain released behavior.
+Keep Wren locked in Build, revisit lamp rebuild cost before integration
+into the default renderer and verify Android. No deployment before F.
 
 **15 December 2026 · Planning update.** Ardy approved [P7.5 items and resources](docs/design/item-art.md)
 between P7 and P8. Prepare furniture mounts in R7 and hand anchors in P7.

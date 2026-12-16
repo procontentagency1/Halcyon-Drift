@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halcyon Drift · Wren R8</title>
+  <style>
+    body {
+      margin: 0;
+      background: #15353d;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+  <iframe title="Halcyon Drift"></iframe>
+  <script>
+    // Use a separate local origin or a fresh profile for the study.
+    const game = document.querySelector('iframe');
+    game.onload = async () => {
+      const doc = game.contentDocument;
+      for (const file of ['foundation', 'lighting', 'assembly', 'interior', 'voyage']) {
+        const script = doc.createElement('script');
+        script.src = new URL(file + '.js', location.href);
+        await new Promise((done, fail) => {
+          script.onload = done;
+          script.onerror = fail;
+          doc.body.append(script);
+        });
+      }
+      game.focus();
+    };
+    game.src = '../../index.html' + location.search;
+  </script>
+</html>

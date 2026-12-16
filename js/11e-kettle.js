@@ -1393,9 +1393,9 @@ function createKettle() {
       else openSlot(list.find(q => q.id === b.dataset.spot));
     };
   }
-  function details(s, inner) {
+  function details(s, inner, furnished = false) {
     if (inner && s.type === 3) petsAboard().forEach((animal, i) => drawPetBody(g, -26 + i * 24, -5, animal.type));
-    if (inner && wallKey[s.type]) {
+    if (inner && wallKey[s.type] && !furnished) {
       for (const slot of SLOTS) {
         const id = S.placed[slot.id];
         if (!id || slot.room !== wallKey[s.type]) continue;
@@ -2043,11 +2043,25 @@ function createKettle() {
       for (let x = left + 44; x < right - 42; x += 30) glow(x, -12, 10, '#ffd676aa');
     }
   }
-  function room(s, exteriorOnly) {
+  // Optional local art study. Keep routing, fixtures and tile ownership in the game.
+  function pilot() {
+    return illustrated ? window.wrenPilot : undefined;
+  }
+  function room(s, exteriorOnly, assembly) {
     g.save();
     g.translate(s.x, s.y);
+    const study = !!assembly && s.type === 4 && s.f >= 0;
     const painted = illustrated && s.f >= 0 && !!walls[s.type];
-    if (illustrated && s.f < 0 && submerged[s.type]) {
+    if (study) {
+      pilot().exterior(
+        g,
+        assembly.rooms.find(r => r.id === s.id),
+        model,
+        night,
+        trim
+      );
+      details(s, false);
+    } else if (illustrated && s.f < 0 && submerged[s.type]) {
       const panel = submerged[s.type],
         h = (94 * panel[4]) / panel[3];
       rect(-47, -84, 94, 84, trim, 6, 1);
@@ -2077,12 +2091,17 @@ function createKettle() {
         tile = surface(bay, height + 2, 4);
       begin(tile);
       g.translate(bay / 2, height);
-      facade(s, true);
-      details(s, true);
+      if (study) pilot().inside(g);
+      else facade(s, true);
+      details(s, true, study);
       if (s.f >= 0) rect(-48, -3, 96, 3, timber);
       if (s.f >= 0) rect(-48, -3, 96, 1.5, accent);
       s.inner = tile.canvas;
       begin(c);
+    }
+    if (study) {
+      g.restore();
+      return;
     }
     const top = s.f === 1 || (s.f === 0 && !slots.some(r => r.x === s.x && r.f === 1));
     if (s.f < 0) {
@@ -2092,7 +2111,7 @@ function createKettle() {
     g.save();
     g.translate(0, -31);
     g.scale(4 / 3, 1);
-    if (top && painted && !model.roof && s.id === 0) {
+    if (top && painted && !model.roof && s.id === 0 && !assembly) {
       g.save();
       g.scale(0.75, 1);
       if (s.type === 4 && window.harborStudy?.canopy !== 'p2') {
@@ -2120,7 +2139,7 @@ function createKettle() {
         stroke('#ffb968', 1, -36, -58, 36, -58);
       }
     } else if (top) {
-      const h = s.id === 0 ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
+      const h = s.id === 0 && !assembly ? 22 : s.type === 2 ? 12 : s.type === 3 ? 9 : 5;
       path([-37, -53, -28, -57, 0, -56 - h, 28, -57, 37, -53], s.type === 2 ? '#94c7b4' : wall, 1.5);
       const roofColor = s.type === 2 ? '#44806e' : s.type === 5 ? '#926688' : s.type === 6 ? trim : red;
       for (const [c, w] of [
@@ -2131,7 +2150,7 @@ function createKettle() {
         const pts = model.roof ? [-37, -53, -23, -56 - h, 23, -56 - h, 37, -53] : [-37, -53, 0, -56 - h, 37, -53];
         stroke(c, w, ...pts);
       }
-      if (!s.id) {
+      if (!s.id && !assembly) {
         g.save();
         g.scale(0.75, 1);
         oval(0, -61, 9, 9, gold, 1.4);
@@ -2145,6 +2164,7 @@ function createKettle() {
     rect(-48, -3, 96, 1.5, accent);
     g.restore();
   }
+  let smokeOutlet;
   function rebuild(exteriorOnly = false) {
     const [side, rear, down] = model.parts;
     const c = surface(right - left + 16, 400, exteriorOnly ? 2 : 3);
@@ -2185,12 +2205,19 @@ function createKettle() {
         stroke(timber, 4, s.x - 30, -64, s.x, -118, s.x + 28, -64);
       }
     g.save();
-    g.translate(0, -61);
-    const chimney = -26;
-    rect(chimney - 5, -188, 10, 40, trim, 2, 1.4);
-    for (let i = 0; i < 2; i++) rect(chimney - 6, -178 + i * 8, 12, 3, accent, 1, 1);
-    rect(chimney - 8, -189, 16, 5, red, 1, 1);
-    if (model.stack) path([chimney - 10, -189, chimney, -198, chimney + 10, -189], trim, 1.3);
+    const assembly = pilot() && pilot().layout(slots);
+    const outlet = assembly?.stack;
+    if (outlet) {
+      g.translate(outlet.x, outlet.y);
+      pilot().stack(g, model.stack, night);
+    } else {
+      g.translate(0, -61);
+      const chimney = -26;
+      rect(chimney - 5, -188, 10, 40, trim, 2, 1.4);
+      for (let i = 0; i < 2; i++) rect(chimney - 6, -178 + i * 8, 12, 3, accent, 1, 1);
+      rect(chimney - 8, -189, 16, 5, red, 1, 1);
+      if (model.stack) path([chimney - 10, -189, chimney, -198, chimney + 10, -189], trim, 1.3);
+    }
     g.restore();
     if (!down) {
       for (const [r, col] of [
@@ -2266,7 +2293,7 @@ function createKettle() {
         accent = tint === 1 ? '#f89c99' : '#98e4cd';
         trim = tint === 1 ? '#955269' : '#357773';
       }
-      room(s, exteriorOnly);
+      room(s, exteriorOnly, assembly);
       accent = saved;
       trim = edge;
     }
@@ -2357,6 +2384,7 @@ function createKettle() {
           glow(0, 0, 49, lights[s.type - 7] + '55');
           g.restore();
         }
+    if (!exteriorOnly) smokeOutlet = outlet;
     boat = c.canvas;
     dirty = false;
     if (!exteriorOnly) builds++;
@@ -2472,8 +2500,8 @@ function createKettle() {
       for (let i = 0; i < 6; i++) {
         const t = (time * 0.38 + i / 6) % 1;
         oval(
-          -26 - 28 * t,
-          -253 - t * 28 + 3 * sin(t * 7),
+          (smokeOutlet?.x ?? -26) - 28 * t,
+          (smokeOutlet?.y ?? -250) - 3 - t * 28 + 3 * sin(t * 7),
           3 + 9 * t,
           3 + 6 * t,
           'rgba(255,247,226,' + 0.52 * (1 - t) + ')'
@@ -2706,6 +2734,7 @@ function createKettle() {
     }
     const current =
       JSON.stringify([
+        pilot()?.key(),
         window.harborStudy?.canopy,
         window.harborStudy?.seaGlass,
         S.placed,
@@ -2868,6 +2897,17 @@ function createKettle() {
       const unit = scale * (window.harborStudy?.framing || 1);
       for (const s of slots) {
         if (s.f < 0 || s.fade > 0.1) continue;
+        if (s.type === 4 && pilot()) {
+          if (pilot().lit)
+            glows.push({
+              x: boatPos.x + (s.x - 26) * unit,
+              y: boatPos.y + (s.y - 49) * unit,
+              r: 23 * unit,
+              c: [255, 184, 77],
+              a: P.li * 0.5
+            });
+          continue;
+        }
         const x = boatPos.x + (s.x + 15) * unit;
         const y = boatPos.y + (s.y - 54) * unit;
         glows.push({ x, y, r: 24 * unit, c: [255, 180, 70], a: P.li * 0.48 });

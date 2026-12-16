@@ -127,3 +127,25 @@ states, screenshot locations outside Git, measured costs, artistic defects,
 deferred detail and next decision. Mark lab, integrated play and physical
 Android results separately. The existing scripts cover subsets of this
 matrix. Add assertions with each implemented feature.
+
+## R9 candidate review
+
+16 December 2026 · R8 local voyage. Await Ardy’s explicit decision before
+P2.3C. See the [scale audit](architecture-kit.md#r8-integration-and-scale-audit)
+and [reproduction notes](../rendering.md#r8-voyage-check). Compare R7
+commit 221a87e and the updated voyage at the same helm scale.
+
+| Criterion | Provisional /5 | Evidence |
+| --- | ---: | --- |
+| Harbor match | 3 | Red tiles, teal beam and cream wall read together. The reference has a broader horizontal silhouette. |
+| Architecture and proportion | 3 | The traveler fits and the attic stays visible on entry. Window and door compete for width. |
+| Materials | 3 | Glazing, oak and brick separate well close up. Plaster looks uniform at helm scale. |
+| Light and depth | 3 | Dusk preserves amber light. Night still loses some cabinet contrast. |
+| Consistency | 3 | The new facade and adjacent older rooms differ in line weight and trim. |
+| Independent edits | 4 | Shared lamp, quilt and furnishing projection. Draft changes restore the base image. |
+| Phone readability | 3 | Roof, door and lamp read. The planter masks bedding at portrait scale. |
+| Runtime and memory | | Lamp invalidation remains expensive. Physical Android measurements pending. |
+
+Withhold the total. Review Wren proportions and the greenhouse comparison
+before enlarging any bays. Reserve deeper vegetation, cloth seams and
+surface wear for later polish.

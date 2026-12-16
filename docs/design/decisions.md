@@ -622,3 +622,5 @@ Choose by evidence at play size and review Wren’s cabin with Ardy before reuse
 - 16 December 2026 · Codex, R6 lab study following Ardy’s continuation request. Hold the door at the existing threshold, resize the window separately and test extra width toward the stern. Retain the ship stack independently when swapping room artwork. Leave grid and width decisions open for integration.
 
 - 16 December 2026 · Codex, R7. Keep the current 96 × 84 cutaway for the next trial. Share its painter and Scale lamp identity with the glass study. Temporary cabinet mounts and bedding colors stay outside saves.
+
+- 16 December 2026 · Codex, R8. Use the local voyage for integrated Wren trials. Keep the normal renderer available. Ardy requested explicit size and greenhouse review against the harbor. Record both at R9 and retain the current grid until approval.

@@ -406,7 +406,14 @@ const elevation = (() => {
         for (let i = 0; i < 180 * plaster.density; i++)
           box(l + wear() * (w - 22), -640 + wear() * 612, wear() * 15, 2.8, i % 2 ? '#965c412b' : '#ffffdc72');
       });
-    if (view.exposed) roofMount(() => styled('tile', 'roof', shingles));
+    if (view.exposed && view.hip) {
+      shape('M-454 -698L-284 -840H284L454 -698Z', '#a84e3d', 8);
+      for (let i = 0; i < 3; i++) {
+        const x = 303 + i * 55;
+        box(-x, -842 + i * 47, x * 2, 43, '#d86950', 5);
+        box(-x, -841 + i * 47, x * 2, 7, '#f99b6e');
+      }
+    } else if (view.exposed) roofMount(() => styled('tile', 'roof', shingles));
     else {
       // The upper deck owns this seam. Keep the braces clear of the opening.
       box(l, -900, w, 216, plaster.cream, 6);
@@ -439,13 +446,14 @@ const elevation = (() => {
     shade(light.cast, () => {
       shape(`M${l + 19} -647H${r - 19}v${light.reach + 18}L${l + 19 + light.offset} ${-647 + light.reach}Z`, '#49354b');
       mount(bayX, bayY, s, 0, 0, () => {
+        c.scale(1, (fit.windowHeight || s) / s);
         shape(`M45 366H595l${light.offset * 0.5} ${light.reach * 0.52}H69Z`, '#463347');
         shape(`M578 51l${light.offset * 0.42} ${light.reach * 0.5}V346H578Z`, '#463347');
       });
     });
     shade(light.contact, () => {
       box(l + 19, -647, w - 38, 14, '#533932');
-      box(bayX + 48 * s, bayY + 366 * s, 544 * s, 8, '#392b28');
+      box(bayX + 48 * s, bayY + 366 * (fit.windowHeight || s), 544 * s, 8, '#392b28');
     });
     box(l, -3, w, 21, '#b16f41', 5);
     box(l + 2, 0, w - 4, 5, '#f6c885');
@@ -470,7 +478,7 @@ const elevation = (() => {
           for (const x of [-124, 124]) oval(x, 0, 5, 5, style('metal').metal, 2);
         });
     }
-    if (view.exposed) {
+    if (view.exposed && !view.hip) {
       mount(l + 52, -684, 1.25, 0, 0, () => {
         vine(0, 0, -0.49, 13, '#f49bb0');
         vine(-30, 0, 1.74, 8, '#ef8897');
@@ -485,6 +493,23 @@ const elevation = (() => {
   const part = params.get('isolate');
   const width = Number(params.get('facade'));
   const fit = width && part !== 'stack' ? wrenFacade(width) : null;
+  if (fit && params.has('ship')) {
+    // Reserve both edges for adjacent modules. Retain the +25 door.
+    fit.left = -464;
+    fit.center = 0;
+    fit.roofScale = 0.9;
+    fit.windowScale = 0.91;
+    fit.windowHeight = 1.21;
+    fit.bayX = -464;
+    fit.bayY = -685;
+    // Four pixels per world unit, matching the ship cutaway tile.
+    large.width = back.width = 620;
+    large.height = back.height = 570;
+    fit.origin /= 2;
+    fit.floor /= 2;
+    fit.unit /= 2;
+    window.shipElevation = view;
+  }
   function stage() {
     if (fit) c.setTransform(fit.unit / 10, 0, 0, fit.unit / 10, fit.origin, fit.floor);
     else c.setTransform(0.88, 0, 0, 0.88, 92, 250);
@@ -525,6 +550,7 @@ const elevation = (() => {
       view.time,
       view.room,
       view.damaged,
+      view.hip,
       view.exposed,
       view.infrastructure,
       view.isolate,
@@ -553,7 +579,7 @@ const elevation = (() => {
     stage();
     c.lineJoin = c.lineCap = 'round';
     if (!view.room) return;
-    if (view.exposed && view.lamp && !view.layout?.pendant?.hidden) {
+    if (view.exposed && !view.hip && view.lamp && !view.layout?.pendant?.hidden) {
       if (fit) roofMount(attic);
       else attic();
     }
@@ -578,7 +604,7 @@ const elevation = (() => {
     }
     bayCtx.clearRect(0, 0, 640, 400);
     paint(bayCtx, { ...state, ...view, finish, lighting: light }, lod, layers);
-    if (fit) c.drawImage(bay, fit.bayX, fit.bayY, 640 * fit.windowScale, 400 * fit.windowScale);
+    if (fit) c.drawImage(bay, fit.bayX, fit.bayY, 640 * fit.windowScale, 400 * (fit.windowHeight || fit.windowScale));
     else c.drawImage(bay, 114, 389, 640, 400);
   }
   function guide() {

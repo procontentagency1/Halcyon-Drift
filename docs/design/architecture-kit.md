@@ -171,3 +171,32 @@ stack styles, cutaway, held drafts, reload, reflections and reduced motion.
 Check daylight and night for orphaned shadows, double roofs, disconnected
 smoke and stale light pools. Any change to valid layouts is a separate
 gameplay decision.
+
+## R8 integration and scale audit
+
+16 December 2026. The local voyage uses the real One Kettle renderer and
+Build preview. The adapter in lab/wren/voyage.js receives the current
+slots on each rebuild. A covered bay receives braces. Touching side bays
+clip projecting foliage at the seam. The flue sits behind the cabins at
+x −39, 118 above the highest occupied dry floor. The live smoke uses that
+outlet and respects engine repair and Reduce Motion. Preview keeps its
+own outlet. Deck supports, ladder, wheel, mast and navigation stay with
+the existing ship. Only Wren receives new room art.
+
+The working bay is still 96 × 84 on 90 vertical pitch. The pilot wall
+spans −46.4 to +44, leaving clearance for the ladder starting at +47.
+The threshold remains +25. The projected 59-unit door is about 1.4 times
+the 41.75-unit idle figure. The cutaway clips at the underside of the
+beam so opening the door preserves the round attic light. Compare the
+sheet against the current portrait helm before fixing any dimensions.
+
+Ardy's 1280 × 720 harbor reference places a broad glazed structure above
+the right bay. By eye its roof spans roughly 230 pixels over about 150
+pixels of height. In the current four-room layout the striped upper-right
+room is the galley. The greenhouse is type 2 below Wren. Its 48 × 45
+glazed frame occupies half the 96-unit bay. The 2 × 3 plots read as
+shelves in a small window. A roof on that covered bay would intersect
+the floor above. Compare wider glazing, slender posts, layered pots,
+and a transparent cap only on exposed edges in the later greenhouse pass.
+Use equal traveler scale and a fixed camera. Keep all six plot anchors
+and crop states. No cross-floor swap or room enlargement was authorized.

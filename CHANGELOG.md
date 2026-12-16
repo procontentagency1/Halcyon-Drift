@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Wren lab R8 · Try the new cabin inside and outside on a local voyage, including Build previews. The normal game keeps the existing art.
+
 - Wren lab R7 · Try the furnished cutaway in a disposable voyage and compare it through the glass. Released rooms unchanged.
 
 - Wren lab R6 · Align the glass door with the traveler and compare a roof with a covered bay. Playable rooms unchanged.
