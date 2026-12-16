@@ -106,7 +106,7 @@ const elevation = (() => {
   }
   function chimney(part) {
     // Leave a long flue behind the decks in the isolated ship layer.
-    const courses = view.room ? 8 : 29;
+    const courses = view.room && !fit ? 8 : 29;
     box(715, -28, 119, courses * 32 + 6, '#835443', 7);
     for (let i = 0; i < courses; i++) {
       for (const [x, w] of i % 2
@@ -383,24 +383,135 @@ const elevation = (() => {
     );
     shape('M865 -179Q895 -182 910 -206Q909 -176 865 -179Z', '#fff8df66');
   }
+  // Reuse the original local paths with uniform scaling about named anchors.
+  function mount(x, y, scale, ax, ay, drawPart) {
+    at(x, y, 0, () => {
+      c.scale(scale, scale);
+      c.translate(-ax, -ay);
+      drawPart();
+    });
+  }
+  function roofMount(fn) {
+    mount(fit.center, -683, fit.roofScale, 600, 374, fn);
+  }
+  function facade() {
+    const { left: l, right: r, center, doorX, doorScale, bayX, bayY, windowScale: s } = fit;
+    const w = r - l,
+      plaster = style('plaster'),
+      beam = style('timber');
+    box(l, -688, w, 688, plaster.cream, 6);
+    const wear = WrenStyle.stream('facade');
+    if (!lod)
+      shade(plaster.intensity, () => {
+        for (let i = 0; i < 180 * plaster.density; i++)
+          box(l + wear() * (w - 22), -640 + wear() * 612, wear() * 15, 2.8, i % 2 ? '#965c412b' : '#ffffdc72');
+      });
+    if (view.exposed) roofMount(() => styled('tile', 'roof', shingles));
+    else {
+      // The upper deck owns this seam. Keep the braces clear of the opening.
+      box(l, -900, w, 216, plaster.cream, 6);
+      box(l, -900, w, 36, beam.teal, 6);
+      box(l, -864, w, 32, '#583a364a');
+      for (const x of [l, r])
+        at(x, -865, 0, () => {
+          c.scale(x === l ? 1 : -1, 1);
+          shape('M0 0H134Q53 19 24 133H0Z', '#a96840', 5);
+          shape('M6 5H100Q34 24 12 111Z', '#e0ac69');
+        });
+    }
+    for (const x of [l, r - 19]) {
+      box(x, -685, 19, 684, '#81543b', 4);
+      box(x + 2, -653, 5, 648, '#d0955a');
+    }
+    box(l - 9, -706, w + 18, 58, beam.teal, 6);
+    box(l - 6, -702, w + 12, 6, '#8ebcab');
+    box(l - 6, -662, w + 12, 11, '#225154');
+    for (const x of [l + 10, r - 10]) {
+      box(x - 9, -705, 18, 56, '#284e4b', 3);
+      oval(x, -679, 5, 5, style('brass').brass, 2);
+    }
+    shade(light.occlusion, () => {
+      box(l + 20, -646, 19, 624, '#866145');
+      box(l + 20, -29, w - 40, 28, '#795348');
+      box(397, -608, 20, 603, '#6b4436');
+    });
+    mount(doorX, 0, doorScale, 850, 865, door);
+    shade(light.cast, () => {
+      shape(`M${l + 19} -647H${r - 19}v${light.reach + 18}L${l + 19 + light.offset} ${-647 + light.reach}Z`, '#49354b');
+      mount(bayX, bayY, s, 0, 0, () => {
+        shape(`M45 366H595l${light.offset * 0.5} ${light.reach * 0.52}H69Z`, '#463347');
+        shape(`M578 51l${light.offset * 0.42} ${light.reach * 0.5}V346H578Z`, '#463347');
+      });
+    });
+    shade(light.contact, () => {
+      box(l + 19, -647, w - 38, 14, '#533932');
+      box(bayX + 48 * s, bayY + 366 * s, 544 * s, 8, '#392b28');
+    });
+    box(l, -3, w, 21, '#b16f41', 5);
+    box(l + 2, 0, w - 4, 5, '#f6c885');
+    box(l, 18, w, 28, beam.teal, 5);
+    if (width === 96) {
+      // A small flower box occupies the deeper apron on the narrow bay.
+      at(l + 97, -115, 0, () => {
+        shade(light.cast, () => shape('M0 0H392L411 97H54Z', '#503f34'));
+        for (const x of [52, 312]) shape(`M${x} 55h27v47l-27 -21Z`, '#583d2d', 4);
+        shape('M4 0H384L365 69Q202 77 20 69Z', '#9e5537', 5);
+        shape('M12 8H374L364 36L35 47Z', '#cd7946');
+        box(0, -4, 388, 20, '#dd9352', 4);
+        box(4, -2, 379, 5, '#ffca81');
+        vine(13, -12, -0.04, 11, '#ffca69');
+        vine(180, -19, 0.05, 11, '#ef90a0');
+      });
+    }
+    if (view.damaged) {
+      for (const y of [-394, -205])
+        at(doorX, y, y === -394 ? -0.17 : 0.12, () => {
+          WrenStyle.plank(c, preset, 'brace' + y, -148, -19, 296, 38, false, lod);
+          for (const x of [-124, 124]) oval(x, 0, 5, 5, style('metal').metal, 2);
+        });
+    }
+    if (view.exposed) {
+      mount(l + 52, -684, 1.25, 0, 0, () => {
+        vine(0, 0, -0.49, 13, '#f49bb0');
+        vine(-30, 0, 1.74, 8, '#ef8897');
+      });
+      vine(r - 184, -760, 0.46, 9, '#ffdc61');
+    }
+    vine(l + 4, 2, -0.16, 14, '#ef88a0');
+    vine(l, 3, 2.08, 4, '#ff9990');
+  }
+
+  const params = new URLSearchParams(location.search);
+  const part = params.get('isolate');
+  const width = Number(params.get('facade'));
+  const fit = width && part !== 'stack' ? wrenFacade(width) : null;
+  function stage() {
+    if (fit) c.setTransform(fit.unit / 10, 0, 0, fit.unit / 10, fit.origin, fit.floor);
+    else c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+  }
   function shell() {
     seed = 715;
     c.resetTransform();
     c.clearRect(0, 0, 1240, 1140);
-    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    stage();
     c.lineJoin = c.lineCap = 'round';
-    if (view.infrastructure) styled('brick', 'stack', chimney);
-    if (view.room) {
+    if (fit && view.infrastructure && view.exposed)
+      mount(165, -1130, 1, 774, -85, () => styled('brick', 'stack', chimney));
+    else if (!fit && view.infrastructure) styled('brick', 'stack', chimney);
+    if (fit) facade();
+    else if (view.room) {
       roomShell(view.exposed);
       planting(view.exposed);
     }
     c.save();
     c.globalCompositeOperation = 'source-atop';
-    box(-150, -300, 1600, 1400, light.exterior);
+    if (fit) box(-1200, -1500, 2400, 1800, light.exterior);
+    else box(-150, -300, 1600, 1400, light.exterior);
     c.restore();
     c.save();
     c.globalCompositeOperation = 'destination-over';
-    if (view.infrastructure) plume();
+    if (fit && view.infrastructure && view.exposed) mount(165, -1130, 1, 774, -85, plume);
+    else if (!fit && view.infrastructure) plume();
     c.resetTransform();
     c.drawImage(large, 0, 0);
     c.restore();
@@ -413,6 +524,7 @@ const elevation = (() => {
     const key = JSON.stringify([
       view.time,
       view.room,
+      view.damaged,
       view.exposed,
       view.infrastructure,
       view.isolate,
@@ -438,10 +550,14 @@ const elevation = (() => {
     c.resetTransform();
     if (view.isolate) c.clearRect(0, 0, large.width, large.height);
     c.drawImage(back, 0, 0);
-    c.setTransform(0.88, 0, 0, 0.88, 92, 250);
+    stage();
     c.lineJoin = c.lineCap = 'round';
     if (!view.room) return;
     if (view.exposed && view.lamp && !view.layout?.pendant?.hidden) {
+      if (fit) roofMount(attic);
+      else attic();
+    }
+    function attic() {
       const g = c.createRadialGradient(600, 270, 8, 600, 270, 102);
       g.addColorStop(0, '#ffdf82b8');
       g.addColorStop(1, '#ffb43800');
@@ -462,7 +578,8 @@ const elevation = (() => {
     }
     bayCtx.clearRect(0, 0, 640, 400);
     paint(bayCtx, { ...state, ...view, finish, lighting: light }, lod, layers);
-    c.drawImage(bay, 114, 389, 640, 400);
+    if (fit) c.drawImage(bay, fit.bayX, fit.bayY, 640 * fit.windowScale, 400 * fit.windowScale);
+    else c.drawImage(bay, 114, 389, 640, 400);
   }
   function guide() {
     c.save();
@@ -518,18 +635,37 @@ const elevation = (() => {
     document
       .querySelectorAll('button')
       .forEach((b, i) =>
-        b.setAttribute('aria-pressed', i < 3 ? view.time === i : [view.lamp, view.shelf, view.guides, view.wide][i - 3])
+        b.setAttribute(
+          'aria-pressed',
+          i < 3
+            ? view.time === i
+            : [view.lamp, view.shelf, fit ? !view.exposed : view.guides, fit ? view.damaged : view.wide][i - 3]
+        )
       );
   }
   document.querySelector('main').hidden = false;
   document.querySelector('#fallback').hidden = true;
   // Full elevation is a composition fixture. The fit study requests parts.
-  const part = new URLSearchParams(location.search).get('isolate');
+  view.damaged = false;
   view.infrastructure = part === null || part === 'stack';
   view.room = part !== 'stack';
   view.exposed = part !== 'covered';
   view.isolate = lod = part !== null;
   window.wrenProjection = coastalAssembly;
+  if (fit) {
+    view.geometry = fit;
+    const controls = document.querySelectorAll('button');
+    for (const [i, label, key] of [
+      [5, 'Tanpa atap', 'exposed'],
+      [6, 'Perbaikan', 'damaged']
+    ]) {
+      controls[i].textContent = label;
+      controls[i].onclick = () => {
+        view[key] = !view[key];
+        render();
+      };
+    }
+  }
   render();
   view.apply = (next = {}, small = false) => {
     preset = next;

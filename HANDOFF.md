@@ -109,15 +109,21 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
+**16 December 2026 · R6 exterior candidate.** Continued from the R5 window
+on Ardy’s request to proceed. Review [the door and ladder study](docs/design/technical-art.md#r6-exterior-fit)
+before R7. Prefer 96 for further tests. Neither width is locked. Keep the
+playable ship unchanged. Next, compare the interior through the glass and
+inside the room, walk to the exit, decorate, sleep and reload. Keep R9 acceptance.
+
 **15 December 2026 · Planning update.** Ardy approved [P7.5 items and resources](docs/design/item-art.md)
 between P7 and P8. Prepare furniture mounts in R7 and hand anchors in P7.
 P11 owns interface layout. No new mechanics or art implementation in this update.
-The active drawing checkpoint is still R5 (`7243270`).
+R5 drawing control was `7243270`.
 
-**15 December 2026 · R5 master window candidate awaiting Ardy.** Compare
+**15 December 2026 · R5 master window candidate (historical).** Compare
 against remote R4 `8a567f1`. See [the review](docs/design/technical-art.md#r5-master-window-review).
 Run `node tests/tools/wren-fit.js` for matched phone and desktop captures.
-Keep 128 diagnostic. Ask for the window decision before R6. Preserve
+Keep 128 diagnostic. Preserve
 [vessel ownership](docs/design/architecture-kit.md#configurable-vessel-ownership)
 and the covered-room probe. No Build, save, HUD or playable changes.
 No deployment before F.
@@ -142,7 +148,7 @@ handoff is needed. The old HTML preview appeared empty on his phone.
 Script-disabled Chromium reproduced it. Use the downloadable fallback
 from `node tests/tools/wren-cabin.js` and always include PNG evidence.
 
-**Next work.** Read [the current roadmap](docs/visual-overhaul.md#p23-coastal-architecture)
+**Historical R1 handoff.** Read [the current roadmap](docs/visual-overhaul.md#p23-coastal-architecture)
 and [R1 findings](docs/design/architecture-kit.md). Follow the [R2 procedure](docs/design/technical-art.md#r2-starting-procedure). Commit and test each of R2–R4 separately on
 the Wren elevation, then show R5 in context. Compare player clearance and
 the actual ship silhouette before choosing a width. The 160-unit study is

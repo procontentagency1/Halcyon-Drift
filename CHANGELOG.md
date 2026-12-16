@@ -11,6 +11,8 @@ Each fixed bug says what the player saw, the cause, and the fix, so the same mis
 
 ## Unreleased
 
+- Wren lab R6 · Align the glass door with the traveler and compare a roof with a covered bay. Playable rooms unchanged.
+
 - Wren lab R5 · Improve bedding, shelf and lamp readability at helm scale. Playable rooms unchanged.
 
 - Wren lab R4 · Separate Wren light layers, ship services and adaptive roof placement. Playable rooms unchanged.

@@ -34,6 +34,13 @@ const fs = require('fs'),
  }else{const chimney=-26;`
             )
             .replace('trim, 1.3);\n    g.restore();\n    if (!down)', 'trim, 1.3);}\n    g.restore();\n    if (!down)')
+            .replace(
+              'traveler(g, right - 42, deck, 1, 0, false);',
+              `if(window.atDoor){
+ const room=window.parts.rooms.find(s=>s.type===4);
+ g.drawImage(window.studyActor,room.x+25-40,room.y-52,80,64);
+ }else traveler(g,right-42,deck,1,0,false);`
+            )
             .replace('function project(P) {', 'function project(P) {window.redrawStudy=()=>dirty=true;')
             .replace(
               'function room(s, exteriorOnly) {',
@@ -41,6 +48,11 @@ const fs = require('fs'),
  if(window.fit && s.f>=0){
  const item=window.parts.rooms.find(r=>r.id===s.id);
  if(item?.type===4){
+ if(window.candidate){
+ const {origin,floor,unit}=window.geometryStudy;
+ g.drawImage(window.candidate,s.x-origin/unit,s.y-floor/unit,1240/unit,1140/unit);
+ return;
+ }
  const k=window.fit/(960*.88);
  if(!item.exposed){
  // Temporary infill up to the next deck. No door or floor changes.
@@ -127,11 +139,14 @@ const fs = require('fs'),
           window.redrawStudy();
           render();
         });
-        shots[variant] = await p.screenshot({ path: dir + 'window-' + width + '-' + variant + '.png' });
+        await p.screenshot({ path: dir + 'window-' + width + '-' + variant + '.png' });
+        // Compare the rendered ship below the animated status bar.
+        shots[variant] = await p.screenshot({ clip: { x: 0, y: 100, width, height: height - 100 } });
       }
       assert(!shots.bed.equals(shots.shelf), 'Insert change missing at ' + width);
       assert(!shots.bed.equals(shots.off), 'Lamp change missing at ' + width);
       assert(shots.bed.equals(shots.restored), 'Frame changed after reset at ' + width);
+      await require('./wren-threshold')(p, dir, width);
       await p.close();
       if (errors.length) throw errors[0];
     }

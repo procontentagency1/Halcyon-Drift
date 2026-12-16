@@ -172,4 +172,32 @@ The R5 edits add 1,939 raw bytes to study.js and no extra canvas. In one
 Cloud Chromium run of tests/tools/wren-foundation.js the reduced-detail
 warm lamp draw took 0.5–0.7 ms and a band switch took 48–51 ms. These
 samples cover the lab alone. Run the device checks again at integration.
-Wait for Ardy to review the window before starting the exterior checkpoint.
+The R6 study below retains this window for comparison.
+
+## R6 exterior fit
+
+16 December 2026. Open lab/wren/cabin.html?facade=96 or ?facade=128.
+Omit the parameter for the R5 control. Toggle the roof, repair boards,
+lamp, furniture and time. The narrow apron carries a flower box. The
+covered bay replaces the gable and eave blossoms with a braced seam.
+The vessel supplies its own stack in the composite.
+
+Run `node tests/tools/wren-fit.js`. Compare fit390-96.png with
+r6-390-96-clear.png in tests/out/wren-fit. Check actor and covered views,
+then repeat at 844 and 1280. Portrait also exports detail, paint and repair
+samples. The reset check compares ship pixels below the animated status
+bar. Keep full screenshots for visual review.
+
+Both candidates keep the door center at +25. At four samples per unit,
+the idle figure spans −9.5 to +7.5 from center and stands 41.75 high
+inside a nominal 24.75 × 59.1 opening. Right trim reaches +45.2 before
+the ladder edge at +47. This measures the upright wall, excluding high
+eaves. The 96 study already shifts the left edge four units beyond the
+original slot. The wider window costs another 32 units toward the stern.
+Prefer 96 for testing. Check side clearance, roof neighbors and moving
+poses during integration before accepting bounds.
+
+The fixture draws a copy of the traveler and swaps paint assignments for
+the lower-floor example. Wren remains locked in Build. No pathfinding,
+collision or save changes. The close-up reads more clearly than the
+portrait window, where the bed and shelf still rely on color blocks.
