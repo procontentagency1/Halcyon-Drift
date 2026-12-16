@@ -109,11 +109,11 @@ numbers are in the data files (`XPT`, `FR_AT`, `FR_GAIN` in `js/02-data.js`; 0.5
 
 ## What comes next
 
-**16 December 2026 · R6 exterior candidate.** Continued from the R5 window
-on Ardy’s request to proceed. Review [the door and ladder study](docs/design/technical-art.md#r6-exterior-fit)
-before R7. Prefer 96 for further tests. Neither width is locked. Keep the
-playable ship unchanged. Next, compare the interior through the glass and
-inside the room, walk to the exit, decorate, sleep and reload. Keep R9 acceptance.
+**16 December 2026 · R7 playable interior study.** See [the browser fixture](docs/design/interior-kit.md#r7-browser-study--16-december-2026).
+Use `node tests/tools/wren-room.js --play` for a disposable desktop trial.
+R6 control is `00fd183`. Keep 96 × 84 provisional. R8 is next for adaptive
+ship integration, cache and reflection checks. The live game still uses
+the released rooms. Stop for Ardy’s acceptance at R9. No deployment before F.
 
 **15 December 2026 · Planning update.** Ardy approved [P7.5 items and resources](docs/design/item-art.md)
 between P7 and P8. Prepare furniture mounts in R7 and hand anchors in P7.

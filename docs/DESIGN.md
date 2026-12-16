@@ -419,7 +419,7 @@ The first five and the toasts come in 0.6.2 Interface, after the owner sees a ph
 **Live · 0.7.4 One Kettle.** See [the opening and upgrades](design/building.md#074-one-kettle-spec).
 **Next · [P2.3R coastal architecture](visual-overhaul.md#p23-coastal-architecture).**
 R2–R4 established the [shared visual foundation](design/visual-foundation.md).
-R6 exterior is ready for review. Both study widths remain provisional. R7 prepares furniture anchors.
+R7 tests furniture anchors in a disposable voyage. R8 will connect the exterior and interior.
 [P7.5 items and resources](design/item-art.md) follows P7 character poses and precedes P8 locations.
 Complete the accepted Kettle sequence before P3 harbor facades. Keep the
 visual overhaul before **0.7.5 · Festivals and year-one writing**. This

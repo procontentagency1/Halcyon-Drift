@@ -166,6 +166,7 @@ function paint(c, s, lod, layers) {
 
   // The lamp changes more often than the joinery or furniture.
   function layer(name, key, draw, inset = false) {
+    if (name === 'room' && s.cutaway) return;
     const scale = lod ? 0.4 : 2;
     let entry = layers[name];
     if (entry?.key !== key) {
@@ -435,59 +436,62 @@ function paint(c, s, lod, layers) {
   c.beginPath();
   c.rect(90, 78, 460, 265);
   c.clip();
-  const pendant = s.layout?.pendant;
-  if (pendant && !pendant.hidden) {
-    const end = 178 + pendant.y - (50 * pendant.scale) / 100;
-    path('M' + (442 + pendant.x) + ' 74V' + end, null, 4);
-  }
-  component('pendant', () =>
-    local(442, 170, () => {
-      if (s.lamp) {
-        if (refined) {
-          c.save();
-          c.globalCompositeOperation = 'screen';
-          glow(0, 29, 136, '#ff991397');
-          glow(0, 74, 95, '#ffa72445');
-          c.restore();
-        } else glow(0, 24, 140, '#ffb33099');
-        if (s.lighting) {
-          c.save();
-          c.globalCompositeOperation = 'screen';
-          glow(0, 112, 124, s.time === 2 ? '#ffac565d' : '#ff973329');
-          glow(-34, 121, 68, '#ffd16024');
-          c.restore();
-        }
-        if (!s.lighting || s.time !== 2) glow(0, 112, 114, s.time === 2 ? '#ffbb557d' : '#ffbc5532');
-      }
-      if (refined) {
-        if (!pendant) path('M0 -96V-42', null, 4);
-        oval(0, -40, 8, 9, '#916537', 3);
-        path('M-12 -16L-9 -32H9L12 -16Z', '#60402c', 3);
-        oval(0, 11, 20, 21, s.lamp ? '#ffd56a' : s.time === 2 ? '#666676' : '#9f9279', 2, '#744b2e');
-        path('M-31 0Q-25 -4 -18 -15Q0 -23 18 -15Q22 -6 31 0Z', s.lamp ? '#65432e' : '#514441', 3);
-        path(
-          'M-23 -4L-14 -14L-4 -16L-10 -5Z',
-          s.lamp ? (s.finish ? WrenStyle.resolve(s.finish, 'brass').brass : '#c49143') : '#8a7660'
-        );
+  if (s.cutaway) s.cutaway(c);
+  else {
+    const pendant = s.layout?.pendant;
+    if (pendant && !pendant.hidden) {
+      const end = 178 + pendant.y - (50 * pendant.scale) / 100;
+      path('M' + (442 + pendant.x) + ' 74V' + end, null, 4);
+    }
+    component('pendant', () =>
+      local(442, 170, () => {
         if (s.lamp) {
-          glow(0, 14, 54, '#ffc233eb');
-          oval(0, 14, distant ? 21 : lod ? 17 : 12, distant ? 20 : 14, '#fff4ac');
-          oval(-6, 9, 4, 6, '#fffdea');
+          if (refined) {
+            c.save();
+            c.globalCompositeOperation = 'screen';
+            glow(0, 29, 136, '#ff991397');
+            glow(0, 74, 95, '#ffa72445');
+            c.restore();
+          } else glow(0, 24, 140, '#ffb33099');
+          if (s.lighting) {
+            c.save();
+            c.globalCompositeOperation = 'screen';
+            glow(0, 112, 124, s.time === 2 ? '#ffac565d' : '#ff973329');
+            glow(-34, 121, 68, '#ffd16024');
+            c.restore();
+          }
+          if (!s.lighting || s.time !== 2) glow(0, 112, 114, s.time === 2 ? '#ffbb557d' : '#ffbc5532');
         }
-        return;
-      }
-      path('M0 -96V-22', null, 5);
-      const dark = !s.lamp && s.time === 2;
-      rect(-9, -29, 18, 21, dark ? '#544455' : '#b68040', 3);
-      oval(0, 10, 15, 18, s.lamp ? '#fff5a9' : dark ? '#6b6771' : '#b1a08a', 3);
-      path('M-37 6Q-19 -4 -17 -15Q0 -24 17 -15Q19 -3 37 6Z', dark ? '#70514b' : '#b47432', 4);
-      path('M-27 1L-14 -13L-3 -16L-11 0Z', dark ? '#98837b' : '#ffe48a');
-      if (s.lamp) {
-        glow(0, 14, 43, '#ffffac');
-        oval(0, 14, lod ? 20 : 12, lod ? 19 : 13, '#fffedd');
-      }
-    })
-  );
+        if (refined) {
+          if (!pendant) path('M0 -96V-42', null, 4);
+          oval(0, -40, 8, 9, '#916537', 3);
+          path('M-12 -16L-9 -32H9L12 -16Z', '#60402c', 3);
+          oval(0, 11, 20, 21, s.lamp ? '#ffd56a' : s.time === 2 ? '#666676' : '#9f9279', 2, '#744b2e');
+          path('M-31 0Q-25 -4 -18 -15Q0 -23 18 -15Q22 -6 31 0Z', s.lamp ? '#65432e' : '#514441', 3);
+          path(
+            'M-23 -4L-14 -14L-4 -16L-10 -5Z',
+            s.lamp ? (s.finish ? WrenStyle.resolve(s.finish, 'brass').brass : '#c49143') : '#8a7660'
+          );
+          if (s.lamp) {
+            glow(0, 14, 54, '#ffc233eb');
+            oval(0, 14, distant ? 21 : lod ? 17 : 12, distant ? 20 : 14, '#fff4ac');
+            oval(-6, 9, 4, 6, '#fffdea');
+          }
+          return;
+        }
+        path('M0 -96V-22', null, 5);
+        const dark = !s.lamp && s.time === 2;
+        rect(-9, -29, 18, 21, dark ? '#544455' : '#b68040', 3);
+        oval(0, 10, 15, 18, s.lamp ? '#fff5a9' : dark ? '#6b6771' : '#b1a08a', 3);
+        path('M-37 6Q-19 -4 -17 -15Q0 -24 17 -15Q19 -3 37 6Z', dark ? '#70514b' : '#b47432', 4);
+        path('M-27 1L-14 -13L-3 -16L-11 0Z', dark ? '#98837b' : '#ffe48a');
+        if (s.lamp) {
+          glow(0, 14, 43, '#ffffac');
+          oval(0, 14, lod ? 20 : 12, lod ? 19 : 13, '#fffedd');
+        }
+      })
+    );
+  }
   c.restore();
   layer(
     'shell',

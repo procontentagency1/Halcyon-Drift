@@ -120,7 +120,7 @@ bedroom as the only pilot. Keep the JavaScript Canvas 2D runtime, mobile
 controls, saves, room functions and environment intact.
 
 For a new conversation or model, use the [continuation workflow](visual-continuity.md)
-and [technical art guide](design/technical-art.md). [R6 exterior](design/technical-art.md#r6-exterior-fit) ready for review before R7. Keep the R5 window as a control.
+and [technical art guide](design/technical-art.md). [R7 interior study](design/interior-kit.md) ready for review before R8. Keep the R5 window as a control.
 
 **Current priority.** The agent edits the art directly and shows matched
 images first. Text feedback is sufficient. Freeze editor feature work.

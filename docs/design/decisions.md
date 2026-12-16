@@ -620,3 +620,5 @@ Choose by evidence at play size and review Wren’s cabin with Ardy before reuse
 - 15 December 2026 (Ardy). Add [P7.5 items and resources](item-art.md) after P7 character poses and before P8 locations. Prepare reusable mounts in R7. Cover repeated gathering, farming, fishing, crafting and other supported activities across world art, icons, held objects and action feedback. Keep interface layout at P11. Future content stays conditional on its gameplay plan. The R5 review gate remains in place.
 
 - 16 December 2026 · Codex, R6 lab study following Ardy’s continuation request. Hold the door at the existing threshold, resize the window separately and test extra width toward the stern. Retain the ship stack independently when swapping room artwork. Leave grid and width decisions open for integration.
+
+- 16 December 2026 · Codex, R7. Keep the current 96 × 84 cutaway for the next trial. Share its painter and Scale lamp identity with the glass study. Temporary cabinet mounts and bedding colors stay outside saves.
